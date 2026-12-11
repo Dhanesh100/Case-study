@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 16 November 2026 · current version: **V12**, five beats (00 and 01 removed, §19); imagery pass §21
+Last updated: 11 December 2026 · current version: **V13**, five stages, the default (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -200,7 +200,7 @@ part of current design and its not distract or stop user from there primary job.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole case study — ten versions in one self-contained file, no build step, no external requests |
+| `index.html` | The whole case study — every version (V4–V13, Scan, Compact, Full study) in one self-contained file, no build step, no external requests |
 | `CONTEXT.md` | This file — the standing brief |
 | `PROJECT-LOG.md` | Chronological record: feedback, fact-finding, decisions, corrections, deployment |
 | `COPY-V10.md` / `COPY-V9.md` | Every word of that version, surface and *See more* |
@@ -448,7 +448,7 @@ JavaScript in both and is excluded from both.
 simulator script builds every `[data-sim]` in either panel. Edit one, both change.
 
 **Defaults.** `DEFAULT_VIEW` is `v12`. V11 stays as the full motion telling; V10 stays the
-static one for PDF export.
+static one for PDF export. *(11 Dec 2026: V13 is now the default, §22.)*
 
 ## 15 · Portfolio site (`home/`) — Figma sources, set 7 November 2026
 
@@ -719,7 +719,8 @@ priority and hierarchy. also add icons to understand quickly and scan. 3d icons 
 
 **Open — state 1 contradicts the ladder.** It shows a single **health** policy with **Super Top-Up** below.
 By the ladder rule, health only → term life next. Either the card should be Buy Life, or the state should
-show health and life held. This is waiting on Dhanesh; it was not changed.
+show health and life held. This is waiting on Dhanesh; it was not changed. *(V13's Restraint stage shows health **and** life saved, with
+Super Top-Up below, which is consistent with the ladder; V12 is unchanged, §22.)*
 
 **Figma access, 15 Nov.** REST worked for two image exports, then `nodes` returned 429 again, with
 `Retry-After` 265,271 s (about 3 days, until about 18 Nov). **The Figma MCP works on this file**
@@ -762,3 +763,99 @@ it would spend credits, and generated imagery would break "real over impressive"
 **Rebuild.** The scripts are `build-img.py` (assets) and `build-imagery.py` (inject), in that session's
 scratchpad. To change an image, rebuild it from the same Figma sources. Do not substitute generated art.
 
+---
+
+## 22 · V13 — how it works, as stages · 11 December 2026
+
+Dhanesh, with eleven screenshots of Circle's Instagram ads: *"analyse way this card convey, how there product works
+and way they present. so i wanted this kind of presentation of my components while presenting how its works and how
+thye are connecting the data. so create new version and apply this styling … apply motion and animation such as
+cghanges components or screrens or data … use design styling with proper typo and clean spacing"*.
+
+**Taken from the ads: the pattern, not their content.**
+- One centred bold claim, then a grey line that names the parts.
+- The parts as white cards on a grainy brand-colour stage. Each card has a line icon, a title and a real UI
+  fragment, and the top cards break out of the stage's top edge.
+- Thin white connectors with rounded elbows and arrowheads, in reading order.
+- One template, reused for every beat with the content swapped.
+
+**Shape.**
+- The same five beats as V12, with the same claims. V13 opens V12's overlays (`v12-ov-2…6`).
+- Each beat has: a tag, a centred H2, a lede that names the parts and carries the bold claim, one stage, state
+  buttons with Play/Pause, the skill chips, and the *See …* opener.
+- The hero is V12's text, centred, with the four facts.
+
+| Stage | Cards, wired in this order | States |
+|---|---|---|
+| 01 System | Told us at signup · Saved in Portfolio · CoverRisk report → The engine (*If / Then*) → Portfolio shows next (the shipped component) | Said they have cover → Add your policy · No cover, no report → the CoverRisk card · Report done → Recommended ₹1 Cr life cover, ₹500/month · Holds health only → Buy Life policy |
+| 02 Strategy | Already holds (mint) → the ladder (three rung cards, gates between them) → The engine band shows | Holds nothing → Buy Health + Buy Life · Holds health only → Buy Life, with Super Top-Up marked *not yet* · Holds both → the gate opens, Buy Super Top-up |
+| 03 UX | Bottom of Portfolio (the four shipped slots, with the band cycling) · Know Your Policy → On the policy card | Great · Good · Average · Poor · Not yet |
+| 04 Restraint | What the engine knows → Portfolio (top slot, then the band) · Kept out of Portfolio | Has policies (said and saved health and life) → the policy card, Super Top-up below · Said some, saved none → Add your policy, Super Top-up below · Said none → CoverRisk, then Health + Life |
+| 05 My role | With Product + I connected → I built | None; the data runs once |
+
+**Motion: what moves, and why.**
+- A state change runs in the order the data does:
+  1. the input cards that changed flash a mint ring;
+  2. a dot runs down each wire (640 ms);
+  3. the next card changes only when its dot arrives (a crossfade with a 2px blur, 340 ms, ease-out).
+- Auto-advance waits 5.6 s on System and Strategy, 6 s on Restraint and 3.2 s on UX. On UX the engine band
+  steps with each change. A hairline in the active state button shows the wait.
+- Motion runs only while the stage is on screen (it starts at 30% in view and stops once fully out), in the
+  open tab, with motion allowed.
+- Picking a state stops auto-advance for good; Play resumes it.
+- *Pause motion*, now also shown on V13, stops every stage.
+- Under reduced motion there is no auto-advance, no dots and no entrance. The buttons switch states instantly,
+  and Play is the opt-in.
+- The live region speaks only for a state picked by hand.
+- Each stage enters once, with its cards in reading order.
+
+**Wires are drawn from the live layout.** Offsets are used, so the entrance animation never bends them.
+- Side by side: the wire leaves the right edge and enters the left.
+- Stacked: it leaves the bottom and enters the top.
+- Inputs that share a target merge into one line.
+- So one stage reads left to right on desktop, as a Z on tablet (three inputs across, into the engine, then down
+  to the output) and top to bottom on phones.
+
+**Tokens.**
+- New tokens: `--cs-midnight #001965`, `--cs-royal #0032c8`, `--cs-electric #1e56ff`, `--cs-mint #a2faa3` and
+  `--ui-card #ffffff`.
+- They sit in the light `:root` block only and are not overridden in dark mode. Like the `--ui-*` set, the stage
+  and the app's cards keep their colours in both themes.
+- The grain is a 9.5 KB WebP noise tile; no imagery is generated.
+- The type stays SF Pro (§10). Headlines go to weight 700 to match the ads' weight.
+
+**Images are borrowed, not copied.**
+- V13 uses V12's shipped exports. V12's images carry `data-asset="…"`, V13's carry `data-asset-ref="…"`, and a
+  script copies the source across at load.
+- V13 adds 78 KB in total; the page went from 5.16 MB to 5.24 MB.
+- **If a V12 image is removed, or its `data-asset` name changes, V13 loses that image.** Keep the names.
+- Without JavaScript, V13 shows no component images.
+
+**Sizes.** Components are capped at their own size and stay at 0.7 of it or more at every tested width.
+- The smallest is 0.76, at 1440.
+- Padding tightens below 480px and 400px, so the policy card still holds 0.7 at 375.
+
+**Choices made without asking (reversible):**
+- **Restraint, state 1:** shows health **and** life saved, with Super Top-Up below. This is consistent with the
+  ladder. **V12's state 1 is unchanged and still open (§20).**
+- **The car analogy is not in V13.** The Everyday lines and the ladder's *In a car* lens stay in V12.
+- **The member chips (the navigation fix) are not on a V13 stage.** V13's subject is how the data connects.
+- **System, state 3:** shows only the life card, because the report's health card was never exported.
+
+**Measured.** Panel text only, with scripts, screen-reader-only text and attributes excluded:
+- **853 words** across all states;
+- **709 words** on screen at rest;
+- V12, for comparison: 909.
+
+**Checks.**
+- 112 of 112 functional checks pass at 1440, 1024, 768, 412 and 375, in dark mode, and at 412 in dark mode with
+  reduced motion. They cover:
+  - the data-first timing, auto-advance, Pause motion and the hidden tab;
+  - the live region and the overlays;
+  - component scale, no sideways scroll, and every wire ending on a card;
+  - no script errors.
+- Structure checks are clean, and the count of colour literals is unchanged at 145.
+- V12, V11, V10, Scan and Compact were regression-checked at 1440 and 412.
+
+**Editing.** `index.html` is the source of truth. Edit V13 in place. The injection script was a one-off and
+was not kept.

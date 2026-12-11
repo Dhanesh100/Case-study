@@ -851,3 +851,35 @@ skills, MCP and plugins saved in Claude.
   - The edge check now allows the hero image, which `.v12-hero` clips on purpose.
 - Structure checks give exactly the same output as before this pass.
 
+---
+
+## 11 Dec 2026 — V13: how it works, as stages
+
+**Asked.** Dhanesh shared eleven screenshots of Circle's Instagram ads. The ads put a centred claim and a line
+naming the parts over a blue grainy stage, with white cards holding real UI, wired together. He asked for a new
+version that presents the components and the strategy that way, with motion showing how the data connects and
+the screens change, and with clean typography and spacing.
+
+**Done.**
+- **V13**, now the default tab: the V12 story as five stages. The full record is in CONTEXT §22.
+- **System:** the three inputs, the engine's *If / Then*, and what Portfolio shows next, in four states.
+- **Strategy:** what the user holds → the ladder → the engine band, in three states, with the gate opening once
+  both are held.
+- **UX:** the fixed frame with the band cycling, and Know Your Policy wired onto the policy card, in five ratings.
+- **Restraint:** what the engine knows → the Portfolio order, in three states, plus what was kept out.
+- **My role:** With Product and I connected, both wired into I built.
+- **Motion follows the data.** The changed inputs flash, dots run down the wires, and each next card changes when
+  its dot arrives.
+- **No new claims.** All copy is V12's, or a fact already recorded in CONTEXT §4.
+- **No image bytes duplicated.** V13 borrows V12's shipped exports at load (+78 KB in total).
+
+**Decided without asking (flagged).**
+- **Restraint, state 1:** shows health and life saved, with Super Top-Up below, so it agrees with the ladder.
+  V12's version is unchanged and still open.
+- **Left out of V13:** the car analogy, and the member chips.
+
+**Checks.**
+- The new suite passes 112/112 across five widths, dark mode and reduced motion.
+- Structure checks are clean, with no new colour literals.
+- The older versions were regression-checked.
+
