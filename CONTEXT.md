@@ -34,6 +34,7 @@ of every session in this directory, so it applies whether or not anyone remember
 | **No decorative content** | *"i dont want to write any decorative content or copy inside my case study"* and *"my first priority is present my skills not any decorative content or copy"*. Every sentence must carry a fact, a decision or a reason. |
 | **Real over impressive** | *"wanted to make this casestudy real than just fluff"*. If a claim cannot be defended, it does not go on the page. |
 | **Verify after deploy** | The GitHub Pages API reports `built` from the *previous* deployment. Poll the live URL and grep for new content; do not trust the API. |
+| **Browsers keep the old page for up to 10 min** | Pages sends `cache-control: max-age=600`. On 13 Dec Dhanesh still saw the old V13 after the new one was live. With every push, tell him to hard-reload (⌘⇧R) or open the URL with `?v=` plus any number. |
 | **Regenerate derived files** | `python3 build-scan.py` after any change to the scan panel. `python3 build-copy.py v10` after any change to V10. |
 
 ---
