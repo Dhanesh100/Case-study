@@ -3294,16 +3294,19 @@
     .sc-close-art { order: -1; width: min(330px, 88%); margin: -12px auto 0; }
   }
   /* ══════════ V13 · how it works · 11 Dec 2026 ══════════
-     Each beat is one stage: a centred claim, a line naming the parts, and the parts themselves as
-     white cards on CoverSure blue, wired in reading order. The wires are drawn from the live layout.
+     Each beat is one stage: a centred claim, the state buttons, and the parts themselves as white
+     cards on a pastel stage, wired in reading order. The wires are drawn from the live layout.
      A state change runs in the order the data does: the inputs change, a dot runs down each wire,
      and only when it arrives does the next card change. The stage and the app's cards keep their
      own colours in both themes (--cs-*, --ui-*). */
   #panel-v13 { --v13-col: 1160px; --v13-over: clamp(20px, 3vw, 36px);
                --v13-ease: cubic-bezier(.23, 1, .32, 1); --v13-move: cubic-bezier(.2, 0, 0, 1);
-               --v13-on: var(--ui-card); --v13-on-2: color-mix(in srgb, var(--ui-card) 76%, transparent);
-               --v13-shadow: 0 1px 2px color-mix(in srgb, var(--cs-midnight) 22%, transparent),
-                             0 24px 48px -24px color-mix(in srgb, var(--cs-midnight) 80%, transparent); }
+               --v13-on: var(--ui-ink); --v13-on-2: var(--ui-ink-3);
+               --v13-wire: color-mix(in srgb, var(--cs-royal) 58%, var(--ui-card));
+               --v13-ring: color-mix(in srgb, var(--cs-electric) 62%, transparent);
+               --v13-shadow: 0 0 0 1px color-mix(in srgb, var(--cs-midnight) 6%, transparent),
+                             0 1px 2px color-mix(in srgb, var(--cs-midnight) 8%, transparent),
+                             0 18px 36px -20px color-mix(in srgb, var(--cs-midnight) 30%, transparent); }
   #panel-v13 .sc-wrap { max-width: var(--v13-col); }
   #panel-v13 img[data-asset-ref]:not([src]) { visibility: hidden; }
   .v13-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -3343,9 +3346,10 @@
   /* ── the stage ── */
   .v13-stage { display: flow-root; position: relative; isolation: isolate; margin: calc(var(--v13-over) + clamp(40px, 5vw, 64px)) 0 0;
                padding: 0 clamp(16px, 3.4vw, 44px) clamp(28px, 4vw, 48px); border-radius: clamp(24px, 3vw, 36px); color: var(--v13-on);
-               background: radial-gradient(70% 62% at 10% 6%, var(--cs-electric), transparent 72%),
-                           radial-gradient(58% 64% at 96% 100%, color-mix(in srgb, var(--cs-mint) 30%, transparent), transparent 72%),
-                           linear-gradient(158deg, var(--cs-royal) 0%, var(--cs-midnight) 100%); }
+               box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cs-royal) 8%, transparent);
+               background: radial-gradient(62% 72% at 100% 100%, color-mix(in srgb, var(--cs-mint) 46%, transparent), transparent 72%),
+                           radial-gradient(70% 60% at 0% 0%, color-mix(in srgb, var(--cs-electric) 12%, transparent), transparent 72%),
+                           color-mix(in srgb, var(--cs-electric) 8%, var(--ui-card)); }
   .v13-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
                        background: url(data:image/webp;base64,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) 0 0 / 160px 160px repeat; opacity: .2; mix-blend-mode: overlay; }
   .v13-g { position: relative; z-index: 1; display: grid; margin-top: calc(-1 * var(--v13-over)); }
@@ -3354,25 +3358,26 @@
   .v13-wdefs { display: none; }
 
   .v13-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-  .v13-wires .ln, .v13-wires .hd { fill: none; stroke: var(--v13-on); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .v13-wires .cap { fill: var(--v13-on); }
+  .v13-wires .ln, .v13-wires .hd { fill: none; stroke: var(--v13-wire); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .v13-wires .cap { fill: var(--v13-wire); }
   .v13-wires .w { transition: opacity .3s var(--v13-move); }
   .v13-wires .w.off { opacity: 0; }
   .v13-wires .dot { opacity: 0; }
-  .v13-wires .halo { fill: var(--cs-mint); opacity: .5; }
-  .v13-wires .core { fill: var(--ui-card); }
+  .v13-wires .halo { fill: var(--cs-electric); opacity: .24; }
+  .v13-wires .core { fill: var(--cs-royal); stroke: var(--ui-card); stroke-width: 1.5; }
 
   /* the cards are the app's own: white, in both themes */
   .v13-card { position: relative; z-index: 1; min-width: 0; padding: 14px 14px 16px; border-radius: 22px;
               background: var(--ui-card); color: var(--ui-ink); box-shadow: var(--v13-shadow); }
   .v13-card::after { content: ""; position: absolute; inset: -5px; border-radius: 27px; pointer-events: none; opacity: 0;
-                     box-shadow: 0 0 0 3px var(--cs-mint); }
+                     box-shadow: 0 0 0 3px var(--v13-ring); }
   .v13-card.chg::after { animation: v13-chg 1.1s var(--v13-move) both; }
   @keyframes v13-chg { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
   .v13-card.mint { background: var(--cs-mint); }
   .v13-card.mint .v13-i { stroke: var(--cs-midnight); }
-  .v13-card.ghost { background: color-mix(in srgb, var(--ui-card) 86%, transparent); }
-  .v13-card.key { box-shadow: var(--v13-shadow), 0 0 0 2px var(--cs-mint); }
+  .v13-card.ghost { background: color-mix(in srgb, var(--ui-card) 55%, transparent);
+                    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cs-royal) 16%, transparent); }
+  .v13-card.key { box-shadow: var(--v13-shadow), 0 0 0 1.5px var(--cs-royal); }
   .v13-ct { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-family: var(--display); font-weight: 600;
             font-size: 15px; line-height: 1.25; letter-spacing: -0.012em; color: var(--ui-ink); }
   .v13-ct small { display: block; margin-top: 2px; font-family: var(--body); font-weight: 400; font-size: 12.5px; letter-spacing: 0; color: var(--ui-ink-3); }
@@ -3420,7 +3425,7 @@
                column-gap: clamp(36px, 4vw, 64px); align-items: center; }
   .v13-lad { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
   .v13-rung { padding-bottom: 14px; transition: box-shadow .3s var(--v13-move); }
-  .v13-rung.act { box-shadow: var(--v13-shadow), 0 0 0 2px var(--cs-mint); }
+  .v13-rung.act { box-shadow: var(--v13-shadow), 0 0 0 1.5px var(--cs-royal); }
   .v13-rk { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ui-ink); }
   .v13-rk i { font-style: normal; font-family: var(--body); font-weight: 400; font-size: 12.5px; color: var(--ui-ink-3); }
   .v13-rn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none;
@@ -3436,15 +3441,16 @@
   .v13-pc.skip::after { content: "not yet"; display: inline-block; text-decoration: none; color: var(--signal); }
   .v13-gate { position: relative; z-index: 0; display: flex; align-items: center; gap: 8px; align-self: center; margin: 0; padding: 22px 0;
               font-size: 13px; line-height: 1.3; color: var(--v13-on-2); }
-  .v13-gate::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; z-index: -1; border-left: 1.6px dashed var(--v13-on-2); }
-  .v13-gate span { padding: 6px 12px; border-radius: 980px; background: color-mix(in srgb, var(--cs-midnight) 72%, transparent);
-                   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-card) 22%, transparent); }
+  .v13-gate::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; z-index: -1; border-left: 1.6px dashed var(--v13-wire); }
+  .v13-gate span { padding: 6px 12px; border-radius: 980px; background: var(--ui-card); box-shadow: inset 0 0 0 1px var(--ui-line);
+                   transition: box-shadow .3s var(--v13-move); }
   .v13-gate b { color: var(--v13-on); font-weight: 600; }
   .v13-gate .v13-i { position: absolute; left: -30px; width: 18px; height: 18px; stroke: var(--v13-on-2); }
   .v13-gate .ok { display: none; }
   .v13-gate.open { color: var(--v13-on); }
-  .v13-gate.open::before { border-left-style: solid; border-left-color: var(--v13-on); }
-  .v13-gate.open .ok { display: block; stroke: var(--cs-mint); }
+  .v13-gate.open::before { border-left-style: solid; border-left-color: var(--cs-royal); }
+  .v13-gate.open span { box-shadow: inset 0 0 0 1.5px var(--cs-royal); }
+  .v13-gate.open .ok { display: block; stroke: var(--cs-royal); }
   .v13-gate.open .lk { display: none; }
   .v13-pair2 { display: grid; gap: 8px; width: 100%; }
 
@@ -3500,8 +3506,9 @@
   .v13-who.key .v13-list li { font-size: 15.5px; font-weight: 500; }
   .v13-next { max-width: 860px; margin: 40px auto 0; }
 
-  /* ── controls under each stage ── */
-  .v13-ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 26px auto 0; }
+  /* ── controls above each stage: they read as tabs for what the stage shows ── */
+  .v13-ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: clamp(30px, 4vw, 44px) auto 0; }
+  .v13-ctl + .v13-stage { margin-top: calc(var(--v13-over) + clamp(20px, 2.4vw, 28px)); }
   .v12-seg.v13-seg { flex-wrap: wrap; justify-content: center; margin: 0; border-radius: 24px; max-width: 100%; }
   .v13-seg button { position: relative; }
   .v13-seg button::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 8px; height: 2px; border-radius: 2px;
@@ -3516,7 +3523,7 @@
   .v13-play[data-state="run"] .pa { display: block; }
   :is(.v13-play, .v13-seg button):active { transform: scale(.97); }
   @media (hover:hover) and (pointer:fine) { .v13-play:hover { background: var(--rule); } }
-  .v13-cap { max-width: 60ch; margin: 16px auto 0; text-align: center; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .v13-cap { max-width: 60ch; margin: 22px auto 0; text-align: center; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
   .v13-cap b { color: var(--ink); font-weight: 600; }
   .v13-dec { max-width: 760px; margin: 28px auto 0; }
   .v13-foot { justify-content: center; gap: 14px 32px; margin-top: 30px; }
@@ -3538,7 +3545,10 @@
                     line-height: 1.1; letter-spacing: -0.026em; color: var(--v13-on); }
   .v13-close-sub { margin: 0; max-width: 50ch; font-size: 17px; line-height: 1.5; color: var(--v13-on-2); }
   .v13-close-sub b { color: var(--v13-on); font-weight: 600; }
-  .v13-close-art { display: block; width: 100%; height: auto; }
+  /* the hub's glow runs to the image edge; fade it out so no edge shows on the pastel */
+  .v13-close-art { display: block; width: 100%; height: auto;
+                   -webkit-mask-image: radial-gradient(farthest-side, var(--ui-ink) 86%, transparent);
+                           mask-image: radial-gradient(farthest-side, var(--ui-ink) 86%, transparent); }
   .v13-end { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin: 22px 4px 0; font-family: var(--mono);
              font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 
@@ -7180,6 +7190,15 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
+        <div class="v13-ctl" data-v13-ctl>
+          <div class="v12-seg v13-seg" role="group" aria-label="Show the engine for a user who">
+            <button type="button" data-to="1" aria-pressed="true">Said they have cover</button>
+            <button type="button" data-to="2" aria-pressed="false">No cover, no report</button>
+            <button type="button" data-to="3" aria-pressed="false">Report done</button>
+            <button type="button" data-to="4" aria-pressed="false">Holds health only</button>
+          </div>
+          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
+        </div>
         <figure class="v13-stage" data-v13-stage data-states="4" data-dwell="5600">
           <figcaption class="sr-only">Three cards &#8212; told us at signup, saved in Portfolio, and the CoverRisk report &#8212; are wired into the engine, and the engine into what Portfolio shows next. Said they have health, life and motor, saved none: Add your policy. No cover and no report: the CoverRisk card. No cover, report done: Recommended, buy &#8377;1 Cr life cover from &#8377;500 a month. Holds health only: Buy Life policy, not Super Top-Up.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7234,15 +7253,6 @@
             </div>
           </div>
         </figure>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Show the engine for a user who">
-            <button type="button" data-to="1" aria-pressed="true">Said they have cover</button>
-            <button type="button" data-to="2" aria-pressed="false">No cover, no report</button>
-            <button type="button" data-to="3" aria-pressed="false">Report done</button>
-            <button type="button" data-to="4" aria-pressed="false">Holds health only</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
         <p class="sr-only" role="status" data-v13-live></p>
       </div>
 
@@ -7261,6 +7271,14 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
+        <div class="v13-ctl" data-v13-ctl>
+          <div class="v12-seg v13-seg" role="group" aria-label="Show the ladder for a user who">
+            <button type="button" data-to="1" aria-pressed="true">Holds nothing</button>
+            <button type="button" data-to="2" aria-pressed="false">Holds health only</button>
+            <button type="button" data-to="3" aria-pressed="false">Holds health and life</button>
+          </div>
+          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
+        </div>
         <figure class="v13-stage" data-v13-stage data-states="3" data-dwell="5600">
           <figcaption class="sr-only">What a user already holds is wired into the protection ladder, and the ladder into the engine band. Rung 1, must have, both first: health and term life. Only when both are held, rung 2, extends cover: Super Top-Up and Critical Illness. Only when a signal gives a reason, rung 3, situational: Personal Accident, HospiCash, Home and Device. Holds nothing: Buy Health and Buy Life. Holds health only: Buy Life, not Super Top-Up. Holds both: Buy Super Top-up.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7319,14 +7337,6 @@
             </div>
           </div>
         </figure>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Show the ladder for a user who">
-            <button type="button" data-to="1" aria-pressed="true">Holds nothing</button>
-            <button type="button" data-to="2" aria-pressed="false">Holds health only</button>
-            <button type="button" data-to="3" aria-pressed="false">Holds health and life</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
         <div class="v13-cap v13-stack">
           <p class="v13-sw on" data-s="1" data-say><b>Holds nothing:</b> health and term life, both, before anything else.</p>
           <p class="v13-sw" data-s="2" data-say><b>Holds health only:</b> still step one, so term life is next, not Super Top-Up.</p>
@@ -7354,6 +7364,16 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
+        <div class="v13-ctl" data-v13-ctl>
+          <div class="v12-seg v13-seg" role="group" aria-label="Rating on the policy card">
+            <button type="button" data-to="1" aria-pressed="true">Great</button>
+            <button type="button" data-to="2" aria-pressed="false">Good</button>
+            <button type="button" data-to="3" aria-pressed="false">Average</button>
+            <button type="button" data-to="4" aria-pressed="false">Poor</button>
+            <button type="button" data-to="5" aria-pressed="false">Not yet</button>
+          </div>
+          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
+        </div>
         <figure class="v13-stage" data-v13-stage data-states="5" data-dwell="3200">
           <figcaption class="sr-only">Left, the bottom of Portfolio as shipped, top to bottom: Insurance on Card, always top and gone for good once a card is added; the engine band, the only slot that changes, here cycling through Buy Health policy, Add Life policy, Buy &#8377;1 Cr life cover and Buy Super Top-up; Download portfolio, second last, which wakes up with the first policy; and Found 2 inactive policies, always last and hidden when nothing is inactive. Right, Know Your Policy&rsquo;s rating, Great, Good, Average, Poor or not yet, is wired onto the shipped policy card.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7393,16 +7413,6 @@
             </div>
           </div>
         </figure>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Rating on the policy card">
-            <button type="button" data-to="1" aria-pressed="true">Great</button>
-            <button type="button" data-to="2" aria-pressed="false">Good</button>
-            <button type="button" data-to="3" aria-pressed="false">Average</button>
-            <button type="button" data-to="4" aria-pressed="false">Poor</button>
-            <button type="button" data-to="5" aria-pressed="false">Not yet</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
         <div class="v13-notes">
           <p><b>One band moves.</b> Come back in six months and it is still the screen you learned.</p>
           <p><b>A verdict, not a new score.</b> With no rating yet it reads &ldquo;coming soon&rdquo;, never &ldquo;poor&rdquo;.</p>
@@ -7425,6 +7435,14 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
+        <div class="v13-ctl" data-v13-ctl>
+          <div class="v12-seg v13-seg" role="group" aria-label="Show Portfolio for a user who">
+            <button type="button" data-to="1" aria-pressed="true">Has policies</button>
+            <button type="button" data-to="2" aria-pressed="false">Said some, saved none</button>
+            <button type="button" data-to="3" aria-pressed="false">Said none</button>
+          </div>
+          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
+        </div>
         <figure class="v13-stage" data-v13-stage data-states="3" data-dwell="6000">
           <figcaption class="sr-only">What the engine knows is wired into Portfolio&rsquo;s top slot. Said health and life, saved health and life: their policy on top, Buy Super Top-up below. Said health, life and motor, saved none: Add your policy on top, Buy Super Top-up below. Said none, saved none: the CoverRisk card on top, Buy Health and Buy Life below. Kept out of Portfolio: the Advisor banner, already one tap away on Homepage, and a Share Policy promo, which appears with nominee context instead.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7472,14 +7490,6 @@
             </div>
           </div>
         </figure>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Show Portfolio for a user who">
-            <button type="button" data-to="1" aria-pressed="true">Has policies</button>
-            <button type="button" data-to="2" aria-pressed="false">Said some, saved none</button>
-            <button type="button" data-to="3" aria-pressed="false">Said none</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
         <div class="v13-cap v13-stack">
           <p class="v13-sw on" data-s="1" data-say>Managing their policies is why they opened Portfolio. <b>The offer sits under them, never above.</b></p>
           <p class="v13-sw" data-s="2" data-say>They said they have cover, so <b>adding it is the most useful step.</b> Health and life are declared, so step one is done: Super Top-Up is next.</p>
@@ -12266,7 +12276,7 @@
           out += '<g class="w" data-w="' + i + '"><path class="ln" d="' + p + '"/><path class="hd" d="' + hd + '"/>' +
                  '<circle class="cap" r="3" cx="' + f(x0) + '" cy="' + f(y0) + '"/></g>';
         });
-        out += defs.map(function (d, i) { return '<g class="dot" data-d="' + i + '"><circle class="halo" r="8"/><circle class="core" r="3.6"/></g>'; }).join('');
+        out += defs.map(function (d, i) { return '<g class="dot" data-d="' + i + '"><circle class="halo" r="10"/><circle class="core" r="4.4"/></g>'; }).join('');
         svg.innerHTML = out;
         wireEls = defs.map(function (d, i) { return svg.querySelector('[data-w="' + i + '"]'); });
         paths = wireEls.map(function (w) { return w && w.querySelector('.ln'); });

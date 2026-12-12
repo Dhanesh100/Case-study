@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 11 December 2026 · current version: **V13**, five stages, the default (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 13 December 2026 · current version: **V13**, five stages, the default (§22; pastel stages, state buttons on top since 13 Dec) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -775,14 +775,15 @@ cghanges components or screrens or data … use design styling with proper typo 
 **Taken from the ads: the pattern, not their content.**
 - One centred bold claim, then a grey line that names the parts.
 - The parts as white cards on a grainy brand-colour stage. Each card has a line icon, a title and a real UI
-  fragment, and the top cards break out of the stage's top edge.
+  fragment, and the top cards break out of the stage's top edge. *(V13 dropped the brand-blue stage for a pastel
+  one on 13 Dec; see the revision below.)*
 - Thin white connectors with rounded elbows and arrowheads, in reading order.
 - One template, reused for every beat with the content swapped.
 
 **Shape.**
 - The same five beats as V12, with the same claims. V13 opens V12's overlays (`v12-ov-2…6`).
-- Each beat has: a tag, a centred H2, a lede that names the parts and carries the bold claim, one stage, state
-  buttons with Play/Pause, the skill chips, and the *See …* opener.
+- Each beat has: a tag, a centred H2, a lede that names the parts and carries the bold claim, the state buttons
+  with Play/Pause, one stage, the caption, the skill chips, and the *See …* opener.
 - The hero is V12's text, centred, with the four facts.
 
 | Stage | Cards, wired in this order | States |
@@ -795,7 +796,7 @@ cghanges components or screrens or data … use design styling with proper typo 
 
 **Motion: what moves, and why.**
 - A state change runs in the order the data does:
-  1. the input cards that changed flash a mint ring;
+  1. the input cards that changed flash a blue ring;
   2. a dot runs down each wire (640 ms);
   3. the next card changes only when its dot arrives (a crossfade with a 2px blur, 340 ms, ease-out).
 - Auto-advance waits 5.6 s on System and Strategy, 6 s on Restraint and 3.2 s on UX. On UX the engine band
@@ -856,6 +857,34 @@ cghanges components or screrens or data … use design styling with proper typo 
   - no script errors.
 - Structure checks are clean, and the count of colour literals is unchanged at 145.
 - V12, V11, V10, Scan and Compact were regression-checked at 1440 and 412.
+
+**Revised 13 December 2026: pastel stage, state buttons on top.** Dhanesh, with a screenshot of the System
+stage: *"keep that below tabs in current, move to top so user see clearly, because in current version its
+difficult to know. if place top then know is are tabs to change . also dont add that heavy blue grdient, its hard
+to see motion and UI comonents. use pestal colour in that bg instead of flashy blue gradient."*
+- **Standing rules from this:**
+  - State buttons go **above** what they change, so they read as tabs.
+  - **No saturated or heavy gradient behind components.** The stage must stay quieter than the UI and the
+    motion on it.
+- **State buttons now sit between the lede and the stage** in all four state stages. Captions and notes stay
+  below. The script finds the buttons by attribute, so their order does not matter to it.
+- **The stage is a pastel**, made from tokens with `color-mix()`:
+  - the base is `--cs-electric` at 8% over white;
+  - a soft electric wash sits top left and a mint glow (`--cs-mint` at 46%) bottom right;
+  - a hairline royal edge outlines it.
+  - It is the same in both themes, like the `--ui-*` set.
+- **Restyled for the light stage:**
+  - Wires and arrowheads are royal at 58% (`--v13-wire`).
+  - Dots are royal with a white edge and an electric halo, and larger (core r 4.4, halo r 10).
+  - The "changed" ring is electric (`--v13-ring`) rather than mint.
+  - The engine card and the active rung carry a 1.5px royal ring.
+  - Card shadows are softer, with a hairline.
+  - Ghost cards are half-white with a faint royal edge.
+  - Gates are white pills; an open gate turns its line and pill edge royal.
+  - Text on the stage is `--ui-ink` / `--ui-ink-3`.
+- **The closing hub image** has a radial mask that fades its outer 14%. Its blue glow ran to the image edge and
+  showed as a faint square on the light stage.
+- **Checks:** see PROJECT-LOG, 13 Dec 2026.
 
 **Editing.** `index.html` is the source of truth. Edit V13 in place. The injection script was a one-off and
 was not kept.

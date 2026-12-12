@@ -883,3 +883,28 @@ the screens change, and with clean typography and spacing.
 - Structure checks are clean, with no new colour literals.
 - The older versions were regression-checked.
 
+
+---
+
+## 13 Dec 2026 — V13: state buttons on top, pastel stages
+
+**Asked.** Dhanesh shared a screenshot of the System stage. The state buttons sat below the stage, so it was hard
+to tell they were tabs; he asked for them on top. The heavy blue gradient made the motion and the components hard
+to see; he asked for a pastel background instead.
+
+**Done.**
+- **State buttons moved above the stage** in System, Strategy, UX and Restraint. Captions and notes stay below.
+- **Pastel stage** in place of the blue gradient: a pale blue with a mint glow, from tokens only.
+- **Everything on the stage restyled for a light background.** That covers the wires, the larger dots, the
+  "changed" ring (now blue), the engine and rung rings, the gates, the ghost cards and the closing band's text.
+- **The closing hub image** now fades at its edge, because its glow showed as a faint square on the pastel.
+- The full record, and the two standing rules this sets, are in CONTEXT §22, *Revised 13 December 2026*.
+
+**Checks.**
+- The V13 suite passes 131/131. That is 19/19 each at 1440, 1024, 768, 412 and 375 and at 1440 in dark mode, and
+  17/17 at 412 in dark mode with reduced motion.
+  - The dark runs first crashed on a stray headless Chrome; run alone, they pass.
+- Structure checks are clean, and the count of colour literals is unchanged at 145.
+- The `index.html` diff touches only V13's CSS, markup and script, so the older versions are unchanged.
+- Screenshots were checked at 1440, 768, 412 and in dark mode. Frames captured mid-change show the blue ring, the
+  dots and the handoff clearly on the pastel.
