@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 13 December 2026 · current version: **V13**, five stages, the default (§22; pastel stages, state buttons on top since 13 Dec) · V12 five beats (§19); imagery pass §21
+Last updated: 13 December 2026 · current version: **V13**, five stages, the default (§22; since 13 Dec: pastel stages, state buttons on top, each change told as Action → Reaction → Response, components shown bare) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -784,7 +784,8 @@ cghanges components or screrens or data … use design styling with proper typo 
 **Shape.**
 - The same five beats as V12, with the same claims. V13 opens V12's overlays (`v12-ov-2…6`).
 - Each beat has: a tag, a centred H2, a lede that names the parts and carries the bold claim, the state buttons
-  with Play/Pause, one stage, the caption, the skill chips, and the *See …* opener.
+  with Play/Pause, the story in three steps (Action → Reaction → Response), one stage, the skill chips, and the
+  *See …* opener. UX keeps one caption under its stage (*One band moves*).
 - The hero is V12's text, centred, with the four facts.
 
 | Stage | Cards, wired in this order | States |
@@ -795,20 +796,26 @@ cghanges components or screrens or data … use design styling with proper typo 
 | 04 Restraint | What the engine knows → Portfolio (top slot, then the band) · Kept out of Portfolio | Has policies (said and saved health and life) → the policy card, Super Top-up below · Said some, saved none → Add your policy, Super Top-up below · Said none → CoverRisk, then Health + Life |
 | 05 My role | With Product + I connected → I built | None; the data runs once |
 
-**Motion: what moves, and why.**
-- A state change runs in the order the data does:
-  1. the input cards that changed flash a blue ring;
-  2. a dot runs down each wire (640 ms);
-  3. the next card changes only when its dot arrives (a crossfade with a 2px blur, 340 ms, ease-out).
-- Auto-advance waits 5.6 s on System and Strategy, 6 s on Restraint and 3.2 s on UX. On UX the engine band
-  steps with each change. A hairline in the active state button shows the wait.
+**Motion: what moves, and why.** A state change plays as three steps, the same ones the story strip names
+(13 Dec, second pass; see the revision below):
+  1. **Action.** The input cards that changed flash a blue ring. The later steps wait at 30% opacity, and their
+     sentences in the strip stay hidden.
+  2. **Reaction.** After 1.3 s a dot runs down each wire (760 ms). When it arrives, the engine (or the ladder)
+     lights up, changes (a crossfade with a 2px blur, 340 ms, ease-out) and flashes its ring, and step 2's
+     sentence appears.
+  3. **Response.** The same again into the app's component.
+- Restraint and UX have no engine card, so their Reaction is the sentence alone. The dot runs during it.
+- Auto-advance waits 9.6 s on System and Strategy, 8.8 s on Restraint and 7.6 s on UX, which leaves time to read
+  all three steps. On UX the engine band steps with each change. A hairline in the active state button shows
+  the wait.
 - Motion runs only while the stage is on screen (it starts at 30% in view and stops once fully out), in the
   open tab, with motion allowed.
 - Picking a state stops auto-advance for good; Play resumes it.
 - *Pause motion*, now also shown on V13, stops every stage.
 - Under reduced motion there is no auto-advance, no dots and no entrance. The buttons switch states instantly,
   and Play is the opt-in.
-- The live region speaks only for a state picked by hand.
+- The live region speaks only for a state picked by hand, and reads the three steps (*Action: … Reaction: …
+  Response: …*).
 - Each stage enters once, with its cards in reading order.
 
 **Wires are drawn from the live layout.** Offsets are used, so the entrance animation never bends them.
@@ -848,6 +855,9 @@ cghanges components or screrens or data … use design styling with proper typo 
 - **853 words** across all states;
 - **709 words** on screen at rest;
 - V12, for comparison: 909.
+- After the story strips (13 Dec), measured by a slightly different script that counts the button labels too:
+  **1,274** across all states and **866** at rest, against 887 and 740 just before. So the strips add about
+  30 words per stage at rest.
 
 **Checks.**
 - 112 of 112 functional checks pass at 1440, 1024, 768, 412 and 375, in dark mode, and at 412 in dark mode with
@@ -886,6 +896,40 @@ to see motion and UI comonents. use pestal colour in that bg instead of flashy b
 - **The closing hub image** has a radial mask that fades its outer 14%. Its blue glow ran to the image edge and
   showed as a faint square on the light stage.
 - **Checks:** see PROJECT-LOG, 13 Dec 2026.
+
+**Revised 13 December 2026, second pass: the change told step by step, and components shown bare.** Dhanesh,
+with a screenshot of the System stage: *"still undersding what exactly happening in that diagram, because of what
+change and final respond of app also change, for first timer its difficult to understnad. can we make it more
+intutive to understand with proper change, and step by step change, first what action happend =and then what
+reaction and then what repsond."* Then, about the *Portfolio shows next* card: *"dont show this entire big card,
+because most of the time because of few components , card is empty and its fill design is incomplete. so only
+showcase compent card"*.
+- **Standing rules from this:**
+  - **Every state change is told as Action → Reaction → Response**, in words and in motion, in that order. Write
+    it for someone who does not know the strategy.
+  - **The app's own components are shown bare**, on a surface that fits the one on screen. Never put one inside a
+    card that reserves room for a bigger state.
+- **The story strip** (`ol.v13-story`) sits between the state buttons and the stage. It has three numbered steps
+  (*Action*, *Reaction*, *Response*), each with one sentence per state.
+  - On System and Strategy each step sits over the column it describes.
+  - Below 640px the steps stack.
+  - Each step is a layer (`data-l`), so its sentence changes when its part of the stage does.
+  - `data-st` marks what belongs to each step. The script sets `.fut` on later steps (faded, sentence hidden) and
+    `.cur` on the one playing.
+  - The copy restates the engine rules, the ladder and CONTEXT §4. It makes no new claims.
+- **The Strategy and Restraint captions were folded into the strips' Reaction step**, and so was UX's second
+  note.
+- **Bare components** (`.v13-fit` > `.v13-comp` > `.v13-cf`) replace four wrapper cards: *Portfolio shows next*,
+  *The engine band shows*, *On the policy card*, and Restraint's *Portfolio*. Restraint's is one surface per
+  state, holding its Top and Below tags.
+  - Each keeps its icon-and-title label above it.
+  - Components keep the size their `width` attribute gives. **Don't set `width: auto` on them**: the files are 2x,
+    and the frame would stretch to 744px.
+- **Wires end on the component that is showing.** The output's space is reserved for its largest state, so the
+  layout never jumps. In wide layouts the component is centred on its row and left-aligned, so the wire meets its
+  edge. Stacked, it sits at the foot of its space, so the wire runs down to it.
+- **The stages with a story no longer overhang their top edge.** The cards now start inside the stage. My role
+  keeps its overhang.
 
 **Editing.** `index.html` is the source of truth. Edit V13 in place. The injection script was a one-off and
 was not kept.

@@ -908,3 +908,40 @@ to see; he asked for a pastel background instead.
 - The `index.html` diff touches only V13's CSS, markup and script, so the older versions are unchanged.
 - Screenshots were checked at 1440, 768, 412 and in dark mode. Frames captured mid-change show the blue ring, the
   dots and the handoff clearly on the pastel.
+
+---
+
+## 13 Dec 2026 — V13: each change told step by step; components shown bare
+
+**Asked.** Dhanesh shared a screenshot of the System stage. A first-time reader could not tell what changed, why,
+or what the app showed in the end. He asked for the change step by step: first the action, then the reaction,
+then the response. Then, about *Portfolio shows next*: the big card was mostly empty when a small component was
+showing, so show only the component.
+
+**Done.**
+- **A story strip above every state stage**, with three numbered steps (*Action*, *Reaction*, *Response*) and one
+  plain sentence per state. On System and Strategy each step sits over its column.
+- **The stage plays the steps in order.** The inputs change and ring. The later steps wait faded, with their
+  sentences hidden. A dot carries the change, and each step lights up and rings when it arrives. Each step holds
+  for 1.3 s, and the auto-advance waits are longer so all three can be read.
+- **The four output cards are gone.** The app's components now show bare, on a surface that fits whichever one is
+  on screen. Wires end on that component.
+- **The Strategy and Restraint captions and UX's second note** were folded into the strips, so nothing is said
+  twice.
+- The record, and the two standing rules this sets, are in CONTEXT §22, *Revised 13 December 2026, second pass*.
+
+**Checks.**
+- The V13 suite now has 25 checks: 21 with reduced motion, which skips the timing checks. It passes 171/171:
+  25/25 each at 1440, 1024, 768, 412 and 375 and at 1440 in dark mode, and 21/21 at 412 in dark mode with
+  reduced motion.
+  - New checks: the step order (only the inputs change first; reaction and response wait faded and unwritten;
+    then the dot; then everything changed and nothing faded), three steps on every state stage, a sentence for
+    every state, no wrapper card on the components, and each surface fitting its component.
+  - The test now scrolls to each stage itself. On phones the story strip puts the stage below the section's
+    first screen, and the stages only enter and advance while they are on screen.
+  - The dark runs finish and print their result, but Node then stays open on the browser connection. That is a
+    harness quirk, not the page.
+- Structure checks are clean, and the count of colour literals is unchanged at 145.
+- Frames captured at four moments of a System change show Action, then the dot, then Reaction, then Response.
+  Screenshots were checked at 1440, 768 and 412.
+- Words: +126 on screen at rest (about 30 per stage), measured the same way before and after.
