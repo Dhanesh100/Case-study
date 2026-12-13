@@ -38,6 +38,7 @@ of every session in this directory, so it applies whether or not anyone remember
 | **Dark mode is checked once, at the end** | *"dont check dark mode every time, bevause still we are working on this, and its take time when dark mode also apply, keep dark mode apply after all changes done"* (13 Dec 2026). While a design is still being iterated, run the tests and screenshots in light mode only. Run the dark-mode tests and screenshots once, when Dhanesh says the changes are done, and fix anything they find then. |
 | **Desktop first, then tablet and phone** | *"first we work on desktop version, and when finalise then we will move to mobile and tablet version, so we can save time to build all desives at once"* (13 Dec 2026). While a design is being iterated, design, test and screenshot at desktop width (1440) only. Don't fix or check tablet (768–1024) or phone (412, 375) layouts until Dhanesh says desktop is final; then do all of them in one pass, with dark mode. Nothing shipped should break at smaller widths, but polishing them waits. |
 | **All version tabs stay visible** | Asked whether to hide the older versions on the live URL: *"no."* (13 Dec 2026). Every tab stays; the newest is first and the default. |
+| **No playful sounds** | Of V15's first sound set: *"its feel like something like kids game. so dont want those kidish sounds"* (14 Dec 2026). Sound must be short, dry and not melodic: nothing pitched or sliding, no chimes, and nothing that plays after the fact. Measure a sound before shipping it (`SOUNDS.md`). |
 | **Regenerate derived files** | `python3 build-scan.py` after any change to the scan panel. `python3 build-copy.py v10` after any change to V10. |
 
 ---
@@ -1143,7 +1144,8 @@ default; V14 stays one tab to the right, so the two can be compared.
 - On a stage, hovering a part brings its wires forward and dims the rest.
 - In 04, hovering a note lights the part of the screen it explains, and the reverse. The first time the screen is
   on view, it walks through its six parts once, in under 5 s.
-- Sound is off until the reader turns it on (`SOUNDS.md`).
+- Sound is off until the reader turns it on. Then each press gives one short dry tap, and closing gives its
+  release (`SOUNDS.md`). The first set, uisfx `soft`, was rejected the same day as sounding like a kids' game (§1).
 - Hover effects need a fine pointer. Under reduced motion or Pause motion, nothing moves on its own, nothing
   follows the pointer, and no block is hidden for an entrance.
 
@@ -1168,11 +1170,11 @@ dark mode is decided in the final pass (§1).
 
   | Width | Passed |
   |---|---|
-  | 1440 | 75/75 |
-  | 1440, reduced motion | 72/72 |
-  | 820 | 64/64 |
-  | 390 | 64/64 |
-  | 390, reduced motion | 61/61 |
+  | 1440 | 76/76 |
+  | 1440, reduced motion | 73/73 |
+  | 820 | 65/65 |
+  | 390 | 65/65 |
+  | 390, reduced motion | 62/62 |
 
   Beyond V14's set, they check:
   - the header: it stays at the top, the section links land and move focus, the marker follows, the progress

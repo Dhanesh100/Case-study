@@ -1083,3 +1083,32 @@ it.
 generated photo is possible, at a cost. The fonts could be subset, but that needs a font tool installed (§9 items
 10–11).
 
+## 14 Dec 2026 — V15: the playful sounds replaced
+
+**Asked.** *"sounds in v14 are not right, its feel like something like kids game. so dont want those kidish
+sounds"*. V14 has no sound, so this is V15's first set (the uisfx `soft` pack).
+
+**Found, measured.** earshot is not installed here, so the files were decoded in headless Chrome and measured,
+not listened to.
+- Every `soft` cue is a pure tone (tonal share 0.96–1.0).
+- The toggles and open/close slide about an octave (11–13 semitones); select rises 7; two cues bounce twice.
+- `minimal`, `studio` and `glass` use the same sliding recipes, so changing pack alone would not fix it.
+
+**Done.**
+- **Two cues instead of six,** both uisfx `zen`, CC0:
+  - `press` plays for switching sound on, picking a state, and opening the popover or an overlay;
+  - `release` plays for switching sound off and for closing.
+  - Measured: 50–55 ms, one onset, no pitch movement, tonal share 0.17–0.29.
+- **The step cue is gone:** nothing plays when a stage's response lands about 4 s after a pick.
+- Still off by default; never on hover, scroll or auto-advance.
+- `SOUNDS.md` rewritten, with the rejected pack and its measurements under *Not used*.
+- CONTEXT: §1 gains *No playful sounds*; §24 updated.
+
+**Checks.**
+- V15: 76/76 at 1440, 73/73 with reduced motion, 65/65 at 820 and at 390, 62/62 at 390 with reduced motion.
+- A new check confirms nothing longer than 0.2 s plays.
+- The inlined bytes match the two zen files. Structure clean; colour literals 145.
+
+**For Dhanesh's ear.** Whether the new taps sound right is his call. If he would rather choose by ear, he can send
+files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
+
