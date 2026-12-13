@@ -945,3 +945,33 @@ showing, so show only the component.
 - Frames captured at four moments of a System change show Action, then the dot, then Reaction, then Response.
   Screenshots were checked at 1440, 768 and 412.
 - Words: +126 on screen at rest (about 30 per stage), measured the same way before and after.
+
+---
+
+## 13 Dec 2026 — V13: each sentence moved beside the part it explains
+
+**Asked.** Dhanesh, with a screenshot of the story strip: it was far from the diagram and easy to miss. It took
+him two minutes to find it, and a new reader would not find it at all. Put each sentence next to the part it
+belongs to, following the placement principle for connected elements.
+
+**Done.**
+- **The story strip is gone.** Each of its sentences is now a note (number, step name, sentence) right beside its
+  part. *Action* sits above the inputs. *Reaction* sits above the engine or the ladder, or below the action card
+  on UX and Restraint. *Response* sits inside each state of the output component, so it moves with the component.
+- **Wires** still meet the component's own surface side by side. Stacked, they land on the note, so phones read
+  arrow → sentence → component. Output states now sit at the top of their reserved space, so the arrow into
+  *Response* is short.
+- **Fixed on the way:** below 1024px the policy card spilled past its frame, and at 412 past the stage. It now
+  shrinks to fit, and stays above 0.7 of its own size.
+- The copy is unchanged, only moved.
+- The record, and the standing proximity rule, are in CONTEXT §22, *third pass*. The new standing instruction to
+  leave dark mode until the changes are done is in CONTEXT §1.
+
+**Checks.**
+- The V13 suite has 27 checks. It passes 27/27 at 1440, 1024, 768, 412 and 375, in light mode. New checks: every
+  visible note sits within 24px of its part and on its left edge (worst case 12px, 0px), and no strip is left.
+- One 375 run missed the auto-advance once; it passed on rerun and at every other width. That looks like timing in
+  the test, not the page.
+- Structure checks are clean; colour literals unchanged at 145.
+- Light screenshots checked at 1440, 768 and 412.
+- **Dark mode not run**, per Dhanesh. It is due once, when the changes are done.

@@ -35,6 +35,7 @@ of every session in this directory, so it applies whether or not anyone remember
 | **Real over impressive** | *"wanted to make this casestudy real than just fluff"*. If a claim cannot be defended, it does not go on the page. |
 | **Verify after deploy** | The GitHub Pages API reports `built` from the *previous* deployment. Poll the live URL and grep for new content; do not trust the API. |
 | **Browsers keep the old page for up to 10 min** | Pages sends `cache-control: max-age=600`. On 13 Dec Dhanesh still saw the old V13 after the new one was live. With every push, tell him to hard-reload (⌘⇧R) or open the URL with `?v=` plus any number. |
+| **Dark mode is checked once, at the end** | *"dont check dark mode every time, bevause still we are working on this, and its take time when dark mode also apply, keep dark mode apply after all changes done"* (13 Dec 2026). While a design is still being iterated, run the tests and screenshots in light mode only. Run the dark-mode tests and screenshots once, when Dhanesh says the changes are done, and fix anything they find then. |
 | **Regenerate derived files** | `python3 build-scan.py` after any change to the scan panel. `python3 build-copy.py v10` after any change to V10. |
 
 ---
@@ -796,10 +797,10 @@ cghanges components or screrens or data … use design styling with proper typo 
 | 04 Restraint | What the engine knows → Portfolio (top slot, then the band) · Kept out of Portfolio | Has policies (said and saved health and life) → the policy card, Super Top-up below · Said some, saved none → Add your policy, Super Top-up below · Said none → CoverRisk, then Health + Life |
 | 05 My role | With Product + I connected → I built | None; the data runs once |
 
-**Motion: what moves, and why.** A state change plays as three steps, the same ones the story strip names
-(13 Dec, second pass; see the revision below):
+**Motion: what moves, and why.** A state change plays as three steps, the same ones named in the sentences
+beside each part (13 Dec, second and third passes; see the revisions below):
   1. **Action.** The input cards that changed flash a blue ring. The later steps wait at 30% opacity, and their
-     sentences in the strip stay hidden.
+     sentences stay hidden (their numbers show as outlines).
   2. **Reaction.** After 1.3 s a dot runs down each wire (760 ms). When it arrives, the engine (or the ladder)
      lights up, changes (a crossfade with a 2px blur, 340 ms, ease-out) and flashes its ring, and step 2's
      sentence appears.
@@ -909,7 +910,8 @@ showcase compent card"*.
     it for someone who does not know the strategy.
   - **The app's own components are shown bare**, on a surface that fits the one on screen. Never put one inside a
     card that reserves room for a bigger state.
-- **The story strip** (`ol.v13-story`) sits between the state buttons and the stage. It has three numbered steps
+- *(Replaced the same day by the third pass below: the strip is gone and its sentences sit beside their parts.)*
+  **The story strip** (`ol.v13-story`) sat between the state buttons and the stage. It had three numbered steps
   (*Action*, *Reaction*, *Response*), each with one sentence per state.
   - On System and Strategy each step sits over the column it describes.
   - Below 640px the steps stack.
@@ -927,9 +929,35 @@ showcase compent card"*.
     and the frame would stretch to 744px.
 - **Wires end on the component that is showing.** The output's space is reserved for its largest state, so the
   layout never jumps. In wide layouts the component is centred on its row and left-aligned, so the wire meets its
-  edge. Stacked, it sits at the foot of its space, so the wire runs down to it.
+  edge. Stacked, it sat at the foot of its space; the third pass moved it to the top (below).
 - **The stages with a story no longer overhang their top edge.** The cards now start inside the stage. My role
   keeps its overhang.
+
+**Revised 13 December 2026, third pass: each sentence beside the part it explains.** Dhanesh, with a screenshot
+of the strip: *"this is far from diagram and its totally missed, because i also required 2min. to search this. for
+new users, he totally missed. thise details need to near to that rerspective components, so user dont missed.
+follow design priciple of elemnts placements when those are coneencted with each other."*
+- **Standing rule from this: proximity.** Text that explains a part of a diagram sits next to that part, never in
+  a separate strip, legend or caption. Each note is at most 24px from its part and shares its left edge. The test
+  checks both.
+- **The strip is removed.** Its sentences, unchanged, are now notes (`.v13-note`): a number, the step's name
+  (*Action*, *Reaction*, *Response*) and one sentence.
+  - **Action** sits above the input cards (System), *Already holds* (Strategy), *Know Your Policy* (UX) and *What
+    the engine knows* (Restraint).
+  - **Reaction** sits above the engine card (System) and the ladder (Strategy). UX and Restraint have no engine,
+    so it sits below the action card, where the wire leaves.
+  - **Response** sits inside each state of the output component, so it moves with whichever one is showing.
+- The fading and timing are unchanged. `.cur` fills the playing step's number; `.fut` turns the later ones to an
+  outline and hides their sentences.
+- **Wires.** Side by side, they meet the component's own surface (`[data-core]`), not its note. Stacked, they
+  land on the note, so a phone reads arrow → sentence → component. Each output state now sits at the **top** of the
+  space kept for the largest state, so the arrow stays short and any spare space falls below the component.
+- **Fixed in the same pass:** below 1024px the policy card spilled past its frame and, at 412, past the stage.
+  The frame now has `min-width: 0`, and the policy cards are sized `min(own width, 100%)`.
+- **The copy is the strip's, moved, not rewritten,** so the word counts above still hold.
+- **Checks:** 27 of 27 pass at 1440, 1024, 768, 412 and 375, in light mode. They include the new proximity check
+  and a check that no strip is left. Structure checks are clean, and colour literals are still 145. Dark mode is
+  deferred until the changes are done (§1).
 
 **Editing.** `index.html` is the source of truth. Edit V13 in place. The injection script was a one-off and
 was not kept.

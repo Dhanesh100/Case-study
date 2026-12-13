@@ -3294,8 +3294,9 @@
     .sc-close-art { order: -1; width: min(330px, 88%); margin: -12px auto 0; }
   }
   /* ══════════ V13 · how it works · 11 Dec 2026 ══════════
-     Each beat is one stage: a centred claim, the state buttons, the story in three steps (action,
-     reaction, response), and the parts on a pastel stage, wired in reading order. The engine's
+     Each beat is one stage: a centred claim, the state buttons, and the parts on a pastel stage,
+     wired in reading order, each with its step of the story (action, reaction, response) set
+     right beside it. The engine's
      parts are white cards; the app's own components appear bare, each on a surface that fits it.
      The wires are drawn from the live layout.
      A state change runs in the order the data does: the inputs change, a dot runs down each wire,
@@ -3389,10 +3390,10 @@
   .v13-comp { display: grid; min-width: 0; max-width: 100%; }
   .v13-ck { display: flex; align-items: center; gap: 10px; margin: 0 0 10px 4px; font-family: var(--display); font-weight: 600;
             font-size: 15px; line-height: 1.25; letter-spacing: -0.012em; color: var(--ui-ink); }
-  .v13-cf { position: relative; display: grid; gap: 8px; justify-items: center; width: fit-content; max-width: 100%;
+  .v13-cf { position: relative; display: grid; gap: 8px; justify-items: center; width: fit-content; min-width: 0; max-width: 100%;
             padding: 10px; border-radius: 18px; background: var(--ui-canvas); box-shadow: var(--v13-shadow); }
   .v13-cf img { display: block; max-width: 100%; height: auto; }   /* the width attribute is the component's own size (the files are 2x) */
-  .v13-cf .v12-kyp-card { width: 420px; max-width: 100%; }
+  .v13-cf .v12-kyp-card { width: min(420px, 100%); }   /* own size, never wider than its frame */
   .v13-cf .v12-kyp-card > img, .v13-cf .v12-kyp-r img { width: 100%; }
   .v13-cf::after { content: ""; position: absolute; inset: -5px; border-radius: 23px; pointer-events: none; opacity: 0;
                    box-shadow: 0 0 0 3px var(--v13-ring); }
@@ -3475,7 +3476,7 @@
   .v13-g-ux { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "frame kyp" "frame pol";
               column-gap: clamp(40px, 5vw, 72px); row-gap: 52px; align-items: start; }
   .v13-fr { grid-area: frame; }
-  .v13-kyp { grid-area: kyp; }
+  .v13-kypw { grid-area: kyp; }
   .v13-pol { grid-area: pol; }
   .v13-slots { justify-items: stretch; gap: 0; }
   .v13-sk { margin: 12px 2px 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ui-ink-3); }
@@ -3494,7 +3495,7 @@
   /* ── 04 · restraint ── */
   .v13-g-rest { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "knows port" "kept port";
                 column-gap: clamp(44px, 6vw, 96px); row-gap: 28px; align-items: start; }
-  .v13-knows { grid-area: knows; align-self: end; }
+  .v13-kw { grid-area: knows; align-self: end; }
   .v13-port { grid-area: port; align-self: stretch; }
   .v13-kept { grid-area: kept; }
   .v13-kv { display: grid; gap: 8px; }
@@ -3502,9 +3503,9 @@
   .v13-kk { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ui-ink-3); }
   .v13-cf.v13-ord { gap: 6px; padding: 12px 12px 14px; }
   .v13-ord .v12-ui-tag { width: 100%; }
-  .v13-ord .v12-kyp-card { width: 372px; }
-  .v13-ord img[width="360"] { width: 300px; }
-  .v13-ord img[width="354"] { width: 296px; }
+  .v13-ord .v12-kyp-card { width: min(372px, 100%); }
+  .v13-ord img[width="360"] { width: min(300px, 100%); }
+  .v13-ord img[width="354"] { width: min(296px, 100%); }
   .v13-ko { display: grid; gap: 2px; margin: 0; font-size: 14px; color: var(--ui-ink); }
   .v13-ko + .v13-ko { margin-top: 10px; }
   .v13-ko s { text-decoration-color: var(--signal); font-weight: 600; }
@@ -3521,35 +3522,31 @@
 
   /* ── controls above each stage: they read as tabs for what the stage shows ── */
   .v13-ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: clamp(30px, 4vw, 44px) auto 0; }
-  .v13-story + .v13-stage { margin-top: clamp(22px, 2.6vw, 30px); padding-top: clamp(28px, 4vw, 48px); }
-  .v13-story + .v13-stage > .v13-g { margin-top: 0; }
+  .v13-ctl + .v13-stage { margin-top: clamp(22px, 2.6vw, 30px); padding-top: clamp(28px, 4vw, 44px); }
+  .v13-ctl + .v13-stage > .v13-g { margin-top: 0; }
 
-  /* ── the story: action, reaction, response, played in step with the stage ── */
-  .v13-story { --v13-sg: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--v13-sg); row-gap: 14px;
-               margin: clamp(24px, 3vw, 32px) 0 0; padding: 0 clamp(16px, 3.4vw, 44px); list-style: none; }
-  .v13-story > li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; row-gap: 4px;
-                    align-content: start; min-width: 0; }
-  .v13-story > li + li::before { content: ""; position: absolute; top: 9px; left: calc(var(--v13-sg) / -2 - 5px); width: 8px; height: 8px;
-                                 border-top: 1.6px solid var(--rule); border-right: 1.6px solid var(--rule); transform: rotate(45deg); }
-  .v13-sn { grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
-            font-size: 12.5px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft);
+  /* ── each step of the story sits beside the part it explains (on the stage: light in both themes) ── */
+  .v13-insw, .v13-engw, .v13-holdw, .v13-ladw, .v13-kypw, .v13-kw { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
+  .v13-note { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 9px; row-gap: 3px; align-items: center;
+              margin: 0 0 12px; min-width: 0; max-width: 46ch; }
+  .v13-note-after { margin: 12px 0 0; }
+  .v13-sn { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 700;
+            color: var(--cs-royal); background: color-mix(in srgb, var(--cs-royal) 12%, var(--ui-card));
             transition: background-color .3s var(--v13-move), color .3s var(--v13-move), box-shadow .3s var(--v13-move); }
-  .v13-sl { align-self: center; font-family: var(--mono); font-size: 10.5px; line-height: 26px; letter-spacing: 0.14em;
-            text-transform: uppercase; color: var(--accent-ink); transition: color .3s var(--v13-move); }
-  .v13-sx { grid-column: 2; font-size: 15px; line-height: 1.45; letter-spacing: -0.008em; color: var(--ink-2); text-wrap: pretty;
-            transition: opacity .4s var(--v13-ease), visibility 0s; }
-  .v13-sx b { color: var(--ink); font-weight: 600; }
-  .v13-story li.cur .v13-sn { background: var(--accent); color: var(--ui-card); }
-  .v13-story li.fut .v13-sn { background: transparent; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--ink-3); }
-  .v13-story li.fut .v13-sl { color: var(--ink-3); }
-  .v13-story li.fut .v13-sx { opacity: 0; visibility: hidden; transition: opacity .2s var(--v13-move), visibility 0s linear .2s; }
-  /* System and Strategy: each step sits over the column it describes */
-  .v13-story-sys { --v13-sg: clamp(40px, 5vw, 64px); grid-template-columns: minmax(200px, .95fr) minmax(190px, .8fr) minmax(320px, 1.3fr); }
-  .v13-story-lad { --v13-sg: clamp(36px, 4vw, 64px); grid-template-columns: minmax(170px, .75fr) minmax(250px, 1.1fr) minmax(320px, 1.2fr); }
+  .v13-sl { font-family: var(--mono); font-size: 10px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--cs-royal); transition: color .3s var(--v13-move); }
+  .v13-sx { grid-column: 2; font-size: 14px; line-height: 1.45; letter-spacing: -0.006em; text-wrap: pretty;
+            color: color-mix(in srgb, var(--ui-ink) 78%, transparent); transition: opacity .4s var(--v13-ease), visibility 0s; }
+  .v13-sx b { color: var(--ui-ink); font-weight: 600; }
+  .v13-note.cur .v13-sn { background: var(--cs-royal); color: var(--ui-card); }
+  .v13-note.fut .v13-sn { background: transparent; color: var(--ui-ink-3); box-shadow: inset 0 0 0 1.5px var(--ui-line); }
+  .v13-note.fut .v13-sl { color: var(--ui-ink-3); }
+  .v13-note.fut .v13-sx { opacity: 0; visibility: hidden; transition: opacity .2s var(--v13-move), visibility 0s linear .2s; }
+  .v13-cb { display: grid; min-width: 0; }
 
   /* on the stage, the steps still to come wait faded */
-  .v13-stage [data-st] { transition: filter .45s var(--v13-move); }
-  .v13-stage .fut[data-st] { filter: opacity(.3); }
+  .v13-stage [data-st]:not(.v13-note) { transition: filter .45s var(--v13-move); }
+  .v13-stage .fut[data-st]:not(.v13-note) { filter: opacity(.3); }
   .v12-seg.v13-seg { flex-wrap: wrap; justify-content: center; margin: 0; border-radius: 24px; max-width: 100%; }
   .v13-seg button { position: relative; }
   .v13-seg button::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 8px; height: 2px; border-radius: 2px;
@@ -3570,9 +3567,9 @@
   .v13-foot { justify-content: center; gap: 14px 32px; margin-top: 30px; }
 
   /* the stage enters once, in reading order, the first time it scrolls in */
-  .v13-stage[data-in="0"] :is(.v13-card, .v13-gate, .v13-fit) { opacity: 0; transform: translateY(16px); }
+  .v13-stage[data-in="0"] :is(.v13-card, .v13-gate, .v13-fit, .v13-note:not(.v13-fit .v13-note)) { opacity: 0; transform: translateY(16px); }
   .v13-stage[data-in="0"] .v13-wires { opacity: 0; }
-  .v13-stage[data-in="1"] :is(.v13-card, .v13-gate, .v13-fit) {
+  .v13-stage[data-in="1"] :is(.v13-card, .v13-gate, .v13-fit, .v13-note:not(.v13-fit .v13-note)) {
     transition: opacity .5s var(--v13-ease), transform .5s var(--v13-ease), box-shadow .3s var(--v13-move), filter .45s var(--v13-move);
     transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s; }
   .v13-stage[data-in="1"] .v13-wires { transition: opacity .5s var(--v13-move) .3s; }
@@ -3599,13 +3596,12 @@
     .v13-g-sys > *, .v13-g-lad > * { width: 100%; }
     .v13-g-sys .v13-ins { flex-direction: row; }
     .v13-g-sys .v13-ins > .v13-card { flex: 1 1 0; }
-    .v13-g-sys .v13-eng { max-width: 360px; }
+    .v13-g-sys .v13-engw { max-width: 360px; }
     .v13-g-sys .v13-out, .v13-g-lad .v13-out { max-width: 420px; }
-    /* stacked: the wire comes from above, so the component sits at the foot of its space */
-    .v13-g-sys .v13-fit, .v13-g-lad .v13-fit { justify-items: center; align-items: end; }
-    .v13-story-sys, .v13-story-lad { --v13-sg: 40px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .v13-g-lad .v13-hold { max-width: 360px; }
-    .v13-g-lad .v13-lad { max-width: 520px; }
+    /* stacked: the wire comes from above and lands on the step's sentence, so each variant sits at the top of its space */
+    .v13-g-sys .v13-fit, .v13-g-lad .v13-fit { justify-items: center; align-items: start; }
+    .v13-g-lad .v13-holdw { max-width: 360px; }
+    .v13-g-lad .v13-ladw { max-width: 520px; }
   }
   @media (max-width: 860px) {
     .v13-g-ux { grid-template-columns: minmax(0, 1fr); grid-template-areas: "frame" "kyp" "pol"; row-gap: 52px; justify-items: center; }
@@ -3614,7 +3610,7 @@
     .v13-g-rest > * { width: 100%; max-width: 460px; }
     .v13-g-role { grid-template-columns: minmax(0, 1fr); row-gap: 52px; justify-items: center; }
     .v13-g-role > * { width: 100%; max-width: 460px; }
-    .v13-g-ux .v13-fit, .v13-g-rest .v13-fit { justify-items: center; align-items: end; }
+    .v13-g-ux .v13-fit, .v13-g-rest .v13-fit { justify-items: center; align-items: start; }
     .v13-close-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .v13-close-art { order: -1; width: min(330px, 88%); margin: -12px auto 0; }
   }
@@ -3623,8 +3619,6 @@
     .v13-g-sys, .v13-g-lad { row-gap: 44px; }
     .v13-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
     .v13-facts > div:nth-child(3) { box-shadow: none; }
-    .v13-story, .v13-story-sys, .v13-story-lad { grid-template-columns: minmax(0, 1fr); row-gap: 12px; padding: 0 4px; }
-    .v13-story > li + li::before { display: none; }
   }
   @media (max-width: 480px) {
     #panel-v13 .sc-wrap { padding-left: 14px; padding-right: 14px; }
@@ -7246,11 +7240,6 @@
           </div>
           <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
         </div>
-        <ol class="v13-story v13-story-sys" aria-label="What happens, step by step">
-          <li data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">At signup they said they have <b>health, life and motor cover</b>, but saved no policy.</span><span class="v13-sw" data-s="2">They said they have <b>no cover</b>, saved nothing, and have no CoverRisk report.</span><span class="v13-sw" data-s="3">Still no cover, but they <b>ran CoverRisk</b>: it recommends &#8377;1 Cr of life cover.</span><span class="v13-sw" data-s="4">They told us they have <b>health cover</b>, and saved that policy.</span></span></li>
-          <li data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Adding what they told us about is the most useful step, so the engine <b>asks for that first</b>.</span><span class="v13-sw" data-s="2">With nothing to go on, the engine puts <b>CoverRisk first</b>: what do they need?</span><span class="v13-sw" data-s="3">The engine <b>carries the report&rsquo;s amount</b> and premium into the offer.</span><span class="v13-sw" data-s="4">Health without life is still step one, so <b>term life is next</b>, not Super Top-Up.</span></span></li>
-          <li data-st="3" data-l="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Portfolio shows <b>Add your policy</b>, naming the cover they told us about.</span><span class="v13-sw" data-s="2">Portfolio shows the <b>CoverRisk card</b>: a two-minute check.</span><span class="v13-sw" data-s="3">Portfolio recommends <b>&#8377;1 Cr life cover</b>, from &#8377;500 a month.</span><span class="v13-sw" data-s="4">Portfolio shows <b>Buy Life policy</b>.</span></span></li>
-        </ol>
         <figure class="v13-stage" data-v13-stage data-states="4" data-dwell="9600">
           <figcaption class="sr-only">Three cards &#8212; told us at signup, saved in Portfolio, and the CoverRisk report &#8212; are wired into the engine, and the engine into what Portfolio shows next. Said they have health, life and motor, saved none: Add your policy. No cover and no report: the CoverRisk card. No cover, report done: Recommended, buy &#8377;1 Cr life cover from &#8377;500 a month. Holds health only: Buy Life policy, not Super Top-Up.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7261,31 +7250,36 @@
             <i data-wire data-a="eng" data-b="out" data-step="2"></i>
           </div>
           <div class="v13-g v13-g-sys">
-            <div class="v13-col v13-ins" data-node="ins" data-st="1">
-              <div class="v13-card" data-node="in1" style="--i:0">
-                <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-chat"/></svg>Told us at signup</p>
-                <div class="v13-stack">
-                  <ul class="v13-chips v13-sw on" data-s="1"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li><li class="v13-chip t">Motor</li></ul>
-                  <ul class="v13-chips v13-sw" data-s="2 3"><li class="v13-chip none">None</li></ul>
-                  <ul class="v13-chips v13-sw" data-s="4"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li></ul>
+            <div class="v13-insw">
+              <div class="v13-note" data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">At signup they said they have <b>health, life and motor cover</b>, but saved no policy.</span><span class="v13-sw" data-s="2">They said they have <b>no cover</b>, saved nothing, and have no CoverRisk report.</span><span class="v13-sw" data-s="3">Still no cover, but they <b>ran CoverRisk</b>: it recommends &#8377;1 Cr of life cover.</span><span class="v13-sw" data-s="4">They told us they have <b>health cover</b>, and saved that policy.</span></span></div>
+              <div class="v13-col v13-ins" data-node="ins" data-st="1">
+                <div class="v13-card" data-node="in1" style="--i:0">
+                  <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-chat"/></svg>Told us at signup</p>
+                  <div class="v13-stack">
+                    <ul class="v13-chips v13-sw on" data-s="1"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li><li class="v13-chip t">Motor</li></ul>
+                    <ul class="v13-chips v13-sw" data-s="2 3"><li class="v13-chip none">None</li></ul>
+                    <ul class="v13-chips v13-sw" data-s="4"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li></ul>
+                  </div>
                 </div>
-              </div>
-              <div class="v13-card" data-node="in2" style="--i:1">
-                <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-folder"/></svg>Saved in Portfolio</p>
-                <div class="v13-stack">
-                  <ul class="v13-chips v13-sw on" data-s="1 2 3"><li class="v13-chip none">Nothing saved</li></ul>
-                  <ul class="v13-chips v13-sw" data-s="4"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health policy</li></ul>
+                <div class="v13-card" data-node="in2" style="--i:1">
+                  <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-folder"/></svg>Saved in Portfolio</p>
+                  <div class="v13-stack">
+                    <ul class="v13-chips v13-sw on" data-s="1 2 3"><li class="v13-chip none">Nothing saved</li></ul>
+                    <ul class="v13-chips v13-sw" data-s="4"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health policy</li></ul>
+                  </div>
                 </div>
-              </div>
-              <div class="v13-card" data-node="in3" style="--i:2">
-                <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-gauge"/></svg>CoverRisk report</p>
-                <div class="v13-stack">
-                  <ul class="v13-chips v13-sw on" data-s="1 2 4"><li class="v13-chip none">Not run</li></ul>
-                  <p class="v13-num v13-sw" data-s="3"><b>&#8377;1 Cr</b><span>life cover &#183; from &#8377;500/month</span></p>
+                <div class="v13-card" data-node="in3" style="--i:2">
+                  <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-gauge"/></svg>CoverRisk report</p>
+                  <div class="v13-stack">
+                    <ul class="v13-chips v13-sw on" data-s="1 2 4"><li class="v13-chip none">Not run</li></ul>
+                    <p class="v13-num v13-sw" data-s="3"><b>&#8377;1 Cr</b><span>life cover &#183; from &#8377;500/month</span></p>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="v13-card key v13-eng" data-node="eng" data-l="2" data-st="2" style="--i:3">
+            <div class="v13-engw" data-node="eng">
+              <div class="v13-note" data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Adding what they told us about is the most useful step, so the engine <b>asks for that first</b>.</span><span class="v13-sw" data-s="2">With nothing to go on, the engine puts <b>CoverRisk first</b>: what do they need?</span><span class="v13-sw" data-s="3">The engine <b>carries the report&rsquo;s amount</b> and premium into the offer.</span><span class="v13-sw" data-s="4">Health without life is still step one, so <b>term life is next</b>, not Super Top-Up.</span></span></div>
+            <div class="v13-card key" data-l="2" data-st="2" data-core style="--i:3">
               <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-route"/></svg>The engine</p>
               <div class="v13-stack">
                 <div class="v13-rule v13-sw on" data-s="1"><p><i>If</i> said they have cover, saved none</p><p class="then"><i>Then</i> ask them to add it first</p></div>
@@ -7294,11 +7288,12 @@
                 <div class="v13-rule v13-sw" data-s="4"><p><i>If</i> holds health only</p><p class="then"><i>Then</i> term life next, not Super Top-Up</p></div>
               </div>
             </div>
-            <div class="v13-out v13-fit v13-stack" data-node="out" data-l="3" data-st="3" data-fit style="--i:4">
-              <div class="v13-comp v13-sw on" data-s="1"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf"><img data-asset-ref="add-policy" width="360" height="394" alt="Add-your-policy prompt, as designed: You mentioned that you already have health, life, and motor insurance policies. Add them here to track coverage, renewals, and hidden benefits. Button: Add your policy." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="2"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf"><img data-asset-ref="coverrisk" width="354" height="461" alt="CoverRisk card, as designed: a risk score of 90, High risk, beside health and term-life cover gaps. Your Health Impacts your Insurance Coverage. Take India&#8217;s First Smart Risk &amp; Coverage Score. Know what you actually need before buying. Button: Calculate My Risk &amp; Coverage. Takes 2 minutes only." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf"><img data-asset-ref="rec-life" width="372" height="118" alt="Shipped card: Recommended. Buy &#8377;1 Cr life cover. Starting from just &#8377;500 per month to ensure your loved ones stay debt-free and dreaming big. Explore." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="4"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf"><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div>
+            </div>
+            <div class="v13-out v13-fit v13-stack" data-node="out" data-l="3" data-fit style="--i:4">
+              <div class="v13-comp v13-sw on" data-s="1"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">Portfolio shows <b>Add your policy</b>, naming the cover they told us about.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf" data-core><img data-asset-ref="add-policy" width="360" height="394" alt="Add-your-policy prompt, as designed: You mentioned that you already have health, life, and motor insurance policies. Add them here to track coverage, renewals, and hidden benefits. Button: Add your policy." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="2"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">Portfolio shows the <b>CoverRisk card</b>: a two-minute check.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf" data-core><img data-asset-ref="coverrisk" width="354" height="461" alt="CoverRisk card, as designed: a risk score of 90, High risk, beside health and term-life cover gaps. Your Health Impacts your Insurance Coverage. Take India&#8217;s First Smart Risk &amp; Coverage Score. Know what you actually need before buying. Button: Calculate My Risk &amp; Coverage. Takes 2 minutes only." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="3"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">Portfolio recommends <b>&#8377;1 Cr life cover</b>, from &#8377;500 a month.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf" data-core><img data-asset-ref="rec-life" width="372" height="118" alt="Shipped card: Recommended. Buy &#8377;1 Cr life cover. Starting from just &#8377;500 per month to ensure your loved ones stay debt-free and dreaming big. Explore." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="4"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">Portfolio shows <b>Buy Life policy</b>.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio shows next</p><div class="v13-cf" data-core><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div></div>
             </div>
           </div>
         </figure>
@@ -7328,11 +7323,6 @@
           </div>
           <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
         </div>
-        <ol class="v13-story v13-story-lad" aria-label="What happens, step by step">
-          <li data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">They hold <b>no policy</b> yet.</span><span class="v13-sw" data-s="2">They hold <b>health</b>, but no term life.</span><span class="v13-sw" data-s="3">They hold <b>health and term life</b>.</span></span></li>
-          <li data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Step one of the ladder is <b>health and term life, both</b>, before anything else.</span><span class="v13-sw" data-s="2">That is still step one, so <b>term life is next</b>. Super Top-Up waits.</span><span class="v13-sw" data-s="3">Step one is done, so the gate opens: <b>cover that extends it</b> comes next.</span></span></li>
-          <li data-st="3" data-l="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">The engine band offers <b>Buy Health</b> and <b>Buy Life</b>.</span><span class="v13-sw" data-s="2">The engine band offers <b>Buy Life</b> only.</span><span class="v13-sw" data-s="3">The engine band offers <b>Buy Super Top-up</b>.</span></span></li>
-        </ol>
         <figure class="v13-stage" data-v13-stage data-states="3" data-dwell="9600">
           <figcaption class="sr-only">What a user already holds is wired into the protection ladder, and the ladder into the engine band. Rung 1, must have, both first: health and term life. Only when both are held, rung 2, extends cover: Super Top-Up and Critical Illness. Only when a signal gives a reason, rung 3, situational: Personal Accident, HospiCash, Home and Device. Holds nothing: Buy Health and Buy Life. Holds health only: Buy Life, not Super Top-Up. Holds both: Buy Super Top-up.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7343,7 +7333,9 @@
             <i data-wire data-a="lad" data-ay="r2" data-b="out" data-s="3" data-step="2"></i>
           </div>
           <div class="v13-g v13-g-lad">
-            <div class="v13-card mint v13-hold" data-node="hold" data-st="1" style="--i:0">
+            <div class="v13-holdw">
+              <div class="v13-note" data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">They hold <b>no policy</b> yet.</span><span class="v13-sw" data-s="2">They hold <b>health</b>, but no term life.</span><span class="v13-sw" data-s="3">They hold <b>health and term life</b>.</span></span></div>
+            <div class="v13-card mint" data-node="hold" data-st="1" style="--i:0">
               <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-shield"/></svg>Already holds</p>
               <div class="v13-stack">
                 <ul class="v13-chips v13-sw on" data-s="1"><li class="v13-chip none">Nothing yet</li></ul>
@@ -7351,7 +7343,10 @@
                 <ul class="v13-chips v13-sw" data-s="3"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Term life</li></ul>
               </div>
             </div>
-            <div class="v13-lad" data-node="lad" data-l="2" data-st="2">
+            </div>
+            <div class="v13-ladw" data-node="lad">
+              <div class="v13-note" data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Step one of the ladder is <b>health and term life, both</b>, before anything else.</span><span class="v13-sw" data-s="2">That is still step one, so <b>term life is next</b>. Super Top-Up waits.</span><span class="v13-sw" data-s="3">Step one is done, so the gate opens: <b>cover that extends it</b> comes next.</span></span></div>
+            <div class="v13-lad" data-l="2" data-st="2">
               <div class="v13-card v13-rung act" data-node="r1" data-cls="act:1 2" style="--i:1">
                 <p class="v13-rk"><span class="v13-rn" aria-hidden="true">1</span>Must have <i>both, first</i></p>
                 <ul class="v13-chips">
@@ -7378,10 +7373,11 @@
                 </ul>
               </div>
             </div>
-            <div class="v13-out v13-fit v13-stack" data-node="out" data-l="3" data-st="3" data-fit style="--i:6">
-              <div class="v13-comp v13-sw on" data-s="1"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-rows"/></svg>The engine band shows</p><div class="v13-cf v13-pair2"><img data-asset-ref="buy-health" width="372" height="79" alt="Shipped card: Buy Health policy. From &#8377;200/month*. Stay ready for medical surprises. Explore." decoding="async"><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="2"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-rows"/></svg>The engine band shows</p><div class="v13-cf"><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-rows"/></svg>The engine band shows</p><div class="v13-cf"><img data-asset-ref="buy-stu" width="372" height="79" alt="Shipped card: Buy Super Top-up. From &#8377;299/month*. When bills go beyond your cover. Explore." decoding="async"></div></div>
+            </div>
+            <div class="v13-out v13-fit v13-stack" data-node="out" data-l="3" data-fit style="--i:6">
+              <div class="v13-comp v13-sw on" data-s="1"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">The engine band offers <b>Buy Health</b> and <b>Buy Life</b>.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-rows"/></svg>The engine band shows</p><div class="v13-cf v13-pair2" data-core><img data-asset-ref="buy-health" width="372" height="79" alt="Shipped card: Buy Health policy. From &#8377;200/month*. Stay ready for medical surprises. Explore." decoding="async"><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="2"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">The engine band offers <b>Buy Life</b> only.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-rows"/></svg>The engine band shows</p><div class="v13-cf" data-core><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="3"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx">The engine band offers <b>Buy Super Top-up</b>.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-rows"/></svg>The engine band shows</p><div class="v13-cf" data-core><img data-asset-ref="buy-stu" width="372" height="79" alt="Shipped card: Buy Super Top-up. From &#8377;299/month*. When bills go beyond your cover. Explore." decoding="async"></div></div></div>
             </div>
           </div>
         </figure>
@@ -7417,11 +7413,6 @@
           </div>
           <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
         </div>
-        <ol class="v13-story" aria-label="What happens, step by step">
-          <li data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Know Your Policy rates this policy <b>Great</b>.</span><span class="v13-sw" data-s="2">Know Your Policy rates this policy <b>Good</b>.</span><span class="v13-sw" data-s="3">Know Your Policy rates this policy <b>Average</b>.</span><span class="v13-sw" data-s="4">Know Your Policy rates this policy <b>Poor</b>.</span><span class="v13-sw" data-s="5">Know Your Policy has <b>no rating</b> for this policy yet.</span></span></li>
-          <li data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1 2 3 4">Portfolio adds <b>no score of its own</b>; it carries that verdict over.</span><span class="v13-sw" data-s="5">Missing data must <b>never read as a poor rating</b>.</span></span></li>
-          <li data-st="3" data-l="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">The policy card shows <b>Great</b>.</span><span class="v13-sw" data-s="2">The policy card shows <b>Good</b>.</span><span class="v13-sw" data-s="3">The policy card shows <b>Average</b>.</span><span class="v13-sw" data-s="4">The policy card shows <b>Poor</b>.</span><span class="v13-sw" data-s="5">The policy card shows a <b>coming-soon</b> band.</span></span></li>
-        </ol>
         <figure class="v13-stage" data-v13-stage data-states="5" data-dwell="7600">
           <figcaption class="sr-only">Left, the bottom of Portfolio as shipped, top to bottom: Insurance on Card, always top and gone for good once a card is added; the engine band, the only slot that changes, here cycling through Buy Health policy, Add Life policy, Buy &#8377;1 Cr life cover and Buy Super Top-up; Download portfolio, second last, which wakes up with the first policy; and Found 2 inactive policies, always last and hidden when nothing is inactive. Right, Know Your Policy&rsquo;s rating, Great, Good, Average, Poor or not yet, is wired onto the shipped policy card.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7447,14 +7438,19 @@
                 <img data-asset-ref="inactive" width="388" height="72" alt="" decoding="async">
               </div>
             </div>
-            <div class="v13-card v13-kyp" data-node="kyp" data-st="1" style="--i:1">
+            <div class="v13-kypw" data-node="kypw">
+              <div class="v13-note" data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Know Your Policy rates this policy <b>Great</b>.</span><span class="v13-sw" data-s="2">Know Your Policy rates this policy <b>Good</b>.</span><span class="v13-sw" data-s="3">Know Your Policy rates this policy <b>Average</b>.</span><span class="v13-sw" data-s="4">Know Your Policy rates this policy <b>Poor</b>.</span><span class="v13-sw" data-s="5">Know Your Policy has <b>no rating</b> for this policy yet.</span></span></div>
+            <div class="v13-card" data-node="kyp" data-st="1" style="--i:1">
               <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-medal"/></svg><span>Know Your Policy<small>The rating it already gives</small></span></p>
               <ol class="v13-scale" aria-label="Rating scale">
                 <li class="on" data-cls="on:1">Great</li><li data-cls="on:2">Good</li><li data-cls="on:3">Average</li><li data-cls="on:4">Poor</li><li data-cls="on:5">Not yet</li>
               </ol>
             </div>
-            <div class="v13-pol v13-fit" data-node="pol" data-l="3" data-st="3" style="--i:2">
-              <div class="v13-comp"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-card"/></svg>On the policy card</p><div class="v13-cf"><div class="v12-kyp-card"><img data-asset-ref="policy" width="420" height="384" alt="Policy card, as shipped: ICICI Health, ICICI freedom. Sum insured &#8377;50 L, premium &#8377;2.4 K paid monthly, policy term 2 years till 2 Aug &#8217;26. Share Policy and View details." decoding="async"><span class="v12-kyp-r"><img class="on" data-s="1" data-asset-ref="kyp-great" width="348" height="72" alt="" decoding="async"><img data-s="2" data-asset-ref="kyp-good" width="348" height="72" alt="" decoding="async"><img data-s="3" data-asset-ref="kyp-average" width="348" height="72" alt="" decoding="async"><img data-s="4" data-asset-ref="kyp-poor" width="348" height="72" alt="" decoding="async"><img data-s="5" data-asset-ref="kyp-soon" width="348" height="72" alt="" decoding="async"></span></div></div></div>
+              <div class="v13-note v13-note-after" data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1 2 3 4">Portfolio adds <b>no score of its own</b>; it carries that verdict over.</span><span class="v13-sw" data-s="5">Missing data must <b>never read as a poor rating</b>.</span></span></div>
+            </div>
+            <div class="v13-pol v13-fit" data-node="pol" data-l="3" style="--i:2">
+              <div class="v13-comp"><div class="v13-note" data-st="3" data-l="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">The policy card shows <b>Great</b>.</span><span class="v13-sw" data-s="2">The policy card shows <b>Good</b>.</span><span class="v13-sw" data-s="3">The policy card shows <b>Average</b>.</span><span class="v13-sw" data-s="4">The policy card shows <b>Poor</b>.</span><span class="v13-sw" data-s="5">The policy card shows a <b>coming-soon</b> band.</span></span></div>
+                <div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-card"/></svg>On the policy card</p><div class="v13-cf" data-core><div class="v12-kyp-card"><img data-asset-ref="policy" width="420" height="384" alt="Policy card, as shipped: ICICI Health, ICICI freedom. Sum insured &#8377;50 L, premium &#8377;2.4 K paid monthly, policy term 2 years till 2 Aug &#8217;26. Share Policy and View details." decoding="async"><span class="v12-kyp-r"><img class="on" data-s="1" data-asset-ref="kyp-great" width="348" height="72" alt="" decoding="async"><img data-s="2" data-asset-ref="kyp-good" width="348" height="72" alt="" decoding="async"><img data-s="3" data-asset-ref="kyp-average" width="348" height="72" alt="" decoding="async"><img data-s="4" data-asset-ref="kyp-poor" width="348" height="72" alt="" decoding="async"><img data-s="5" data-asset-ref="kyp-soon" width="348" height="72" alt="" decoding="async"></span></div></div></div></div>
             </div>
           </div>
         </figure>
@@ -7485,11 +7481,6 @@
           </div>
           <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
         </div>
-        <ol class="v13-story" aria-label="What happens, step by step">
-          <li data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">They said they have <b>health and life cover</b>, and saved both policies.</span><span class="v13-sw" data-s="2">They said they have <b>health, life and motor cover</b>, but saved none.</span><span class="v13-sw" data-s="3">They said they have <b>no cover</b>, and saved nothing.</span></span></li>
-          <li data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Managing their policies is why they opened Portfolio, so <b>no offer goes above them</b>.</span><span class="v13-sw" data-s="2"><b>Adding their cover</b> is the most useful step. Health and life are declared, so step one is done.</span><span class="v13-sw" data-s="3">Nothing to manage and no report yet, so <b>first: what do they need?</b></span></span></li>
-          <li data-st="3" data-l="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1"><b>Their policy</b> stays on top; Buy Super Top-up sits below.</span><span class="v13-sw" data-s="2"><b>Add your policy</b> takes the top; Buy Super Top-up sits below.</span><span class="v13-sw" data-s="3"><b>CoverRisk</b> takes the top; Buy Health and Buy Life sit below.</span></span></li>
-        </ol>
         <figure class="v13-stage" data-v13-stage data-states="3" data-dwell="8800">
           <figcaption class="sr-only">What the engine knows is wired into Portfolio&rsquo;s top slot. Said health and life, saved health and life: their policy on top, Buy Super Top-up below. Said health, life and motor, saved none: Add your policy on top, Buy Super Top-up below. Said none, saved none: the CoverRisk card on top, Buy Health and Buy Life below. Kept out of Portfolio: the Advisor banner, already one tap away on Homepage, and a Share Policy promo, which appears with nominee context instead.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
@@ -7497,7 +7488,9 @@
             <i data-wire data-a="knows" data-b="port" data-step="2"></i>
           </div>
           <div class="v13-g v13-g-rest">
-            <div class="v13-card v13-knows" data-node="knows" data-st="1" style="--i:0">
+            <div class="v13-kw" data-node="kw">
+              <div class="v13-note" data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">They said they have <b>health and life cover</b>, and saved both policies.</span><span class="v13-sw" data-s="2">They said they have <b>health, life and motor cover</b>, but saved none.</span><span class="v13-sw" data-s="3">They said they have <b>no cover</b>, and saved nothing.</span></span></div>
+            <div class="v13-card" data-node="knows" data-st="1" style="--i:0">
               <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-eye"/></svg>What the engine knows</p>
               <div class="v13-kv"><span class="v13-kk">Said at signup</span>
                 <div class="v13-stack">
@@ -7511,10 +7504,12 @@
                   <ul class="v13-chips v13-sw" data-s="2 3"><li class="v13-chip none">None</li></ul>
                 </div></div>
             </div>
-            <div class="v13-port v13-fit v13-stack" data-node="port" data-l="3" data-st="3" data-fit style="--i:1">
-              <div class="v13-comp v13-sw on" data-s="1"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio</p><div class="v13-cf v13-ord"><p class="v12-ui-tag pri">Top &#183; your policies</p><div class="v12-kyp-card"><img data-asset-ref="policy" width="420" height="384" alt="Policy card, as shipped: ICICI Health, ICICI freedom. Sum insured &#8377;50 L, premium &#8377;2.4 K paid monthly, policy term 2 years till 2 Aug &#8217;26. Share Policy and View details." decoding="async"><span class="v12-kyp-r"><img class="on" data-asset-ref="kyp-great" width="348" height="72" alt="" decoding="async"></span></div><p class="v12-ui-tag">Below &#183; the engine band</p><img data-asset-ref="buy-stu" width="372" height="79" alt="Shipped card: Buy Super Top-up. From &#8377;299/month*. When bills go beyond your cover. Explore." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="2"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio</p><div class="v13-cf v13-ord"><p class="v12-ui-tag pri">Top &#183; add your policy</p><img data-asset-ref="add-policy" width="360" height="394" alt="Add-your-policy prompt, as designed: You mentioned that you already have health, life, and motor insurance policies. Add them here to track coverage, renewals, and hidden benefits. Button: Add your policy." decoding="async"><p class="v12-ui-tag">Below &#183; the engine band</p><img data-asset-ref="buy-stu" width="372" height="79" alt="Shipped card: Buy Super Top-up. From &#8377;299/month*. When bills go beyond your cover. Explore." decoding="async"></div></div>
-              <div class="v13-comp v13-sw" data-s="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio</p><div class="v13-cf v13-ord"><p class="v12-ui-tag pri">Top &#183; CoverRisk</p><img data-asset-ref="coverrisk" width="354" height="461" alt="CoverRisk card, as designed: a risk score of 90, High risk, beside health and term-life cover gaps. Your Health Impacts your Insurance Coverage. Take India&#8217;s First Smart Risk &amp; Coverage Score. Know what you actually need before buying. Button: Calculate My Risk &amp; Coverage. Takes 2 minutes only." decoding="async"><p class="v12-ui-tag">Below &#183; step 1 of the ladder</p><div class="v13-pair2"><img data-asset-ref="buy-health" width="372" height="79" alt="Shipped card: Buy Health policy. From &#8377;200/month*. Stay ready for medical surprises. Explore." decoding="async"><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div></div>
+              <div class="v13-note v13-note-after" data-st="2" data-l="2"><span class="v13-sn" aria-hidden="true">2</span><span class="v13-sl">Reaction</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">Managing their policies is why they opened Portfolio, so <b>no offer goes above them</b>.</span><span class="v13-sw" data-s="2"><b>Adding their cover</b> is the most useful step. Health and life are declared, so step one is done.</span><span class="v13-sw" data-s="3">Nothing to manage and no report yet, so <b>first: what do they need?</b></span></span></div>
+            </div>
+            <div class="v13-port v13-fit v13-stack" data-node="port" data-l="3" data-fit style="--i:1">
+              <div class="v13-comp v13-sw on" data-s="1"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx"><b>Their policy</b> stays on top; Buy Super Top-up sits below.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio</p><div class="v13-cf v13-ord" data-core><p class="v12-ui-tag pri">Top &#183; your policies</p><div class="v12-kyp-card"><img data-asset-ref="policy" width="420" height="384" alt="Policy card, as shipped: ICICI Health, ICICI freedom. Sum insured &#8377;50 L, premium &#8377;2.4 K paid monthly, policy term 2 years till 2 Aug &#8217;26. Share Policy and View details." decoding="async"><span class="v12-kyp-r"><img class="on" data-asset-ref="kyp-great" width="348" height="72" alt="" decoding="async"></span></div><p class="v12-ui-tag">Below &#183; the engine band</p><img data-asset-ref="buy-stu" width="372" height="79" alt="Shipped card: Buy Super Top-up. From &#8377;299/month*. When bills go beyond your cover. Explore." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="2"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx"><b>Add your policy</b> takes the top; Buy Super Top-up sits below.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio</p><div class="v13-cf v13-ord" data-core><p class="v12-ui-tag pri">Top &#183; add your policy</p><img data-asset-ref="add-policy" width="360" height="394" alt="Add-your-policy prompt, as designed: You mentioned that you already have health, life, and motor insurance policies. Add them here to track coverage, renewals, and hidden benefits. Button: Add your policy." decoding="async"><p class="v12-ui-tag">Below &#183; the engine band</p><img data-asset-ref="buy-stu" width="372" height="79" alt="Shipped card: Buy Super Top-up. From &#8377;299/month*. When bills go beyond your cover. Explore." decoding="async"></div></div></div>
+              <div class="v13-comp v13-sw" data-s="3"><div class="v13-note" data-st="3"><span class="v13-sn" aria-hidden="true">3</span><span class="v13-sl">Response</span><span class="v13-sx"><b>CoverRisk</b> takes the top; Buy Health and Buy Life sit below.</span></div><div class="v13-cb" data-st="3"><p class="v13-ck"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-phone"/></svg>Portfolio</p><div class="v13-cf v13-ord" data-core><p class="v12-ui-tag pri">Top &#183; CoverRisk</p><img data-asset-ref="coverrisk" width="354" height="461" alt="CoverRisk card, as designed: a risk score of 90, High risk, beside health and term-life cover gaps. Your Health Impacts your Insurance Coverage. Take India&#8217;s First Smart Risk &amp; Coverage Score. Know what you actually need before buying. Button: Calculate My Risk &amp; Coverage. Takes 2 minutes only." decoding="async"><p class="v12-ui-tag">Below &#183; step 1 of the ladder</p><div class="v13-pair2"><img data-asset-ref="buy-health" width="372" height="79" alt="Shipped card: Buy Health policy. From &#8377;200/month*. Stay ready for medical surprises. Explore." decoding="async"><img data-asset-ref="buy-life" width="372" height="79" alt="Shipped card: Buy Life policy. From &#8377;80/month*. Keep your family secure, always. Explore." decoding="async"></div></div></div></div>
             </div>
             <div class="v13-card ghost v13-kept" data-node="kept" style="--i:2">
               <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-block"/></svg>Kept out of Portfolio</p>
@@ -12213,9 +12208,10 @@
 <script>
   /* ══════════ V13 · how it works ══════════
      Each beat is a stage: cards for the parts, wires between them drawn from the live layout, and
-     above it the story in three steps (action, reaction, response). A state change plays those
-     steps in order: the inputs change, the later steps wait faded, a dot runs down each wire, and
-     only when it arrives does the next part light up and change. Auto-advance runs only on screen, in the
+     the story in three steps (action, reaction, response), each sentence set beside the part it
+     explains. A state change plays those steps in order: the inputs change, the later steps wait
+     faded and unwritten, a dot runs down each wire, and only when it arrives does the next part
+     light up, change and say what happened. Auto-advance runs only on screen, in the
      open tab, with motion allowed; every state has a button; the live region speaks only for a
      state picked by hand. Under reduced motion nothing advances on its own and nothing travels. */
   (function () {
@@ -12279,6 +12275,8 @@
         for (var c = el.firstElementChild; c; c = c.nextElementSibling) { if (has(c.getAttribute('data-s'), cur)) { return c; } }
         return el;
       }
+      /* the part a wire should meet, inside a wrapper that also holds its step's sentence */
+      function core(el) { return el.hasAttribute('data-core') ? el : (el.querySelector('[data-core]') || el); }
 
       function draw() {
         if (!stage.offsetWidth) { return; }
@@ -12288,8 +12286,8 @@
           if (!A || !B) { return; }
           var a = box(fit(A)), b = box(fit(B)), p, hd, x0, y0, x1, y1, r;
           if (b.l >= a.r - 2) {                       /* side by side: leave the right edge, enter the left */
-            x0 = a.r; y0 = d.ay && nodes[d.ay] ? box(nodes[d.ay]).cy : a.cy;
-            x1 = b.l - 1; y1 = d.by && nodes[d.by] ? box(nodes[d.by]).cy : b.cy;
+            x0 = a.r; y0 = box(d.ay && nodes[d.ay] ? nodes[d.ay] : core(fit(A))).cy;
+            x1 = b.l - 1; y1 = box(d.by && nodes[d.by] ? nodes[d.by] : core(fit(B))).cy;
             if (Math.abs(y1 - y0) < 6) { y0 = y1 = (y0 + y1) / 2; }     /* near level: draw it straight */
             var mx = (x0 + x1) / 2, dy = y1 - y0, sy = dy < 0 ? -1 : 1;
             r = Math.max(0, Math.min(14, Math.abs(dy) / 2, (x1 - x0) / 2));
@@ -12426,11 +12424,25 @@
       function stop() {
         running = false; window.clearTimeout(auto); auto = null; label(); tickPill();
       }
+      /* the three steps for state s, read from the sentences beside each part */
       function describe(s) {
-        return [].map.call(u.querySelectorAll('.v13-story > li'), function (li) {
-          var v = [].filter.call(li.querySelectorAll('[data-s]'), function (e) { return has(e.getAttribute('data-s'), s); })[0];
-          return li.querySelector('.v13-sl').textContent + ': ' + (v ? v.textContent.replace(/\s+/g, ' ').trim() : '');
-        }).join(' ');
+        var out = [];
+        [1, 2, 3].forEach(function (k) {
+          [].some.call(u.querySelectorAll('.v13-note[data-st="' + k + '"]'), function (n) {
+            var v = n.closest('[data-fit] > [data-s]'), t;
+            if (v) {
+              if (!has(v.getAttribute('data-s'), s)) { return false; }
+              t = n.querySelector('.v13-sx').textContent;
+            } else {
+              var m = [].filter.call(n.querySelectorAll('[data-s]'), function (e) { return has(e.getAttribute('data-s'), s); })[0];
+              if (!m) { return false; }
+              t = m.textContent;
+            }
+            out.push(n.querySelector('.v13-sl').textContent + ': ' + t.replace(/\s+/g, ' ').trim());
+            return true;
+          });
+        });
+        return out.join(' ');
       }
 
       pills.forEach(function (b) {
