@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 13 December 2026 · current version: **V14**, seven sections, the default (§23: restructured for readers outside CoverSure, with project facts, the problem, the whole screen, Family Overview and early numbers) · V13 five stages, one tab to the right (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 14 December 2026 · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -236,9 +236,10 @@ part of current design and its not distract or stop user from there primary job.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole case study — every version (V4–V14, Scan, Compact, Full study) in one self-contained file, no build step, no external requests |
+| `index.html` | The whole case study — every version (V4–V15, Scan, Compact, Full study) in one self-contained file, no build step, no external requests |
 | `CONTEXT.md` | This file — the standing brief |
 | `PROJECT-LOG.md` | Chronological record: feedback, fact-finding, decisions, corrections, deployment |
+| `SOUNDS.md` | Every sound V15 plays: file, source, licence (CC0), volume, trim, and when it plays |
 | `COPY-V10.md` / `COPY-V9.md` | Every word of that version, surface and *See more* |
 | `build-copy.py` | Generates `COPY-<V>.md` from the live markup, so copy docs cannot drift |
 | `build-scan.py` | Regenerates `scan/index.html` from the scan panel |
@@ -285,6 +286,13 @@ panel's marker breaks when that panel is hidden. Give every panel its own prefix
 8. **The f-order frame's band** shows *Buy Super top-up* beside *Buy life*, which breaks the ladder (§4). V14's
    note says the frame's sample cards set the order. Is there a frame with a real state?
 9. **Figma token** in `~/.figma-token` expired on 13 Dec 2026. The Figma connector works meanwhile.
+10. **V15's hero image.** The other case studies open on a photo (Shoppers Stop: friends lying on the ground).
+    V15 shows the shipped *Add your policy* screen instead, because it carries a fact. A stock or generated photo
+    is possible; generating one costs credits. Dhanesh to decide.
+11. **V15's fonts are embedded whole**: about 310 KB of font files, 413 KB once inlined. Subsetting them to the
+    characters used would remove most of that, but needs a font tool (fonttools), and installing it was not
+    permitted on 14 Dec 2026. Figma sets the closing CTA in Eiko Medium; only Eiko Black is embedded, so the CTA
+    uses Black.
 
 ---
 
@@ -507,6 +515,7 @@ static one for PDF export. *(11 Dec 2026: V13 is now the default, §22.)*
   from **every** "Get in touch" button on every page, whatever its href (header, phone header, case-study
   CTA banners — the banners were mailto: until 7 Nov 2026, Dhanesh wants them on the popover).
 - Case studies: Kotak = Portfolio `140:4208`; Shoppers Stop = ProSure `240:3236`; Invesco = ProSure `241:16776`.
+  All the case-study pages together: ProSure `255:5822`, the style source for V15 (§24).
 - Phone layout must hold at 412px wide (Dhanesh's test width).
 - Shoppers Stop header nav — all eight items live (Figma dims the last four; Dhanesh asked for them mapped):
   Overview → See How We Transformed · Product Story → Product Story · Strategy → Challenges ·
@@ -1100,3 +1109,81 @@ review the changes between 13 and 14"*. His answers to the questions that came w
 - V13's 27 checks still pass inside the new file (opened at `#v13`).
 - Structure checks are clean; colour literals are still 145. The scan test passes.
 - Dark mode and the tablet and phone polish wait (§1).
+
+---
+
+## 24 · V15 — the case study in the portfolio's style · 14 December 2026
+
+Asked: *"can you apply this styling and layout of case study for v14 and create v15. so our all case studies look
+and feel will look bit similar. its not compalsury to use exact, you can understand styling and create new also but
+look and feel will same. and if required we can recreate few section of these case studies to make it more impact
+full … and we can use motion , sound, hover effect in desktop to make case study UI for impactfull. because this is
+designers portfolio casr study so wanted to bacame intutive for users to check."* The link was ProSure
+`uiFMtBP008pIHKLgtwwLY0`, node `255:5822`: the portfolio's case-study pages side by side. Shoppers Stop (`240:3236`)
+is the page V15 follows most closely.
+
+**What V15 is.** V14's content and stages, presented as one of the portfolio's case studies. The words are V14's,
+except the H1's dash: Eiko draws an em dash as a long rule, so it is now a comma. V15 is the first tab and the
+default; V14 stays one tab to the right, so the two can be compared.
+
+| In the portfolio | In V15 |
+|---|---|
+| Sticky 72px header: Back, title, Resume, Get In Touch | Back (to `home/#work`), "CoverSure · Policy Portfolio", eight section links with a marker under the one on screen, a sound button, Resume, Get In Touch, and a reading-progress line. On V15 the version bar scrolls away; the header stays. |
+| Split hero: dark half with the Eiko headline and "Unlock the … Insights ⌄", photo half | V14's H1 in Eiko Black on the brand's midnight. In the other half, the shipped *Add your policy* screen, with two pink notes: what they told us at signup, and so Portfolio asks for those first. |
+| Brand card: big title, grey subline with white highlights, big figures | "What I designed", with V14's four facts counting up once. |
+| White cards: Project Overview, Challenges | Project Overview (V14's project facts) and 01 The problem (Blocks → What I designed). |
+| Two-tone headings, emoji-labelled lists | Each section: a number pill, a two-tone H2 and a labelled list (Blocks, Behind the process, The reasoning, In plain words, What shipped). |
+| Pastel cards behind UI, pink annotations | V14's stages on sky (02), lilac (03) and peach (05); the screen in 04 on mint, its notes in pink. |
+| CTA card, Get In Touch popover, navy band | "Want to explore this further? I'd love to discuss." with Get In Touch; the popover from `home/pop.js` (ProSure `249:20848`); a navy "More work" band linking the six other case studies. |
+
+**Motion, hover and sound, for desktop:**
+- Blocks rise in once, the first time they appear; the brand card's figures count up once.
+- The hero screen leans toward the pointer (up to 7°); its notes, nearer, move a little more.
+- A soft light follows the pointer across the dark cards.
+- On a stage, hovering a part brings its wires forward and dims the rest.
+- In 04, hovering a note lights the part of the screen it explains, and the reverse. The first time the screen is
+  on view, it walks through its six parts once, in under 5 s.
+- Sound is off until the reader turns it on (`SOUNDS.md`).
+- Hover effects need a fine pointer. Under reduced motion or Pause motion, nothing moves on its own, nothing
+  follows the pointer, and no block is hidden for an entrance.
+
+**Fonts.** PP Eiko Black, PP Pangram Sans Medium, Semibold and Bold, and PP Neue Montreal Medium and Bold, from
+`home/fonts/`, embedded whole as data URIs under V15-only family names (§9 item 11).
+
+**Light only.** V15 pins its tokens light inside `#panel-v15`, as the portfolio site is light. Whether V15 gets a
+dark mode is decided in the final pass (§1).
+
+**Build.** Built by script from V14:
+- V14's three stage units, its screen and its KYP overlay were copied with the prefix `v15-` (classes,
+  `data-v15-*`, `#panel-v15`, `#v15-ov-kyp`, sprite ids `v15-i-*`). V14's stage CSS was forked, with V15's own CSS
+  after it.
+- V14's five images got `data-asset` names (`v14-addpol`, `v14-order`, `v14-fam-empty`, `v14-fam-member`,
+  `v14-fam-more`); V15 borrows those and V12's. **Keep those names, or V15 loses its images.**
+- New colours are `--pf-*` tokens in the light `:root`. `DEFAULT_VIEW = 'v15'`.
+- The page's global `section` rules (82px padding, a rule between sections) are reset inside V15.
+- The scripts were one-offs and were not kept. **Edit V15 in place.**
+
+**Checks.**
+- Functional, in light mode:
+
+  | Width | Passed |
+  |---|---|
+  | 1440 | 75/75 |
+  | 1440, reduced motion | 72/72 |
+  | 820 | 64/64 |
+  | 390 | 64/64 |
+  | 390, reduced motion | 61/61 |
+
+  Beyond V14's set, they check:
+  - the header: it stays at the top, the section links land and move focus, the marker follows, the progress
+    line fills;
+  - the reveal and the count-up;
+  - the hero's lean and the light, and that neither runs under reduced motion;
+  - the 04 hover pairing;
+  - the popover: the page behind is inert, Tab wraps inside it, Esc and a click outside close it, focus returns;
+  - the sound rules in `SOUNDS.md`;
+  - the fonts;
+  - that the private work email is not in the page.
+- V14's 40 checks and V13's 27 still pass inside the new file (opened at `#v14` and `#v13`).
+- Structure checks are clean; colour literals are still 145. The scan test passes.
+

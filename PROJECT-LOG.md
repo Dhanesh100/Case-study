@@ -1039,3 +1039,47 @@ CoverSure; hide the older tabs — no.
 - Screenshots checked at 1440 for every section, every Family Overview state and the rating overlay; at 390
   for the hero, 01 and 04.
 - **Dark mode not run**, per Dhanesh; tablet and phone polish waits until desktop is final.
+
+## 14 Dec 2026 — V15: the case study in the portfolio's style
+
+**Asked.** Apply the styling and layout of the portfolio's case studies (ProSure `255:5822`) to V14 as V15, so
+all his case studies look and feel alike. Exact copying is not required, and sections may be recreated where that
+gives more impact. Use motion, sound and hover on desktop, so the case study is intuitive for the people checking
+it.
+
+**Done.**
+- **V15 is a new tab, first and the default.** V14 is unchanged, one tab to the right; every older tab stays.
+- **The portfolio's frame**, with V14's words and stages inside it:
+  - its sticky header, with section links and a progress line; on V15 the version bar scrolls away;
+  - its split hero, with the Eiko headline on midnight beside the shipped *Add your policy* screen and two pink notes;
+  - the brand card ("What I designed", four figures) and the white Project Overview and Challenges cards;
+  - two-tone headings with emoji-labelled lists, and the stages on pastel cards;
+  - the CTA card, the Get In Touch popover from `home/pop.js`, and a navy "More work" band.
+- **Motion and hover, on desktop:**
+  - blocks rise in once and the brand figures count up;
+  - the hero screen leans toward the pointer, and a soft light follows it on the dark cards;
+  - hovering a stage part brings its wires forward;
+  - in 04, notes and the parts they explain light up together.
+  - All of it is gated to fine pointers and off under reduced motion or Pause motion.
+- **Sound, opt-in.** Six CC0 cues (uisfx 0.4.0, soft pack) are inlined. They play only for what the reader does: a
+  toggle, a picked state and its response, an overlay. Never on hover, scroll or auto-advance. See `SOUNDS.md`.
+- **Fonts:** the portfolio's Eiko, Pangram Sans and Neue Montreal, embedded whole from `home/fonts/`.
+- **One wording change:** the H1's em dash is now a comma, because Eiko draws the dash as a long rule.
+- **Fixed while building:**
+  - the page's global `section` padding and rules leaked into V15 and are reset there;
+  - the hero's notes were kept clear of its edges;
+  - on phones the 01 component images had shrunk to 0.55× and now get the full width.
+- CONTEXT: header, §8 (repo map, `SOUNDS.md`), §9 items 10–11, §15 (the frame's node) and a new §24.
+
+**Checks.**
+- New V15 suite: 75/75 at 1440, 72/72 at 1440 with reduced motion, 64/64 at 820 and at 390, 61/61 at 390 with
+  reduced motion, all in light mode.
+- V14's 40 and V13's 27 checks still pass inside the new file.
+- Structure clean; colour literals 145. Scan test passes.
+- Screenshots checked at 1440 (every viewport, the popover, a hovered stage, sound on) and at 390 (every viewport).
+- **Dark mode not run**, per Dhanesh; V15 is light only for now.
+
+**Open for Dhanesh.** The hero uses the shipped screen, not a photo like the other case studies; a stock or
+generated photo is possible, at a cost. The fonts could be subset, but that needs a font tool installed (§9 items
+10–11).
+
