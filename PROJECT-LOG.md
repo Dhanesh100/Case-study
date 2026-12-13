@@ -997,3 +997,45 @@ see the status. Use a better option if there is one.
 
 **Checks.** 27/27 at 1440, light. Structure clean; colour literals 145. Tablet, phone and dark mode wait until
 Dhanesh says desktop is final.
+
+---
+
+## 13 Dec 2026 — V14: restructured for readers outside CoverSure
+
+**Asked.** An honest read of whether V13 works for its audience, and better options where they exist. Then:
+*"apply this all above feedback on version 14 so i can review the changes between 13 and 14"*, with answers:
+before the engine — one sentence; project facts — one compact section; early numbers — the Portfolio usage
+report (1 Sep – 6 Dec 2026); Family Overview — shipped, to push family adds organically; audience — outside
+CoverSure; hide the older tabs — no.
+
+**Done.**
+- **V14 is a new tab, first and the default.** V13 is unchanged, one tab to the right, so the two compare
+  side by side. Every older tab stays visible.
+- **Seven sections** instead of five stages: the problem, the system, the strategy, the screen, Family
+  Overview, my role, early numbers. A compact project-facts strip sits under the hero.
+- **The hero shows the shipped screen**, not only a claim: *Add your policy*, for a user who said at signup they
+  hold health, life and motor cover but saved none.
+- **01 The problem** pairs each of the product head's three problems with what was designed for it. The
+  navigation fix appears once, as one of the three, with its shipped chip and row.
+- **04 The screen** shows the whole Portfolio screen, with a note beside each slot and a bracket on the engine
+  band. It replaces V13's UX and Restraint stages. The rating states moved into an overlay.
+- **05 Family Overview** is a new stage, with the three shipped family components.
+- **07 Early numbers** gives four ratios and names what the data cannot show yet. It does **not** claim the
+  engine raised adds or purchases: the data starts after launch, the engine's cards send no events, Add Policy
+  taps are not split by button, family adds send no event, and add and upload rates were flat month to month.
+- **Terms defined for outside readers:** CoverRisk in 02, term life and Super Top-Up in 03, Know Your Policy in
+  04 and its overlay.
+- **Kept off the page:** every absolute count and the analytics vendor's name. The next-month return rate
+  is left for Dhanesh to decide.
+- **Wording corrected before publishing:** 07 first said "Portfolio's first three months". Nothing confirms
+  September was the launch month, so it now says the data starts after launch and covers three full months.
+- CONTEXT: §1 (tabs stay visible), §2 (audience), §5 (Family Overview shipped), §6 (what the numbers allow),
+  §9 (open questions, in plain words) and a new §23.
+
+**Checks.**
+- New V14 suite: 40/40 at 1440, 36/36 at 1440 with reduced motion, 38/38 at 820 and at 390, light mode.
+- V13's 27 checks still pass inside the new file.
+- Structure clean; colour literals 145. Scan test passes.
+- Screenshots checked at 1440 for every section, every Family Overview state and the rating overlay; at 390
+  for the hero, 01 and 04.
+- **Dark mode not run**, per Dhanesh; tablet and phone polish waits until desktop is final.

@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 13 December 2026 · current version: **V13**, five stages, the default (§22; since 13 Dec: pastel stages, state buttons on top, each change told as Action → Reaction → Response, components shown bare) · V12 five beats (§19); imagery pass §21
+Last updated: 13 December 2026 · current version: **V14**, seven sections, the default (§23: restructured for readers outside CoverSure, with project facts, the problem, the whole screen, Family Overview and early numbers) · V13 five stages, one tab to the right (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -37,6 +37,7 @@ of every session in this directory, so it applies whether or not anyone remember
 | **Browsers keep the old page for up to 10 min** | Pages sends `cache-control: max-age=600`. On 13 Dec Dhanesh still saw the old V13 after the new one was live. With every push, tell him to hard-reload (⌘⇧R) or open the URL with `?v=` plus any number. |
 | **Dark mode is checked once, at the end** | *"dont check dark mode every time, bevause still we are working on this, and its take time when dark mode also apply, keep dark mode apply after all changes done"* (13 Dec 2026). While a design is still being iterated, run the tests and screenshots in light mode only. Run the dark-mode tests and screenshots once, when Dhanesh says the changes are done, and fix anything they find then. |
 | **Desktop first, then tablet and phone** | *"first we work on desktop version, and when finalise then we will move to mobile and tablet version, so we can save time to build all desives at once"* (13 Dec 2026). While a design is being iterated, design, test and screenshot at desktop width (1440) only. Don't fix or check tablet (768–1024) or phone (412, 375) layouts until Dhanesh says desktop is final; then do all of them in one pass, with dark mode. Nothing shipped should break at smaller widths, but polishing them waits. |
+| **All version tabs stay visible** | Asked whether to hide the older versions on the live URL: *"no."* (13 Dec 2026). Every tab stays; the newest is first and the default. |
 | **Regenerate derived files** | `python3 build-scan.py` after any change to the scan panel. `python3 build-copy.py v10` after any change to V10. |
 
 ---
@@ -46,6 +47,11 @@ of every session in this directory, so it applies whether or not anyone remember
 Founders, product leads and heads **who do not have time to read the whole thing.** They
 scan; if something catches them they read deeper. Two reading levels: the surface carries
 the argument, each *See more* carries the reasoning.
+
+**Settled 13 Dec 2026: the readers are hiring managers outside CoverSure** (*"ouside coversure"*), not
+leadership inside it. So every domain term is defined where it first appears (CoverRisk, Know Your Policy,
+term life, Super Top-Up), internal shorthand is avoided, and insurance detail stays only where a reader needs it
+to follow a decision.
 
 **The scan test — the acceptance criterion for any new section:**
 
@@ -152,13 +158,40 @@ distinct; do not collapse them into "I designed".
 
 The **Family Overview was Dhanesh's proposal**, answering the adoption problem the product
 head raised. (An early revision of the log wrongly credited it to product leadership.)
+**It shipped** (confirmed 13 Dec 2026). Its purpose, in Dhanesh's words: *"this help us to organicly push
+users to add other family members in platform."* No analytics event fires when a member is added, so its
+effect is not measured (§6).
 
 ---
 
 ## 6 · What may not be claimed
 
-Recently launched, so **no quantitative results exist yet.** Dhanesh: *"i will add data and
-numbers letter. now i dont have exact numbers."*
+Recently launched. **Early usage numbers now exist (below); no result that can be credited to the engine
+does.** Before 13 Dec, Dhanesh: *"i will add data and numbers letter. now i dont have exact numbers."*
+
+**Early numbers, shared 13 Dec 2026.** A Portfolio usage report from the app's analytics, 1 Sep – 6 Dec 2026
+(claude.ai artifact `Qibw4xMMKzbQhWRL9E9Dq5`, private to Dhanesh's people). His framing: *"before this we dont
+have this engine in coversure platform. so first time add this engine to insurance portfolio section, so we sync
+all data and responde users accroding to that and give right action to user with organic and useful to users and
+increae numbers in add and buy policy."*
+- **May be published, as ratios only** (V14 §07), from the full months September to November:
+  - about **1 in 4** active app users open Portfolio in a month (25–27%);
+  - about **1 in 2** Portfolio visitors tap Add Policy (46–49%);
+  - **1 in 7** upload a policy (13–15%);
+  - **2 in 5** open a policy's details (38–39%).
+  - An action counts when it happens within an hour of a Portfolio visit. Say so wherever the ratios appear.
+- **May not be claimed:** that the engine raised adds, uploads, purchases or family members added. The reasons:
+  - the data starts after launch, so there is no "before";
+  - the engine's cards send no seen or tapped events;
+  - Add Policy taps are not split by button, so an add cannot be credited to the engine;
+  - adding a family member sends no event;
+  - there is no purchase data;
+  - month to month, add and upload rates were flat or slightly down (Add Policy 48.5 → 46.0 → 46.7%; upload
+    14.7 → 13.4 → 13.3%).
+- **Kept off the page as sensitive:** every absolute count (visitors, active users, entry-point taps) and the
+  analytics vendor's name. **Also left off, open for Dhanesh to decide:** the next-month return rate (in the report;
+  its figure is kept out of this public repo too). The gap between Add Policy taps and uploads shows only as two ratios, not
+  interpreted.
 
 Claims removed in review, which must not come back:
 
@@ -203,7 +236,7 @@ part of current design and its not distract or stop user from there primary job.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole case study — every version (V4–V13, Scan, Compact, Full study) in one self-contained file, no build step, no external requests |
+| `index.html` | The whole case study — every version (V4–V14, Scan, Compact, Full study) in one self-contained file, no build step, no external requests |
 | `CONTEXT.md` | This file — the standing brief |
 | `PROJECT-LOG.md` | Chronological record: feedback, fact-finding, decisions, corrections, deployment |
 | `COPY-V10.md` / `COPY-V9.md` | Every word of that version, surface and *See more* |
@@ -234,10 +267,24 @@ panel's marker breaks when that panel is hidden. Give every panel its own prefix
    Charter serif was replaced by the SF Pro system stack across the whole artifact. See §10.
 3. ~~The five-colour signal rail~~ — **moot.** It lives in V9's rules table; V10 never
    carried it.
-4. **Real numbers** — visit frequency, dead-click counts, and the dead-click baseline
-   export. **Time-sensitive:** session-replay retention is 30–90 days.
+4. **Real numbers** — partly answered 13 Dec 2026 (§6). Still open:
+   - the same analytics for the months **before** launch (for example Jun–Aug 2026), so there is a "before";
+   - purchases that start in Portfolio;
+   - the missing events: engine card seen or tapped, which Add Policy button, family member added.
+   - **Dead-click evidence, in plain words.** Tools that record people's sessions as replayable videos delete the
+     recordings after 30–90 days. If Dhanesh wants clips of people tapping the wrong control before the fix, they
+     must be exported before they expire. Optional: V14 does not depend on them.
 5. **Older versions carry corrected copy.** "Engagement rises" still appears in V6 and V7;
    "nothing here was newly built" in Compact. Fix them, or keep them as an honest archive?
+6. **Project facts still missing** (asked 13 Dec 2026): how long the project ran, team size, platform (Android,
+   iOS or both) and launch month. V14's facts show only role, who he worked with, "CoverSure's mobile app" and
+   "Shipped in 2026".
+7. **The Advisor banner in the family frames** — the Family Overview frames (`3659:21428`, Full study's full07)
+   hold a layer named *Advisor banner* (PRO, "Dedicated Relationship Manager"). Did it ship there? V14 only says
+   it has **no permanent slot** (§23).
+8. **The f-order frame's band** shows *Buy Super top-up* beside *Buy life*, which breaks the ladder (§4). V14's
+   note says the frame's sample cards set the order. Is there a frame with a real state?
+9. **Figma token** in `~/.figma-token` expired on 13 Dec 2026. The Figma connector works meanwhile.
 
 ---
 
@@ -987,3 +1034,69 @@ status. if you have better option that this then apply that"*.
 
 **Editing.** `index.html` is the source of truth. Edit V13 in place. The injection script was a one-off and
 was not kept.
+
+---
+
+## 23 · V14 — restructured for readers outside CoverSure · 13 December 2026
+
+Dhanesh asked for an honest read of V13's impact, then: *"apply this all above feedback on version 14 so i can
+review the changes between 13 and 14"*. His answers to the questions that came with the feedback:
+- **What Portfolio showed before the engine:** *"sentence, but have better option then go with that."* It is told
+  in words in 01 (Portfolio used none of what people told CoverSure; promotional banners). No "before" screenshot.
+- **Project facts:** *"add one section of this in compact way."*
+- **Early data:** the usage report (§6).
+- **Family Overview:** shipped (§5).
+- **Audience:** outside CoverSure (§2).
+- **Hide the older tabs:** no (§1).
+
+**Shape: seven sections, the default tab.** V13 stays one tab to the right, so the two can be compared.
+
+| Section | What it carries |
+|---|---|
+| Hero | H1 *The right next step for every user — from data CoverSure already had.* Beside it, the shipped *Add your policy* screen. Four facts: 3 sources, 0 new questions, 10 rules, 1 primary action per state. |
+| Project facts | My role · Worked with · Platform · Status, and the note that names and figures in screens are placeholders. |
+| 01 The problem | The product head's three problems, each beside what was designed: banners → the engine band; no family adds → Family Overview; the dead click → member chips (V12's chip and row images). |
+| 02 The system | V13's System stage. *Holds health only* is dropped here because 03 shows it. CoverRisk is defined in the lede. |
+| 03 The strategy | V13's Strategy stage, with one-line definitions of term life and Super Top-Up in their rungs. |
+| 04 The screen | The whole shipped Portfolio screen, with a note beside each slot: policies first, the KYP rating on the card, Insurance on Card always first, the engine band (bracketed), Download second last, Inactive policies always last. A *Kept out* card sits level with the band. This replaces V13's UX and Restraint stages; the five rating states moved into an overlay (`#v14-ov-kyp`). |
+| 05 Family Overview | A new stage: Family on file + Policies saved → the engine → the shipped family component, in three states (no family yet; a member without a policy; all policies saved). |
+| 06 My role | V13's role stage: I built · I connected · With Product. |
+| 07 Early numbers | Four ratios, what cannot be measured yet, and what comes next (§6). |
+| Close | V13's closing line. |
+
+**Images.**
+- V14's own five come from Figma through the connector at 2x: the hero's *Add your policy* screen, the ordered
+  screen in 04, and the three family components. They are WebP, inlined at build. Card shadows at crop edges were
+  faded into `--ui-canvas`, so no hard edge shows.
+- Borrowed from V12, as V13 does: `nav-chip` and `nav-row` (tagged at build by their alt text) and the five KYP
+  states. **Keep V12's `data-asset` names; V14 loses those images if they change.**
+
+**Found in Figma, not yet confirmed** (§9 items 7 and 8):
+- The family frames hold a layer named *Advisor banner*. So V14 says the Advisor banner has **no permanent slot**,
+  not that it never appears.
+- The ordered screen's band shows *Buy Super top-up* beside *Buy life*, against the ladder. V14's note says *"In
+  this frame, sample cards set the order."*
+
+**Build.** V14 forked V13 with the prefix `v14-` (classes, `data-v14-*`, `#panel-v14`, sprite ids `v14-i-*`,
+`--v14-*`, `@keyframes v14-*`). Two V13 rules were widened to cover it: `:is(#panel-v12, #panel-v13, #panel-v14)
+.sc-more` and the grain, `:is(.v13-stage, .v14-stage)::before`. The motor icon rule is global.
+`DEFAULT_VIEW = 'v14'`. The injection script was a one-off and was not kept. **Edit V14 in place.**
+
+**Fixed while building:**
+- the role card no longer stretches to the right column's height;
+- the measurement-plan link uses `--accent-ink` (in V12 and V13 it is still the browser's default blue);
+- each ratio's monthly range sits inside its `<dd>`;
+- the third hero fact lost a stray indent where the facts wrap to two columns.
+
+**Checks.**
+- Functional: 40/40 at 1440, 36/36 at 1440 with reduced motion, 38/38 at 820 and at 390, in light mode. Beyond
+  V13's set, they check:
+  - the tab order, with no tab hidden;
+  - that every image decodes;
+  - that each stage is short enough to reach its 30% start threshold on a phone;
+  - that each note in 04 sits beside the screen, centred on its part, with no two colliding;
+  - three problem rows, four ratios and no absolute counts;
+  - that every overlay opens and every internal link resolves.
+- V13's 27 checks still pass inside the new file (opened at `#v13`).
+- Structure checks are clean; colour literals are still 145. The scan test passes.
+- Dark mode and the tablet and phone polish wait (§1).
