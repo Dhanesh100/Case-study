@@ -960,5 +960,30 @@ follow design priciple of elemnts placements when those are coneencted with each
   and a check that no strip is left. Structure checks are clean, and colour literals are still 145. Dark mode is
   deferred until the changes are done (§1).
 
+**Revised 13 December 2026, fourth pass: tabs inside the stage, the motor icon, and "Don't have insurance".**
+Dhanesh: *"instead of none, write dont have insurance. and add 3d icon to motor as well"*, then *"keep that tabs
+inside below card, so its close to comonents and user know that they can click and check and also know the
+status. if you have better option that this then apply that"*.
+- **Standing rule from this: a control that changes a diagram sits on the diagram's own surface.** The state tabs
+  and Play/Pause are now the first row inside each stage, centred, about 30px above the diagram. This replaces
+  *state buttons on top* (above the stage) from the first revision. On the light stage they use the fixed tokens:
+  a translucent white track, a white selected tab, and a royal progress hairline.
+  - A vertical tab list in the Action column was considered and rejected: it would squeeze the three-column
+    diagram.
+- **The signup "None" chip now reads "Don't have insurance"**, on System (*Told us at signup*) and Restraint (*Said
+  at signup*). Restraint's *Saved in Portfolio: None* is a different fact and is unchanged.
+  - **Fact:** the shipped signup screen (*Which Insurance do you have today?*, Figma Onboarding page,
+    `10390:21373`) words this option *"I don't have a policy"*, and its life option *"Life / Term"*. V13 uses
+    Dhanesh's wording.
+- **Motor has its 3D icon**: the blue car from that same signup screen (`10390:21390`, image `10390:21391`), as a
+  72px WebP (`.cs-ic[data-ic="motor"]`, about 4 KB).
+  - **Fact (corrects §20):** a shipped motor icon does exist, on the signup screen, though not in Component 351.
+    §20's *In a car* chips are car parts, not motor insurance, so they stay text only.
+- To fit Health, Life and Motor on one row, System's input column widened (0.95fr → 1.02fr), taken from the
+  engine (0.8 → 0.76) and output (1.3 → 1.27) columns.
+- **The Figma token in `~/.figma-token` expired** (403, *Token expired*) on 13 Dec 2026. The Figma connector
+  (MCP) still works and was used for this pass.
+- Checks: 27/27 at 1440. Structure clean, colour literals 145. Tablet, phone and dark mode deferred (§1).
+
 **Editing.** `index.html` is the source of truth. Edit V13 in place. The injection script was a one-off and
 was not kept.

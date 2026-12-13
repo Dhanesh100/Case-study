@@ -3422,11 +3422,13 @@
   .v13-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px 0 5px; border-radius: 980px;
               background: var(--ui-canvas); box-shadow: inset 0 0 0 1px var(--ui-line); font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--ui-ink); }
   .v13-chip.t { padding-left: 11px; }
+  /* Motor: the shipped 3D car from the signup screen (Figma 10390:21390) */
+  .cs-ic[data-ic="motor"] { background-image: url(data:image/webp;base64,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); }
   .v13-chip .cs-ic { width: 20px; height: 20px; }
   .v13-chip.none { padding-left: 11px; background: transparent; box-shadow: none; border: 1px dashed var(--ui-line); color: var(--ui-ink-3); }
 
   /* ── 01 · the system ── */
-  .v13-g-sys { grid-template-columns: minmax(200px, .95fr) minmax(190px, .8fr) minmax(320px, 1.3fr);
+  .v13-g-sys { grid-template-columns: minmax(200px, 1.02fr) minmax(190px, .76fr) minmax(320px, 1.27fr);   /* inputs wide enough for three signup chips on one row */
                column-gap: clamp(40px, 5vw, 64px); align-items: center; }
   .v13-g-sys .v13-out, .v13-g-lad .v13-out { align-self: stretch; }
   .v13-rule { display: grid; gap: 10px; margin: 0; }
@@ -3521,9 +3523,23 @@
   .v13-next { max-width: 860px; margin: 40px auto 0; }
 
   /* ── controls above each stage: they read as tabs for what the stage shows ── */
-  .v13-ctl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: clamp(30px, 4vw, 44px) auto 0; }
-  .v13-ctl + .v13-stage { margin-top: clamp(22px, 2.6vw, 30px); padding-top: clamp(28px, 4vw, 44px); }
-  .v13-ctl + .v13-stage > .v13-g { margin-top: 0; }
+  .v13-ctl { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;
+             margin: 0 0 clamp(22px, 2.6vw, 30px); }
+  /* the tabs sit inside the stage, at its top: on the same surface as the parts they change */
+  .v13-stage.v13-tabbed { margin-top: clamp(30px, 4vw, 44px); padding-top: clamp(16px, 2vw, 22px); }
+  .v13-ctl + .v13-g { margin-top: 0; }
+  /* the stage is light in both themes, so the tabs use the fixed tokens */
+  .v13-stage .v12-seg.v13-seg, .v13-stage .v13-play { background: color-mix(in srgb, var(--ui-card) 62%, transparent);
+              box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cs-royal) 10%, transparent); }
+  .v13-stage .v13-seg button { color: color-mix(in srgb, var(--ui-ink) 72%, transparent); }
+  .v13-stage .v13-seg button[aria-pressed="true"] { background: var(--ui-card); color: var(--ui-ink);
+              box-shadow: 0 1px 4px -1px color-mix(in srgb, var(--cs-midnight) 24%, transparent), 0 0 0 1px color-mix(in srgb, var(--cs-royal) 8%, transparent); }
+  .v13-stage .v13-seg button::after { background: var(--cs-royal); }
+  .v13-stage .v13-play { color: var(--ui-ink); }
+  @media (hover:hover) and (pointer:fine) {
+    .v13-stage .v13-play:hover { background: var(--ui-card); }
+    .v13-stage .v13-seg button:not([aria-pressed="true"]):hover { color: var(--ui-ink); }
+  }
 
   /* ── each step of the story sits beside the part it explains (on the stage: light in both themes) ── */
   .v13-insw, .v13-engw, .v13-holdw, .v13-ladw, .v13-kypw, .v13-kw { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -7231,16 +7247,7 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Show the engine for a user who">
-            <button type="button" data-to="1" aria-pressed="true">Said they have cover</button>
-            <button type="button" data-to="2" aria-pressed="false">No cover, no report</button>
-            <button type="button" data-to="3" aria-pressed="false">Report done</button>
-            <button type="button" data-to="4" aria-pressed="false">Holds health only</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
-        <figure class="v13-stage" data-v13-stage data-states="4" data-dwell="9600">
+        <figure class="v13-stage v13-tabbed" data-v13-stage data-states="4" data-dwell="9600">
           <figcaption class="sr-only">Three cards &#8212; told us at signup, saved in Portfolio, and the CoverRisk report &#8212; are wired into the engine, and the engine into what Portfolio shows next. Said they have health, life and motor, saved none: Add your policy. No cover and no report: the CoverRisk card. No cover, report done: Recommended, buy &#8377;1 Cr life cover from &#8377;500 a month. Holds health only: Buy Life policy, not Super Top-Up.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
           <div class="v13-wdefs" hidden>
@@ -7249,6 +7256,15 @@
             <i data-wire data-a="in3" data-b="eng" data-step="1"></i>
             <i data-wire data-a="eng" data-b="out" data-step="2"></i>
           </div>
+          <div class="v13-ctl" data-v13-ctl>
+            <div class="v12-seg v13-seg" role="group" aria-label="Show the engine for a user who">
+              <button type="button" data-to="1" aria-pressed="true">Said they have cover</button>
+              <button type="button" data-to="2" aria-pressed="false">No cover, no report</button>
+              <button type="button" data-to="3" aria-pressed="false">Report done</button>
+              <button type="button" data-to="4" aria-pressed="false">Holds health only</button>
+            </div>
+            <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
+          </div>
           <div class="v13-g v13-g-sys">
             <div class="v13-insw">
               <div class="v13-note" data-st="1" data-l="1"><span class="v13-sn" aria-hidden="true">1</span><span class="v13-sl">Action</span><span class="v13-sx v13-stack"><span class="v13-sw on" data-s="1">At signup they said they have <b>health, life and motor cover</b>, but saved no policy.</span><span class="v13-sw" data-s="2">They said they have <b>no cover</b>, saved nothing, and have no CoverRisk report.</span><span class="v13-sw" data-s="3">Still no cover, but they <b>ran CoverRisk</b>: it recommends &#8377;1 Cr of life cover.</span><span class="v13-sw" data-s="4">They told us they have <b>health cover</b>, and saved that policy.</span></span></div>
@@ -7256,8 +7272,8 @@
                 <div class="v13-card" data-node="in1" style="--i:0">
                   <p class="v13-ct"><svg class="v13-i" aria-hidden="true"><use href="#v13-i-chat"/></svg>Told us at signup</p>
                   <div class="v13-stack">
-                    <ul class="v13-chips v13-sw on" data-s="1"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li><li class="v13-chip t">Motor</li></ul>
-                    <ul class="v13-chips v13-sw" data-s="2 3"><li class="v13-chip none">None</li></ul>
+                    <ul class="v13-chips v13-sw on" data-s="1"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li><li class="v13-chip"><span class="cs-ic" data-ic="motor" aria-hidden="true"></span>Motor</li></ul>
+                    <ul class="v13-chips v13-sw" data-s="2 3"><li class="v13-chip none">Don&#8217;t have insurance</li></ul>
                     <ul class="v13-chips v13-sw" data-s="4"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li></ul>
                   </div>
                 </div>
@@ -7315,15 +7331,7 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Show the ladder for a user who">
-            <button type="button" data-to="1" aria-pressed="true">Holds nothing</button>
-            <button type="button" data-to="2" aria-pressed="false">Holds health only</button>
-            <button type="button" data-to="3" aria-pressed="false">Holds health and life</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
-        <figure class="v13-stage" data-v13-stage data-states="3" data-dwell="9600">
+        <figure class="v13-stage v13-tabbed" data-v13-stage data-states="3" data-dwell="9600">
           <figcaption class="sr-only">What a user already holds is wired into the protection ladder, and the ladder into the engine band. Rung 1, must have, both first: health and term life. Only when both are held, rung 2, extends cover: Super Top-Up and Critical Illness. Only when a signal gives a reason, rung 3, situational: Personal Accident, HospiCash, Home and Device. Holds nothing: Buy Health and Buy Life. Holds health only: Buy Life, not Super Top-Up. Holds both: Buy Super Top-up.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
           <div class="v13-wdefs" hidden>
@@ -7331,6 +7339,14 @@
             <i data-wire data-a="hold" data-b="lad" data-by="r2" data-s="3" data-step="1"></i>
             <i data-wire data-a="lad" data-ay="r1" data-b="out" data-s="1 2" data-step="2"></i>
             <i data-wire data-a="lad" data-ay="r2" data-b="out" data-s="3" data-step="2"></i>
+          </div>
+          <div class="v13-ctl" data-v13-ctl>
+            <div class="v12-seg v13-seg" role="group" aria-label="Show the ladder for a user who">
+              <button type="button" data-to="1" aria-pressed="true">Holds nothing</button>
+              <button type="button" data-to="2" aria-pressed="false">Holds health only</button>
+              <button type="button" data-to="3" aria-pressed="false">Holds health and life</button>
+            </div>
+            <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
           </div>
           <div class="v13-g v13-g-lad">
             <div class="v13-holdw">
@@ -7403,21 +7419,21 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Rating on the policy card">
-            <button type="button" data-to="1" aria-pressed="true">Great</button>
-            <button type="button" data-to="2" aria-pressed="false">Good</button>
-            <button type="button" data-to="3" aria-pressed="false">Average</button>
-            <button type="button" data-to="4" aria-pressed="false">Poor</button>
-            <button type="button" data-to="5" aria-pressed="false">Not yet</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
-        <figure class="v13-stage" data-v13-stage data-states="5" data-dwell="7600">
+        <figure class="v13-stage v13-tabbed" data-v13-stage data-states="5" data-dwell="7600">
           <figcaption class="sr-only">Left, the bottom of Portfolio as shipped, top to bottom: Insurance on Card, always top and gone for good once a card is added; the engine band, the only slot that changes, here cycling through Buy Health policy, Add Life policy, Buy &#8377;1 Cr life cover and Buy Super Top-up; Download portfolio, second last, which wakes up with the first policy; and Found 2 inactive policies, always last and hidden when nothing is inactive. Right, Know Your Policy&rsquo;s rating, Great, Good, Average, Poor or not yet, is wired onto the shipped policy card.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
           <div class="v13-wdefs" hidden>
             <i data-wire data-a="kyp" data-b="pol" data-step="2"></i>
+          </div>
+          <div class="v13-ctl" data-v13-ctl>
+            <div class="v12-seg v13-seg" role="group" aria-label="Rating on the policy card">
+              <button type="button" data-to="1" aria-pressed="true">Great</button>
+              <button type="button" data-to="2" aria-pressed="false">Good</button>
+              <button type="button" data-to="3" aria-pressed="false">Average</button>
+              <button type="button" data-to="4" aria-pressed="false">Poor</button>
+              <button type="button" data-to="5" aria-pressed="false">Not yet</button>
+            </div>
+            <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
           </div>
           <div class="v13-g v13-g-ux">
             <div class="v13-card v13-fr" data-node="frame" style="--i:0">
@@ -7473,19 +7489,19 @@
       </div>
 
       <div class="v13-unit" data-v13-unit>
-        <div class="v13-ctl" data-v13-ctl>
-          <div class="v12-seg v13-seg" role="group" aria-label="Show Portfolio for a user who">
-            <button type="button" data-to="1" aria-pressed="true">Has policies</button>
-            <button type="button" data-to="2" aria-pressed="false">Said some, saved none</button>
-            <button type="button" data-to="3" aria-pressed="false">Said none</button>
-          </div>
-          <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
-        </div>
-        <figure class="v13-stage" data-v13-stage data-states="3" data-dwell="8800">
+        <figure class="v13-stage v13-tabbed" data-v13-stage data-states="3" data-dwell="8800">
           <figcaption class="sr-only">What the engine knows is wired into Portfolio&rsquo;s top slot. Said health and life, saved health and life: their policy on top, Buy Super Top-up below. Said health, life and motor, saved none: Add your policy on top, Buy Super Top-up below. Said none, saved none: the CoverRisk card on top, Buy Health and Buy Life below. Kept out of Portfolio: the Advisor banner, already one tap away on Homepage, and a Share Policy promo, which appears with nominee context instead.</figcaption>
           <svg class="v13-wires" aria-hidden="true"></svg>
           <div class="v13-wdefs" hidden>
             <i data-wire data-a="knows" data-b="port" data-step="2"></i>
+          </div>
+          <div class="v13-ctl" data-v13-ctl>
+            <div class="v12-seg v13-seg" role="group" aria-label="Show Portfolio for a user who">
+              <button type="button" data-to="1" aria-pressed="true">Has policies</button>
+              <button type="button" data-to="2" aria-pressed="false">Said some, saved none</button>
+              <button type="button" data-to="3" aria-pressed="false">Said none</button>
+            </div>
+            <button class="v13-play" type="button" data-v13-play aria-label="Play"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg></button>
           </div>
           <div class="v13-g v13-g-rest">
             <div class="v13-kw" data-node="kw">
@@ -7495,8 +7511,8 @@
               <div class="v13-kv"><span class="v13-kk">Said at signup</span>
                 <div class="v13-stack">
                   <ul class="v13-chips v13-sw on" data-s="1"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li></ul>
-                  <ul class="v13-chips v13-sw" data-s="2"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li><li class="v13-chip t">Motor</li></ul>
-                  <ul class="v13-chips v13-sw" data-s="3"><li class="v13-chip none">None</li></ul>
+                  <ul class="v13-chips v13-sw" data-s="2"><li class="v13-chip"><span class="cs-ic" data-ic="apple" aria-hidden="true"></span>Health</li><li class="v13-chip"><span class="cs-ic" data-ic="umb" aria-hidden="true"></span>Life</li><li class="v13-chip"><span class="cs-ic" data-ic="motor" aria-hidden="true"></span>Motor</li></ul>
+                  <ul class="v13-chips v13-sw" data-s="3"><li class="v13-chip none">Don&#8217;t have insurance</li></ul>
                 </div></div>
               <div class="v13-kv"><span class="v13-kk">Saved in Portfolio</span>
                 <div class="v13-stack">

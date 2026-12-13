@@ -975,3 +975,25 @@ belongs to, following the placement principle for connected elements.
 - Structure checks are clean; colour literals unchanged at 145.
 - Light screenshots checked at 1440, 768 and 412.
 - **Dark mode not run**, per Dhanesh. It is due once, when the changes are done.
+
+---
+
+## 13 Dec 2026 — V13: tabs inside the stage, motor icon, "Don't have insurance"
+
+**Asked.** Replace the signup "None" chip with *Don't have insurance*, and give Motor a 3D icon like Health and
+Life. Then move the state tabs inside the stage, close to the components, so readers see they can click and can
+see the status. Use a better option if there is one.
+
+**Done.**
+- **The tabs and Play/Pause are now the first row inside each stage**, centred, about 30px above the diagram,
+  restyled for the light stage. A vertical tab list in the Action column was considered and rejected because it
+  would squeeze the diagram.
+- **"Don't have insurance"** replaces "None" for what users said at signup (System, Restraint).
+- **Motor has the shipped 3D car** from the signup screen in Figma (`10390:21390`). §20 had recorded that no
+  car icon existed; it does, just not in Component 351.
+- System's input column is slightly wider, so Health, Life and Motor fit on one row.
+- The expired Figma token is noted in CONTEXT; the Figma connector was used instead.
+- The record is in CONTEXT §22, *fourth pass*.
+
+**Checks.** 27/27 at 1440, light. Structure clean; colour literals 145. Tablet, phone and dark mode wait until
+Dhanesh says desktop is final.
