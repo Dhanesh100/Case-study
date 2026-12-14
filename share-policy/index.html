@@ -50,6 +50,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,44px);gap:0}
 .facts div{padding:2px 16px;border-left:1px solid var(--line)}
 .facts div:first-child{padding-left:0;border:0}
+.facts.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .facts dt{font-size:clamp(32px,3.6vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--acc)}
 .facts dd{margin:6px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.35}
 .hero figure{margin:0}
@@ -174,6 +175,7 @@ details[open] summary::before{transform:rotate(45deg)}
  .flow{grid-template-columns:1fr}.flow figure{max-width:320px}
  .pair{grid-template-columns:1fr}
  .dec>div{grid-template-columns:1fr}
+ .facts.f3{grid-template-columns:1fr}.facts.f3 div{padding-left:0;border:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -184,7 +186,7 @@ details[open] summary::before{transform:rotate(45deg)}
  <div class="wrap">
   <b>CoverSure · Share policy</b>
   <nav aria-label="Sections">
-   <a href="#s1">Problem</a><a href="#s2">Entry points</a><a href="#s3">Nudges</a><a href="#s4">Flow</a><a href="#s5">Trust</a><a href="#s6">Role</a><a href="#s7">Measure</a>
+   <a href="#s1">Problem</a><a href="#s2">Entry points</a><a href="#s3">Nudges</a><a href="#s4">Flow</a><a href="#s5">Trust</a><a href="#s6">Role</a><a href="#s7">Numbers</a>
   </nav>
  </div>
 </header>
@@ -193,7 +195,7 @@ details[open] summary::before{transform:rotate(45deg)}
  <div class="wrap">
   <div class="g">
    <div>
-    <div class="kick"><b>CoverSure</b><span>Share policy</span><span>Senior product designer</span></div>
+    <div class="kick"><b>CoverSure</b><span>Share policy</span><span>Senior product designer</span><span>Launched July 2025</span></div>
     <h1>A family can't use a policy it doesn't know about. I put sharing where people already are.</h1>
     <p class="lede">CoverSure helps people in India understand and manage the insurance they hold. In most families one person handles every policy. I designed Share policy so the rest of the family gets what they need in an emergency, offered <b>inside moments users already have</b>, not through banners or pop-ups.</p>
     <dl class="facts">
@@ -213,7 +215,7 @@ details[open] summary::before{transform:rotate(45deg)}
    <div><dt>My role</dt><dd>Senior product designer: strategy, entry points, nudges, share flow, shared report</dd></div>
    <div><dt>Platform</dt><dd>CoverSure mobile app · report sent by WhatsApp or email</dd></div>
    <div><dt>Users</dt><dd>Policyholders, and the family members who receive their policies</dd></div>
-   <div><dt>Status</dt><dd class="ph">To confirm</dd></div>
+   <div><dt>Status</dt><dd>Launched 30 July 2025</dd></div>
   </dl>
   <p class="pfn">Screens come from the design file. Names and figures in them are placeholders.</p>
  </div>
@@ -400,21 +402,27 @@ details[open] summary::before{transform:rotate(45deg)}
 
 <section id="s7" style="padding-top:0">
  <div class="wrap">
-  <div class="num"><span>07</span>How it will be judged</div>
-  <h2>No numbers yet. This is what would prove it worked.</h2>
+  <div class="num"><span>07</span>Early numbers</div>
+  <h2>3.2x more people start a share. A smaller share of them finish.</h2>
+  <p class="lede">The first week after launch, compared with the previous design. These are early numbers, from a review on 19 August 2025.</p>
+  <dl class="facts f3">
+   <div><dt>3.2x</dt><dd>people starting the share flow</dd></div>
+   <div><dt>2x</dt><dd>completed shares</dd></div>
+   <div><dt style="color:var(--risk)">46% → 29%</dt><dd>of starters who finish</dd></div>
+  </dl>
   <div class="judge">
-   <div class="card"><h3>Measure</h3><ul>
-    <li>Shares per active user, split by entry point</li>
-    <li>Family members who open the report</li>
-    <li>Recipients who install CoverSure</li>
-    <li>Shares still active at each 3-month refresh</li>
+   <div class="card"><h3>What it shows</h3><ul>
+    <li><b>The entry points work.</b> Far more people now reach the share flow from the moments it sits in.</li>
+    <li><b>Completion dropped.</b> More people are trying it, and a smaller fraction of them succeed. Total completed shares still doubled.</li>
+    <li>New design: 30 July to 4 August 2025. Previous design: an estimated weekly average.</li>
    </ul></div>
-   <div class="card"><h3>Watch for</h3><ul>
-    <li>Access removed soon after sharing: a sign the nudge pushed too hard</li>
-    <li>Entry points with taps but no completed shares</li>
-    <li>Homepage cards that stop getting taps after rotation</li>
+   <div class="card"><h3>What comes next</h3><ul>
+    <li>Find where starters drop: picking policies, picking people, or sending.</li>
+    <li>Split starters and shares by entry point, to see which moments bring people who finish.</li>
+    <li>Track recipients who open the report or install CoverSure, and shares still active at each 3-month refresh.</li>
    </ul></div>
   </div>
+  <p class="cap" style="margin-top:14px">Six days of data against an estimated baseline. Read as a direction, not a result.</p>
  </div>
 </section>
 
