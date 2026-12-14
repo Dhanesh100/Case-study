@@ -1189,3 +1189,26 @@ dark mode is decided in the final pass (§1).
 - V14's 40 checks and V13's 27 still pass inside the new file (opened at `#v14` and `#v13`).
 - Structure checks are clean; colour literals are still 145. The scan test passes.
 
+
+---
+
+## 25 · Share policy case study (`share-policy/`) · 14 December 2026
+
+A second CoverSure case study: **Share policy**, which lets a policyholder share their policies with family. Built in
+a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V2** (`share-policy/`)
+follows V14's structure and house rules; **V1** (`share-policy/v1/`) is the first, simpler telling. Both are
+self-contained HTML plus WebP screens in `img/`.
+
+**Facts settled by Dhanesh:**
+- Goal: more shares reach new users (the family's report refreshes every 3 months); user value: family can use a
+  policy in an emergency, wider insurance awareness.
+- No banners or push pop-ups. 4 contextual entry points (policy detail beside the nominee; rotating homepage cards,
+  including a motion card and a term-policy card with the real sum assured; purchase success for group policies; the
+  Shared tab's first-visit empty state) + 3 always-on (Explore, Share at top right of a policy, the portfolio card).
+- Nudges differ by type: health (cashless), group (upfront hospital bills), life/term (nominee can't claim).
+- **Launched 30 July 2025.**
+- **Early numbers** (his review, 19 Aug 2025; new design 30 Jul–4 Aug vs an estimated weekly average before):
+  starters up about **3.2x**, completed shares **2x**, completion rate **~46% → ~29%**. His slide: still too early to
+  read real behaviour. The pages show ratios only; absolute counts stay off.
+
+**Open:** who he worked with (no "With Product" credit column yet); where starters drop off; per-entry-point split.

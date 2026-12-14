@@ -1112,3 +1112,10 @@ not listened to.
 **For Dhanesh's ear.** Whether the new taps sound right is his call. If he would rather choose by ear, he can send
 files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 
+
+## 14 Dec 2026 — Share policy case study added
+
+- `share-policy/` (V2, modelled on V14) and `share-policy/v1/` added, with a README row. Google Fonts links removed
+  from the repo copies (no external requests).
+- Launch numbers added to both: launched 30 July 2025; starters ~3.2x, completed shares 2x, completion ~46% → ~29%.
+  The dip is stated on the page, not hidden. Context in CONTEXT.md §25.
