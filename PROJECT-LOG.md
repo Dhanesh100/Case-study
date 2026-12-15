@@ -1131,3 +1131,12 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - V3 at `share-policy/` (V2 moved to `share-policy/v2/`). Animated strategy → entry point stage, clickable
   end-to-end prototype, compact copy. Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors,
   prototype clicks through to the shared screen. Context in CONTEXT.md §25.
+
+## 15 Dec 2026 — Share policy V4: portfolio-site design language
+
+- Dhanesh said V3 looked unpolished and not like the Kotak or Shoppers Stop case studies. V4 at `share-policy/`
+  rebuilds it in the `home/work/` style (fonts, cards, hero, story carousel, challenges, design goal, text + phone
+  pairs, CTA, More Work). V3 moved to `share-policy/v3/` with images from `../img/`.
+- Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors, every image and font loads,
+  prototype clicks through to Shared history. Context in CONTEXT.md §25.
+

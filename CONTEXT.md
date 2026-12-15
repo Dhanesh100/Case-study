@@ -1195,7 +1195,7 @@ dark mode is decided in the final pass (§1).
 ## 25 · Share policy case study (`share-policy/`) · 14 December 2026
 
 A second CoverSure case study: **Share policy**, which lets a policyholder share their policies with family. Built in
-a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V3** (`share-policy/`, current since 15 Dec 2026) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
+a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V4** (`share-policy/`, current since 15 Dec 2026) is in the visual language of the portfolio-site case studies (Kotak, Shoppers Stop); **V3** (`share-policy/v3/`) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
 follows V14's structure and house rules; **V1** (`share-policy/v1/`) is the first, simpler telling. Both are
 self-contained HTML plus WebP screens in `img/`.
 
@@ -1225,3 +1225,18 @@ entry point, and the whole flow as a prototype. V3 has:
 - §04 a clickable prototype in a phone frame: choose an entry point, tap highlighted hotspots on the real screens
   through pick policies → people → send → shared → manage access, with Back/Restart, a step list and a live caption.
 - Shorter copy everywhere; numbers as animated bars. V2 keeps its images via `../img/`.
+
+**V4 (15 Dec 2026).** Dhanesh: V3 felt unpolished and unfinished, with "slop designs", and did not look like the
+Kotak or Shoppers Stop case studies. V4 rebuilds the page in the `home/work/` language instead of the V-series one:
+- The site's fonts from `../home/fonts/` (PP Eiko Black display, PP Pangram Sans headings, PP Neue Montreal body),
+  bg `#f5f5f5`, 32px cards, the sticky header with Back / Resume / Get In Touch, the split hero, a brand-colour
+  "See How We Transformed" figures card, Project Overview, a Product Story carousel, Challenges, a dark Design Goal
+  card, text + tinted-phone pairs with labelled lists (The moment / The psychology / The rule / What appears),
+  a CTA card and a navy More Work band.
+- No stock photo: the hero is composed from real UI (home screen, the term card, the nominee row) on CoverSure blue.
+  A photo is an option if Dhanesh wants one.
+- Entry-point pairs scroll the phone to the exact spot (ring) and light the list in order when they enter view.
+  Nudges by policy type are a horizontal row; V3's prototype is kept inside a midnight card.
+- Numbers card shows 3.2x, 2x and 29% (down from 46%). Always-on paths show real crops, including the portfolio card
+  from `assets/web/member-portfolio.jpg` (header row + Share Policy buttons).
+

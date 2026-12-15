@@ -21,7 +21,7 @@ HTML file: no build step, no dependencies, no external requests.
 | 5 | **Context brief** — read first: standing instructions, product facts, what may not be claimed | — | [`CONTEXT.md`](CONTEXT.md) |
 | 5a | **Working agreement** — the session protocol, loaded automatically by Claude Code | — | [`CLAUDE.md`](CLAUDE.md) · [`sync.sh`](sync.sh) |
 | 6 | **Project log** — chronological record: feedback, decisions, corrections, deployment | — | [`PROJECT-LOG.md`](PROJECT-LOG.md) |
-| 7 | **CoverSure Share policy** — case study: entry points, nudges, share flow, trust and control | [V3, current](https://dhanesh100.github.io/Case-study/share-policy/) · [V2](https://dhanesh100.github.io/Case-study/share-policy/v2/) · [V1](https://dhanesh100.github.io/Case-study/share-policy/v1/) | [`share-policy/`](share-policy/) |
+| 7 | **CoverSure Share policy** — case study: entry points, nudges, share flow, trust and control | [V4, current](https://dhanesh100.github.io/Case-study/share-policy/) · [V3](https://dhanesh100.github.io/Case-study/share-policy/v3/) · [V2](https://dhanesh100.github.io/Case-study/share-policy/v2/) · [V1](https://dhanesh100.github.io/Case-study/share-policy/v1/) | [`share-policy/`](share-policy/) |
 
 ---
 

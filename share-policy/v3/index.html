@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share policy case study V3</title>
+<meta name="claude:search" content="Version 3 of a product design case study for Share policy, a feature in the CoverSure insurance app that lets people share their policies with family. An animated diagram maps each strategy to its entry point, tabs show nudges for health, life, group and motor policies, and a clickable phone prototype walks through the whole share flow with real app screens. Compact, motion-led designer portfolio page.">
+<style>
+:root{color-scheme:light dark;
+--canvas:light-dark(#f7f7f7,#000);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#a1a1a6);--ink3:light-dark(#6e6e73,#86868b);
+--line:light-dark(#e3e3e8,#2c2c2e);--acc:light-dark(#0032c8,#6f95ff);--acc-soft:light-dark(#e9f1fc,#14213f);--elec:#1e56ff;--mid:#001965;--mint:#a2faa3;
+--stage:light-dark(#e8eefc,#0b1430);--risk:light-dark(#c8272d,#ff7b7f);--risk-soft:light-dark(#fff1f1,#2a1517);
+--sh:0 0 0 1px light-dark(rgba(0,25,101,.06),rgba(255,255,255,.06)),0 18px 40px -22px rgba(0,25,101,.28);
+--ease:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.028em;max-width:17ch}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.022em;max-width:24ch}
+h3{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 10px}
+b{font-weight:600}
+button{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(44px,6vw,84px)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:58ch;margin-top:14px}
+.lede b{color:var(--ink)}
+.num{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.num span{background:var(--acc-soft);border-radius:980px;padding:3px 10px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+.shot{border-radius:18px;box-shadow:var(--sh);background:#fff}
+.cap{font-size:14px;color:var(--ink3);margin-top:10px;line-height:1.4}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center;font-size:14px;color:var(--ink3)}
+.skills i{font-style:normal;border:1px solid var(--line);border-radius:980px;padding:4px 12px;color:var(--ink2)}
+:focus-visible{outline:2px solid var(--elec);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--canvas) 86%,transparent);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.top b{font-size:15px;white-space:nowrap}
+.top nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+.top nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 10px;border-radius:980px;white-space:nowrap}
+.top nav a:hover,.top nav a.on{color:var(--ink);background:var(--card)}
+
+/* hero */
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(32px,6vw,90px);align-items:center}
+.kick{font-size:15px;color:var(--ink3);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.kick b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(26px,4vw,40px) 0 0}
+.facts div{padding:2px 16px;border-left:1px solid var(--line)}
+.facts div:first-child{padding-left:0;border:0}
+.facts dt{font-size:clamp(30px,3.4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.05;color:var(--acc)}
+.facts dd{margin:6px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.35}
+.pf{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:clamp(34px,5vw,56px);padding:18px 24px;font-size:15px}
+.pf span{color:var(--ink3)}
+
+/* problem */
+.prob{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.prob li{padding:22px}
+.prob .k{display:block;font-size:13.5px;color:var(--ink3);font-weight:500;margin-bottom:6px}
+.prob p{font-size:16px;margin:0}
+.prob .fix{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--acc);font-weight:600;font-size:15px}
+
+/* stage */
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.ctrl button.s{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:980px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:15px;font-weight:500}
+.ctrl button.s[aria-pressed=true]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.ctrl button.s i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--elec)}
+.ctrl button.s[aria-pressed=true].run i{animation:hair var(--dur) linear forwards}
+@keyframes hair{to{width:100%}}
+.play{margin-left:auto;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer;min-height:44px;padding:0 6px}
+.stage{position:relative;margin-top:16px;background:var(--stage);border-radius:24px;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center}
+.stage svg.w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.stage svg.w path{fill:none;stroke:var(--acc);stroke-width:1.6;opacity:.45}
+.stage svg.w circle{fill:var(--elec)}
+.node{position:relative;z-index:1;padding:18px 20px;transition:opacity .34s var(--ease),box-shadow .34s var(--ease)}
+.node .l{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.node .l i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;font-size:12px}
+.node p{margin:0;font-size:16px}
+.node .rule{display:inline-block;background:var(--mid);color:#fff;border-radius:980px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.node.out img{border-radius:12px;max-height:280px;width:auto;margin:0 auto;box-shadow:0 0 0 1px var(--line)}
+.node.out q{display:block;quotes:none;font-size:14.5px;margin-top:12px;color:var(--ink2)}
+.node.wait{opacity:.3}
+.node.ring{box-shadow:var(--sh),0 0 0 3px color-mix(in srgb,var(--elec) 60%,transparent)}
+.swap{transition:opacity .34s var(--ease),filter .34s var(--ease)}
+.swap.fade{opacity:0;filter:blur(2px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nudges */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tabs button{font-size:15px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:980px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.npanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:16px;align-items:start}
+.npanel[hidden]{display:none}
+.rung{padding:22px}
+.rung .t{display:inline-block;font-size:13px;font-weight:600;border-radius:980px;padding:3px 10px;background:var(--acc-soft);color:var(--acc);margin-bottom:10px}
+.rung h3{margin-bottom:6px}
+.rung p{font-size:15px;color:var(--ink2)}
+.rung .def{font-size:13.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+.who b{width:100%;font-size:13.5px;color:var(--ink3);font-weight:500}
+.who i{font-style:normal;background:var(--acc-soft);color:var(--acc);border-radius:980px;padding:4px 12px;font-weight:500}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nlist li{padding:14px 18px}
+.nlist q{display:block;quotes:none;font-size:16px;font-weight:500;border-left:3px solid var(--risk);padding-left:12px}
+.src{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink3)}
+.src.new{color:var(--acc)}
+
+/* prototype */
+.proto{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:30px;align-items:start}
+.side h3{font-size:15px;color:var(--ink3);font-weight:500;margin-bottom:10px}
+.entry{display:grid;gap:8px}
+.entry button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px;font-size:15px}
+.entry button b{display:block}
+.entry button span{font-size:13.5px;color:var(--ink3)}
+.entry button[aria-pressed=true]{border-color:var(--elec);box-shadow:0 0 0 2px color-mix(in srgb,var(--elec) 40%,transparent)}
+.phone{width:min(330px,86vw);border-radius:44px;background:#0c0f1a;padding:10px;box-shadow:0 40px 80px -30px rgba(0,25,101,.5)}
+.vp{position:relative;height:calc(min(330px,86vw)*2.06);border-radius:34px;overflow:hidden;background:#fff}
+.sc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.sc.sheet{background:rgba(12,15,26,.55);overflow:hidden;display:flex;align-items:flex-end}
+.frame{position:relative;width:100%}
+.sc.sheet .frame{max-height:100%;overflow-y:auto}
+.frame img{width:100%;display:block}
+.sc.sheet .frame img{border-radius:22px 22px 0 0}
+.hs{position:absolute;border:0;background:transparent;border-radius:12px;cursor:pointer;padding:0}
+.hs::after{content:"";position:absolute;inset:-3px;border-radius:14px;border:2px solid var(--elec);opacity:0;animation:pulse 1.8s var(--ease) infinite}
+.hints .hs::after{opacity:1}
+@keyframes pulse{0%{transform:scale(.96);opacity:.9}70%{transform:scale(1.04);opacity:0}100%{opacity:0}}
+.pbar{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.pbar button{border:1px solid var(--line);background:var(--card);border-radius:980px;padding:8px 16px;min-height:44px;cursor:pointer;font-size:14.5px}
+.pstat{text-align:center;font-size:14.5px;color:var(--ink2);margin-top:10px;min-height:44px;max-width:330px;margin-inline:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;border:0;background:none;padding:10px 12px;border-radius:14px;cursor:pointer;min-height:44px}
+.steps button i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink3)}
+.steps button b{display:block;font-size:15.5px}
+.steps button span{font-size:13.5px;color:var(--ink3)}
+.steps button.done i{background:var(--acc-soft);border-color:transparent;color:var(--acc)}
+.steps button.on{background:var(--card);box-shadow:var(--sh)}
+.steps button.on i{background:var(--elec);border-color:var(--elec);color:#fff}
+.hintsw{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14.5px;color:var(--ink2);min-height:44px}
+.hintsw input{width:20px;height:20px;accent-color:var(--elec)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.tc{padding:22px}
+.tc>p{color:var(--ink2);font-size:15.5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:start}
+.crop{max-height:430px;overflow:hidden;border-radius:14px;box-shadow:var(--sh)}
+
+/* numbers */
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.bars>div{padding:22px}
+.bars .big{font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.bars .big.dn{color:var(--risk)}
+.bars h3{font-size:15.5px;font-weight:500;color:var(--ink2);margin:6px 0 16px}
+.br{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13.5px;color:var(--ink3);margin-top:8px}
+.br s{display:block;height:12px;border-radius:6px;background:var(--line);text-decoration:none}
+.br s u{display:block;height:100%;border-radius:6px;background:var(--ink3);width:var(--v);transition:width 1s var(--ease)}
+.br.n s u{background:var(--elec)}
+.br.n.dn s u{background:var(--risk)}
+.bars:not(.in) .br s u{width:0}
+.br em{font-style:normal;text-align:right;color:var(--ink)}
+.next{margin-top:16px;padding:20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-size:15.5px}
+.next ul{margin:6px 0 0;padding-left:20px}.next li{margin-bottom:6px}
+
+.role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.role>div{padding:22px}
+.role ul{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+.role li{margin-bottom:5px}
+.close{background:var(--mid);color:#fff}
+.close h2{color:#fff;max-width:28ch}
+.close p{color:#b9c6f0;margin-top:14px}
+.close a{color:#fff}
+
+@media(max-width:1000px){.proto{grid-template-columns:minmax(0,1fr) auto}.proto .side.r{grid-column:1/-1}}
+@media(max-width:820px){
+ .hero .g,.trust,.npanel,.role,.next{grid-template-columns:1fr}
+ .hero figure{max-width:300px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.facts div:nth-child(3){padding-left:0;border:0}
+ .prob,.bars{grid-template-columns:1fr}
+ .stage{grid-template-columns:1fr;gap:34px}
+ .proto{grid-template-columns:1fr;justify-items:center}.proto .side{width:100%;max-width:420px}
+ .top nav{display:none}
+}
+@media(max-width:520px){.pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.bars:not(.in) .br s u{width:var(--v)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <b>CoverSure · Share policy</b>
+  <nav aria-label="Sections">
+   <a href="#s1">Problem</a><a href="#s2">Strategy</a><a href="#s3">Nudges</a><a href="#s4">Try it</a><a href="#s5">Trust</a><a href="#s6">Numbers</a><a href="#s7">Role</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div class="g">
+   <div>
+    <div class="kick"><b>CoverSure</b><span>Share policy</span><span>Senior product designer</span><span>Launched July 2025</span></div>
+    <h1>A family can't use a policy it doesn't know about.</h1>
+    <p class="lede">I designed Share policy for CoverSure's insurance app. Instead of banners, sharing shows up <b>inside moments people already have</b>, with a reason that fits that moment.</p>
+    <dl class="facts">
+     <div><dt>3.2x</dt><dd>more people start a share</dd></div>
+     <div><dt>4</dt><dd>contextual entry points, plus 3 always-on</dd></div>
+     <div><dt>4</dt><dd>policy types, each with its own nudge</dd></div>
+     <div><dt>0</dt><dd>banners or push pop-ups</dd></div>
+    </dl>
+   </div>
+   <figure style="margin:0">
+    <img class="shot" src="../img/detail_nominee.webp" alt="Policy detail page with Share on the nominee row and a warning that the family could lose 14 lakhs of future security">
+    <p class="cap">Share sits on the nominee's row, with the amount at stake from this user's own policy.</p>
+   </figure>
+  </div>
+  <div class="pf card"><div><span>Role</span> Senior product designer</div><div><span>Platform</span> Mobile app, report by WhatsApp or email</div><div><span>Launched</span> 30 July 2025</div><div><span>Screens</span> from the design file; names and figures are placeholders</div></div>
+ </div>
+</section>
+
+<section id="s1" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>01</span>The problem</div>
+  <h2>One person holds the policies. The family depends on them.</h2>
+  <ol class="prob">
+   <li class="card"><span class="k">For families</span><p>In an emergency nobody can find the policy. Cashless fails, hospitals want money upfront, nominees can't claim.</p><div class="fix">→ A report built for emergencies</div></li>
+   <li class="card"><span class="k">For CoverSure</span><p>Each share reaches someone new, every 3 months. But share banners get dismissed.</p><div class="fix">→ Entry points inside real moments</div></li>
+   <li class="card"><span class="k">For the sharer</span><p>Whom to share with? What gets sent? Can I take it back?</p><div class="fix">→ People tagged, report previewed, access reversible</div></li>
+  </ol>
+ </div>
+</section>
+
+<section id="s2" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>02</span>Strategy → entry point</div>
+  <h2>Each entry point comes from one rule about that moment.</h2>
+  <p class="lede">Where the user is decides the rule. The rule decides what appears, and what it says.</p>
+  <div class="ctrl" role="group" aria-label="Entry points">
+   <button class="s" data-i="0" aria-pressed="true">Policy detail<i></i></button>
+   <button class="s" data-i="1" aria-pressed="false">Homepage<i></i></button>
+   <button class="s" data-i="2" aria-pressed="false">After purchase<i></i></button>
+   <button class="s" data-i="3" aria-pressed="false">First visit<i></i></button>
+   <button class="s" data-i="4" aria-pressed="false">Always-on<i></i></button>
+   <button class="play" id="play" aria-label="Pause the walkthrough">Pause</button>
+  </div>
+  <div class="stage" id="stage">
+   <svg class="w" aria-hidden="true"><path id="w1"/><path id="w2"/><circle id="d1" r="5" opacity="0"/><circle id="d2" r="5" opacity="0"/></svg>
+   <div class="node card" id="g1"><div class="l"><i>1</i>Where the user is</div><p class="swap" id="t1"></p></div>
+   <div class="node card" id="g2"><div class="l"><i>2</i>The rule</div><div class="swap"><span class="rule" id="r2"></span><p id="t2"></p></div></div>
+   <div class="node card out" id="g3"><div class="l"><i>3</i>What appears</div><div class="swap"><img id="i3" alt=""><q id="q3"></q></div></div>
+  </div>
+  <p class="sr" role="status" id="live"></p>
+  <div class="skills">Shown <i>Contextual design</i><i>Journey mapping</i><i>User mindset</i></div>
+ </div>
+</section>
+
+<section id="s3" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>03</span>Nudges</div>
+  <h2>Each policy type gets its own nudge, aimed at the right person.</h2>
+  <p class="lede">Health, life, group and motor cover fail in different ways, for different people. The nudge names <b>that risk</b>, in <b>the user's own numbers</b>.</p>
+  <div class="tabs" role="tablist" aria-label="Policy types" id="ntl"><button role="tab" id="n0" aria-selected="true" aria-controls="np0">Health</button><button role="tab" id="n1" aria-selected="false" aria-controls="np1" tabindex="-1">Life and term</button><button role="tab" id="n2" aria-selected="false" aria-controls="np2" tabindex="-1">Group</button><button role="tab" id="n3" aria-selected="false" aria-controls="np3" tabindex="-1">Motor</button></div>
+  <div class="npanel" role="tabpanel" id="np0" aria-labelledby="n0">
+   <div class="rung card"><span class="t">Health</span><h3>Cashless gets locked</h3><p>In a hospital, the family has to give the policy details to get cashless treatment. If they don&#x27;t know the policy exists, they pay first and claim later.</p><div class="who"><b>Share with</b><i>Spouse</i><i>Insured parents</i><i>Adult children</i></div><p class="def"><b>Cashless:</b> the insurer pays the hospital directly, so the family pays nothing upfront.</p></div>
+   <ul class="nlist"><li class="card"><q>"Make sure members know the policy and can remember it easily when needed."</q><span class="src design">In the design</span></li><li class="card"><q>"Your ₹10L health cover stays locked if your family can&#x27;t name it at the hospital desk."</q><span class="src new">New in this set</span></li><li class="card"><q>"If you&#x27;re the one admitted, who at home knows this plan exists?"</q><span class="src new">New in this set</span></li><li class="card"><q>"Renewal is due on 12 Jul. If it lapses while you&#x27;re away, the next hospital bill is yours."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np1" aria-labelledby="n1" hidden>
+   <div class="rung card"><span class="t">Life and term</span><h3>The nominee can&#x27;t claim it</h3><p>Only the nominee can claim, and only if they know the policy, the insurer and where to start. That is why they were made nominee.</p><div class="who"><b>Share with</b><i>Nominee</i><i>Spouse</i></div><p class="def"><b>Term life:</b> pays the family a set sum if the policyholder dies during the policy's term.</p></div>
+   <ul class="nlist"><li class="card"><q>"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it."</q><span class="src design">In the design</span></li><li class="card"><q>"Your family will lose 80L future security if you are not shared."</q><span class="src design">In the design</span></li><li class="card"><q>"Your nominee is the only one who can claim ₹1 Cr. Make sure they know where to begin."</q><span class="src new">New in this set</span></li><li class="card"><q>"A missed premium can lapse this cover. Let your nominee see the due date too."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np2" aria-labelledby="n2" hidden>
+   <div class="rung card"><span class="t">Group</span><h3>Other members pay upfront</h3><p>One policy covers several people, but usually only the buyer knows it. The others can&#x27;t use it in an emergency.</p><div class="who"><b>Share with</b><i>Every insured member</i></div><p class="def"><b>Group policy:</b> one policy covering several people, often bought for a whole family or through an employer.</p></div>
+   <ul class="nlist"><li class="card"><q>"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront."</q><span class="src design">In the design</span></li><li class="card"><q>"Ramesh and Rohan are covered by this policy. Do they know?"</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np3" aria-labelledby="n3" hidden>
+   <div class="rung card"><span class="t">Motor</span><h3>Whoever drives needs it</h3><p>After an accident or at a traffic check, the person driving needs the policy number and insurer, not the person who bought it.</p><div class="who"><b>Share with</b><i>Family members who drive this vehicle</i></div><p class="def"><b>No-claim bonus:</b> a renewal discount for each claim-free year, lost if the policy lapses for long.</p></div>
+   <ul class="nlist"><li class="card"><q>"After an accident, whoever is driving needs this policy number to start a claim."</q><span class="src new">New in this set</span></li><li class="card"><q>"Cashless repair at a network garage needs these details at hand. Share them with everyone who drives this car."</q><span class="src new">New in this set</span></li><li class="card"><q>"Your car insurance renews on 3 Mar. A lapse means driving uninsured and can cost your no-claim bonus."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <p class="cap">"In the design" copy is from the design file. Names, amounts and dates in new nudges are samples; the app fills in each user's own.</p>
+  <div class="skills">Shown <i>UX writing</i><i>Behavioural design</i><i>Personalisation</i></div>
+ </div>
+</section>
+
+<section id="s4" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>04</span>Try the flow</div>
+  <h2>Tap through the whole share, from any entry point.</h2>
+  <p class="lede">Pick where to start, then tap the highlighted spots. Every screen is the real design.</p>
+  <div class="proto">
+   <div class="side">
+    <h3>Start from</h3>
+    <div class="entry" id="entry">
+     <button data-s="home" aria-pressed="true"><b>Homepage card</b><span>Their term policy and amount</span></button>
+     <button data-s="detail" aria-pressed="false"><b>Policy detail</b><span>Share with the nominee</span></button>
+     <button data-s="buy" aria-pressed="false"><b>After purchase</b><span>Share with insured members</span></button>
+     <button data-s="empty" aria-pressed="false"><b>Share tab, first visit</b><span>Why it matters, demo report</span></button>
+    </div>
+    <label class="hintsw"><input type="checkbox" id="hints" checked> Show where to tap</label>
+   </div>
+   <div>
+    <div class="phone" aria-hidden="true"><div class="vp" id="vp"></div></div>
+    <div class="pbar"><button id="back">Back</button><button id="restart">Restart</button></div>
+    <p class="pstat" role="status" id="pstat"></p>
+   </div>
+   <div class="side r">
+    <h3>The flow</h3>
+    <ol class="steps" id="steps"></ol>
+   </div>
+  </div>
+  <div class="skills">Shown <i>Interaction design</i><i>Smart defaults</i><i>End-to-end flow</i></div>
+ </div>
+</section>
+
+<section id="s5" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>05</span>Trust and control</div>
+  <h2>See exactly what's sent. Take it back any time.</h2>
+  <div class="trust">
+   <div class="tc card">
+    <h3>Before: the demo report</h3>
+    <p>"Demo shared PDF" sits beside Share Now. No surprise after sharing, no doubt before.</p>
+    <div class="pair">
+     <div class="crop"><img src="../img/pdf_page1.webp" alt="Report cover: insurance shared by Harshit Jain, three emergency steps, what is inside" loading="lazy"></div>
+     <img class="shot" src="../img/how_it_works.webp" alt="How it works: what we share, choose who, securely shared, always in control" loading="lazy" style="max-height:430px;object-fit:cover;object-position:top">
+    </div>
+   </div>
+   <div class="tc card">
+    <h3>After: the Shared with tab</h3>
+    <p>Every person, their policies, their last update. Untick access per policy at any time.</p>
+    <div class="pair">
+     <img class="shot" src="../img/shared_with.webp" alt="Shared with tab listing people and policies shared" loading="lazy">
+     <div class="crop"><img src="../img/access_control.webp" alt="One person's access: policies with checkboxes" loading="lazy"></div>
+    </div>
+   </div>
+  </div>
+  <div class="skills">Shown <i>Trust design</i><i>Privacy and control</i><i>Empty states</i></div>
+ </div>
+</section>
+
+<section id="s6" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>06</span>Early numbers</div>
+  <h2>More people start a share. A smaller share of them finish.</h2>
+  <p class="lede">First 6 days after launch (30 July to 4 August 2025) against an estimated weekly average for the previous design.</p>
+  <div class="bars" id="bars">
+   <div class="card"><div class="big">3.2x</div><h3>people starting the share flow</h3>
+    <div class="br"><span>Before</span><s><u style="--v:31%"></u></s><em>1x</em></div>
+    <div class="br n"><span>After</span><s><u style="--v:100%"></u></s><em>3.2x</em></div></div>
+   <div class="card"><div class="big">2x</div><h3>completed shares</h3>
+    <div class="br"><span>Before</span><s><u style="--v:50%"></u></s><em>1x</em></div>
+    <div class="br n"><span>After</span><s><u style="--v:100%"></u></s><em>2x</em></div></div>
+   <div class="card"><div class="big dn">46% → 29%</div><h3>of starters who finish</h3>
+    <div class="br"><span>Before</span><s><u style="--v:46%"></u></s><em>46%</em></div>
+    <div class="br n dn"><span>After</span><s><u style="--v:29%"></u></s><em>29%</em></div></div>
+  </div>
+  <div class="next card">
+   <div><b>Read as a direction, not a result</b><ul><li>The entry points work: far more people reach the flow.</li><li>Completion fell, though total shares still doubled.</li><li>Six days, against an estimated baseline.</li></ul></div>
+   <div><b>Next</b><ul><li>Find the step where starters drop: policies, people or send.</li><li>Split starters and shares by entry point.</li><li>Track recipients who open the report or install the app.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="s7" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>07</span>My role</div>
+  <h2>I designed the system, end to end.</h2>
+  <div class="role">
+   <div class="card"><h3>I designed</h3><ul><li>Entry-point strategy and placement</li><li>Nudges by policy type, UX writing</li><li>Rotating home cards and motion card</li><li>Share flow, success and re-share</li><li>Empty state, How it works, the report</li><li>Shared with tab and access control</li></ul></div>
+   <div class="card"><h3>I connected</h3><ul><li>Sum assured and insurer → nudge copy</li><li>Insured members and nominees → people tags</li><li>Who already has access → "Shared" tags</li><li>A just-bought group policy → success screen</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="close">
+ <div class="wrap">
+  <h2>Sharing stopped being a feature to promote. It became the next step in moments people already have.</h2>
+  <p>CoverSure · Share policy · Case study V3 · Earlier: <a href="https://dhanesh100.github.io/Case-study/share-policy/v2/">V2</a> · <a href="https://dhanesh100.github.io/Case-study/share-policy/v1/">V1</a></p>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 02 stage ---------- */
+const ST=[
+ {t1:"Reading a life policy: cover, premium, nominee.",r:"Place it where the policy is on screen",t2:"The nominee is the one who must know. Put Share on their row, and name the stake in their amount.",i:"../img/crop_nominee.webp",a:"Nominee row with Share and a red note about 14 lakhs",q:"“Your family could lose 14 lakhs of future security if the nominee is unaware of it.”"},
+ {t1:"Opening the app. Home cards compete for a glance.",r:"Rotate, so it never goes stale",t2:"Switch the card after a few visits. A term policy holder who hasn't shared sees their own policy and amount.",i:"../img/crop_home.webp",a:"Home card: HDFC Click 2 Protect, your family will lose 80L",q:"“Your family will lose 80L future security if you are not shared.”"},
+ {t1:"Just bought a group policy and typed in every member's details.",r:"Make it the next step",t2:"The job is done and the people are known. Offer those exact people, one tap each.",i:"../img/crop_success.webp",a:"Purchase success: share with Ramesh and Rohan, insured",q:"“If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.”"},
+ {t1:"Opened Share policy for the first time. Has never shared.",r:"Explain before asking",t2:"Nothing to manage yet, so show what is at risk, how it works and a demo of the report.",i:"../img/crop_empty.webp",a:"What if your family can't find policy in time? Three risks",q:"“Avoid this mistake. 10 seconds now to share, saves hours in emergencies.”"},
+ {t1:"Looking for a way to share a policy.",r:"Always findable",t2:"For people who come looking: Explore, Share on every policy page, Share on each portfolio card.",i:"../img/crop_explore.webp",a:"Explore: Share Policy tile",q:"Also at the top right of every policy, and on each portfolio card."}];
+const sb=[...document.querySelectorAll('.ctrl .s')],stage=$('stage'),svg=stage.querySelector('svg');
+const N=[$("g1"),$("g2"),$("g3")];
+let cur=0,auto=!RM,timers=[],raf=0,vis=false;
+const DUR=7600;stage.parentElement.style.setProperty('--dur',DUR+'ms');
+ST.forEach(s=>{const im=new Image();im.src=s.i});
+function anchor(a,b){const sr=stage.getBoundingClientRect(),A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+ if(B.top>A.bottom-4){const x1=A.left+A.width/2-sr.left,y1=A.bottom-sr.top,x2=B.left+B.width/2-sr.left,y2=B.top-sr.top;return[x1,y1,x2,y2,'v']}
+ return[A.right-sr.left,A.top+A.height/2-sr.top,B.left-sr.left,B.top+B.height/2-sr.top,'h']}
+function wires(){[[N[0],N[1],'w1'],[N[1],N[2],'w2']].forEach(([a,b,id])=>{const[x1,y1,x2,y2,o]=anchor(a,b);
+ const d=o==='h'?`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2-6},${y2} m-6,-5 l6,5 l-6,5`:`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2-6} m-5,-6 l5,6 l5,-6`;
+ $(id).setAttribute('d',d)})}
+const ro=new ResizeObserver(wires);ro.observe(stage);
+function dot(id,a,b,done){const c=$(id),[x1,y1,x2,y2,o]=anchor(a,b),t0=performance.now(),D=760;c.setAttribute('opacity','1');
+ const f=t=>{let k=Math.min(1,(t-t0)/D);k=1-(1-k)**3;const mx=(x1+x2)/2,my=(y1+y2)/2;
+  // bezier point
+  const P=o==='h'?[[x1,y1],[mx,y1],[mx,y2],[x2,y2]]:[[x1,y1],[x1,my],[x2,my],[x2,y2]];const u=1-k;
+  const x=u**3*P[0][0]+3*u*u*k*P[1][0]+3*u*k*k*P[2][0]+k**3*P[3][0],y=u**3*P[0][1]+3*u*u*k*P[1][1]+3*u*k*k*P[2][1]+k**3*P[3][1];
+  c.setAttribute('cx',x);c.setAttribute('cy',y);if(k<1)raf=requestAnimationFrame(f);else{c.setAttribute('opacity','0');done()}};raf=requestAnimationFrame(f)}
+function fill(s){$('t1').textContent=s.t1;$('r2').textContent=s.r;$('t2').textContent=s.t2;const im=$('i3');im.src=s.i;im.alt=s.a;$('q3').textContent=s.q}
+function ring(n){n.classList.remove('wait');n.classList.add('ring');setTimeout(()=>n.classList.remove('ring'),700)}
+function show(i,byHand){cur=i;timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);
+ sb.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.classList.remove('run')});
+ const s=ST[i];
+ if(byHand)$('live').textContent=`Where the user is: ${s.t1} The rule: ${s.r}. ${s.t2} What appears: ${s.a}.`;
+ if(RM||!vis){fill(s);N.forEach(n=>n.classList.remove('wait'));wires();return}
+ const sw=[...stage.querySelectorAll('.swap')];sw.forEach(e=>e.classList.add('fade'));
+ timers.push(setTimeout(()=>{fill(s);sw.forEach(e=>e.classList.remove('fade'));N[1].classList.add('wait');N[2].classList.add('wait');ring(N[0]);wires();
+  timers.push(setTimeout(()=>dot('d1',N[0],N[1],()=>{ring(N[1]);
+   timers.push(setTimeout(()=>dot('d2',N[1],N[2],()=>{ring(N[2])}),500))}),900))},340));
+ if(auto){void sb[i].offsetWidth;sb[i].classList.add('run');timers.push(setTimeout(()=>show((i+1)%ST.length),DUR))}}
+sb.forEach((b,k)=>b.addEventListener('click',()=>{auto=false;setPlay();show(k,true)}));
+function setPlay(){$('play').textContent=auto?'Pause':'Play';$('play').setAttribute('aria-label',auto?'Pause the walkthrough':'Play the walkthrough')}
+$('play').addEventListener('click',()=>{auto=!auto;setPlay();show(auto?(cur+1)%ST.length:cur)});
+setPlay();fill(ST[0]);
+const sio=new IntersectionObserver(es=>es.forEach(e=>{const was=vis;vis=e.intersectionRatio>=.3;if(vis&&!was)show(cur);if(!vis&&was){timers.forEach(clearTimeout);cancelAnimationFrame(raf);N.forEach(n=>n.classList.remove('wait'));sb.forEach(b=>b.classList.remove('run'))}}),{threshold:[0,.3]});
+sio.observe(stage);
+
+/* ---------- 03 nudges ---------- */
+const nt=[...document.querySelectorAll('#ntl [role=tab]')];
+const nset=n=>nt.forEach((t,k)=>{t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1;$('np'+k).hidden=k!==n});
+nt.forEach((t,k)=>{t.addEventListener('click',()=>nset(k));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(k+d+nt.length)%nt.length;nset(n);nt[n].focus()}})});
+
+/* ---------- 04 prototype ---------- */
+const STEPS=[["Entry point","Where sharing starts"],["Pick policies","All selected, hints on each"],["Pick people","Tags show who has access"],["Send","WhatsApp or email, future policies too"],["Shared","Offer the rest of the family"],["Manage access","Who has what, take it back"]];
+const S={
+ home:{img:"home_term",st:0,label:"Homepage. Their own term policy and amount. Tap Share policy.",hs:[[.52,.44,.95,.67,"landing"]]},
+ detail:{img:"detail_nominee",st:0,label:"Policy detail. Tap Share on the nominee's row.",hs:[[.72,.40,.95,.465,"send"]]},
+ buy:{img:"success_group",st:0,label:"Purchase done. Tap an insured member to share with them.",hs:[[.07,.60,.52,.75,"send"]]},
+ empty:{img:"empty_state",st:0,label:"First visit. Tap Share Now, or Demo shared PDF to see the report.",hs:[[.45,.91,.96,.995,"landing"],[.03,.91,.43,.995,"pdf"]]},
+ landing:{img:"share_landing",st:1,label:"All policies selected, with a hint on each. Scroll down, then tap Share 5/5 policies.",hs:[[.3,.893,.7,.93,"how"],[.04,.952,.96,.995,"people"]]},
+ how:{img:"how_it_works",st:1,label:"How it works. Tap Share Now, or Demo shared PDF.",hs:[[.45,.952,.96,.995,"landing"],[.03,.952,.43,.995,"pdf"]]},
+ pdf:{img:"pdf_page1",st:1,label:"The report the family receives. Use Back to return.",hs:[]},
+ people:{img:"share_selected",st:2,sheet:1,label:"Pick people. Viraj already has access. Tap a family member.",hs:[[.03,.24,.97,.44,"send"]]},
+ send:{img:"share_single",st:3,sheet:1,label:"Send by WhatsApp, email optional, future policies included. Tap Share policy.",hs:[[.04,.82,.96,.94,"done"]]},
+ done:{img:"share_success",st:4,sheet:1,label:"Shared. Tap Ramesh or Arya to share the same policies, or close to see who has access.",hs:[[.16,.5,.62,.72,"send"],[.28,.85,.72,.95,"landing"],[.84,.02,.98,.11,"shared"]]},
+ shared:{img:"shared_with",st:5,label:"Shared with. Tap a person to manage access, or the clock for history.",hs:[[.04,.17,.96,.33,"access"],[.83,.25,.93,.32,"history"]]},
+ access:{img:"access_control",st:5,label:"Untick any policy to remove access. Close, or open Shared history at the bottom.",hs:[[.84,.02,.98,.065,"shared"],[.55,.95,.97,.98,"history"]]},
+ history:{img:"history",st:5,sheet:1,label:"Every past share, each report downloadable. Use Back to return.",hs:[]}};
+const CANON=[null,"landing","people","send","done","shared"];
+let entry="home",hist=[];
+const vp=$('vp'),steps=$('steps');
+Object.values(S).forEach(s=>{const im=new Image();im.src='../img/'+s.img+'.webp'});
+steps.innerHTML=STEPS.map((s,i)=>`<li><button data-k="${i}"><i>${i+1}</i><span><b>${s[0]}</b><span>${s[1]}</span></span></button></li>`).join('');
+const sbtn=[...steps.querySelectorAll('button')];
+function go(id,push=true){const s=S[id];if(push&&hist.length&&hist[hist.length-1]===id)push=false;if(push)hist.push(id);
+ vp.innerHTML=`<div class="sc${s.sheet?' sheet':''}"><div class="frame"><img src="../img/${s.img}.webp" alt="">${s.hs.map(h=>`<button class="hs" data-to="${h[4]}" style="left:${h[0]*100}%;top:${h[1]*100}%;width:${(h[2]-h[0])*100}%;height:${(h[3]-h[1])*100}%" aria-label="Go to ${STEPS[S[h[4]].st][0]}"></button>`).join('')}</div></div>`;
+ $('pstat').textContent=s.label;
+ sbtn.forEach((b,k)=>{b.classList.toggle('on',k===s.st);b.classList.toggle('done',k<s.st)});
+ if(id==='landing'&&!RM){const sc=vp.querySelector('.sc');setTimeout(()=>sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'}),900)}}
+vp.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)go(b.dataset.to)});
+$('back').addEventListener('click',()=>{if(hist.length>1){hist.pop();go(hist[hist.length-1],false)}});
+$('restart').addEventListener('click',()=>{hist=[];go(entry)});
+const eb=[...document.querySelectorAll('#entry button')];
+eb.forEach(b=>b.addEventListener('click',()=>{entry=b.dataset.s;eb.forEach(x=>x.setAttribute('aria-pressed',x===b));hist=[];go(entry)}));
+sbtn.forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;go(k===0?entry:CANON[k])}));
+const hc=$('hints');const sh=()=>vp.classList.toggle('hints',hc.checked);hc.addEventListener('change',sh);sh();
+go(entry);
+
+/* ---------- numbers + nav ---------- */
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');bio.disconnect()}}),{threshold:.4});bio.observe($('bars'));
+const links=[...document.querySelectorAll('.top nav a')];
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>nio.observe(s));
+}
+</script>
+</body>
+</html>
