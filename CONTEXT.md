@@ -1195,7 +1195,7 @@ dark mode is decided in the final pass (§1).
 ## 25 · Share policy case study (`share-policy/`) · 14 December 2026
 
 A second CoverSure case study: **Share policy**, which lets a policyholder share their policies with family. Built in
-a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V2** (`share-policy/`)
+a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V3** (`share-policy/`, current since 15 Dec 2026) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
 follows V14's structure and house rules; **V1** (`share-policy/v1/`) is the first, simpler telling. Both are
 self-contained HTML plus WebP screens in `img/`.
 
@@ -1215,3 +1215,13 @@ self-contained HTML plus WebP screens in `img/`.
   read real behaviour. The pages show ratios only; absolute counts stay off.
 
 **Open:** who he worked with (no "With Product" credit column yet); where starters drop off; per-entry-point split.
+
+**V3 (15 Dec 2026).** Dhanesh: some sections were hard to understand, visuals weak, too much text; wanted the
+Portfolio case study's motion, animated diagrams and real screens, more prominence on how each strategy maps to its
+entry point, and the whole flow as a prototype. V3 has:
+- §02 a V13-style stage: Where the user is → The rule → What appears (a real component crop), five states (policy
+  detail, homepage, after purchase, first visit, always-on), dot along drawn wires, auto-advance 7.6 s with a hairline,
+  Pause/Play, gated by IntersectionObserver, nothing moves under reduced motion.
+- §04 a clickable prototype in a phone frame: choose an entry point, tap highlighted hotspots on the real screens
+  through pick policies → people → send → shared → manage access, with Back/Restart, a step list and a live caption.
+- Shorter copy everywhere; numbers as animated bars. V2 keeps its images via `../img/`.

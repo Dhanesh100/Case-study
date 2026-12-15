@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share policy case study V2</title>
+<meta name="claude:search" content="Version 2 of a product design case study for Share policy, a feature in the CoverSure insurance app that lets people share their policies with family. Numbered sections cover the problem, the entry-point system, nudges for health, life, group and motor policies, the share flow, trust and control, role and how success will be judged, with real app screens, switchable states and see-more panels. Reads like a designer's portfolio case study.">
+<style>
+:root{color-scheme:light dark;
+--canvas:light-dark(#f7f7f7,#000);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#a1a1a6);--ink3:light-dark(#6e6e73,#86868b);
+--line:light-dark(#e3e3e8,#2c2c2e);--acc:light-dark(#0032c8,#6f95ff);--acc-soft:light-dark(#e9f1fc,#14213f);--elec:#1e56ff;--mid:#001965;--mint:#a2faa3;
+--risk:light-dark(#c8272d,#ff7b7f);--risk-soft:light-dark(#fff1f1,#2a1517);--ok:light-dark(#1a7f37,#5bd17a);
+--sh:0 0 0 1px light-dark(rgba(0,25,101,.06),rgba(255,255,255,.06)),0 18px 40px -22px rgba(0,25,101,.28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+h1{font-size:clamp(36px,4.8vw,56px);line-height:1.05;letter-spacing:-.028em;max-width:16ch}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.022em;max-width:24ch}
+h3{font-size:19px;line-height:1.3}
+p{margin:0 0 12px}
+b,strong{font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(48px,7vw,96px)}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:60ch;margin-top:16px}
+.lede b{color:var(--ink)}
+.num{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.num span{background:var(--acc-soft);border-radius:980px;padding:3px 10px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+.shot{border-radius:18px;box-shadow:var(--sh);background:#fff}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center;font-size:14px;color:var(--ink3)}
+.skills i{font-style:normal;border:1px solid var(--line);border-radius:980px;padding:4px 12px;color:var(--ink2)}
+.ph{color:var(--ink3);font-style:italic}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--canvas) 86%,transparent);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.top b{font-size:15px;white-space:nowrap}
+.top nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+.top nav a{font-size:14px;color:var(--ink2);text-decoration:none;padding:8px 10px;border-radius:980px;white-space:nowrap}
+.top nav a:hover,.top nav a.on{color:var(--ink);background:var(--card)}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(32px,6vw,96px);align-items:center}
+.kick{font-size:15px;color:var(--ink3);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.kick b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,44px);gap:0}
+.facts div{padding:2px 16px;border-left:1px solid var(--line)}
+.facts div:first-child{padding-left:0;border:0}
+.facts.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts dt{font-size:clamp(32px,3.6vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--acc)}
+.facts dd{margin:6px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.35}
+.hero figure{margin:0}
+.hero figcaption,.cap{font-size:14px;color:var(--ink3);margin-top:12px;line-height:1.4}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,72px);padding:22px 26px}
+.pf dt{font-size:13.5px;color:var(--ink3)}
+.pf dd{margin:4px 0 0;font-size:15.5px;font-weight:500}
+.pfn{font-size:13.5px;color:var(--ink3);margin:10px 26px 0}
+
+/* problem */
+.prob{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.prob li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:22px 24px;align-items:start}
+.prob .n{width:32px;height:32px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:15px}
+.prob p{margin:0;font-size:16px}
+.prob .k{display:block;font-size:13.5px;color:var(--ink3);margin-bottom:4px;font-weight:500}
+.prob .d a{color:var(--acc);text-decoration:none;font-weight:600;font-size:14px;margin-left:4px}
+.phead{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 24px;margin-top:30px;font-size:14px;color:var(--ink3);font-weight:500}
+
+/* stage */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.tabs button{font:inherit;font-size:15px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:980px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.tabs button:focus-visible,summary:focus-visible,.top nav a:focus-visible{outline:2px solid var(--elec);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,300px);gap:14px;margin-top:18px;align-items:stretch}
+.step{padding:20px;position:relative;display:flex;flex-direction:column}
+.step .l{font-size:13.5px;font-weight:600;color:var(--acc);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.step .l i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;font-size:12.5px}
+.step p{font-size:15.5px;margin:0}
+.step q{display:block;margin-top:12px;background:var(--risk-soft);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14.5px;quotes:none}
+.step:not(:nth-child(3))::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:translateY(-50%) rotate(45deg);z-index:2}
+.stage .shot{align-self:start}
+.always{margin-top:22px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.always h3{font-size:17px}
+.always p{font-size:15px;color:var(--ink2);margin:0}
+.always b{display:block;color:var(--ink);font-size:15px}
+
+/* see more */
+details{margin-top:22px}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--acc);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";width:26px;height:26px;border-radius:50%;background:var(--acc-soft);display:grid;place-items:center;font-size:18px;font-weight:500;transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+.more{padding:20px 22px;margin-top:8px;font-size:16px}
+.more ul{margin:0;padding-left:20px}.more li{margin-bottom:8px}
+.more h3{font-size:16px;margin:14px 0 6px}.more h3:first-child{margin-top:0}
+.row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.row figure{margin:0;flex:0 0 auto;width:180px;scroll-snap-align:start}
+.row.w figure{width:240px}
+
+/* strategy */
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.rung{padding:22px}
+.rung .t{display:inline-block;font-size:13px;font-weight:600;border-radius:980px;padding:3px 10px;background:var(--acc-soft);color:var(--acc);margin-bottom:12px}
+.rung h3{margin-bottom:8px}
+.rung p{font-size:15px;color:var(--ink2)}
+.rung q{display:block;background:var(--risk-soft);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);quotes:none;margin-top:12px}
+.rung .def{font-size:13.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.npanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:18px;align-items:start}
+.npanel[hidden]{display:none}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+.who b{width:100%;font-size:13.5px;color:var(--ink3);font-weight:500}
+.who i{font-style:normal;background:var(--acc-soft);color:var(--acc);border-radius:980px;padding:4px 12px;font-weight:500}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nlist li{padding:16px 18px}
+.nlist q{display:block;quotes:none;font-size:16px;font-weight:500;border-left:3px solid var(--risk);padding-left:12px}
+.src{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink3)}
+.src.new{color:var(--acc)}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.dec>div{padding:20px 22px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 14px;font-size:15.5px}
+.dec dt{color:var(--ink3);font-size:14px;padding-top:1px}
+.dec dd{margin:0}
+.dec dt.c+dd{font-weight:600}
+.dec dt.r+dd{color:var(--ink2);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink3) 60%,transparent)}
+.cards{display:flex;gap:12px;overflow-x:auto;margin-top:14px;padding-bottom:6px}
+.cards img{width:150px;flex:none;border-radius:14px}
+
+/* annotated screen */
+.anno{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:36px;align-items:start}
+.scr{position:relative}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--elec);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(30,86,255,.22);transform:translate(-50%,-50%)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.notes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:14px 18px;font-size:15.5px}
+.notes li>span{width:26px;height:26px;border-radius:50%;background:var(--elec);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.notes b{display:block}
+.notes p{margin:0;color:var(--ink2)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.flow figure{margin:0}
+.flow h3{font-size:16.5px;margin:14px 0 4px}
+.flow p{font-size:15px;color:var(--ink2);margin:0}
+
+/* trust */
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.tc{padding:24px}
+.tc h3{margin-bottom:6px}
+.tc>p{color:var(--ink2);font-size:15.5px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px;align-items:start}
+.crop{max-height:520px;overflow:hidden;border-radius:14px;box-shadow:var(--sh)}
+
+/* role */
+.role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.role>div{padding:24px}
+.role ul{margin:10px 0 0;padding-left:20px;font-size:15.5px}
+.role li{margin-bottom:6px}
+
+/* judge */
+.judge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.judge>div{padding:24px}
+.judge ul{margin:10px 0 0;padding-left:20px;font-size:15.5px}
+.judge li{margin-bottom:8px}
+.close{background:var(--mid);color:#fff;padding-block:clamp(48px,7vw,88px)}
+.close h2{color:#fff;max-width:28ch}
+.close p{color:#b9c6f0;margin-top:16px}
+
+@media(max-width:1000px){
+ .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+ .stage .shot{grid-column:1/-1;max-width:300px}
+ .always{grid-template-columns:repeat(3,minmax(0,1fr))}.always>div:first-child{grid-column:1/-1}
+}
+@media(max-width:820px){
+ .hero .g,.anno,.trust{grid-template-columns:1fr}
+ .hero figure{max-width:320px}
+ .facts,.pf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+ .facts div:nth-child(3){padding-left:0;border:0}
+ .ladder,.dec,.role,.judge,.npanel{grid-template-columns:1fr}
+ .top nav{display:none}
+ .anno .scr{max-width:340px}
+}
+@media(max-width:620px){
+ .stage{grid-template-columns:1fr}.step::after{display:none}
+ .prob li{grid-template-columns:32px minmax(0,1fr)}.prob li .d{grid-column:2}.phead{display:none}
+ .always{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}.flow figure{max-width:320px}
+ .pair{grid-template-columns:1fr}
+ .dec>div{grid-template-columns:1fr}
+ .facts.f3{grid-template-columns:1fr}.facts.f3 div{padding-left:0;border:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <b>CoverSure · Share policy</b>
+  <nav aria-label="Sections">
+   <a href="#s1">Problem</a><a href="#s2">Entry points</a><a href="#s3">Nudges</a><a href="#s4">Flow</a><a href="#s5">Trust</a><a href="#s6">Role</a><a href="#s7">Numbers</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div class="g">
+   <div>
+    <div class="kick"><b>CoverSure</b><span>Share policy</span><span>Senior product designer</span><span>Launched July 2025</span></div>
+    <h1>A family can't use a policy it doesn't know about. I put sharing where people already are.</h1>
+    <p class="lede">CoverSure helps people in India understand and manage the insurance they hold. In most families one person handles every policy. I designed Share policy so the rest of the family gets what they need in an emergency, offered <b>inside moments users already have</b>, not through banners or pop-ups.</p>
+    <dl class="facts">
+     <div><dt>4</dt><dd>contextual entry points, each built for its screen</dd></div>
+     <div><dt>4</dt><dd>policy types, each with its own nudge and person to share with</dd></div>
+     <div><dt>0</dt><dd>banners or push pop-ups</dd></div>
+     <div><dt>3 mo</dt><dd>cadence for keeping the family's access fresh</dd></div>
+    </dl>
+   </div>
+   <figure>
+    <img class="shot" src="../img/detail_nominee.webp" alt="Policy detail page with a Share button on the nominee row and a warning that the family could lose 14 lakhs of future security">
+    <figcaption>On a life policy, sharing sits next to the nominee, with the amount at stake from this user's own policy.</figcaption>
+   </figure>
+  </div>
+
+  <dl class="pf card">
+   <div><dt>My role</dt><dd>Senior product designer: strategy, entry points, nudges, share flow, shared report</dd></div>
+   <div><dt>Platform</dt><dd>CoverSure mobile app · report sent by WhatsApp or email</dd></div>
+   <div><dt>Users</dt><dd>Policyholders, and the family members who receive their policies</dd></div>
+   <div><dt>Status</dt><dd>Launched 30 July 2025</dd></div>
+  </dl>
+  <p class="pfn">Screens come from the design file. Names and figures in them are placeholders.</p>
+ </div>
+</section>
+
+<section id="s1">
+ <div class="wrap">
+  <div class="num"><span>01</span>The problem</div>
+  <h2>One person holds the policies. The whole family depends on them.</h2>
+  <p class="lede">When nobody else knows a policy exists, it fails exactly when it's needed. For CoverSure, every share also puts the app in front of someone new, and the report reaches them again every 3 months.</p>
+  <div class="phead"><span></span><span>What blocks it</span><span>What I designed</span></div>
+  <ol class="prob">
+   <li class="card"><span class="n">1</span><p><span class="k">Families</span>In an emergency the family can't find the policy. Cashless treatment fails, hospitals ask for money upfront, nominees can't claim, renewals get missed.</p><p class="d"><span class="k">Designed</span>A shared report that opens with what to do in an emergency, and stays updated. <a href="#s5">05</a></p></li>
+   <li class="card"><span class="n">2</span><p><span class="k">Business</span>CoverSure needs more shares to reach new users. A share banner or pop-up is the easy answer, and people dismiss it.</p><p class="d"><span class="k">Designed</span>Entry points inside journeys users already take, each with its own reason to share. <a href="#s2">02</a></p></li>
+   <li class="card"><span class="n">3</span><p><span class="k">Hesitation</span>People don't know whom to share with, what gets sent, or whether they can take it back.</p><p class="d"><span class="k">Designed</span>People tagged from policy data, a demo report before sharing, and a Shared with tab for control after. <a href="#s4">04</a> <a href="#s5">05</a></p></li>
+  </ol>
+  <details><summary>See the long-term reason</summary>
+   <div class="more card"><p>Insurance awareness in India is low partly because only one person in a family deals with it. When the whole family knows which policies they hold, they are more likely to read about insurance and act on it. Share policy is a small, repeatable way to widen that circle, one family at a time.</p></div>
+  </details>
+ </div>
+</section>
+
+<section id="s2" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>02</span>Entry points</div>
+  <h2>Each entry point starts from what the user is doing on that screen.</h2>
+  <p class="lede">Before placing anything, I looked at each screen's job and the user's state of mind there. The entry point only appears where sharing is the obvious next step.</p>
+  <div class="tabs" role="tablist" aria-label="Entry points">
+   <button role="tab" id="t0" aria-selected="true" aria-controls="stage">Policy detail</button>
+   <button role="tab" id="t1" aria-selected="false" aria-controls="stage">Homepage</button>
+   <button role="tab" id="t2" aria-selected="false" aria-controls="stage">After purchase</button>
+   <button role="tab" id="t3" aria-selected="false" aria-controls="stage">First visit to Share</button>
+  </div>
+  <div class="stage" id="stage" role="tabpanel" aria-live="polite">
+   <div class="step card"><div class="l"><i>1</i>Where they are</div><p id="a">Reading a policy's details: cover, premium, the nominee.</p></div>
+   <div class="step card"><div class="l"><i>2</i>Why sharing fits</div><p id="b">The nominee is listed right there, and this policy hasn't been shared with them.</p></div>
+   <div class="step card"><div class="l"><i>3</i>What appears</div><p id="c">A Share button on the nominee row, and a note naming what's at stake.</p><q id="q">"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it."</q></div>
+   <img class="shot" id="si" src="../img/detail_nominee.webp" alt="Policy detail page with share on the nominee row">
+  </div>
+
+  <div class="always card">
+   <div><h3>Plus three paths that are always there</h3><p>For people who come looking for it.</p></div>
+   <div><b>Explore</b><p>A Share Policy tile under building family cover.</p></div>
+   <div><b>Policy page</b><p>Share at the top right of every policy.</p></div>
+   <div><b>Portfolio list</b><p>Share on each policy's card.</p></div>
+  </div>
+
+  <details><summary>See the always-on paths and smart defaults</summary>
+   <div class="more card">
+    <div class="row"><figure><img class="shot" src="../img/explore.webp" alt="Explore screen with Share Policy tile" loading="lazy"><figcaption class="cap">Explore</figcaption></figure><figure><img class="shot" src="../img/detail_top.webp" alt="Policy page with Share at the top right" loading="lazy"><figcaption class="cap">Top right of a policy</figcaption></figure></div>
+    <p style="margin-top:12px">When a share starts from a specific policy, the app already knows its insured members, its nominees and who has received it. Those people are tagged, so someone unsure whom to share with is pointed to the right person.</p>
+   </div>
+  </details>
+  <div class="skills">Shown <i>Contextual design</i><i>User mindset mapping</i><i>Journey mapping</i></div>
+ </div>
+</section>
+
+<section id="s3" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>03</span>Nudges</div>
+  <h2>Each policy type gets its own nudge, aimed at the person who needs it.</h2>
+  <p class="lede">An unshared health policy, life cover and car insurance fail in different ways, and for different people. So each type names <b>its own risk</b>, uses <b>the user's own amounts and dates</b>, and suggests <b>the most relevant person</b> to share with.</p>
+  <div class="tabs" role="tablist" aria-label="Policy types" id="ntl"><button role="tab" id="n0" aria-selected="true" aria-controls="np0">Health</button><button role="tab" id="n1" aria-selected="false" aria-controls="np1" tabindex="-1">Life and term</button><button role="tab" id="n2" aria-selected="false" aria-controls="np2" tabindex="-1">Group</button><button role="tab" id="n3" aria-selected="false" aria-controls="np3" tabindex="-1">Motor</button></div>
+  <div class="npanel" role="tabpanel" id="np0" aria-labelledby="n0">
+   <div class="rung card"><span class="t">Health</span><h3>Cashless gets locked</h3><p>In a hospital, the family has to give the policy details to get cashless treatment. If they don&#x27;t know the policy exists, they pay first and claim later.</p><div class="who"><b>Share with</b><i>Spouse</i><i>Insured parents</i><i>Adult children</i></div><p class="def"><b>Cashless:</b> the insurer pays the hospital directly, so the family pays nothing upfront.</p></div>
+   <ul class="nlist"><li class="card"><q>"Make sure members know the policy and can remember it easily when needed."</q><span class="src design">In the design</span></li><li class="card"><q>"Your ₹10L health cover stays locked if your family can&#x27;t name it at the hospital desk."</q><span class="src new">New in this set</span></li><li class="card"><q>"If you&#x27;re the one admitted, who at home knows this plan exists?"</q><span class="src new">New in this set</span></li><li class="card"><q>"Renewal is due on 12 Jul. If it lapses while you&#x27;re away, the next hospital bill is yours."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np1" aria-labelledby="n1" hidden>
+   <div class="rung card"><span class="t">Life and term</span><h3>The nominee can&#x27;t claim it</h3><p>Only the nominee can claim, and only if they know the policy, the insurer and where to start. That is why they were made nominee.</p><div class="who"><b>Share with</b><i>Nominee</i><i>Spouse</i></div><p class="def"><b>Term life:</b> pays the family a set sum if the policyholder dies during the policy's term.</p></div>
+   <ul class="nlist"><li class="card"><q>"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it."</q><span class="src design">In the design</span></li><li class="card"><q>"Your family will lose 80L future security if you are not shared."</q><span class="src design">In the design</span></li><li class="card"><q>"Your nominee is the only one who can claim ₹1 Cr. Make sure they know where to begin."</q><span class="src new">New in this set</span></li><li class="card"><q>"A missed premium can lapse this cover. Let your nominee see the due date too."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np2" aria-labelledby="n2" hidden>
+   <div class="rung card"><span class="t">Group</span><h3>Other members pay upfront</h3><p>One policy covers several people, but usually only the buyer knows it. The others can&#x27;t use it in an emergency.</p><div class="who"><b>Share with</b><i>Every insured member</i></div><p class="def"><b>Group policy:</b> one policy covering several people, often bought for a whole family or through an employer.</p></div>
+   <ul class="nlist"><li class="card"><q>"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront."</q><span class="src design">In the design</span></li><li class="card"><q>"Ramesh and Rohan are covered by this policy. Do they know?"</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np3" aria-labelledby="n3" hidden>
+   <div class="rung card"><span class="t">Motor</span><h3>Whoever drives needs it</h3><p>After an accident or at a traffic check, the person driving needs the policy number and insurer, not the person who bought it.</p><div class="who"><b>Share with</b><i>Family members who drive this vehicle</i></div><p class="def"><b>No-claim bonus:</b> a renewal discount for each claim-free year, lost if the policy lapses for long.</p></div>
+   <ul class="nlist"><li class="card"><q>"After an accident, whoever is driving needs this policy number to start a claim."</q><span class="src new">New in this set</span></li><li class="card"><q>"Cashless repair at a network garage needs these details at hand. Share them with everyone who drives this car."</q><span class="src new">New in this set</span></li><li class="card"><q>"Your car insurance renews on 3 Mar. A lapse means driving uninsured and can cost your no-claim bonus."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <p class="cap">"In the design" copy is from the design file. Names, amounts and dates in the new nudges are samples; the app fills in each user's own.</p>
+  <div class="dec">
+   <dl class="card"><dt class="c">Chose</dt><dd>The user's own policy, insurer and amount</dd><dt class="r">Rejected</dt><dd>A generic "Share your policy" message</dd><dt>Why</dt><dd>Seeing their own HDFC Click 2 Protect and "80L" connects immediately.</dd></dl>
+   <dl class="card"><dt class="c">Chose</dt><dd>Homepage cards that rotate after a few visits</dd><dt class="r">Rejected</dt><dd>One permanent home card</dd><dt>Why</dt><dd>A card seen on every visit stops being seen.</dd></dl>
+  </div>
+  <details><summary>See the homepage card variants</summary>
+   <div class="more card">
+    <div class="cards">
+     <img src="../img/card_v1.webp" alt="Card: Policy helps only if family can access it while emergency" loading="lazy">
+     <img src="../img/card_v2.webp" alt="Card: Emergencies aren't the time to search policy" loading="lazy">
+     <img src="../img/card_v3.webp" alt="Card: What if your family never knew they were covered?" loading="lazy">
+     <img src="../img/card_v4.webp" alt="Card: One small share can help later in emergency situation" loading="lazy">
+    </div>
+    <h3>Who sees which</h3>
+    <ul><li><b>Never shared:</b> an interactive motion card that invites a tap to find out what it is.</li><li><b>Active user with a term policy, not shared:</b> their policy's logo, name and sum assured.</li><li><b>Everyone else:</b> the copy variants above, switching after a few visits.</li></ul>
+    
+   </div>
+  </details>
+  <div class="skills">Shown <i>UX writing</i><i>Behavioural design</i><i>Personalisation</i></div>
+ </div>
+</section>
+
+<section id="s4" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>04</span>The share flow</div>
+  <h2>Pick policies, pick people, send. Nobody gets missed.</h2>
+  <p class="lede">The share opens with policies already listed, so nobody has to search. Every step uses what the app already knows about the family.</p>
+  <div class="anno">
+   <div class="scr">
+    <img class="shot" src="../img/share_landing.webp" alt="Share policy screen: filter by member, select all, policy cards with hints and Shared tags, share button" loading="lazy">
+    <span class="dot" style="left:52%;top:9.2%">1</span>
+    <span class="dot" style="left:88%;top:15%">2</span>
+    <span class="dot" style="left:94%;top:35%">3</span>
+    <span class="dot" style="left:94%;top:59%">4</span>
+    <span class="dot" style="left:88%;top:97.3%">5</span>
+   </div>
+   <ol class="notes">
+    <li class="card"><span>1</span><div><b>Filter by person</b><p>All policies, or only one family member's.</p></div></li>
+    <li class="card"><span>2</span><div><b>Select all in one tap</b><p>Most people want to share everything, so that is the shortest path.</p></div></li>
+    <li class="card"><span>3</span><div><b>A reason on the policy itself</b><p>Life: "Make sure to inform your nominee so they're aware." Health: a reminder that members should know it.</p></div></li>
+    <li class="card"><span>4</span><div><b>Who already has it</b><p>"Shared" with the person's face, so nobody is sent the same policy twice.</p></div></li>
+    <li class="card"><span>5</span><div><b>The count on the button</b><p>"Share 5/5 policies" says exactly what will happen.</p></div></li>
+   </ol>
+  </div>
+  <div class="flow">
+   <figure><img class="shot" src="../img/share_selected.webp" alt="Choose family members, with a Shared tag on one" loading="lazy"><h3>Pick people</h3><p>Family members ready to tap. A tag shows who already has access.</p></figure>
+   <figure><img class="shot" src="../img/share_single.webp" alt="WhatsApp number, optional email and share future policies option" loading="lazy"><h3>Send</h3><p>WhatsApp, optional email, and an option to include future policies and renewals.</p></figure>
+   <figure><img class="shot" src="../img/share_success.webp" alt="Success: share the same 4 policies with Ramesh and Arya" loading="lazy"><h3>Share again</h3><p>Success offers the same policies to the remaining members, so nobody is left out.</p></figure>
+  </div>
+  <details><summary>See why success asks for more</summary>
+   <div class="more card"><p>A user who shares with one person often means to share with others and forgets. The success screen keeps the same policy selection and shows the remaining family members, so the second share takes one tap. "Share other policy" covers the opposite case.</p><p>The people screen also sets the expectation of a refresh: "Keep policy access active every 3 months. Small reminders can help during emergencies."</p></div>
+  </details>
+  <div class="skills">Shown <i>Interaction design</i><i>Smart defaults</i><i>Flow design</i></div>
+ </div>
+</section>
+
+<section id="s5" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>05</span>Trust and control</div>
+  <h2>See exactly what's sent. Take it back any time.</h2>
+  <p class="lede">Sharing financial details needs trust before the tap and control after it. Both are one step away from the Share button.</p>
+  <div class="trust">
+   <div class="tc card">
+    <h3>Before: the demo report</h3>
+    <p>"Demo shared PDF" sits beside every Share Now button. Users see the exact report their family gets, so there is no surprise or second thought.</p>
+    <div class="pair">
+     <div class="crop"><img src="../img/pdf_page1.webp" alt="Report cover: insurance shared by Harshit Jain, three emergency steps, what is inside" loading="lazy"></div>
+     <img class="shot" src="../img/empty_state.webp" alt="Empty state with Demo shared PDF next to Share Now" loading="lazy">
+    </div>
+    <p class="cap">The report opens with three emergency steps: find who's covered, note the policy number, call the insurer or use SOS.</p>
+   </div>
+   <div class="tc card">
+    <h3>After: the Shared with tab</h3>
+    <p>Every person, how many policies they hold and when they were last updated. Access can be ticked or unticked per policy at any time.</p>
+    <div class="pair">
+     <img class="shot" src="../img/shared_with.webp" alt="Shared with tab listing people and policies shared" loading="lazy">
+     <div class="crop"><img src="../img/access_control.webp" alt="One person's access: policies shared with checkboxes and more policies to share" loading="lazy"></div>
+    </div>
+    <p class="cap">From the same place: share more policies, download the latest report, see the full history.</p>
+   </div>
+  </div>
+  <div class="dec">
+   <dl class="card"><dt class="c">Chose</dt><dd>Show the exact report before sharing</dd><dt class="r">Rejected</dt><dd>Share first, explain later</dd><dt>Why</dt><dd>Doubt before sharing stops the share; a surprise after it stops the next one.</dd></dl>
+   <dl class="card"><dt class="c">Chose</dt><dd>Reversible, per-policy access</dd><dt class="r">Rejected</dt><dd>A one-time send</dd><dt>Why</dt><dd>People share more freely when they know they can undo it.</dd></dl>
+  </div>
+  <details><summary>See "How it works" and the share history</summary>
+   <div class="more card"><div class="row w">
+    <figure><img class="shot" src="../img/how_it_works.webp" alt="How it works: what we share, choose who, securely shared, always in control" loading="lazy"><figcaption class="cap">How it works, in four steps</figcaption></figure>
+    <figure><img class="shot" src="../img/history.webp" alt="Policy shared history with downloads" loading="lazy"><figcaption class="cap">Shared history</figcaption></figure>
+   </div></div>
+  </details>
+  <div class="skills">Shown <i>Trust design</i><i>Privacy and control</i><i>Empty states</i></div>
+ </div>
+</section>
+
+<section id="s6" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>06</span>My role</div>
+  <h2>I designed the system, end to end.</h2>
+  <div class="role">
+   <div class="card"><h3>I designed</h3><ul>
+    <li>The entry-point strategy and where each one sits</li>
+    <li>Nudges by policy type, and the UX writing</li>
+    <li>Rotating homepage cards, including the motion card</li>
+    <li>The share flow, success and re-share</li>
+    <li>The empty state and How it works</li>
+    <li>The shared report and the Shared with tab</li>
+   </ul></div>
+   <div class="card"><h3>I connected</h3><ul>
+    <li>Sum assured and insurer → the nudge copy</li>
+    <li>Insured members and nominees → people tags</li>
+    <li>Who already has access → "Shared" tags</li>
+    <li>A just-bought group policy → the success screen</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="s7" style="padding-top:0">
+ <div class="wrap">
+  <div class="num"><span>07</span>Early numbers</div>
+  <h2>3.2x more people start a share. A smaller share of them finish.</h2>
+  <p class="lede">The first week after launch, compared with the previous design. These are early numbers, from a review on 19 August 2025.</p>
+  <dl class="facts f3">
+   <div><dt>3.2x</dt><dd>people starting the share flow</dd></div>
+   <div><dt>2x</dt><dd>completed shares</dd></div>
+   <div><dt style="color:var(--risk)">46% → 29%</dt><dd>of starters who finish</dd></div>
+  </dl>
+  <div class="judge">
+   <div class="card"><h3>What it shows</h3><ul>
+    <li><b>The entry points work.</b> Far more people now reach the share flow from the moments it sits in.</li>
+    <li><b>Completion dropped.</b> More people are trying it, and a smaller fraction of them succeed. Total completed shares still doubled.</li>
+    <li>New design: 30 July to 4 August 2025. Previous design: an estimated weekly average.</li>
+   </ul></div>
+   <div class="card"><h3>What comes next</h3><ul>
+    <li>Find where starters drop: picking policies, picking people, or sending.</li>
+    <li>Split starters and shares by entry point, to see which moments bring people who finish.</li>
+    <li>Track recipients who open the report or install CoverSure, and shares still active at each 3-month refresh.</li>
+   </ul></div>
+  </div>
+  <p class="cap" style="margin-top:14px">Six days of data against an estimated baseline. Read as a direction, not a result.</p>
+ </div>
+</section>
+
+<section class="close">
+ <div class="wrap">
+  <h2>Sharing stopped being a feature to promote. It became the next step in moments people already have.</h2>
+  <p>CoverSure · Share policy · Case study V2</p>
+ </div>
+</section>
+
+<script>
+{
+const S=[
+ {a:"Reading a policy's details: cover, premium, the nominee.",b:"The nominee is listed right there, and this policy hasn't been shared with them.",c:"A Share button on the nominee row, and a note naming what's at stake.",q:"“Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.”",i:"../img/detail_nominee.webp",t:"Policy detail page with share on the nominee row"},
+ {a:"Opening the app. Home cards compete for a glance.",b:"A card seen on every visit gets skipped, so cards rotate. A term policy holder who hasn't shared sees their own policy.",c:"Their insurer's logo, policy name and sum assured, with Share policy.",q:"“Your family will lose 80L future security if you are not shared.”",i:"../img/home_term.webp",t:"Homepage card with HDFC Click 2 Protect and 80L"},
+ {a:"Just bought a group policy, after entering every insured member's details minutes ago.",b:"The job is done and the people are already known, so sharing with them is one small step.",c:"The insured members' faces, ready to tap, as the next step after purchase.",q:"“If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.”",i:"../img/success_group.webp",t:"Purchase success with insured members Ramesh and Rohan"},
+ {a:"Opened Share policy, but has never shared anything.",b:"There is nothing to manage yet, so the page explains what is at risk and how sharing works.",c:"Three risks for health, family and life cover, How it works, and a demo report beside Share Now.",q:"“Avoid this mistake. 10 seconds now to share, saves hours in emergencies.”",i:"../img/empty_state.webp",t:"Empty state: What if your family can't find policy in time?"}];
+const tabs=[...document.querySelectorAll('.tabs:not(#ntl) [role=tab]')];
+const nt=[...document.querySelectorAll('#ntl [role=tab]')];
+const nset=n=>nt.forEach((t,k)=>{t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1;document.getElementById('np'+k).hidden=k!==n});
+nt.forEach((t,k)=>{t.addEventListener('click',()=>nset(k));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(k+d+nt.length)%nt.length;nset(n);nt[n].focus()}})});
+const set=n=>{const s=S[n];tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1});
+ document.getElementById('a').textContent=s.a;document.getElementById('b').textContent=s.b;document.getElementById('c').textContent=s.c;document.getElementById('q').textContent=s.q;
+ const im=document.getElementById('si');im.src=s.i;im.alt=s.t;document.getElementById('stage').setAttribute('aria-labelledby','t'+n)};
+tabs.forEach((t,k)=>{t.addEventListener('click',()=>set(k));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(k+d+tabs.length)%tabs.length;set(n);tabs[n].focus()}})});
+S.forEach(s=>{const p=new Image();p.src=s.i});
+const links=[...document.querySelectorAll('.top nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

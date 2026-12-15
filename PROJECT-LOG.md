@@ -1125,3 +1125,9 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - V2 §03 rebuilt as tabs (Health, Life and term, Group, Motor): each type's risk, who to share with, and its nudges,
   labelled "In the design" or "New in this set". Motor is new. V1's policy-detail see-more gained motor and the health
   "cashless stays locked" line. Asked by Dhanesh.
+
+## 15 Dec 2026 — Share policy V3: motion, strategy map, prototype
+
+- V3 at `share-policy/` (V2 moved to `share-policy/v2/`). Animated strategy → entry point stage, clickable
+  end-to-end prototype, compact copy. Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors,
+  prototype clicks through to the shared screen. Context in CONTEXT.md §25.
