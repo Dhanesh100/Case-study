@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Share policy case study V2</title>
-<meta name="claude:search" content="Version 2 of a product design case study for Share policy, a feature in the CoverSure insurance app that lets people share their policies with family. Numbered sections cover the problem, the entry-point system, the nudge strategy, the share flow, trust and control, role and how success will be judged, with real app screens, switchable states and see-more panels. Reads like a designer's portfolio case study.">
+<meta name="claude:search" content="Version 2 of a product design case study for Share policy, a feature in the CoverSure insurance app that lets people share their policies with family. Numbered sections cover the problem, the entry-point system, nudges for health, life, group and motor policies, the share flow, trust and control, role and how success will be judged, with real app screens, switchable states and see-more panels. Reads like a designer's portfolio case study.">
 <style>
 :root{color-scheme:light dark;
 --canvas:light-dark(#f7f7f7,#000);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#a1a1a6);--ink3:light-dark(#6e6e73,#86868b);
@@ -108,6 +108,16 @@ details[open] summary::before{transform:rotate(45deg)}
 .rung p{font-size:15px;color:var(--ink2)}
 .rung q{display:block;background:var(--risk-soft);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);quotes:none;margin-top:12px}
 .rung .def{font-size:13.5px;color:var(--ink3);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.npanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:18px;align-items:start}
+.npanel[hidden]{display:none}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+.who b{width:100%;font-size:13.5px;color:var(--ink3);font-weight:500}
+.who i{font-style:normal;background:var(--acc-soft);color:var(--acc);border-radius:980px;padding:4px 12px;font-weight:500}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nlist li{padding:16px 18px}
+.nlist q{display:block;quotes:none;font-size:16px;font-weight:500;border-left:3px solid var(--risk);padding-left:12px}
+.src{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink3)}
+.src.new{color:var(--acc)}
 .dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .dec>div{padding:20px 22px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 14px;font-size:15.5px}
 .dec dt{color:var(--ink3);font-size:14px;padding-top:1px}
@@ -164,7 +174,7 @@ details[open] summary::before{transform:rotate(45deg)}
  .hero figure{max-width:320px}
  .facts,.pf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
  .facts div:nth-child(3){padding-left:0;border:0}
- .ladder,.dec,.role,.judge{grid-template-columns:1fr}
+ .ladder,.dec,.role,.judge,.npanel{grid-template-columns:1fr}
  .top nav{display:none}
  .anno .scr{max-width:340px}
 }
@@ -200,7 +210,7 @@ details[open] summary::before{transform:rotate(45deg)}
     <p class="lede">CoverSure helps people in India understand and manage the insurance they hold. In most families one person handles every policy. I designed Share policy so the rest of the family gets what they need in an emergency, offered <b>inside moments users already have</b>, not through banners or pop-ups.</p>
     <dl class="facts">
      <div><dt>4</dt><dd>contextual entry points, each built for its screen</dd></div>
-     <div><dt>3</dt><dd>policy types, each with its own nudge</dd></div>
+     <div><dt>4</dt><dd>policy types, each with its own nudge and person to share with</dd></div>
      <div><dt>0</dt><dd>banners or push pop-ups</dd></div>
      <div><dt>3 mo</dt><dd>cadence for keeping the family's access fresh</dd></div>
     </dl>
@@ -276,13 +286,26 @@ details[open] summary::before{transform:rotate(45deg)}
 <section id="s3" style="padding-top:0">
  <div class="wrap">
   <div class="num"><span>03</span>Nudges</div>
-  <h2>The nudge names their risk, in their own numbers.</h2>
-  <p class="lede">The risk of an unshared policy is different for each type of cover, so each gets its own message. The amount always comes from the user's own policy.</p>
-  <div class="ladder">
-   <div class="rung card"><span class="t">Health</span><h3>Cashless needs someone who knows</h3><p>A ₹5L or ₹10L policy can't be used cashless if the family doesn't know about it during a hospitalisation.</p><q>"Make sure members know the policy and can remember it easily when needed."</q><p class="def"><b>Cashless:</b> the insurer pays the hospital directly, so the family pays nothing upfront.</p></div>
-   <div class="rung card"><span class="t">Group</span><h3>Other members pay upfront</h3><p>If other covered members don't know about it, they can't use it in an emergency.</p><q>"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront."</q><p class="def"><b>Group policy:</b> one policy covering several people, often bought for a whole family or through an employer.</p></div>
-   <div class="rung card"><span class="t">Life and term</span><h3>The nominee can't claim it</h3><p>A ₹50L, ₹80L or ₹1Cr cover is hard to claim if the nominee never knew the details. That is why they were made nominee.</p><q>"Your family will lose 80L future security if you are not shared."</q><p class="def"><b>Term life:</b> pays the family a set sum if the policyholder dies during the policy's term.</p></div>
+  <h2>Each policy type gets its own nudge, aimed at the person who needs it.</h2>
+  <p class="lede">An unshared health policy, life cover and car insurance fail in different ways, and for different people. So each type names <b>its own risk</b>, uses <b>the user's own amounts and dates</b>, and suggests <b>the most relevant person</b> to share with.</p>
+  <div class="tabs" role="tablist" aria-label="Policy types" id="ntl"><button role="tab" id="n0" aria-selected="true" aria-controls="np0">Health</button><button role="tab" id="n1" aria-selected="false" aria-controls="np1" tabindex="-1">Life and term</button><button role="tab" id="n2" aria-selected="false" aria-controls="np2" tabindex="-1">Group</button><button role="tab" id="n3" aria-selected="false" aria-controls="np3" tabindex="-1">Motor</button></div>
+  <div class="npanel" role="tabpanel" id="np0" aria-labelledby="n0">
+   <div class="rung card"><span class="t">Health</span><h3>Cashless gets locked</h3><p>In a hospital, the family has to give the policy details to get cashless treatment. If they don&#x27;t know the policy exists, they pay first and claim later.</p><div class="who"><b>Share with</b><i>Spouse</i><i>Insured parents</i><i>Adult children</i></div><p class="def"><b>Cashless:</b> the insurer pays the hospital directly, so the family pays nothing upfront.</p></div>
+   <ul class="nlist"><li class="card"><q>"Make sure members know the policy and can remember it easily when needed."</q><span class="src design">In the design</span></li><li class="card"><q>"Your ₹10L health cover stays locked if your family can&#x27;t name it at the hospital desk."</q><span class="src new">New in this set</span></li><li class="card"><q>"If you&#x27;re the one admitted, who at home knows this plan exists?"</q><span class="src new">New in this set</span></li><li class="card"><q>"Renewal is due on 12 Jul. If it lapses while you&#x27;re away, the next hospital bill is yours."</q><span class="src new">New in this set</span></li></ul>
   </div>
+  <div class="npanel" role="tabpanel" id="np1" aria-labelledby="n1" hidden>
+   <div class="rung card"><span class="t">Life and term</span><h3>The nominee can&#x27;t claim it</h3><p>Only the nominee can claim, and only if they know the policy, the insurer and where to start. That is why they were made nominee.</p><div class="who"><b>Share with</b><i>Nominee</i><i>Spouse</i></div><p class="def"><b>Term life:</b> pays the family a set sum if the policyholder dies during the policy's term.</p></div>
+   <ul class="nlist"><li class="card"><q>"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it."</q><span class="src design">In the design</span></li><li class="card"><q>"Your family will lose 80L future security if you are not shared."</q><span class="src design">In the design</span></li><li class="card"><q>"Your nominee is the only one who can claim ₹1 Cr. Make sure they know where to begin."</q><span class="src new">New in this set</span></li><li class="card"><q>"A missed premium can lapse this cover. Let your nominee see the due date too."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np2" aria-labelledby="n2" hidden>
+   <div class="rung card"><span class="t">Group</span><h3>Other members pay upfront</h3><p>One policy covers several people, but usually only the buyer knows it. The others can&#x27;t use it in an emergency.</p><div class="who"><b>Share with</b><i>Every insured member</i></div><p class="def"><b>Group policy:</b> one policy covering several people, often bought for a whole family or through an employer.</p></div>
+   <ul class="nlist"><li class="card"><q>"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront."</q><span class="src design">In the design</span></li><li class="card"><q>"Ramesh and Rohan are covered by this policy. Do they know?"</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <div class="npanel" role="tabpanel" id="np3" aria-labelledby="n3" hidden>
+   <div class="rung card"><span class="t">Motor</span><h3>Whoever drives needs it</h3><p>After an accident or at a traffic check, the person driving needs the policy number and insurer, not the person who bought it.</p><div class="who"><b>Share with</b><i>Family members who drive this vehicle</i></div><p class="def"><b>No-claim bonus:</b> a renewal discount for each claim-free year, lost if the policy lapses for long.</p></div>
+   <ul class="nlist"><li class="card"><q>"After an accident, whoever is driving needs this policy number to start a claim."</q><span class="src new">New in this set</span></li><li class="card"><q>"Cashless repair at a network garage needs these details at hand. Share them with everyone who drives this car."</q><span class="src new">New in this set</span></li><li class="card"><q>"Your car insurance renews on 3 Mar. A lapse means driving uninsured and can cost your no-claim bonus."</q><span class="src new">New in this set</span></li></ul>
+  </div>
+  <p class="cap">"In the design" copy is from the design file. Names, amounts and dates in the new nudges are samples; the app fills in each user's own.</p>
   <div class="dec">
    <dl class="card"><dt class="c">Chose</dt><dd>The user's own policy, insurer and amount</dd><dt class="r">Rejected</dt><dd>A generic "Share your policy" message</dd><dt>Why</dt><dd>Seeing their own HDFC Click 2 Protect and "80L" connects immediately.</dd></dl>
    <dl class="card"><dt class="c">Chose</dt><dd>Homepage cards that rotate after a few visits</dd><dt class="r">Rejected</dt><dd>One permanent home card</dd><dt>Why</dt><dd>A card seen on every visit stops being seen.</dd></dl>
@@ -440,7 +463,10 @@ const S=[
  {a:"Opening the app. Home cards compete for a glance.",b:"A card seen on every visit gets skipped, so cards rotate. A term policy holder who hasn't shared sees their own policy.",c:"Their insurer's logo, policy name and sum assured, with Share policy.",q:"“Your family will lose 80L future security if you are not shared.”",i:"img/home_term.webp",t:"Homepage card with HDFC Click 2 Protect and 80L"},
  {a:"Just bought a group policy, after entering every insured member's details minutes ago.",b:"The job is done and the people are already known, so sharing with them is one small step.",c:"The insured members' faces, ready to tap, as the next step after purchase.",q:"“If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.”",i:"img/success_group.webp",t:"Purchase success with insured members Ramesh and Rohan"},
  {a:"Opened Share policy, but has never shared anything.",b:"There is nothing to manage yet, so the page explains what is at risk and how sharing works.",c:"Three risks for health, family and life cover, How it works, and a demo report beside Share Now.",q:"“Avoid this mistake. 10 seconds now to share, saves hours in emergencies.”",i:"img/empty_state.webp",t:"Empty state: What if your family can't find policy in time?"}];
-const tabs=[...document.querySelectorAll('[role=tab]')];
+const tabs=[...document.querySelectorAll('.tabs:not(#ntl) [role=tab]')];
+const nt=[...document.querySelectorAll('#ntl [role=tab]')];
+const nset=n=>nt.forEach((t,k)=>{t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1;document.getElementById('np'+k).hidden=k!==n});
+nt.forEach((t,k)=>{t.addEventListener('click',()=>nset(k));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(k+d+nt.length)%nt.length;nset(n);nt[n].focus()}})});
 const set=n=>{const s=S[n];tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===n);t.tabIndex=k===n?0:-1});
  document.getElementById('a').textContent=s.a;document.getElementById('b').textContent=s.b;document.getElementById('c').textContent=s.c;document.getElementById('q').textContent=s.q;
  const im=document.getElementById('si');im.src=s.i;im.alt=s.t;document.getElementById('stage').setAttribute('aria-labelledby','t'+n)};

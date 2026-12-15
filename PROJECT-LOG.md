@@ -1119,3 +1119,9 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   from the repo copies (no external requests).
 - Launch numbers added to both: launched 30 July 2025; starters ~3.2x, completed shares 2x, completion ~46% → ~29%.
   The dip is stated on the page, not hidden. Context in CONTEXT.md §25.
+
+## 15 Dec 2026 — Share policy: nudges for each policy type
+
+- V2 §03 rebuilt as tabs (Health, Life and term, Group, Motor): each type's risk, who to share with, and its nudges,
+  labelled "In the design" or "New in this set". Motor is new. V1's policy-detail see-more gained motor and the health
+  "cashless stays locked" line. Asked by Dhanesh.

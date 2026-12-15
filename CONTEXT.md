@@ -1205,7 +1205,10 @@ self-contained HTML plus WebP screens in `img/`.
 - No banners or push pop-ups. 4 contextual entry points (policy detail beside the nominee; rotating homepage cards,
   including a motion card and a term-policy card with the real sum assured; purchase success for group policies; the
   Shared tab's first-visit empty state) + 3 always-on (Explore, Share at top right of a policy, the portfolio card).
-- Nudges differ by type: health (cashless), group (upfront hospital bills), life/term (nominee can't claim).
+- Nudges differ by type, and each names the person to share with (Dhanesh, 15 Dec 2026): health (cashless stays
+  locked; spouse, insured parents), life/term (only the nominee can claim; nominee, spouse), group (members pay upfront;
+  every insured member), motor (whoever drives needs the policy number after an accident, renewal lapse costs the
+  no-claim bonus; family members who drive). V2 §03 marks copy from the design file vs new nudges in this set.
 - **Launched 30 July 2025.**
 - **Early numbers** (his review, 19 Aug 2025; new design 30 Jul–4 Aug vs an estimated weekly average before):
   starters up about **3.2x**, completed shares **2x**, completion rate **~46% → ~29%**. His slide: still too early to
