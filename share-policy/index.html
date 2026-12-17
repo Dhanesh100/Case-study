@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Share Policy · CoverSure case study</title>
 <link rel="icon" href="data:,">
-<meta name="claude:search" content="A product design case study for Share Policy in the CoverSure insurance app, in the style of a designer's portfolio. A split hero, a project overview, a story carousel, challenges, design goals, four entry points each shown on a real phone screen, nudges for health, life, group and motor policies, a clickable prototype of the share flow, trust and control, early launch numbers and a contact card.">
+<meta name="claude:search" content="A product design case study for Share Policy in the CoverSure insurance app, centred on contextual entry points and personalised messages. A split hero, the discovery problem, a design strategy, a journey map of seven entry points with a five-layer framework on real phone screens, a data-to-message diagram, generic versus personalised copy for health, life, group and motor policies, a concise share flow with a clickable prototype, trust and control, results read as discovery, engagement and conversion, and a contact card.">
 <style>
 @font-face{font-family:"PP Eiko";src:url("../home/fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"PP Pangram Sans";src:url("../home/fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -14,11 +14,12 @@
 @font-face{font-family:"PP Neue Montreal";src:url("../home/fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"PP Neue Montreal";src:url("../home/fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;
---bg:#f5f5f5;--ink:#151515;--ink2:#4a4a4f;--ink3:#7a7a80;--card:#fff;
+--bg:#f5f5f5;--ink:#151515;--ink2:#4a4a4f;--ink3:#7a7a80;--card:#fff;--line:#ececf0;
 --mid:#001965;--royal:#0032c8;--elec:#1e56ff;--mint:#a2faa3;
---dark:#1f2228;--red:#b91c1c;--redbg:#fffbfb;
+--red:#b91c1c;--redbg:#fffbfb;
 --t-pink:#ffe5ee;--t-mint:#c6efdd;--t-peach:#ffe7d1;--t-sky:#dcebfb;--t-lilac:#ebe6ff;
 --k-pink:#c2185b;--k-mint:#1a6e5c;--k-peach:#b4530e;--k-sky:#1f5fa6;--k-lilac:#5b3fc4;
+--p1:#a2faa3;--p2:#a9c1ff;--p3:#ffc9a3;
 --disp:"PP Eiko",Didot,Georgia,serif;--head:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--body:"PP Neue Montreal",-apple-system,"Helvetica Neue",Arial,sans-serif;
 --ease:cubic-bezier(.2,.75,.2,1);--r:32px}
 *{box-sizing:border-box;min-width:0}
@@ -26,15 +27,17 @@ html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--body);letter-spacing:.2px;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4,h5,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .pg{max-width:1440px;margin:0 auto;padding:0 24px}
 .blk{margin-top:24px}
+.sec{margin-top:clamp(56px,7vw,104px)}
 .card{background:var(--card);border-radius:var(--r)}
-.h2{font:700 clamp(30px,3.4vw,46px)/1.1 var(--head);letter-spacing:-.4px;text-wrap:balance}
+.h2{font:700 clamp(30px,3.4vw,46px)/1.1 var(--head);letter-spacing:-.4px;text-wrap:balance;margin-left:clamp(0px,2vw,24px)}
 .h2 .g{color:#9a9aa0}
-.sub{font:500 clamp(16px,1.3vw,19px)/1.5 var(--head);color:var(--ink2);margin-top:14px;max-width:62ch}
+.sub{font:500 clamp(16px,1.3vw,19px)/1.5 var(--head);color:var(--ink2);margin:14px 0 0 clamp(0px,2vw,24px);max-width:64ch}
+.kick{display:block;font:600 13px/1 var(--head);letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin:0 0 14px clamp(0px,2vw,24px)}
 .pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font:500 15px/1 var(--body);letter-spacing:.4px;white-space:nowrap}
 
 /* header */
@@ -43,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .back{background:#e9e9e9}
 .back svg{width:16px;height:16px}
 .ttl{font:600 14px/1 var(--head);color:#5a5a60;white-space:nowrap;padding-right:18px;border-right:1px solid #cfcfd4}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{font:500 13.5px/1 var(--body);color:#7a7a80;padding:10px 9px;white-space:nowrap;position:relative}
 .nav a.on{color:var(--ink)}
@@ -54,10 +57,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--elec);width:0}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;min-height:clamp(520px,44vw,640px)}
-.hero .l{background:radial-gradient(120% 90% at 0% 0%,#0a2a8a 0%,var(--mid) 55%,#000d3a 100%);color:#fff;padding:clamp(40px,6vw,96px) clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:40px}
-.hero h1{font:900 clamp(40px,4.7vw,68px)/1.08 var(--disp);letter-spacing:-.3px;max-width:11ch}
-.unlock{display:inline-flex;align-items:center;gap:12px;font:600 18px/1.1 var(--head);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;min-height:clamp(540px,46vw,660px)}
+.hero .l{background:radial-gradient(120% 90% at 0% 0%,#0a2a8a 0%,var(--mid) 55%,#000d3a 100%);color:#fff;padding:clamp(40px,6vw,88px) clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero h1{font:900 clamp(40px,4.6vw,66px)/1.06 var(--disp);letter-spacing:-.3px;max-width:12ch}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(3){color:var(--mint)}
+.dek{font:600 clamp(16px,1.3vw,19px)/1.5 var(--head);color:rgba(255,255,255,.62);max-width:38ch}
+.dek b{color:#fff;font-weight:600}
+.unlock{display:inline-flex;align-items:center;gap:12px;font:600 18px/1.1 var(--head);color:#fff;margin-top:8px}
 .unlock i{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .unlock i svg{width:14px;height:14px}
 .hero .r{position:relative;background:linear-gradient(160deg,#3a6cff 0%,var(--elec) 40%,var(--royal) 100%);overflow:hidden;perspective:1200px}
@@ -69,16 +76,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .float{position:absolute;border-radius:18px;background:#fff;box-shadow:0 30px 50px -20px rgba(0,10,60,.55);overflow:hidden;transition:transform .6s var(--ease)}
 .f1{left:4%;bottom:12%;width:min(330px,48%)}
 .f2{right:4%;top:14%;width:min(200px,30%)}
-.tagf{position:absolute;font:600 13px/1 var(--head);background:#ffd6e2;color:#7a0f33;padding:8px 12px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.35);white-space:nowrap}
+.tagf{position:absolute;font:600 13px/1 var(--head);background:#fff;color:var(--mid);padding:8px 12px 8px 10px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.35);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.tagf i{font-style:normal;background:var(--mint);border-radius:999px;padding:3px 7px;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
 .tg1{left:6%;bottom:calc(12% + min(330px,48%)*.505 + 14px)}
 .tg2{right:5%;top:calc(14% - 46px)}
 
 /* brand card */
 .brand{background:linear-gradient(155deg,#2b5dff 0%,var(--royal) 70%,#0029a6 100%);color:#fff;padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
 .brand h2{font:600 clamp(30px,3.2vw,44px)/1.15 var(--head)}
-.brand .lead{font:600 clamp(17px,1.5vw,21px)/1.5 var(--head);color:rgba(255,255,255,.55);margin-top:18px;max-width:52ch}
+.brand .lead{font:600 clamp(17px,1.5vw,21px)/1.5 var(--head);color:rgba(255,255,255,.55);margin-top:18px;max-width:54ch}
 .brand .lead b{color:#fff;font-weight:600}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:clamp(36px,5vw,64px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:clamp(36px,5vw,64px) 0 0}
 .figs dt{font:500 clamp(44px,5vw,72px)/1 var(--head);letter-spacing:-1px}
 .figs dd{margin:14px 0 0;font:600 15px/1.45 var(--head);color:#fff}
 .figs dd span{display:block;color:rgba(255,255,255,.6);font-weight:500}
@@ -110,61 +118,100 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sc .big{font:900 clamp(40px,3.6vw,52px)/1.05 var(--disp)}
 .sc p{font:600 17px/1.5 var(--head);color:rgba(255,255,255,.62)}
 .sc p b{color:#fff;font-weight:600}
-.sc .im{margin-top:auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.sc .im{margin-top:auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transition:transform .5s var(--ease)}
 .s1{background:linear-gradient(160deg,#2a2422,#120f0e)}
 .s2{background:linear-gradient(160deg,#21896f,#14594a)}
 .s3{background:linear-gradient(160deg,#c0392b,#8c1d17)}
 .s4{background:linear-gradient(160deg,#2d5cf0,#0b2a9a)}
 
-/* challenges */
-.ch{background:var(--redbg);padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
-.ch h2{font:600 clamp(30px,3vw,42px)/1.1 var(--head);margin-bottom:36px}
-.chg{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,6vw,96px)}
-.chg div{display:grid;grid-template-columns:40px 1fr;gap:0 18px;padding:22px 0;border-bottom:1px solid #ece4e4}
-.chg div:nth-last-child(-n+2){border:0}
-.chg i{grid-row:span 2;width:40px;height:40px;border-radius:10px;background:#ffe1e1;display:grid;place-items:center}
-.chg i svg{width:20px;height:20px}
-.chg h4{font:700 17px/1.3 var(--head)}
-.chg p{font:500 15.5px/1.5 var(--body);color:var(--ink2);margin-top:4px}
+/* discovery problem */
+.pb{background:var(--redbg);padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
+.pb h2{font:600 clamp(30px,3vw,42px)/1.12 var(--head);text-wrap:balance}
+.pb .lede{font:500 17px/1.55 var(--head);color:var(--ink2);margin-top:14px;max-width:60ch}
+.fnl{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.25fr 1fr 1.25fr 1fr;align-items:end;margin-top:44px;column-gap:8px}
+.fnl .b{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.fnl .b s{display:block;height:220px;position:relative;text-decoration:none}
+.fnl .b s u{position:absolute;left:0;right:0;bottom:0;height:var(--h);border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,var(--elec),var(--royal));transform-origin:bottom;transition:transform 1s var(--ease)}
+.fnl .b:nth-of-type(n) s u{opacity:var(--o,1)}
+.fnl .b b{font:700 16px/1.25 var(--head);text-align:center}
+.fnl .gp{align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-bottom:40px}
+.fnl .gp i{width:40px;height:40px;border-radius:10px;background:#ffe1e1;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.fnl .gp i svg{width:20px;height:20px}
+.fnl .gp span{font:700 14.5px/1.25 var(--head);color:var(--red)}
+.js .fnl:not(.in) s u{transform:scaleY(0)}
+.js .fnl:not(.in) .gp i{transform:scale(.4)}
+.fnote{font:500 13px/1.4 var(--body);color:var(--ink3);margin-top:16px}
+.gx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:36px;padding-top:32px;border-top:1px solid #f0e4e4}
+.gx h4{font:700 18px/1.3 var(--head)}
+.gx p{font:500 15.5px/1.5 var(--body);color:var(--ink2);margin-top:6px}
+.gx a{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:600 13.5px/1 var(--head);background:#fff;border:1px solid #eadede;border-radius:999px;padding:9px 13px}
+.gx a i{width:8px;height:8px;border-radius:50%;background:var(--c);font-style:normal}
 
-/* goals */
-.goal{background:linear-gradient(160deg,#262a31,#15171b);color:#fff;padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
-.goal h2{font:600 clamp(28px,2.8vw,38px)/1.1 var(--head)}
-.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
-.gg .e{font-size:34px;line-height:1}
-.gg h4{font:700 19px/1.25 var(--head);margin:16px 0 8px}
-.gg p{font:500 15px/1.5 var(--body);color:rgba(255,255,255,.6)}
+/* strategy */
+.goal{background:linear-gradient(160deg,#262a31,#15171b);color:#fff;padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
+.goal h2{font:600 13px/1 var(--head);letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.anc{font:900 clamp(28px,3.1vw,46px)/1.16 var(--disp);margin-top:20px;max-width:30ch;color:rgba(255,255,255,.5)}
+.anc em{font-style:normal;color:#fff}
+.anc em u{text-decoration:none;background:linear-gradient(transparent 82%,var(--c) 82%)}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
+.pil a{display:flex;flex-direction:column;gap:10px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:26px 24px;transition:background .3s}
+.pil .n{font:600 12.5px/1 var(--head);letter-spacing:.8px;text-transform:uppercase;color:var(--c)}
+.pil .e{font-size:30px;line-height:1}
+.pil h4{font:700 21px/1.2 var(--head)}
+.pil p{font:500 15px/1.5 var(--body);color:rgba(255,255,255,.66)}
+.pil .go{margin-top:auto;padding-top:8px;font:600 14px/1 var(--head);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.two div{border-radius:20px;border:1px dashed rgba(255,255,255,.2);padding:18px 22px;font:500 15px/1.45 var(--head);color:rgba(255,255,255,.7)}
+.two b{color:#fff;font-weight:700}
 
-/* pairs */
-.sec{margin-top:clamp(56px,7vw,104px)}
-.sec>.h2,.sec>.sub{margin-left:clamp(0px,2vw,24px)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.pair.flip .txt{order:2}
-.txt{background:var(--card);border-radius:var(--r);padding:clamp(32px,4vw,56px) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
-.txt h3{font:700 clamp(28px,2.6vw,38px)/1.1 var(--head);letter-spacing:-.3px;text-wrap:balance}
-.lab{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}
+/* journey map + stage */
+.jm{background:var(--card);border-radius:var(--r);padding:clamp(24px,3.5vw,44px) clamp(16px,3vw,40px);margin-top:28px}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:29px;height:2px;background:repeating-linear-gradient(90deg,#d3d5dc 0 8px,transparent 8px 14px)}
+.walker{position:absolute;top:24px;left:12.5%;width:12px;height:12px;border-radius:50%;background:var(--elec);box-shadow:0 0 0 5px rgba(30,86,255,.18);transition:left 1.1s var(--ease);z-index:1}
+.node{position:relative;z-index:2;border:0;background:none;padding:0 6px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;border-radius:20px;min-height:44px}
+.node .c{width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #d9dbe2;display:grid;place-items:center;font-size:25px;transition:background .4s,box-shadow .4s,transform .4s var(--ease)}
+.node .j{font:500 13.5px/1.3 var(--body);color:var(--ink3);margin-top:6px}
+.node b{font:700 clamp(16px,1.4vw,19px)/1.2 var(--head)}
+.node .w{font:600 11.5px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--tb);color:var(--tk)}
+.node .bar{width:56%;height:2px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:4px}
+.node .bar i{display:block;height:100%;width:0;background:var(--ink)}
+.node[aria-selected=true] .c{background:var(--ink);box-shadow:0 0 0 7px rgba(21,21,21,.08);transform:scale(1.06)}
+.aw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font:500 14.5px/1.3 var(--body);color:var(--ink2)}
+.aw a{font:600 13.5px/1 var(--head);color:var(--ink);background:#f2f3f7;border-radius:999px;padding:9px 13px}
+.pp{margin-left:auto;border:1px solid #dcdde3;background:#fff;border-radius:999px;height:40px;padding:0 16px;font:600 13.5px/1 var(--head);display:inline-flex;align-items:center;gap:8px}
+.pp svg{width:12px;height:12px}
+.stg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;margin-top:16px}
+.txt{background:var(--card);border-radius:var(--r);padding:clamp(28px,3.6vw,52px) clamp(22px,3.6vw,52px)}
+.txt .w{display:inline-block;font:600 12px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--tb,#eee);color:var(--tk,#333)}
+.txt h3{font:700 clamp(26px,2.5vw,36px)/1.1 var(--head);letter-spacing:-.3px;text-wrap:balance;margin-top:14px}
+.lab{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
 .lab li{display:grid;grid-template-columns:30px 1fr;gap:0 14px;transition:opacity .5s var(--ease)}
-.lab .e{font-size:22px;line-height:1.1;grid-row:span 2}
+.lab .e{font-size:21px;line-height:1.1;grid-row:span 2}
 .lab b{font:700 12px/1.3 var(--head);letter-spacing:.6px;text-transform:uppercase}
-.lab li:first-child b{color:var(--red)}
-.lab p{font:500 16px/1.5 var(--body);color:#2c2c30;margin-top:4px}
+.lab b small{font:500 12px/1 var(--body);letter-spacing:0;text-transform:none;color:var(--ink3);margin-left:6px}
+.lab p{font:500 16px/1.5 var(--body);color:#2c2c30;margin-top:3px}
 .lab p strong{font-weight:700;color:var(--ink)}
-.dim .lab li{opacity:.28}
+.lab li.msg p{font:600 16px/1.45 var(--head);color:var(--tk,#2c2c30)}
+.dim .lab li{opacity:.25}
 .dim .lab li.lit{opacity:1}
-.tint{border-radius:var(--r);padding:clamp(28px,3.5vw,48px) 24px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative}
-.tint h4{font:700 clamp(20px,1.8vw,26px)/1.25 var(--head);text-align:center;max-width:22ch;text-wrap:balance}
+.dat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font:600 13px/1.3 var(--head);color:var(--ink3)}
+.dat span{color:var(--ink);background:#f2f3f7;border-radius:999px;padding:7px 11px}
+.variants{display:flex;gap:10px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.variants img{width:96px;flex:none;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.variants[hidden]{display:none}
+.tint{border-radius:var(--r);padding:clamp(28px,3.5vw,44px) 24px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative;transition:background .5s,color .5s}
+.tint h4{font:700 clamp(19px,1.7vw,24px)/1.25 var(--head);text-align:center;max-width:22ch;text-wrap:balance}
 .tint .hint{font:600 11.5px/1 var(--head);letter-spacing:1px;text-transform:uppercase;opacity:.7;margin:14px 0 18px}
-.phone{width:min(300px,78%);background:#0b0b0d;border-radius:44px 44px 0 0;padding:9px 9px 0;box-shadow:0 40px 70px -30px rgba(0,0,0,.45)}
-.phone .vp{position:relative;border-radius:36px 36px 0 0;overflow:hidden;height:min(560px,60vw);background:#fff}
-.phone .vp>div{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.phone{width:min(300px,82%);background:#0b0b0d;border-radius:44px 44px 0 0;padding:9px 9px 0;box-shadow:0 40px 70px -30px rgba(0,0,0,.45);margin-top:auto}
+.phone .vp{position:relative;border-radius:36px 36px 0 0;overflow:hidden;height:min(540px,62vw);background:#fff}
+.phone .vp>div{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;transition:opacity .35s}
 .phone .vp>div::-webkit-scrollbar{display:none}
 .phone .fr{position:relative}
+.phone img{width:100%}
 .ring{position:absolute;border-radius:12px;box-shadow:0 0 0 3px var(--elec),0 0 0 9px rgba(30,86,255,.22);pointer-events:none;opacity:0;transition:opacity .4s}
 .ring.on{opacity:1;animation:rp 1.8s var(--ease) infinite}
 @keyframes rp{50%{box-shadow:0 0 0 3px var(--elec),0 0 0 14px rgba(30,86,255,0)}}
-.variants{display:flex;gap:10px;margin-top:26px;overflow-x:auto;scrollbar-width:none}
-.variants img{width:112px;flex:none;border-radius:12px;box-shadow:0 0 0 1px #ececf0}
-.cap{font:500 13.5px/1.4 var(--body);color:var(--ink3);margin-top:10px}
 .always{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .always>div{background:var(--card);border-radius:24px;padding:24px}
 .always h4{font:700 18px/1.25 var(--head)}
@@ -172,26 +219,69 @@ button{font:inherit;color:inherit;cursor:pointer}
 .always .im{margin-top:16px;height:150px;border-radius:16px;background:#f2f3f7;display:grid;place-items:center;padding:14px;overflow:hidden}
 .always .im img{max-width:100%;max-height:122px;width:auto;border-radius:10px;box-shadow:0 0 0 1px #e6e7ec,0 10px 24px -14px rgba(0,0,0,.25)}
 
-/* nudges */
-.nud{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px;margin-top:16px}
-.dk{background:linear-gradient(160deg,#262a31,#15171b);color:#fff;border-radius:var(--r);padding:clamp(32px,4vw,52px)}
-.dk h3{font:700 clamp(28px,2.6vw,38px)/1.12 var(--head);color:#8b8e96}
-.dk h3 span{color:#fff}
-.dk .lab p{color:rgba(255,255,255,.72)}
-.dk .lab p strong{color:#fff}
-.dk .lab li:first-child b{color:#ff7a7a}
-.nrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
-.nrow::-webkit-scrollbar{display:none}
-.nc{flex:0 0 min(340px,82%);border-radius:var(--r);padding:30px 22px;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
-.nc h4{font:700 22px/1.2 var(--head)}
-.nc .k{font:600 12px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;opacity:.75}
-.nc .who{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.nc .who span{background:rgba(255,255,255,.75);border-radius:999px;padding:6px 11px;font:600 13px/1 var(--head)}
-.alert{background:#fff;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:18px 1fr;gap:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.25);font:500 14.5px/1.45 var(--head);color:#7a1414}
-.alert i{width:18px;height:18px;border-radius:50%;background:#e5484d;color:#fff;font:700 12px/18px var(--head);text-align:center;font-style:normal;margin-top:1px}
+/* data to message */
+.dm{margin-top:28px;border-radius:var(--r);background:radial-gradient(90% 120% at 50% 0%,#0d2f9e 0%,var(--mid) 55%,#000a2e 100%);color:#fff;padding:clamp(28px,4vw,56px)}
+.dm>h3{font:700 clamp(22px,2vw,28px)/1.2 var(--head)}
+.dm>p{font:500 15.5px/1.5 var(--body);color:rgba(255,255,255,.66);margin-top:8px;max-width:60ch}
+.dgr{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,.9fr) 44px auto 44px minmax(0,.9fr);align-items:center;margin-top:36px}
+.dc h5{font:600 12px/1 var(--head);letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px}
+.chip{display:inline-block;margin:0 6px 8px 0;border-radius:999px;padding:8px 12px;font:600 13.5px/1.1 var(--head);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8);transition:background .4s,color .4s,border-color .4s,transform .4s var(--ease)}
+.chip.on{background:var(--mint);color:var(--mid);border-color:transparent}
+.cn{display:block;height:2px;background:rgba(255,255,255,.16);position:relative;margin:0 6px}
+.cn::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--mint);opacity:0}
+.cn.on::after{animation:cn .6s var(--ease) forwards}
+@keyframes cn{0%{left:0;opacity:1}100%{left:calc(100% - 10px);opacity:1}}
+.mc{width:178px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:box-shadow .5s,transform .5s var(--ease)}
+.mc.on{box-shadow:0 0 0 3px var(--mint),0 24px 50px -20px rgba(0,0,0,.6);transform:translateY(-4px)}
+.act{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--mid);border-radius:999px;padding:11px 16px;font:700 14.5px/1 var(--head);transition:box-shadow .4s,transform .4s var(--ease);opacity:.55}
+.act.on{opacity:1;box-shadow:0 0 0 3px var(--mint)}
+.dc p{font:500 14px/1.45 var(--body);color:rgba(255,255,255,.66);margin-top:12px}
+.rp{margin-top:28px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:999px;height:42px;padding:0 18px;font:600 14px/1 var(--head)}
+
+/* generic vs personalised */
+.gp5{background:var(--card);border-radius:var(--r);padding:clamp(24px,3.5vw,48px);margin-top:16px}
+.gp5 .hd{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gp5 h3{font:700 clamp(22px,2vw,28px)/1.2 var(--head)}
+.seg{display:inline-flex;background:#f0f0f3;border-radius:999px;padding:4px;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.seg button{border:0;background:none;border-radius:999px;padding:0 16px;height:40px;font:600 14px/1 var(--head);color:var(--ink2);white-space:nowrap}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(0,0,0,.15)}
+.gv{display:grid;grid-template-columns:minmax(0,.8fr) 56px minmax(0,1.4fr);align-items:stretch;margin-top:28px}
+.gv[hidden]{display:none}
+.gen{background:#f4f4f6;border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.gen .k,.per .k{font:600 12px/1 var(--head);letter-spacing:.8px;text-transform:uppercase;color:var(--ink3)}
+.gen q{font:600 clamp(19px,1.6vw,23px)/1.35 var(--head);color:#8d8d93;quotes:none}
+.gen p{margin-top:auto;font:500 14px/1.45 var(--body);color:var(--ink3)}
+.gv .to{display:grid;place-items:center;color:#b4b4ba}
+.gv .to svg{width:24px;height:24px}
+.per{border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.per .k{color:inherit;opacity:.75}
+.alert{background:#fff;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:18px 1fr;gap:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.25);font:500 15px/1.45 var(--head);color:#3a1d1d}
+.alert i{width:18px;height:18px;border-radius:50%;background:#e5484d;color:#fff;font:700 12px/18px var(--head);text-align:center;font-style:normal;margin-top:2px}
+.alert i.n{background:var(--elec)}
 .alert em{grid-column:2;font:600 11.5px/1 var(--head);font-style:normal;color:var(--k-sky);letter-spacing:.3px}
 .alert em.d{color:#8a8a90}
-.nhint{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:16px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin-top:8px;font:600 13px/1.3 var(--head)}
+.meta>span{opacity:.75}
+.meta div{display:flex;flex-wrap:wrap;gap:6px}
+.meta div span{background:rgba(255,255,255,.75);border-radius:999px;padding:6px 10px;color:var(--ink)}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.gr div{display:grid;grid-template-columns:28px 1fr;gap:2px 12px}
+.gr i{grid-row:span 2;width:28px;height:28px;border-radius:8px;background:#e7f8ee;color:#16794a;display:grid;place-items:center;font-style:normal;font:700 14px/1 var(--head)}
+.gr b{font:700 15px/1.3 var(--head)}
+.gr p{font:500 14px/1.45 var(--body);color:var(--ink2)}
+.cap{font:500 13.5px/1.4 var(--body);color:var(--ink3);margin-top:16px}
+
+/* flow strip */
+.fs{background:var(--card);border-radius:var(--r);padding:clamp(24px,3vw,40px);margin-top:28px}
+.fsr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.st5 .im{height:clamp(260px,24vw,340px);border-radius:18px;overflow:hidden;background:#f2f3f7;box-shadow:0 0 0 1px var(--line)}
+.st5 .im.sheet{display:flex;align-items:flex-end;background:#c9ccd6}
+.st5 .im.sheet img{border-radius:16px 16px 0 0}
+.st5 .im img{width:100%}
+.st5 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 12.5px/1 var(--head);margin-top:16px}
+.st5 h4{font:700 16.5px/1.25 var(--head);margin-top:10px}
+.st5 p{font:500 14.5px/1.45 var(--body);color:var(--ink2);margin-top:4px}
+.h3s{font:700 clamp(22px,2vw,28px)/1.2 var(--head);margin:clamp(40px,5vw,64px) 0 0 clamp(0px,2vw,24px)}
 
 /* prototype */
 .proto{margin-top:16px;border-radius:var(--r);background:radial-gradient(90% 120% at 50% 0%,#0d2f9e 0%,var(--mid) 55%,#000a2e 100%);color:#fff;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -231,32 +321,58 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tog input{width:20px;height:20px;accent-color:var(--mint)}
 
 /* trust */
-.shots{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center;margin-top:16px;background:var(--card);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
+.shots{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:center;margin-top:28px;background:var(--card);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
 .srow{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .srow::-webkit-scrollbar{display:none}
-.shots figure{margin:0;flex:0 0 240px}
-.shots figure>div{height:460px;border-radius:20px;overflow:hidden;background:#f2f3f7;box-shadow:0 0 0 1px #ececf0}
+.shots figure{margin:0;flex:0 0 220px}
+.shots figure>div{height:420px;border-radius:20px;overflow:hidden;background:#f2f3f7;box-shadow:0 0 0 1px var(--line)}
 .shots figure>div.sheet{display:flex;align-items:center;padding:16px}
 .shots figure>div.sheet img{border-radius:14px;box-shadow:0 12px 30px -16px rgba(0,0,0,.35)}
 .shots figcaption{font:600 14px/1.4 var(--head);margin-top:12px}
-.shots .intro{padding-right:8px}
 .shots .intro h4{font:700 24px/1.2 var(--head);text-wrap:balance}
 .shots .intro p{font:500 15px/1.5 var(--body);color:var(--ink2);margin-top:10px}
+.shots .intro p.nb{font-size:13.5px;color:var(--ink3);padding-top:12px;border-top:1px solid var(--line);margin-top:16px}
 
-/* numbers */
+/* results */
 .nm{background:linear-gradient(155deg,#0b2a9a 0%,var(--mid) 100%)}
-.nm .figs{grid-template-columns:repeat(3,minmax(0,1fr))}
-.nm .figs dt.dn{color:#ffb3b3}
-.next{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;padding-top:32px;border-top:1px solid rgba(255,255,255,.15)}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:12px;margin-top:clamp(36px,4vw,52px);align-items:stretch}
+.lv{border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:24px 22px;display:flex;flex-direction:column}
+.lv .k{font:600 12px/1 var(--head);letter-spacing:.9px;text-transform:uppercase;color:var(--mint)}
+.lv h4{font:700 19px/1.25 var(--head);margin-top:10px}
+.lv dl{margin:20px 0 0}
+.lv dt{font:500 clamp(44px,4.4vw,64px)/1 var(--head);letter-spacing:-1px}
+.lv dd{margin:8px 0 0;font:600 15px/1.4 var(--head);color:rgba(255,255,255,.8)}
+.lv .nd{font:500 clamp(30px,2.8vw,40px)/1.1 var(--head);color:rgba(255,255,255,.4);margin-top:20px}
+.lv .m{font:500 14.5px/1.5 var(--body);color:rgba(255,255,255,.66);margin-top:10px}
+.lv.dash{border-style:dashed;background:transparent}
+.br{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:10px;margin-top:12px;font:600 13px/1 var(--head);color:rgba(255,255,255,.6)}
+.bl{font:600 12px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:22px}
+.br s{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;text-decoration:none}
+.br u{display:block;height:100%;width:var(--v);border-radius:4px;background:rgba(255,255,255,.45);transition:width 1.2s var(--ease)}
+.br.a u{background:#fff}
+.br.dp u{background:#ffb3b3}
+.br em{font-style:normal;color:#fff;text-align:right}
+.js .fun:not(.in) .br u{width:0}
+.fun .ar{align-self:center;justify-self:center;color:rgba(255,255,255,.4)}
+.fun .ar svg{width:20px;height:20px}
+.dip{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font:500 14.5px/1.45 var(--body);color:rgba(255,255,255,.75)}
+.dip b{color:#ffb3b3;font:700 15px/1 var(--head)}
+.lrn{margin-top:clamp(32px,4vw,48px);font:900 clamp(24px,2.5vw,36px)/1.25 var(--disp);max-width:34ch}
+.lrn span{color:rgba(255,255,255,.55)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.15)}
 .next h4{font:700 16px/1.3 var(--head)}
 .next ul{margin:10px 0 0;padding-left:18px;font:500 15px/1.55 var(--body);color:rgba(255,255,255,.72)}
 .next li{margin-bottom:6px}
 
-/* role */
-.role{padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px);display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,96px)}
-.role h2{grid-column:1/-1;font:600 clamp(30px,3vw,42px)/1.1 var(--head)}
-.role h4{font:700 15px/1.3 var(--head);margin-bottom:10px}
-.role ul{margin:0;padding-left:18px;font:500 16px/1.6 var(--body);color:var(--ink2)}
+/* what this shows */
+.ws{padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
+.ws h2{font:600 clamp(30px,3vw,42px)/1.1 var(--head)}
+.ws ul{list-style:none;margin:28px 0 0;padding:0}
+.ws li{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr) 120px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ws li:last-child{border:0}
+.ws b{font:700 18px/1.3 var(--head)}
+.ws p{font:500 16px/1.5 var(--body);color:var(--ink2)}
+.ws a{justify-self:end;font:600 13.5px/1 var(--head);background:#f2f3f7;border-radius:999px;padding:10px 14px;white-space:nowrap}
 
 /* cta + more */
 .cta{margin-top:clamp(56px,7vw,96px);padding:clamp(32px,4vw,52px) 24px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;text-align:center}
@@ -269,6 +385,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mg span{display:block;font:700 17px/1.3 var(--head);margin-top:14px}
 .mg em{font-style:normal;font:500 14px/1.4 var(--body);color:rgba(255,255,255,.6)}
 .foot{text-align:center;font:500 13.5px/1.4 var(--body);color:rgba(255,255,255,.5);margin-top:48px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -278,36 +395,66 @@ button{font:inherit;color:inherit;cursor:pointer}
  .ent button:hover{border-color:rgba(255,255,255,.45)}
  .sc:hover .im{transform:translateY(-4px)}
  .back:hover,.res:hover{background:#dedee2}
+ .pil a:hover{background:rgba(255,255,255,.1)}
+ .node:hover .c{box-shadow:0 0 0 2px var(--ink)}
+ .node[aria-selected=true]:hover .c{box-shadow:0 0 0 7px rgba(21,21,21,.08)}
 }
-.sc .im{transition:transform .5s var(--ease)}
 
 @media(max-width:1100px){
  .nav{display:none}
  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
- .gg{grid-template-columns:repeat(2,minmax(0,1fr))}
  .always{grid-template-columns:1fr 1fr}.always>div:first-child{grid-column:1/-1}
  .proto{grid-template-columns:minmax(0,1fr) auto}.proto .rs{grid-column:1/-1}
- .nud{grid-template-columns:1fr}
+ .dgr{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);row-gap:28px}
+ .dgr .cn.c2{display:none}
+ .fsr{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -8px;padding:0 8px 4px}
+ .fsr::-webkit-scrollbar{display:none}
+ .st5{flex:0 0 220px}
+ .fun{grid-template-columns:1fr}.fun .ar{transform:rotate(90deg)}
 }
 @media(max-width:820px){
  .pg{padding:0 12px}
  .hero{grid-template-columns:1fr}
  .hero .r{min-height:520px}
- .ov,.role{grid-template-columns:1fr}
- .chg{grid-template-columns:1fr}.chg div:nth-last-child(2){border-bottom:1px solid #ece4e4}
- .pair{grid-template-columns:1fr}.pair.flip .txt{order:0}
+ .ov{grid-template-columns:1fr}
+ .fnl{grid-template-columns:1fr;row-gap:6px}
+ .fnl .b{display:grid;grid-template-columns:110px 1fr;align-items:center}
+ .fnl .b s{height:34px}
+ .fnl .b s u{top:0;bottom:auto;height:100%;width:var(--w);border-radius:6px 12px 12px 6px;transform-origin:left}
+ .js .fnl:not(.in) s u{transform:scaleX(0)}
+ .fnl .b b{text-align:left;order:-1}
+ .fnl .gp{flex-direction:row;padding:4px 0 4px 110px;gap:10px;text-align:left}
+ .fnl .gp i{width:30px;height:30px}
+ .gx,.pil,.two,.gr{grid-template-columns:1fr}
+ .track{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -6px;padding:10px 6px 0}
+ .track::-webkit-scrollbar{display:none}
+ .track::before,.walker{display:none}
+ .node{flex:0 0 150px}
+ .node .c{width:50px;height:50px;font-size:21px}
+ .pp{margin-left:0}
+ .stg{grid-template-columns:1fr}
+ .stg .tint{order:-1}
+ .dgr{grid-template-columns:1fr;justify-items:start}
+ .dgr .cn,.dgr .cn.c2{display:block;width:2px;height:28px;margin:4px 0 4px 18px}
+ .cn::after{left:-4px!important;top:0}
+ .cn.on::after{animation:cnv .6s var(--ease) forwards}
+ @keyframes cnv{0%{top:0;opacity:1}100%{top:calc(100% - 10px);opacity:1}}
+ .gv{grid-template-columns:1fr}
+ .meta{grid-template-columns:1fr;gap:6px}
+ .meta>span{margin-top:6px}
+ .gv .to{height:40px;transform:rotate(90deg)}
  .shots{grid-template-columns:1fr;gap:20px}
- .shots figure{flex-basis:220px}.shots figure>div{height:420px}
+ .shots figure{flex-basis:200px}.shots figure>div{height:380px}
  .proto{grid-template-columns:1fr;justify-items:center}.proto>div{width:100%;max-width:420px}.proto .dvw{display:flex;flex-direction:column;align-items:center}
- .nm .figs{grid-template-columns:1fr}
  .next{grid-template-columns:1fr}
+ .ws li{grid-template-columns:1fr;gap:6px}
+ .ws a{justify-self:start;margin-top:6px}
  .mg{grid-template-columns:1fr;padding:0 12px}
- .ttl{display:none}
- .res{display:none}
+ .ttl,.res{display:none}
  .row{margin:0 -12px;padding-inline:12px}
 }
 @media(max-width:520px){
- .figs,.gg,.always{grid-template-columns:1fr}
+ .figs,.always{grid-template-columns:1fr}
  .ov .stats b{font-size:21px}
  .hdr .pg{gap:10px}
  .pill{padding:0 16px}
@@ -321,7 +468,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <a class="pill back" href="../home/#work" aria-label="Back to all work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg>Back</a>
   <span class="ttl">CoverSure · Share Policy</span>
   <nav class="nav" aria-label="Sections">
-   <a href="#overview">Overview</a><a href="#story">Story</a><a href="#challenges">Challenges</a><a href="#entry">Entry Points</a><a href="#nudges">Nudges</a><a href="#try">Prototype</a><a href="#trust">Trust</a><a href="#numbers">Numbers</a>
+   <a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#strategy">Strategy</a><a href="#entry">Entry Points</a><a href="#messages">Messages</a><a href="#flow">Flow</a><a href="#trust">Trust</a><a href="#results">Results</a>
   </nav>
   <div class="end">
    <a class="pill res" href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
@@ -334,15 +481,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main class="pg">
  <section class="hero blk" aria-label="Introduction">
   <div class="l">
-   <h1>The Share That Keeps a Whole Family Covered</h1>
+   <h1><span>Right Place.</span> <span>Right Moment.</span> <span>Right Reason to Share.</span></h1>
+   <p class="dek">Share Policy was already in the app. I brought it to <b>the moments where sharing makes sense</b>, with a reason written from <b>the user's own policy.</b></p>
    <a class="unlock" href="#overview">Unlock the Share Policy Insights <i><svg viewBox="0 0 14 14" fill="none" stroke="#151515" stroke-width="1.8"><path d="m3 5 4 4 4-4"/></svg></i></a>
   </div>
   <div class="r" id="hr" aria-hidden="true">
    <div class="scene" id="scene">
     <div class="hphone"><div><img src="img/home_term.webp" alt=""></div></div>
-    <span class="tagf tg2">Their own policy, their amount</span>
+    <span class="tagf tg2"><i>Reason</i>Their own ₹80L</span>
     <img class="float f2" src="img/crop_home.webp" alt="">
-    <span class="tagf tg1">Share sits beside the nominee</span>
+    <span class="tagf tg1"><i>Place</i>The nominee's own row</span>
     <img class="float f1" src="img/crop_nominee.webp" alt="">
    </div>
   </div>
@@ -350,170 +498,208 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="brand card blk rv" aria-labelledby="tr">
   <h2 id="tr">See How We Transformed</h2>
-  <p class="lead">We didn't add a share banner. We made sharing <b>the next step in moments people already have</b>, with a nudge that <b>speaks in their own policy and numbers.</b></p>
+  <p class="lead">We stopped waiting for people to find Share Policy. It now shows up <b>where sharing already makes sense</b>, and says why <b>in the user's own policy and numbers.</b></p>
   <dl class="figs">
-   <div><dt data-n="3.2" data-s="x">3.2x</dt><dd>more people start a share<span>first week after launch</span></dd></div>
+   <div><dt data-n="3.2" data-s="x">3.2x</dt><dd>people entering the share flow<span>first 6 days after launch</span></dd></div>
    <div><dt data-n="2" data-s="x">2x</dt><dd>completed shares<span>same week, same baseline</span></dd></div>
    <div><dt data-n="7" data-s="">7</dt><dd>entry points<span>4 built for a moment, 3 always on</span></dd></div>
    <div><dt data-n="0" data-s="">0</dt><dd>banners or push pop-ups<span>by design</span></dd></div>
   </dl>
-  <p class="fn">Completion fell from 46% to 29% the same week. <a href="#numbers">What that means</a></p>
+  <p class="fn">Completion fell from 46% to 29% the same week. <a href="#results">What that means</a></p>
  </section>
 
  <section class="ov card blk rv" id="overview" aria-labelledby="ovh">
   <h2 id="ovh">Project Overview</h2>
   <div>
-   <h4>About CoverSure</h4>
-   <p>CoverSure helps people in India understand the insurance they already hold, then buy what is missing. Share Policy lets a policyholder send their policies to family, so the people who need them can find them.</p>
+   <h4>The Brief</h4>
+   <p>CoverSure helps people in India understand the insurance they already hold. Share Policy lets a policyholder send their policies to family, so the people who need them can find them. The feature existed. <strong>The job was getting more people to it, and giving them a reason to use it.</strong></p>
    <div class="stats">
-    <div><b>Health, life, group, motor</b><span>each policy type gets its own nudge</span></div>
-    <div><b>Every 3 months</b><span>the family's report is refreshed</span></div>
-    <div><b>WhatsApp or email</b><span>how the report reaches family</span></div>
+    <div><b>7 entry points</b><span>inside journeys people already take</span></div>
+    <div><b>4 policy types</b><span>health, life, group and motor, each with its own reason</span></div>
+    <div><b>Their own data</b><span>insurer, amount, nominee and members in the copy</span></div>
     <div><b>30 July 2025</b><span>launched in the CoverSure app</span></div>
    </div>
   </div>
   <div class="rt">
-   <div><h4>My Role</h4><p>Senior product designer. Owned the strategy, every entry point, the nudges and UX writing, the share flow, the report the family receives and access control.</p></div>
-   <div><h4>Platform</h4><p>CoverSure mobile app, plus a PDF report sent to family by WhatsApp or email.</p></div>
+   <div><h4>My Role</h4><p>Senior product designer. Owned the entry-point strategy, the copy for each policy type, the share flow, the report the family receives and access control.</p></div>
+   <div><h4>Platform</h4><p>CoverSure mobile app, plus a PDF report sent to family by WhatsApp or email and refreshed every 3 months.</p></div>
    <div><h4>A note on screens</h4><p>Every screen here comes from the design file. Names and figures in them are placeholders.</p></div>
   </div>
  </section>
 
  <div class="sh" id="story"><h2>Product Story</h2><div class="arr"><button id="pv" aria-label="Previous card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button><button id="nx" aria-label="Next card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
  <div class="row" id="srow">
-  <article class="sc s1"><span class="q">What's the big idea?</span><p class="big">Share once. Covered when it counts.</p></article>
+  <article class="sc s1"><span class="q">What's the big idea?</span><p class="big">Don't make people look for it. Bring it to the moment.</p></article>
   <article class="sc s2"><span class="q">Who is it for?</span><p><b>The one person</b> who manages every policy for parents, spouse and siblings. <b>Everyone else</b> has no idea what cover they hold.</p><div class="im"><img src="img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
-  <article class="sc s3"><span class="q">What goes wrong?</span><p>At the hospital desk <b>nobody can name the policy.</b> Cashless fails, the bill is paid upfront, and <b>a nominee may never claim.</b></p><div class="im"><img src="img/st_risk.webp" alt="Risks: hospital may ask 50K to 5L upfront; families lose access to 50L to 1Cr protection" loading="lazy"></div></article>
+  <article class="sc s3"><span class="q">Why does sharing matter?</span><p>At a hospital desk or a claim, <b>the family needs the policy details</b>, and often <b>only one person has them.</b></p><div class="im"><img src="img/st_risk.webp" alt="Design copy: hospital may ask for an upfront payment if family can't access policy details in time" loading="lazy"></div></article>
   <article class="sc s4"><span class="q">What does CoverSure gain?</span><p>Every share puts CoverSure in front of <b>someone new</b>, and the report <b>comes back every 3 months.</b></p><div class="im"><img src="img/st_pdf.webp" alt="The shared report: insurance shared by Harshit Jain" loading="lazy"></div></article>
  </div>
 
- <section class="ch card sec rv" id="challenges" aria-labelledby="chh">
-  <h2 id="chh">Challenges</h2>
-  <div class="chg">
-   <div><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><h4>Banners Get Ignored</h4><p>A share banner competes with everything else on screen, and gets dismissed.</p></div>
-   <div><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><h4>One Message for Every Policy</h4><p>Health, life and car insurance fail in different ways, for different people.</p></div>
-   <div><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><h4>Who Should Get It?</h4><p>Unsure whom to share with, people share with no one.</p></div>
-   <div><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><h4>What Gets Sent?</h4><p>Sending financial details without seeing them first feels risky.</p></div>
-   <div><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><h4>No Way Back</h4><p>A one-time send can't be undone, so people hesitate.</p></div>
-   <div><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><h4>Shares Go Stale</h4><p>A policy renewed next year makes last year's share useless.</p></div>
+ <section class="pb card sec rv" id="problem" aria-labelledby="pbh">
+  <h2 id="pbh">The Discovery Problem: Available Isn't Discovered</h2>
+  <p class="lede">A feature people have to go looking for is found by the few who already want it. Between "it's in the app" and "it got shared" there are three gaps, and each one needs a different fix.</p>
+  <div class="fnl" id="fnl" aria-label="Diagram: four stages narrowing, with a gap between each">
+   <div class="b"><s><u style="--h:100%;--w:100%"></u></s><b>In the app</b></div>
+   <div class="gp"><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><span>Not where people are</span></div>
+   <div class="b"><s><u style="--h:64%;--w:68%;--o:.85"></u></s><b>Seen</b></div>
+   <div class="gp"><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><span>No reason to care</span></div>
+   <div class="b"><s><u style="--h:40%;--w:46%;--o:.7"></u></s><b>Understood</b></div>
+   <div class="gp"><i><svg viewBox="0 0 20 20" fill="none" stroke="#c62828" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m5 5 10 10"/></svg></i><span>Effort and doubt</span></div>
+   <div class="b"><s><u style="--h:22%;--w:28%;--o:.55"></u></s><b>Shared</b></div>
+  </div>
+  <p class="fnote">Illustrative: the shape of the problem, not measured sizes.</p>
+  <div class="gx">
+   <div><h4>Not where people are</h4><p>Nobody opens an insurance app to share. They come to check a policy, buy one or glance at Home.</p><a href="#entry"><i style="--c:#1a6e5c"></i>Fixed by: right place, right moment</a></div>
+   <div><h4>No reason to care</h4><p>"Share your policy with your family" leaves them to work out why it matters to them.</p><a href="#messages"><i style="--c:#1f5fa6"></i>Fixed by: right message, right user</a></div>
+   <div><h4>Effort and doubt</h4><p>Whom to send it to, what exactly gets sent, and whether it can be taken back.</p><a href="#flow"><i style="--c:#b4530e"></i>Fixed by: less friction</a></div>
   </div>
  </section>
 
- <section class="goal card blk rv" aria-labelledby="gh">
-  <h2 id="gh">Design Goal</h2>
-  <div class="gg">
-   <div><div class="e">📍</div><h4>Be in the Moment</h4><p>Entry points inside journeys people already take.</p></div>
-   <div><div class="e">🔢</div><h4>Speak Their Numbers</h4><p>Their insurer, their amount, their people.</p></div>
-   <div><div class="e">👀</div><h4>Show Before Sharing</h4><p>A demo of the exact report the family gets.</p></div>
-   <div><div class="e">↩️</div><h4>Let Them Take It Back</h4><p>Access per policy, changeable any time.</p></div>
+ <section class="goal card blk rv" id="strategy" aria-labelledby="gh">
+  <h2 id="gh">Design Strategy</h2>
+  <p class="anc">Don't just make it available. Make it <em style="--c:var(--p1)"><u>discoverable when it's relevant</u></em>, <em style="--c:var(--p2)"><u>meaningful when they see it</u></em>, and <em style="--c:var(--p3)"><u>effortless when they use it.</u></em></p>
+  <div class="pil">
+   <a href="#entry" style="--c:var(--p1)"><span class="n">01 · Discoverable</span><span class="e">📍</span><h4>Right Place, Right Moment</h4><p>Share appears inside journeys people already take, where the person they'd share with is already on their mind.</p><span class="go">7 entry points →</span></a>
+   <a href="#messages" style="--c:var(--p2)"><span class="n">02 · Meaningful</span><span class="e">💬</span><h4>Right Message, Right User</h4><p>The reason is written from their own policy: insurer, amount, nominee, insured members.</p><span class="go">Messages by policy →</span></a>
+   <a href="#flow" style="--c:var(--p3)"><span class="n">03 · Effortless</span><span class="e">⚡</span><h4>Less Friction, Faster Sharing</h4><p>People come pre-tagged, details fit in one sheet, and a demo shows what gets sent.</p><span class="go">The flow →</span></a>
+  </div>
+  <div class="two">
+   <div><b>Entry points</b> answer where and when to introduce the feature.</div>
+   <div><b>Messages</b> answer what to say so the user cares.</div>
   </div>
  </section>
 
  <section class="sec" id="entry" aria-labelledby="eh">
-  <h2 class="h2" id="eh">Every Entry Point Starts From <span class="g">One Rule About That Moment</span></h2>
-  <p class="sub">I studied what people do on each screen first. The moment decides the rule, and the rule decides what appears.</p>
+  <span class="kick">01 · Discoverable when it's relevant</span>
+  <h2 class="h2" id="eh">Seven Places Where Sharing <span class="g">Already Makes Sense</span></h2>
+  <p class="sub">I looked at what people do on each screen first, then asked one question: is the person they'd share with already on their mind here? Four journeys passed. Three always-on paths serve people who come looking.</p>
 
-  <div class="pair" data-ep="detail">
-   <div class="txt rv"><h3>Right Beside the Nominee</h3>
-    <ul class="lab">
-     <li><span class="e">📍</span><b>The moment</b><p>Reading a life policy: cover, premium, <strong>the nominee.</strong></p></li>
-     <li><span class="e">🧠</span><b>The psychology</b><p>The nominee is the one person who must know. Seeing their name makes the gap concrete.</p></li>
-     <li><span class="e">💡</span><b>The rule</b><p><strong>Place Share where the policy is already on screen,</strong> and name the stake in their own amount.</p></li>
-     <li><span class="e">✅</span><b>What appears</b><p>Share on the nominee's row: "your family could lose <strong>14 lakhs</strong> of future security."</p></li>
-    </ul>
+  <div class="jm rv" id="jm">
+   <div class="track" role="tablist" aria-label="Entry points along the user's journeys">
+    <span class="walker" id="walker" aria-hidden="true"></span>
+    <button class="node" role="tab" id="t-home" data-ep="home" aria-selected="true" aria-controls="stage" style="--tb:var(--t-mint);--tk:var(--k-mint)"><span class="c" aria-hidden="true">🏠</span><span class="j">Opens the app</span><b>Home card</b><span class="w">Widest reach</span><span class="bar"><i></i></span></button>
+    <button class="node" role="tab" id="t-detail" data-ep="detail" aria-selected="false" aria-controls="stage" tabindex="-1" style="--tb:var(--t-lilac);--tk:var(--k-lilac)"><span class="c" aria-hidden="true">📄</span><span class="j">Checks a policy</span><b>Beside the nominee</b><span class="w">Strongest reason</span><span class="bar"><i></i></span></button>
+    <button class="node" role="tab" id="t-buy" data-ep="buy" aria-selected="false" aria-controls="stage" tabindex="-1" style="--tb:var(--t-peach);--tk:var(--k-peach)"><span class="c" aria-hidden="true">🛒</span><span class="j">Buys a policy</span><b>After purchase</b><span class="w">People already known</span><span class="bar"><i></i></span></button>
+    <button class="node" role="tab" id="t-empty" data-ep="empty" aria-selected="false" aria-controls="stage" tabindex="-1" style="--tb:var(--t-sky);--tk:var(--k-sky)"><span class="c" aria-hidden="true">👋</span><span class="j">Opens Share Policy</span><b>First visit</b><span class="w">Explains first</span><span class="bar"><i></i></span></button>
    </div>
-   <div class="tint rv" style="background:var(--t-lilac);color:var(--k-lilac)"><h4>Share sits on the nominee's own row</h4><span class="hint">Scroll inside to explore</span>
-    <div class="phone"><div class="vp"><div><div class="fr"><img src="img/detail_nominee.webp" alt="Policy detail page, nominee row with Share and a red warning" loading="lazy"><span class="ring" style="left:73%;top:40.5%;width:21%;height:5.5%"></span></div></div></div></div>
+   <div class="aw">Always on, for people who come looking: <a href="#always">Explore</a><a href="#always">Policy page</a><a href="#always">Portfolio card</a>
+    <button class="pp" id="pp" aria-pressed="false"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause</span></button>
    </div>
   </div>
 
-  <div class="pair flip" data-ep="home">
-   <div class="txt rv"><h3>A Home Card That Never Goes Stale</h3>
-    <ul class="lab">
-     <li><span class="e">📍</span><b>The moment</b><p>Opening the app. <strong>Home cards compete for a glance.</strong></p></li>
-     <li><span class="e">🧠</span><b>The psychology</b><p>A card seen on every visit stops being seen. Their own policy name and amount cut through.</p></li>
-     <li><span class="e">💡</span><b>The rule</b><p><strong>Rotate the card after a few visits.</strong> First-timers get a motion card; term policy holders get their own policy.</p></li>
-     <li><span class="e">✅</span><b>What appears</b><p>"Your family will lose <strong>80L</strong> future security if you are not shared."</p></li>
+  <div class="stg" id="stage" role="tabpanel" aria-labelledby="t-home">
+   <div class="txt" id="stx" style="--tb:var(--t-mint);--tk:var(--k-mint)">
+    <span class="w" id="sw">Widest reach</span>
+    <h3 id="sh">A Home Card About Their Own Policy</h3>
+    <ul class="lab" id="sl">
+     <li><span class="e">📍</span><b>User context <small>What are they doing?</small></b><p>Opening the app. <strong>Home cards compete for a glance.</strong></p></li>
+     <li><span class="e">🎯</span><b>Opportunity <small>Why this moment?</small></b><p>Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.</p></li>
+     <li class="msg"><span class="e">💬</span><b>Message <small>What should they understand?</small></b><p>"Your family will lose 80L future security if you are not shared."</p></li>
+     <li><span class="e">🧩</span><b>Intervention <small>How does Share appear?</small></b><p>Their own policy card, insurer logo and amount, with <strong>Share policy</strong>. It rotates after a few visits so it never goes blind.</p></li>
+     <li><span class="e">➡️</span><b>Intended behaviour <small>What should follow?</small></b><p>They recognise their own policy and tap Share policy.</p></li>
     </ul>
-    <div class="variants"><img src="img/card_v1.webp" alt="Policy helps only if family can access it while emergency" loading="lazy"><img src="img/card_v2.webp" alt="Emergencies aren't the time to search policy" loading="lazy"><img src="img/card_v3.webp" alt="What if your family never knew they were covered?" loading="lazy"><img src="img/card_v4.webp" alt="One small share can help later in emergency situation" loading="lazy"></div>
-    <p class="cap">The rotating variants</p>
+    <div class="variants" id="sv"><img src="img/card_v1.webp" alt="Rotating card: policy helps only if family can access it while emergency" loading="lazy"><img src="img/card_v2.webp" alt="Rotating card: emergencies aren't the time to search policy" loading="lazy"><img src="img/card_v3.webp" alt="Rotating card: what if your family never knew they were covered?" loading="lazy"><img src="img/card_v4.webp" alt="Rotating card: one small share can help later in emergency situation" loading="lazy"></div>
+    <div class="dat" id="sd">Built from their data: <span>Insurer</span><span>Plan</span><span>Sum assured</span><span>Shared or not</span></div>
    </div>
-   <div class="tint rv" style="background:var(--t-mint);color:var(--k-mint)"><h4>Their own policy, logo and amount on Home</h4><span class="hint">Scroll inside to explore</span>
-    <div class="phone"><div class="vp"><div><div class="fr"><img src="img/home_term.webp" alt="Homepage with the HDFC Click 2 Protect card: your family will lose 80L" loading="lazy"><span class="ring" style="left:52%;top:44%;width:43%;height:22.5%"></span></div></div></div></div>
+   <div class="tint" id="stt" style="background:var(--t-mint);color:var(--k-mint)"><h4 id="sc">Their own policy, logo and amount on Home</h4><span class="hint">Scroll inside to explore</span>
+    <div class="phone"><div class="vp"><div id="svp"><div class="fr"><img id="si" src="img/home_term.webp" alt="Homepage with the HDFC Click 2 Protect card: your family will lose 80L"><span class="ring" id="sr" style="left:52%;top:44%;width:43%;height:22.5%"></span></div></div></div></div>
    </div>
   </div>
 
-  <div class="pair" data-ep="buy">
-   <div class="txt rv"><h3>The Next Step After Buying</h3>
-    <ul class="lab">
-     <li><span class="e">📍</span><b>The moment</b><p>Just bought a group policy, after typing in <strong>every member's details.</strong></p></li>
-     <li><span class="e">🧠</span><b>The psychology</b><p>The job feels done and the people are already known, so one more small step is easy.</p></li>
-     <li><span class="e">💡</span><b>The rule</b><p><strong>Make sharing the next step,</strong> with those exact people one tap away.</p></li>
-     <li><span class="e">✅</span><b>What appears</b><p>The insured members' faces, and "Family may pay <strong>₹50K–₹5L</strong> hospital bills upfront."</p></li>
-    </ul>
-   </div>
-   <div class="tint rv" style="background:var(--t-peach);color:var(--k-peach)"><h4>Insured members, ready to tap</h4><span class="hint">Scroll inside to explore</span>
-    <div class="phone"><div class="vp"><div><div class="fr"><img src="img/success_group.webp" alt="Payment successful, share policy with insured members Ramesh and Rohan" loading="lazy"><span class="ring" style="left:3%;top:55.5%;width:94%;height:27%"></span></div></div></div></div>
-   </div>
-  </div>
-
-  <div class="pair flip" data-ep="empty">
-   <div class="txt rv"><h3>An Empty State That Explains</h3>
-    <ul class="lab">
-     <li><span class="e">📍</span><b>The moment</b><p>Opening Share Policy for the first time. <strong>Nothing shared yet.</strong></p></li>
-     <li><span class="e">🧠</span><b>The psychology</b><p>People act on a risk they can picture. A blank list gives them nothing to picture.</p></li>
-     <li><span class="e">💡</span><b>The rule</b><p><strong>Explain before asking:</strong> what is at risk, how it works, and a demo of what gets sent.</p></li>
-     <li><span class="e">✅</span><b>What appears</b><p>Three risks, then "<strong>10 seconds now</strong> to share, saves hours in emergencies."</p></li>
-    </ul>
-   </div>
-   <div class="tint rv" style="background:var(--t-sky);color:var(--k-sky)"><h4>Why it matters, before Share Now</h4><span class="hint">Scroll inside to explore</span>
-    <div class="phone"><div class="vp"><div><div class="fr"><img src="img/empty_state.webp" alt="What if your family can't find policy in time? Three risks, Demo shared PDF, Share Now" loading="lazy"><span class="ring" style="left:3%;top:91%;width:94%;height:8.5%"></span></div></div></div></div>
-   </div>
-  </div>
-
-  <div class="always rv">
-   <div><h4>Plus Three Paths That Are Always There</h4><p>For people who come looking. When a share starts from a policy, its insured members and nominees are already tagged.</p></div>
+  <div class="always rv" id="always">
+   <div><h4>Plus Three Paths That Are Always There</h4><p>For people who come looking. When a share starts from a policy, its insured members and nominee are already tagged.</p></div>
    <div><h4>Explore</h4><p>Under building family cover.</p><div class="im"><img src="img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"></div></div>
    <div><h4>Every Policy Page</h4><p>Share at the top right.</p><div class="im"><img src="img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"></div></div>
    <div><h4>Portfolio Cards</h4><p>Share on each policy's card.</p><div class="im"><img src="img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"></div></div>
   </div>
  </section>
 
- <section class="sec" id="nudges" aria-labelledby="nh">
-  <h2 class="h2" id="nh">A Nudge That <span class="g">Changes With the Policy</span></h2>
-  <div class="nud">
-   <div class="dk rv"><h3>Built for <span>the risk, and the person, of each policy type</span></h3>
-    <ul class="lab">
-     <li><span class="e">🚧</span><b>Blocks</b><p>One generic "share your policy" line fits no one.</p></li>
-     <li><span class="e">🧠</span><b>The psychology</b><p>A loss in <strong>their own numbers</strong> lands; an abstract one doesn't.</p></li>
-     <li><span class="e">💡</span><b>Behind the process</b><p>Each type names <strong>its own failure</strong> and suggests <strong>the most relevant person.</strong></p></li>
-    </ul>
+ <section class="sec" id="messages" aria-labelledby="mh2">
+  <span class="kick">02 · Meaningful when they see it</span>
+  <h2 class="h2" id="mh2">Not Every Policy Needs <span class="g">the Same Reason to Share</span></h2>
+  <p class="sub">A generic prompt asks people to work out why sharing matters. A message about their own policy tells them, and it is harder to scroll past.</p>
+
+  <div class="dm rv" id="dm">
+   <h3>From data the app already holds, to a reason to share</h3>
+   <p>One home card, built from what CoverSure already knows about this user's policy.</p>
+   <div class="dgr">
+    <div class="dc"><h5>What the app knows</h5><span class="chip" data-t="0">Term life</span><span class="chip" data-t="1">HDFC Life</span><span class="chip" data-t="2">Click 2 Protect Ultimate</span><span class="chip" data-t="3">₹80L sum assured</span><span class="chip" data-t="4">Shared with no one</span></div>
+    <i class="cn" data-t="5"></i>
+    <div class="dc"><h5>Where they are</h5><span class="chip" data-t="6">On Home</span><span class="chip" data-t="7">Holds a term policy</span><span class="chip" data-t="8">Not shared yet</span></div>
+    <i class="cn c2" data-t="9"></i>
+    <div class="dc"><h5>What they see</h5><div class="mc" data-t="10"><img src="img/crop_home.webp" alt="Home card: HDFC Life Click 2 Protect Ultimate. Your family will lose 80L future security if you are not shared. Share policy." loading="lazy"></div></div>
+    <i class="cn" data-t="11"></i>
+    <div class="dc"><h5>What they can do</h5><span class="act" data-t="12">↗ Share policy</span><p>Opens the share flow with their policies selected and family already tagged.</p></div>
    </div>
-   <div>
-    <div class="nrow" id="nrow">
-     <article class="nc" style="background:var(--t-mint);color:var(--k-mint)"><span class="k">Health</span><h4>Cashless stays locked</h4><div class="who"><span>Spouse</span><span>Insured parents</span><span>Adult children</span></div>
-      <div class="alert"><i>!</i><span>Your ₹10L health cover stays locked if your family can't name it at the hospital desk.</span><em>New in this set</em></div>
-      <div class="alert"><i>!</i><span>Make sure members know the policy and can remember it easily when needed.</span><em class="d">In the design</em></div>
-      <div class="alert"><i>!</i><span>Renewal is due on 12 Jul. If it lapses while you're away, the next hospital bill is yours.</span><em>New in this set</em></div></article>
-     <article class="nc" style="background:var(--t-lilac);color:var(--k-lilac)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4><div class="who"><span>Nominee</span><span>Spouse</span></div>
-      <div class="alert"><i>!</i><span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security.</span><em class="d">In the design</em></div>
-      <div class="alert"><i>!</i><span>Your nominee is the only one who can claim ₹1 Cr. Make sure they know where to begin.</span><em>New in this set</em></div>
-      <div class="alert"><i>!</i><span>A missed premium can lapse this cover. Let your nominee see the due date too.</span><em>New in this set</em></div></article>
-     <article class="nc" style="background:var(--t-peach);color:var(--k-peach)"><span class="k">Group</span><h4>Other members pay upfront</h4><div class="who"><span>Every insured member</span></div>
-      <div class="alert"><i>!</i><span>If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.</span><em class="d">In the design</em></div>
-      <div class="alert"><i>!</i><span>Ramesh and Rohan are covered by this policy. Do they know?</span><em>New in this set</em></div></article>
-     <article class="nc" style="background:var(--t-sky);color:var(--k-sky)"><span class="k">Motor</span><h4>Whoever drives needs it</h4><div class="who"><span>Family members who drive</span></div>
-      <div class="alert"><i>!</i><span>After an accident, whoever is driving needs this policy number to start a claim.</span><em>New in this set</em></div>
-      <div class="alert"><i>!</i><span>Cashless repair at a network garage needs these details at hand.</span><em>New in this set</em></div>
-      <div class="alert"><i>!</i><span>Your car insurance renews on 3 Mar. A lapse means driving uninsured and can cost your no-claim bonus.</span><em>New in this set</em></div></article>
+   <button class="rp" id="rp">Replay</button>
+  </div>
+
+  <div class="gp5 rv">
+   <div class="hd"><h3>Generic vs personalised, by policy type</h3>
+    <div class="seg" role="tablist" aria-label="Policy type">
+     <button role="tab" id="g-h" aria-selected="true" aria-controls="p-h" data-p="h">Health</button><button role="tab" id="g-l" aria-selected="false" aria-controls="p-l" data-p="l" tabindex="-1">Life and term</button><button role="tab" id="g-g" aria-selected="false" aria-controls="p-g" data-p="g" tabindex="-1">Group</button><button role="tab" id="g-m" aria-selected="false" aria-controls="p-m" data-p="m" tabindex="-1">Motor</button>
     </div>
-    <div class="nhint"><p class="cap" style="margin:0">Names, amounts and dates in new nudges are samples; the app fills in each user's own.</p><div class="arr"><button id="npv" aria-label="Previous policy type"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button><button id="nnx" aria-label="Next policy type"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+   </div>
+   <div class="gv" id="p-h" role="tabpanel" aria-labelledby="g-h">
+    <div class="gen"><span class="k">Generic</span><q>Share your health insurance policy.</q><p>Says what to do, not why it matters to them.</p></div>
+    <div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></div>
+    <div class="per" style="background:var(--t-mint);color:var(--k-mint)"><span class="k">Personalised</span>
+     <div class="alert"><i class="n">i</i><span>Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.</span><em>New in this set</em></div>
+     <div class="alert"><i>!</i><span>Make sure members know the policy and can remember it easily when needed.</span><em class="d">In the design</em></div>
+     <div class="meta"><span>Built from</span><div><span>Sum insured</span><span>Insured members</span><span>Insurer</span></div><span>Share with</span><div><span>Spouse</span><span>Insured parents</span><span>Adult children</span></div></div>
+    </div>
+   </div>
+   <div class="gv" id="p-l" role="tabpanel" aria-labelledby="g-l" hidden>
+    <div class="gen"><span class="k">Generic</span><q>Share your life policy with your family.</q><p>Doesn't say who needs it, or why them.</p></div>
+    <div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></div>
+    <div class="per" style="background:var(--t-lilac);color:var(--k-lilac)"><span class="k">Personalised</span>
+     <div class="alert"><i>!</i><span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.</span><em class="d">In the design</em></div>
+     <div class="alert"><i class="n">i</i><span>Krishnanand is your nominee for ₹1 Cr. Make sure they know this policy exists and where to find it.</span><em>New in this set</em></div>
+     <div class="meta"><span>Built from</span><div><span>Nominee</span><span>Relationship</span><span>Sum assured</span></div><span>Share with</span><div><span>Nominee</span><span>Spouse</span></div></div>
+    </div>
+   </div>
+   <div class="gv" id="p-g" role="tabpanel" aria-labelledby="g-g" hidden>
+    <div class="gen"><span class="k">Generic</span><q>Share your group insurance policy.</q><p>Ignores that other people are covered by it.</p></div>
+    <div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></div>
+    <div class="per" style="background:var(--t-peach);color:var(--k-peach)"><span class="k">Personalised</span>
+     <div class="alert"><i>!</i><span>If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.</span><em class="d">In the design</em></div>
+     <div class="alert"><i class="n">i</i><span>Ramesh and Rohan are covered by this policy. Do they know where to find it?</span><em>New in this set</em></div>
+     <div class="meta"><span>Built from</span><div><span>Insured members</span><span>Policy just bought</span></div><span>Share with</span><div><span>Every insured member</span></div></div>
+    </div>
+   </div>
+   <div class="gv" id="p-m" role="tabpanel" aria-labelledby="g-m" hidden>
+    <div class="gen"><span class="k">Generic</span><q>Share your motor policy.</q><p>Misses who actually needs it: whoever drives.</p></div>
+    <div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></div>
+    <div class="per" style="background:var(--t-sky);color:var(--k-sky)"><span class="k">Personalised</span>
+     <div class="alert"><i class="n">i</i><span>Your car is insured with ICICI Lombard. Whoever drives it may need the policy number after an accident.</span><em>New in this set</em></div>
+     <div class="alert"><i class="n">i</i><span>This policy renews on 3 Mar. Let the family members who drive see the date too.</span><em>New in this set</em></div>
+     <div class="meta"><span>Built from</span><div><span>Insurer</span><span>Vehicle</span><span>Renewal date</span></div><span>Share with</span><div><span>Family members who drive</span></div></div>
+    </div>
+   </div>
+   <p class="cap">"In the design" is copy from the design file. "New in this set" is proposed copy; names, amounts and dates are samples the app fills in for each user.</p>
+   <div class="gr">
+    <div><i>✓</i><b>Only data the app already holds</b><p>From the user's own policies: insurer, plan, amount, nominee, insured members.</p></div>
+    <div><i>✓</i><b>On their own screens</b><p>Amounts appear inside the signed-in app. No banner, no push notification.</p></div>
+    <div><i>✓</i><b>Information, not promises</b><p>New lines say what the family can find, not what an insurer will pay.</p></div>
    </div>
   </div>
  </section>
 
- <section class="sec" id="try" aria-labelledby="ph">
-  <h2 class="h2" id="ph">Try the Whole Flow, <span class="g">From Any Entry Point</span></h2>
+ <section class="sec" id="flow" aria-labelledby="fh">
+  <span class="kick">03 · Effortless when they use it</span>
+  <h2 class="h2" id="fh">Once They Decide, <span class="g">Get Out of the Way</span></h2>
+  <p class="sub">The entry point does the convincing. The flow only has to remove questions: what to send, to whom, and how.</p>
+  <div class="fs rv">
+   <div class="fsr">
+    <div class="st5"><div class="im"><img src="img/share_landing.webp" alt="Share Policy: all policies selected, a hint on each" loading="lazy"></div><span class="n">1</span><h4>Pick policies</h4><p>All start selected, a hint on each. Untick, don't hunt.</p></div>
+    <div class="st5"><div class="im sheet"><img src="img/share_selected.webp" alt="Pick people sheet with tags: insured, nominee, shared" loading="lazy"></div><span class="n">2</span><h4>Pick people</h4><p>Insured members and nominees come tagged. "Shared" shows who has access.</p></div>
+    <div class="st5"><div class="im sheet"><img src="img/share_single.webp" alt="Share sheet: WhatsApp number, optional email, future policies included" loading="lazy"></div><span class="n">3</span><h4>Add details</h4><p>WhatsApp, optional email and future policies, in one sheet.</p></div>
+    <div class="st5"><div class="im"><img src="img/pdf_page1.webp" alt="The demo report the family receives" loading="lazy"></div><span class="n">4</span><h4>See what's sent</h4><p>"Demo shared PDF" sits beside every Share Now.</p></div>
+    <div class="st5"><div class="im sheet"><img src="img/share_success.webp" alt="Shared, with an offer to share with Ramesh or Arya" loading="lazy"></div><span class="n">5</span><h4>Shared</h4><p>Offers the rest of the family the same policies, one tap each.</p></div>
+   </div>
+  </div>
+
+  <h3 class="h3s" id="try">Try It From Any Entry Point</h3>
   <p class="sub">Pick where to start, then tap the glowing spots. Every screen is the real design.</p>
   <div class="proto">
    <div>
@@ -537,62 +723,62 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="sec" id="trust" aria-labelledby="th">
   <h2 class="h2" id="th">Show It Before. <span class="g">Undo It After.</span></h2>
-  <div class="pair">
-   <div class="txt rv"><h3>Trust Is Part of the Flow</h3>
-    <ul class="lab">
-     <li><span class="e">🚧</span><b>Blocks</b><p>Sending money details blind feels risky, and a send you can't undo feels final.</p></li>
-     <li><span class="e">🧠</span><b>The psychology</b><p>People share more freely when they <strong>can see it first</strong> and <strong>take it back later.</strong></p></li>
-     <li><span class="e">💡</span><b>Behind the process</b><p>"Demo shared PDF" beside every Share Now. A Shared with tab with <strong>access per policy</strong>, history and downloads.</p></li>
-     <li><span class="e">✅</span><b>What the family gets</b><p>A report that opens with <strong>three emergency steps</strong>: find who's covered, note the policy number, call the insurer or use SOS.</p></li>
-    </ul>
-   </div>
-   <div class="tint rv" style="background:var(--t-pink);color:var(--k-pink)"><h4>The report the family receives</h4><span class="hint">Scroll inside to explore</span>
-    <div class="phone"><div class="vp"><div><div class="fr"><img src="img/pdf_page1.webp" alt="Report: insurance shared by Harshit Jain, in an emergency three steps, what is inside" loading="lazy"></div></div></div></div>
-   </div>
-  </div>
   <div class="shots rv">
-   <div class="intro"><h4>After Sharing, Full Control</h4><p>Who has what, when it was last updated, and a tick to take any policy back.</p></div>
+   <div class="intro"><h4>Trust and control, kept close to Share</h4><p>The family's report can be previewed before sending. After sending: who has what, access per policy, and every past share.</p><p class="nb">Taking access back stops future reports reaching that person. It can't recall a PDF they already downloaded.</p></div>
    <div class="srow">
+    <figure><div><img src="img/pdf_page1.webp" alt="Report: insurance shared by Harshit Jain, in an emergency three steps, what is inside" loading="lazy"></div><figcaption>The report family gets</figcaption></figure>
     <figure><div><img src="img/shared_with.webp" alt="Shared with tab listing people" loading="lazy"></div><figcaption>Shared with</figcaption></figure>
     <figure><div><img src="img/access_control.webp" alt="One person's access with checkboxes per policy" loading="lazy"></div><figcaption>Access per policy</figcaption></figure>
     <figure><div class="sheet"><img src="img/history.webp" alt="Policy shared history with downloads" loading="lazy"></div><figcaption>Shared history</figcaption></figure>
-    <figure><div><img src="img/how_it_works.webp" alt="How it works in four steps" loading="lazy"></div><figcaption>How it works</figcaption></figure>
    </div>
   </div>
  </section>
 
- <section class="brand nm card sec rv" id="numbers" aria-labelledby="nmh">
-  <h2 id="nmh">Early Numbers, Honestly</h2>
-  <p class="lead">First 6 days after launch, <b>30 July to 4 August 2025</b>, against an estimated weekly average for the previous design.</p>
-  <dl class="figs">
-   <div><dt data-n="3.2" data-s="x">3.2x</dt><dd>people starting the share flow<span>the entry points are working</span></dd></div>
-   <div><dt data-n="2" data-s="x">2x</dt><dd>completed shares<span>total shares still doubled</span></dd></div>
-   <div><dt class="dn" data-n="29" data-s="%">29%</dt><dd>of starters finish, down from 46%<span>more people try; fewer of them finish</span></dd></div>
-  </dl>
+ <section class="brand nm card sec rv" id="results" aria-labelledby="nmh">
+  <h2 id="nmh">Results and Learning</h2>
+  <p class="lead">First 6 days after launch, <b>30 July to 4 August 2025</b>, against an estimated weekly average for the previous design. Read at three levels.</p>
+  <div class="fun" id="fun">
+   <div class="lv dash"><span class="k">1 · Discovery</span><h4>Did people notice it?</h4><p class="nd">Not in this review</p><p class="m">Impressions and click-through per entry point weren't measured in this review. They are the first numbers to add.</p></div>
+   <div class="ar" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 6 6-6 6"/></svg></div>
+   <div class="lv"><span class="k">2 · Engagement</span><h4>Did they come in?</h4><dl><dt data-n="3.2" data-s="x">3.2x</dt><dd>people entering the share flow</dd></dl>
+    <p class="bl">Flow starts</p><div class="br"><span>Before</span><s><u style="--v:31%"></u></s><em>1x</em></div>
+    <div class="br a"><span>After</span><s><u style="--v:100%"></u></s><em>3.2x</em></div></div>
+   <div class="ar" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 6 6-6 6"/></svg></div>
+   <div class="lv"><span class="k">3 · Conversion</span><h4>Did they finish?</h4><dl><dt data-n="2" data-s="x">2x</dt><dd>completed shares</dd></dl>
+    <p class="bl">Completion rate</p><div class="br"><span>Before</span><s><u style="--v:46%"></u></s><em>46%</em></div>
+    <div class="br dp"><span>After</span><s><u style="--v:29%"></u></s><em>29%</em></div>
+    <p class="dip"><b>Completion rate fell 17 points</b>, from 46% to 29% of starters.</p></div>
+  </div>
+  <p class="lrn">More people came in. <span>The next problem is inside the flow: shares doubled, but fewer starters finished.</span></p>
   <div class="next">
-   <div><h4>How to read it</h4><ul><li>A direction, not a result: six days against an estimated baseline.</li><li>The dip is real and is the next problem to solve.</li></ul></div>
-   <div><h4>What comes next</h4><ul><li>Find the step where starters drop: policies, people or send.</li><li>Split starters and shares by entry point.</li><li>Track family members who open the report or install the app.</li></ul></div>
+   <div><h4>How the numbers were read</h4><ul><li>Ratios only, six days against an estimated weekly baseline. A direction, not proof of cause.</li><li>Still to confirm: were all seven entry points live from day one, did "starter" mean the same in both periods, and is a completed share one send, one policy or one person?</li><li>Anything else that launched the same week would also show up here.</li></ul></div>
+   <div><h4>What to measure next</h4><ul><li>Per entry point: impressions, click-through, completed shares.</li><li>Which message wins, for each policy type.</li><li>Where starters drop: policies, people or send.</li><li>Family members who open the report.</li></ul></div>
   </div>
  </section>
 
- <section class="role card blk rv" aria-labelledby="rh">
-  <h2 id="rh">My Role</h2>
-  <div><h4>I designed</h4><ul><li>The entry-point strategy and where each one sits</li><li>Nudges for each policy type, and the UX writing</li><li>Rotating home cards, including the motion card</li><li>The share flow, success and re-share</li><li>The empty state, How it works and the report</li><li>The Shared with tab and access control</li></ul></div>
-  <div><h4>I connected</h4><ul><li>Sum assured and insurer → the nudge copy</li><li>Insured members and nominees → people tags</li><li>Who already has access → "Shared" tags</li><li>A just-bought group policy → the success screen</li></ul></div>
+ <section class="ws card blk rv" aria-labelledby="wsh">
+  <h2 id="wsh">What This Shows</h2>
+  <ul>
+   <li><b>UX strategy</b><p>Found the moments where sharing is already relevant, and put the feature there.</p><a href="#entry">Entry points</a></li>
+   <li><b>Behavioural thinking</b><p>Asked what is on the user's mind at each moment, and who they would share with.</p><a href="#entry">Five layers</a></li>
+   <li><b>Personalised communication</b><p>Turned data the app already holds into a reason to share, different for each policy type.</p><a href="#messages">Messages</a></li>
+   <li><b>Interaction design</b><p>People pre-tagged, details in one sheet, a demo before sending, access that can be taken back.</p><a href="#flow">The flow</a></li>
+   <li><b>Product measurement</b><p>Read discovery, engagement and conversion apart, and named the dip as the next problem.</p><a href="#results">Results</a></li>
+  </ul>
  </section>
 
  <section class="cta card rv"><p>Want to explore this further? I'd love to discuss.</p><a class="pill git" href="../home/#contact">Get In Touch</a></section>
 </main>
 
-<section class="more" aria-labelledby="mh">
+<section class="more" aria-labelledby="mwh">
  <div class="pg">
-  <h4 id="mh">More Work</h4>
+  <h4 id="mwh">More Work</h4>
   <div class="mg">
    <a href="../home/work/kotak/"><img src="img/work-kotak.webp" alt="Kotak Bank case study" loading="lazy"><span>Kotak Bank</span><em>A scalable design language for digital banking</em></a>
    <a href="../home/work/shoppers-stop/"><img src="img/work-shoppers.webp" alt="Shoppers Stop case study" loading="lazy"><span>Shoppers Stop</span><em>A shopping experience that learns from every interaction</em></a>
    <a href="../home/work/invesco/"><img src="img/work-invesco.webp" alt="Invesco Mutual Fund case study" loading="lazy"><span>Invesco Mutual Fund</span><em>Investing made simpler</em></a>
   </div>
-  <p class="foot">CoverSure · Share Policy · Earlier versions: <a href="v3/">V3</a> · <a href="v2/">V2</a> · <a href="v1/">V1</a></p>
+  <p class="foot">CoverSure · Share Policy · Earlier versions: <a href="v4/">V4</a> · <a href="v3/">V3</a> · <a href="v2/">V2</a> · <a href="v1/">V1</a></p>
  </div>
 </section>
 
@@ -601,18 +787,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const IO=(fn,opt)=>new IntersectionObserver(fn,opt);
 
 /* reveal: only what is below the fold at load waits for a scroll */
 if(!RM&&'IntersectionObserver' in window){
  document.documentElement.classList.add('js');
- const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll('.rv').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');else rio.observe(el)});
+ const rio=IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv,.fnl,.fun').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in');else rio.observe(el)});
 }
 
 /* header: progress + active section */
 const prog=$('prog'),links=[...document.querySelectorAll('.nav a')];
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
-const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+const nio=IO(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)nio.observe(t)});
 
 /* hero lean */
@@ -622,25 +809,79 @@ if(FINE&&!RM){const hr=$('hr'),sc=$('scene');
  hr.addEventListener('pointerleave',()=>{sc.style.transform='';sc.querySelectorAll('.float,.tagf').forEach(f=>f.style.transform='')})}
 
 /* count up */
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const cio=IO(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  e.target.querySelectorAll('dt[data-n]').forEach(dt=>{const n=+dt.dataset.n,s=dt.dataset.s,d=n%1?1:0;if(RM||n===0)return;const t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/1100),v=n*(1-(1-k)**3);dt.textContent=v.toFixed(d)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4});
-document.querySelectorAll('.figs').forEach(f=>cio.observe(f));
+document.querySelectorAll('.figs,.fun').forEach(f=>cio.observe(f));
 
-/* carousels */
-function car(row,pv,nx){const step=()=>row.firstElementChild.getBoundingClientRect().width+16;
+/* story carousel */
+{const row=$('srow'),pv=$('pv'),nx=$('nx'),step=()=>row.firstElementChild.getBoundingClientRect().width+16;
  const upd=()=>{pv.disabled=row.scrollLeft<4;nx.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4};
  pv.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));nx.addEventListener('click',()=>row.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
  row.addEventListener('scroll',upd,{passive:true});new ResizeObserver(upd).observe(row);upd()}
-car($('srow'),$('pv'),$('nx'));car($('nrow'),$('npv'),$('nnx'));
 
-/* entry-point pairs: scroll the phone to the entry point, light the story in order */
-const pio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;pio.unobserve(e.target);const p=e.target;
- const vp=p.querySelector('.vp>div'),ring=p.querySelector('.ring'),img=p.querySelector('.vp img'),li=[...p.querySelectorAll('.lab li')];
- const go=()=>{const top=parseFloat(ring.style.top)/100*img.offsetHeight-vp.clientHeight/2+ring.offsetHeight/2;vp.scrollTo({top:Math.max(0,top),behavior:RM?'auto':'smooth'});setTimeout(()=>ring.classList.add('on'),RM?0:700)};
- if(img.complete)go();else img.addEventListener('load',go,{once:true});
- if(!RM){const t=p.querySelector('.txt');t.classList.add('dim');li.forEach((l,i)=>setTimeout(()=>l.classList.add('lit'),300+i*450))}}),{threshold:.45});
-document.querySelectorAll('[data-ep]').forEach(p=>pio.observe(p));
+/* keyboard for tablists */
+function tabs(list,sel){const t=[...list.querySelectorAll('[role=tab]')];
+ list.addEventListener('keydown',e=>{const i=t.indexOf(document.activeElement);if(i<0)return;let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%t.length;else if(e.key==='ArrowLeft')j=(i-1+t.length)%t.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=t.length-1;
+  if(j!==null){e.preventDefault();t[j].focus();sel(t[j])}});
+ t.forEach(b=>b.addEventListener('click',()=>sel(b,true)))}
+
+/* entry points: journey map + five-layer stage */
+const EP={
+ home:{w:"Widest reach",t:"A Home Card About Their Own Policy",c:"Their own policy, logo and amount on Home",img:"home_term",alt:"Homepage with the HDFC Click 2 Protect card: your family will lose 80L",ring:[52,44,43,22.5],tb:"--t-mint",tk:"--k-mint",v:1,
+  L:["Opening the app. <strong>Home cards compete for a glance.</strong>","Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.","\"Your family will lose 80L future security if you are not shared.\"","Their own policy card, insurer logo and amount, with <strong>Share policy</strong>. It rotates after a few visits so it never goes blind.","They recognise their own policy and tap Share policy."],
+  d:["Insurer","Plan","Sum assured","Shared or not"]},
+ detail:{w:"Strongest reason",t:"Right Beside the Nominee",c:"Share sits on the nominee's own row",img:"detail_nominee",alt:"Policy detail page, nominee row with Share and a red warning",ring:[73,40.5,21,5.5],tb:"--t-lilac",tk:"--k-lilac",
+  L:["Reading a life policy: cover, premium, <strong>the nominee.</strong>","The nominee's name is on screen. <strong>The person to share with is already on their mind.</strong>","\"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.\"","<strong>Share on the nominee's own row</strong>, plus a share card further down the page.","They share with the nominee in one tap, already chosen."],
+  d:["Nominee","Relationship","Share of cover","Sum assured"]},
+ buy:{w:"People already known",t:"The Next Step After Buying",c:"Insured members, ready to tap",img:"success_group",alt:"Payment successful, share policy with insured members Ramesh and Rohan",ring:[3,55.5,94,27],tb:"--t-peach",tk:"--k-peach",
+  L:["Just bought a group policy, after entering <strong>every member's details.</strong>","The task feels done and <strong>the people are already known.</strong> One more small step is easy.","\"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.\"","The insured members' faces on the success screen, <strong>one tap each.</strong>","They share with each insured member before leaving the screen."],
+  d:["Insured members","Policy just bought"]},
+ empty:{w:"Explains first",t:"A First Visit That Explains",c:"Why it matters, before Share Now",img:"empty_state",alt:"What if your family can't find policy in time? Three risks, Demo shared PDF, Share Now",ring:[3,91,94,8.5],tb:"--t-sky",tk:"--k-sky",
+  L:["Opening Share Policy for the first time. <strong>Nothing shared yet.</strong>","They came looking, but <strong>a blank list gives them no reason to act.</strong>","\"What if your family can't find policy in time?\" Three risks, then \"10 seconds now to share, saves hours in emergencies.\"","<strong>Explain before asking:</strong> the risks, how it works, a demo of the report, then Share Now.","They open the demo report, or tap Share Now."],
+  d:[]}};
+const ORDER=["home","detail","buy","empty"],DUR=9000;
+const nodes=[...document.querySelectorAll('.node')],stx=$('stx'),stt=$('stt'),svp=$('svp'),si=$('si'),sr=$('sr'),sl=[...$('sl').children],walker=$('walker');
+let cur="home",timer=null,auto=!RM,inView=false,seen=false,lightT=[];
+function place(){const r=sr,im=si;const top=parseFloat(r.style.top)/100*im.offsetHeight-svp.clientHeight/2+r.offsetHeight/2;svp.scrollTo({top:Math.max(0,top),behavior:RM?'auto':'smooth'});setTimeout(()=>r.classList.add('on'),RM?0:650)}
+function light(){lightT.forEach(clearTimeout);lightT=[];if(RM){stx.classList.remove('dim');return}stx.classList.add('dim');sl.forEach(l=>l.classList.remove('lit'));sl.forEach((l,i)=>lightT.push(setTimeout(()=>l.classList.add('lit'),250+i*420)))}
+function bar(){nodes.forEach(n=>{const i=n.querySelector('.bar i');i.style.transition='none';i.style.width='0'});
+ if(!auto||!inView)return;const i=document.querySelector('.node[aria-selected=true] .bar i');void i.offsetWidth;i.style.transition=`width ${DUR}ms linear`;i.style.width='100%'}
+function show(k,{focus=false}={}){const e=EP[k];cur=k;
+ nodes.forEach(n=>{const on=n.dataset.ep===k;n.setAttribute('aria-selected',on);n.tabIndex=on?0:-1});
+ $('stage').setAttribute('aria-labelledby','t-'+k);
+ const idx=ORDER.indexOf(k);walker.style.left=`calc(${12.5+idx*25}% - 6px)`;
+ stx.style.setProperty('--tb',`var(${e.tb})`);stx.style.setProperty('--tk',`var(${e.tk})`);
+ stt.style.background=`var(${e.tb})`;stt.style.color=`var(${e.tk})`;
+ $('sw').textContent=e.w;$('sh').textContent=e.t;$('sc').textContent=e.c;
+ sl.forEach((l,i)=>l.querySelector('p').innerHTML=e.L[i]);
+ $('sv').hidden=!e.v;
+ $('sd').innerHTML=e.d.length?'Built from their data: '+e.d.map(x=>`<span>${x}</span>`).join(''):'Built from their data: nothing personal yet. This one explains first.';
+ sr.classList.remove('on');svp.style.opacity=RM?1:0;
+ const swap=()=>{si.src=`img/${e.img}.webp`;si.alt=e.alt;const[l,t,w,h]=e.ring;Object.assign(sr.style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%'});
+  const go=()=>{svp.scrollTop=0;svp.style.opacity=1;place()};if(si.complete&&si.naturalWidth)go();else si.addEventListener('load',go,{once:true})};
+ RM?swap():setTimeout(swap,200);
+ light();bar();schedule()}
+function schedule(){clearTimeout(timer);if(auto&&inView)timer=setTimeout(()=>show(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]),DUR)}
+function stopAuto(){auto=false;clearTimeout(timer);bar();const p=$('pp');p.setAttribute('aria-pressed','true');p.querySelector('span').textContent='Play';p.querySelector('svg').innerHTML='<path d="M3 1.8v8.4c0 .6.6 1 1.1.7l6.8-4.2c.5-.3.5-1 0-1.3L4.1 1.1C3.6.8 3 1.2 3 1.8Z"/>'}
+function startAuto(){auto=true;const p=$('pp');p.setAttribute('aria-pressed','false');p.querySelector('span').textContent='Pause';p.querySelector('svg').innerHTML='<rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/>';bar();schedule()}
+tabs(document.querySelector('.track'),(b,click)=>{if(auto)stopAuto();show(b.dataset.ep)});
+$('pp').addEventListener('click',()=>auto?stopAuto():startAuto());
+if(RM){$('pp').hidden=true}
+IO(es=>{inView=es[0].isIntersecting;if(inView&&!seen){seen=true;show(cur)}else{bar();schedule()}},{threshold:.25}).observe($('stage'));
+walker.style.left='calc(12.5% - 6px)';
+
+/* data to message sequence */
+const dmEls=[...document.querySelectorAll('#dm [data-t]')].sort((a,b)=>a.dataset.t-b.dataset.t);let dmT=[];
+function dmPlay(){dmT.forEach(clearTimeout);dmT=[];dmEls.forEach(el=>el.classList.remove('on'));
+ if(RM){dmEls.forEach(el=>el.classList.add('on'));return}
+ let t=200;dmEls.forEach(el=>{dmT.push(setTimeout(()=>el.classList.add('on'),t));t+=el.classList.contains('cn')?650:320})}
+IO((es,o)=>{if(es[0].isIntersecting){dmPlay();o.disconnect()}},{threshold:.4}).observe($('dm'));
+$('rp').addEventListener('click',dmPlay);
+
+/* generic vs personalised tabs */
+tabs(document.querySelector('.seg'),b=>{document.querySelectorAll('.seg [role=tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('p-'+x.dataset.p).hidden=!on})});
 
 /* prototype */
 const STEPS=[["Entry point","Where sharing starts"],["Pick policies","All selected, a hint on each"],["Pick people","Tags show who has access"],["Send","WhatsApp or email, future policies too"],["Shared","Offer the rest of the family"],["Manage access","Who has what, take it back"]];
@@ -667,7 +908,7 @@ function go(id,push=true){const s=S[id];if(push&&hist[hist.length-1]===id)push=f
  $('pst').textContent=s.label;sb.forEach((b,k)=>{b.classList.toggle('on',k===s.st);b.classList.toggle('dn',k<s.st)});
  if(id==='landing'){const sc=dvp.querySelector('.scr');setTimeout(()=>sc.scrollTo({top:sc.scrollHeight,behavior:RM?'auto':'smooth'}),RM?0:800)}}
 let warm=false;const warmup=()=>{if(warm)return;warm=true;Object.values(S).forEach(s=>{const im=new Image();im.src='img/'+s.img+'.webp'})};
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){warmup();o.disconnect()}},{rootMargin:'600px'}).observe(dvp);
+IO((es,o)=>{if(es[0].isIntersecting){warmup();o.disconnect()}},{rootMargin:'600px'}).observe(dvp);
 dvp.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)go(b.dataset.to)});
 $('bk').addEventListener('click',()=>{if(hist.length>1){hist.pop();go(hist[hist.length-1],false)}});
 $('rs').addEventListener('click',()=>{hist=[];go(entry)});

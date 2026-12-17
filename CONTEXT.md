@@ -1195,7 +1195,7 @@ dark mode is decided in the final pass (§1).
 ## 25 · Share policy case study (`share-policy/`) · 14 December 2026
 
 A second CoverSure case study: **Share policy**, which lets a policyholder share their policies with family. Built in
-a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V4** (`share-policy/`, current since 15 Dec 2026) is in the visual language of the portfolio-site case studies (Kotak, Shoppers Stop); **V3** (`share-policy/v3/`) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
+a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V5** (`share-policy/`, current since 17 Dec 2026) puts entry points and personalised messages at the centre; **V4** (`share-policy/v4/`) is the same visual language with the older story order; **V3** (`share-policy/v3/`) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
 follows V14's structure and house rules; **V1** (`share-policy/v1/`) is the first, simpler telling. Both are
 self-contained HTML plus WebP screens in `img/`.
 
@@ -1239,4 +1239,27 @@ Kotak or Shoppers Stop case studies. V4 rebuilds the page in the `home/work/` la
   Nudges by policy type are a horizontal row; V3's prototype is kept inside a midnight card.
 - Numbers card shows 3.2x, 2x and 29% (down from 46%). Always-on paths show real crops, including the portfolio card
   from `assets/web/member-portfolio.jpg` (header row + Share Policy buttons).
+
+**Framing settled by Dhanesh (17 Dec 2026).** Share Policy already existed. The case study's main subject is the
+entry points that raise footfall to it: shown at the right time and place, giving the user context to share rather
+than pushing them, placed where sharing is most likely; and copy tailored to each policy type and personalised with
+the user's own data (their own policy beats a generic message). The share flow (knowing whom you share with, adding
+details quickly) is secondary. He also sent a review PDF ("updated V4 review") recommending: hero "Right Place. Right
+Moment. Right Reason to Share."; a five-layer entry-point framework (user context, opportunity, message,
+intervention, expected behaviour); personalisation as its own section with guardrails (no alarmist lines, no implied
+claim, cashless or nominee-rights outcomes); results read as discovery → engagement → conversion with a methodology
+note; story balance roughly problem 20%, entry points + messages 45%, flow + trust 20%, results 15%.
+
+**V5 (17 Dec 2026)** follows that: hero rewritten; the discovery problem as three gaps (not where people are, no
+reason to care, effort and doubt) linked to three strategy pillars; a journey map of the seven entry points with a
+role each (widest reach, strongest reason, people already known, explains first) and a five-layer stage on the real
+screen; a data → context → message → action diagram built from the real home card; generic vs personalised copy by
+policy type, with "In the design" vs "New in this set" labels and guardrails; a five-step flow strip plus the
+prototype; trust as one card (revocation stated precisely: taking access back stops future reports, it cannot recall
+a downloaded PDF); results as a three-level funnel with Discovery marked "not in this review". New-set copy was
+softened to the guardrails (health: "covered for ₹10L, make sure they can find this policy at the hospital desk").
+
+**Still open (asked 17 Dec 2026):** where Share Policy was reachable before the redesign (for a real before/after);
+impressions or clicks per entry point; whether all seven entry points were live from 30 July; what one completed share
+counts (a send, a policy or a person); who he worked with; his check of the "New in this set" lines.
 

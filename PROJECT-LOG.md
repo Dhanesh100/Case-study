@@ -1140,3 +1140,11 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors, every image and font loads,
   prototype clicks through to Shared history. Context in CONTEXT.md §25.
 
+## 17 Dec 2026 — Share policy V5: entry points and personalised messages first
+
+- Dhanesh asked whether V4 reflected his focus (entry points that raise footfall, copy per policy type built from the
+  user's own data, share flow secondary) and sent a review PDF. V5 at `share-policy/` restructures the story around
+  that; V4 moved to `share-policy/v4/`. A one-page note on what V4 had and what V5 changes was written as a Claude Doc.
+- Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors, every image and font loads; the
+  entry-point stage, policy-type tabs and prototype work. Context in CONTEXT.md §25.
+
