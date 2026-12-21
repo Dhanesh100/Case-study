@@ -1278,6 +1278,10 @@ repos for motion and design (CoverSure-animation was used).
   keep the sentence clear up front). It reads "They come to [Manage Your Policies] [Renew Policies] [Know Your
   Policy] so [Share Policies] has to meet them there", the CoverSure-animation badges shown together and staggered in
   once. Do not loop-swap words inside a key sentence.
+- The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
+  numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
+  each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What
+  one tap does. Heading: "Their own data becomes their reason to share". Facts light up one by one with their marker.
 - About 10.9k px tall on desktop (V5 12.5k) and 18k on a phone (V5 19k). The flow strip and the prototype are merged.
 - Checked at 1440 and 390: no overflow, no script errors, axe WCAG 2 AA clean; reduced motion stops every movement.
 

@@ -1159,3 +1159,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Same day: Dhanesh said the badge flip in the Challenge sentence blinked and was hard to understand. The three badges
   now sit together in a static sentence (staggered in once). Fixed a flip bug that left old frames stuck invisible,
   which also affected the rotating home cards.
+- Same day: Dhanesh found the data → message diagram hard to understand. Redrawn as three numbered steps (facts the
+  app knows → the home card with matching numbers → what one tap does), stacked on phones.
