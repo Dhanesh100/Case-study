@@ -1148,3 +1148,11 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors, every image and font loads; the
   entry-point stage, policy-type tabs and prototype work. Context in CONTEXT.md §25.
 
+## 21 Dec 2026 — Share policy V6: Shoppers Stop styling, same entry-points-first story
+
+- Dhanesh asked for the Shoppers Stop case study's styling and colours with the content from the 17 Dec discussion,
+  a note on whether V5 carried that thinking, no dull or gaudy colours, and motion where it makes things compact.
+  V6 at `share-policy/`; V5 moved to `share-policy/v5/` (paths rebased, footer links back to the current version).
+  Badge SVGs from CoverSure-animation copied to `share-policy/img/`. The note (V5 check and V6 changes) is a Claude Doc.
+- Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors, axe WCAG 2 AA clean, every image and
+  font loads from the repo copies; the stage, flip cards and prototype work. Context in CONTEXT.md §25.

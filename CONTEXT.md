@@ -1195,7 +1195,7 @@ dark mode is decided in the final pass (§1).
 ## 25 · Share policy case study (`share-policy/`) · 14 December 2026
 
 A second CoverSure case study: **Share policy**, which lets a policyholder share their policies with family. Built in
-a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V5** (`share-policy/`, current since 17 Dec 2026) puts entry points and personalised messages at the centre; **V4** (`share-policy/v4/`) is the same visual language with the older story order; **V3** (`share-policy/v3/`) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
+a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V6** (`share-policy/`, current since 21 Dec 2026) is V5's story in the Shoppers Stop case study's styling and colours; **V5** (`share-policy/v5/`) puts entry points and personalised messages at the centre; **V4** (`share-policy/v4/`) is the same visual language with the older story order; **V3** (`share-policy/v3/`) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
 follows V14's structure and house rules; **V1** (`share-policy/v1/`) is the first, simpler telling. Both are
 self-contained HTML plus WebP screens in `img/`.
 
@@ -1258,6 +1258,25 @@ policy type, with "In the design" vs "New in this set" labels and guardrails; a 
 prototype; trust as one card (revocation stated precisely: taking access back stops future reports, it cannot recall
 a downloaded PDF); results as a three-level funnel with Discovery marked "not in this review". New-set copy was
 softened to the guardrails (health: "covered for ₹10L, make sure they can find this policy at the hospital desk").
+
+**Style settled by Dhanesh (21 Dec 2026).** Use the Shoppers Stop case study (`home/work/shoppers-stop/`) as the
+visual reference: its styling and colours, with the entry-points-first content above. No dull or gaudy colours; use
+interaction, motion or animation wherever it makes the story more compact and easier to follow; draw on his other
+repos for motion and design (CoverSure-animation was used).
+
+**V6 (21 Dec 2026)** keeps V5's content and order and changes the look and the motion:
+- Shoppers Stop palette and shapes: charcoal hero with soft glows and a terracotta UI scene; periwinkle "See How We
+  Transformed" card with 🔥 lines; Product Story cards in its dark, green, caramel and steel; the `#fffbfb`
+  Challenges card; dark Design Goal; a cobalt entry-point card; text card + pastel tint card pairs (mint, apricot,
+  ice, pink, butter, salmon) with emoji labels (🚧 Blocks, 🧠 Psychology, 💡 Behind the process); pink "Nudge" and
+  "CTA" annotation pills; CTA card; navy Next Project band.
+- Motion: the CoverSure-animation pill flip (rotateX, 0.5 s, every 2 s) on "They come to [Manage / Renew / Know
+  Your Policies]"; the journey walker auto-advancing the four entry points (9 s each, pauses on any interaction);
+  the stage's tint colour, phone scroll, ring and annotation pills change per entry point; the rotating home cards
+  flip; each policy-type card flips from the generic line to the personalised one when it comes into view (tap to
+  compare); the data → message diagram replays; a six-step list drives the prototype.
+- About 10.9k px tall on desktop (V5 12.5k) and 18k on a phone (V5 19k). The flow strip and the prototype are merged.
+- Checked at 1440 and 390: no overflow, no script errors, axe WCAG 2 AA clean; reduced motion stops every movement.
 
 **Still open (asked 17 Dec 2026):** where Share Policy was reachable before the redesign (for a real before/after);
 impressions or clicks per entry point; whether all seven entry points were live from 30 July; what one completed share
