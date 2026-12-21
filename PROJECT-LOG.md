@@ -1163,3 +1163,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   app knows → the home card with matching numbers → what one tap does), stacked on phones.
 - Same day: Dhanesh asked for an audit from a founder's scan. Written as a Claude Doc (what works, what doesn't, a
   proposed scan layer + Know more structure); findings in CONTEXT.md §25.
+- Same day: V7 built from the audit as a preview at `share-policy/v7/` (V6 stays at `share-policy/` until Dhanesh
+  chooses). Checked at 1440 and 390: no overflow, no script errors, axe clean.

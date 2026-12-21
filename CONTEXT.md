@@ -1293,6 +1293,14 @@ instead of claims; half the story behind carousels, auto-play, flips and a proto
 illustrative bars that look like data; results opening with "Not in this review"; "New in this set" reads as
 internal language.
 
+**V7 preview (21 Dec 2026, `share-policy/v7/`)** applies the scan audit while Dhanesh decides whether it replaces V6:
+result line and role chips in the hero; "The Short Version" (problem, what I did, my role + the four figures);
+static "One Person Holds the Policies. The Family Needs Them." cards instead of the carousel; Challenge and Design
+Goal merged into gap → fix columns, illustrative bars dropped; the four entry points as static cards (moment, message,
+why here) with the auto-play stage behind Know more; generic (struck) and personalised lines side by side for all four
+policy types, labelled "In the app design" or "Proposed"; a five-screen flow strip with the prototype behind Know more;
+results headed "3.2x More People Started Sharing in the First Week". Know more is a native details element.
+
 **Still open (asked 17 Dec 2026):** where Share Policy was reachable before the redesign (for a real before/after);
 impressions or clicks per entry point; whether all seven entry points were live from 30 July; what one completed share
 counts (a send, a policy or a person); who he worked with; his check of the "New in this set" lines.

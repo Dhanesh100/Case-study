@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Policy · CoverSure case study (V7)</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="A product design case study for Share Policy in the CoverSure insurance app, styled like the designer's Shoppers Stop case study. Contextual entry points at the right time and place, messages personalised with each user's own policy data for health, life, group and motor, a short share flow with a clickable prototype, trust and control, and results read as discovery, engagement and conversion.">
+<style>
+@font-face{font-family:"PP Eiko";src:url("../../home/fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../home/fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../home/fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;
+/* Shoppers Stop case-study palette */
+--bg:#f5f5f5;--ink:#151515;--ink2:#404040;--ink3:#636363;--card:#fff;--line:#ececec;
+--char:#1f2228;--peri:#4863b1;--cobalt:#2e88c1;--cobalt-d:#2378b3;--terra:#d78864;--navy:#070743;--redbg:#fffbfb;
+--mint:#c6efdd;--apricot:#ffe8c5;--ice:#ddf1ff;--sky:#c2d8f6;--butter:#f8eaca;--salmon:#ffd7d0;--pink:#ffe5ee;
+--k-mint:#1a6e5c;--k-apricot:#a2520f;--k-ice:#1d5b9a;--k-sky:#2c4f8f;--k-butter:#7a5a0e;--k-salmon:#a3352a;--k-pink:#b0275f;
+--lime:#a2faa3;--tag:#a0219a;--tagbg:rgba(255,229,254,.92);--tagbd:#f0a5ec;
+--disp:"PP Eiko",Didot,Georgia,serif;--head:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--body:"PP Neue Montreal",-apple-system,"Helvetica Neue",Arial,sans-serif;
+--ease:cubic-bezier(.2,.75,.2,1);--io:cubic-bezier(.42,0,.58,1);--r:32px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--body);letter-spacing:.2px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,h5,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pg{max-width:1440px;margin:0 auto;padding:0 24px}
+.blk{margin-top:24px}
+.sec{margin-top:clamp(56px,7vw,104px)}
+.card{background:var(--card);border-radius:var(--r)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font:500 15px/1 var(--body);letter-spacing:.4px;white-space:nowrap}
+.sh2{font:800 clamp(32px,3.3vw,46px)/1.05 var(--head);letter-spacing:-1px}
+/* mixed grey/black headline, as in the Shoppers Stop text cards */
+.mx{font:700 clamp(26px,2.4vw,34px)/1.14 var(--body);letter-spacing:-.6px;color:rgba(16,16,16,.45);text-wrap:balance}
+.mx b{color:#101010;font-weight:700}
+.dk .mx{color:rgba(255,255,255,.42)}.dk .mx b{color:#fff}
+/* soft colour glows, in place of blurred blobs */
+.glow-char{background:radial-gradient(50% 60% at 15% 10%,rgba(120,163,210,.22),transparent 70%),radial-gradient(60% 70% at 95% 100%,rgba(0,68,140,.38),transparent 70%),var(--char)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(245,245,245,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr .pg{display:flex;align-items:center;gap:20px;height:72px}
+.back{background:#e9e9e9}
+.back svg{width:16px;height:16px}
+.ttl{font:600 14px/1 var(--head);color:#5a5a60;white-space:nowrap;padding-right:18px;border-right:1px solid #cfcfd4}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 13.5px/1 var(--body);color:#606066;padding:10px 9px;white-space:nowrap;position:relative}
+.nav a.on{color:var(--ink)}
+.nav a.on::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:2px;border-radius:2px;background:var(--ink)}
+.hdr .end{margin-left:auto;display:flex;gap:10px}
+.res{background:#e9e9e9;text-decoration:underline;text-underline-offset:3px}
+.git{background:var(--ink);color:#fff}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--cobalt);width:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;min-height:clamp(540px,50vw,720px)}
+.hero .l{color:#fff;padding:clamp(40px,6vw,88px) clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:30px}
+.hero h1{font:900 clamp(40px,4.6vw,66px)/1.08 var(--disp);letter-spacing:-.3px;max-width:12ch}
+.hero h1 span{display:block}
+.dek{font:600 clamp(16px,1.3vw,19px)/1.5 var(--head);color:rgba(255,255,255,.6);max-width:38ch}
+.dek b{color:#fff;font-weight:600}
+.unlock{display:inline-flex;align-items:center;gap:12px;font:600 18px/1.1 var(--head);color:#fff}
+.unlock i{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.unlock i svg{width:14px;height:14px}
+.hero .r{position:relative;overflow:hidden;perspective:1200px;background:radial-gradient(55% 55% at 80% 12%,rgba(255,219,165,.75),transparent 70%),radial-gradient(60% 60% at 10% 95%,rgba(255,151,53,.45),transparent 70%),linear-gradient(160deg,#e39a74,var(--terra) 55%,#c9724e)}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.hphone{position:absolute;left:50%;top:9%;width:min(300px,52%);transform:translateX(-50%);background:#0b0b0d;border-radius:46px;padding:9px;box-shadow:0 50px 80px -30px rgba(80,30,0,.55)}
+.hphone div{border-radius:38px;overflow:hidden;aspect-ratio:412/880;background:#fff}
+.hphone img{width:100%}
+.float{position:absolute;border-radius:18px;background:#fff;box-shadow:0 30px 50px -20px rgba(80,30,0,.5);overflow:hidden;transition:transform .6s var(--ease)}
+.f1{left:4%;bottom:12%;width:min(330px,48%)}
+.f2{right:4%;top:14%;width:min(200px,30%)}
+.tagf{position:absolute;font:600 13px/1 var(--head);background:#fff;color:var(--ink);padding:8px 12px 8px 8px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.3);white-space:nowrap;display:inline-flex;gap:7px;align-items:center;transition:transform .6s var(--ease)}
+.tagf i{font-style:normal;background:var(--tagbg);color:var(--tag);border:1px solid var(--tagbd);border-radius:999px;padding:3px 8px;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+.tg1{left:6%;bottom:calc(12% + min(330px,48%)*.505 + 14px)}
+.tg2{right:5%;top:calc(14% - 46px)}
+
+/* transformed (periwinkle, Shoppers Stop) */
+.brand{background:radial-gradient(50% 80% at 100% 0%,rgba(120,163,210,.35),transparent 70%),var(--peri);color:#fff;padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
+.brand h2{font:600 clamp(30px,3.2vw,44px)/1.15 var(--head)}
+.brand .lead{font:600 clamp(17px,1.5vw,21px)/1.5 var(--head);color:rgba(255,255,255,.7);margin-top:18px;max-width:54ch}
+.brand .lead b{color:#fff;font-weight:600}
+.fire{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;font:500 clamp(15px,1.25vw,18px)/1.45 var(--head);color:rgba(255,255,255,.6)}
+.fire b{color:#fff;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:clamp(32px,4vw,52px) 0 0;padding-top:clamp(28px,3vw,40px);border-top:1px solid rgba(255,255,255,.2)}
+.figs dt{font:500 clamp(40px,4.4vw,64px)/1 var(--head);letter-spacing:-1px}
+.figs dd{margin:12px 0 0;font:600 15px/1.45 var(--head);color:#fff}
+.figs dd span{display:block;color:rgba(255,255,255,.62);font-weight:500}
+.fn{margin-top:26px;font:500 14px/1.4 var(--body);color:rgba(255,255,255,.75)}
+.fn a{text-decoration:underline;text-underline-offset:3px;color:#fff}
+
+/* overview */
+.ov{padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px);display:grid;grid-template-columns:1.15fr .85fr;gap:32px clamp(32px,6vw,110px)}
+.ov h2{grid-column:1/-1;font:600 clamp(30px,3vw,42px)/1.1 var(--head)}
+.ov h4{font:700 15px/1.3 var(--head);margin-bottom:8px}
+.ov p{font:500 17px/1.55 var(--head)}
+.ov .stats{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-top:30px}
+.ov .stats b{display:block;font:700 24px/1.15 var(--head)}
+.ov .stats span{font:500 14px/1.4 var(--body);color:var(--ink3)}
+.ov .rt{display:grid;gap:22px;align-content:start}
+.ov .rt p{font:500 15px/1.55 var(--body);color:var(--ink2)}
+
+/* story */
+.shd{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:clamp(48px,6vw,88px) 0 24px}
+.arr{display:flex;gap:12px;flex:none}
+.arr button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center}
+.arr button:disabled{background:#c9c9ce}
+.arr svg{width:16px;height:16px}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin:0 -24px;padding-inline:24px;scroll-padding-inline:24px}
+.row::-webkit-scrollbar{display:none}
+.sc{flex:0 0 clamp(290px,26vw,370px);min-height:430px;border-radius:var(--r);padding:30px 26px;scroll-snap-align:start;color:#fff;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.sc .q{align-self:flex-start;font:600 13px/1 var(--head);background:rgba(0,0,0,.28);padding:9px 14px;border-radius:999px}
+.sc .big{font:900 clamp(38px,3.4vw,50px)/1.05 var(--disp)}
+.sc p{font:600 17px/1.5 var(--head);color:rgba(255,255,255,.62)}
+.sc p b{color:#fff;font-weight:600}
+.sc .im{margin-top:auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transition:transform .5s var(--ease)}
+.s1{background:radial-gradient(70% 60% at 30% 100%,rgba(69,25,21,.9),transparent 70%),#141515}
+.s2{background:radial-gradient(70% 60% at 80% 10%,rgba(53,255,90,.22),transparent 70%),#1a6e5c}
+.s3{background:radial-gradient(60% 60% at 90% 90%,rgba(255,191,118,.3),transparent 70%),radial-gradient(60% 60% at 0% 0%,rgba(113,42,20,.5),transparent 70%),#6d461a}
+.s4{background:radial-gradient(60% 60% at 80% 90%,rgba(155,189,230,.35),transparent 70%),#466991}
+
+/* discovery problem (Shoppers Stop "Challenges" card) */
+.pb{background:var(--redbg);padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
+.pb h2{font:600 clamp(30px,3vw,42px)/1.12 var(--head)}
+.came{--bh:50px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px;font:600 clamp(18px,1.6vw,22px)/1.3 var(--head);color:var(--ink2)}
+.came .ln{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.came .bd{display:flex;flex-wrap:wrap;gap:2px 6px;margin-left:-6px}
+.came img{height:var(--bh);width:auto;max-width:none}
+.came .sh{margin:0 -4px}
+.js .came .bd img,.js .came .sh{transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,3)*140ms + 250ms)}
+.js .came:not(.in) .bd img,.js .came:not(.in) .sh{opacity:0;transform:translateY(10px)}
+.fnl{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.25fr 1fr 1.25fr 1fr;align-items:end;margin-top:34px;column-gap:8px}
+.fnl .b{display:flex;flex-direction:column;gap:10px}
+.fnl .b s{display:block;height:150px;position:relative;text-decoration:none}
+.fnl .b s u{position:absolute;left:0;right:0;bottom:0;height:var(--h);border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#6ea8e0,var(--peri));opacity:var(--o,1);transform-origin:bottom;transition:transform 1s var(--ease)}
+.fnl .b b{font:700 15px/1.25 var(--head);text-align:center}
+.fnl .gp{align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-bottom:30px}
+.fnl .gp i{width:38px;height:38px;border-radius:10px;background:#ffe5e5;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.fnl .gp i svg{width:19px;height:19px}
+.fnl .gp span{font:700 14px/1.25 var(--head);color:#b91c1c}
+.js .fnl:not(.in) s u{transform:scaleY(0)}
+.js .fnl:not(.in) .gp i{transform:scale(.4)}
+.fnote{font:500 13px/1.4 var(--body);color:var(--ink3);margin-top:14px}
+.gx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px;padding-top:26px;border-top:1px solid #f0e4e4}
+.gx h4{font:700 17px/1.3 var(--head)}
+.gx p{font:500 15px/1.5 var(--body);color:var(--ink2);margin-top:6px}
+.gx a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 13px/1 var(--head);background:#fff;border:1px solid #eadede;border-radius:999px;padding:9px 12px}
+
+/* design goal (dark, Shoppers Stop) */
+.goal{color:#fff;padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
+.goal h2{font:600 clamp(28px,2.8vw,38px)/1.1 var(--head)}
+.goal .anc{font:600 clamp(17px,1.5vw,21px)/1.45 var(--head);color:rgba(255,255,255,.5);margin-top:14px;max-width:62ch}
+.goal .anc b{color:#fff;font-weight:600}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}
+.gg .e{font-size:34px;line-height:1}
+.gg h4{font:700 20px/1.25 var(--head);margin:14px 0 10px}
+.gg ul{margin:0;padding-left:18px;font:500 15px/1.6 var(--body);color:rgba(255,255,255,.62)}
+.gg a{display:inline-block;margin-top:12px;font:600 14px/1 var(--head);color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
+
+/* entry points */
+.ep{border-radius:var(--r);color:#fff;padding:clamp(30px,4vw,56px);background:radial-gradient(45% 70% at 100% 0%,rgba(255,219,165,.45),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(0,47,98,.45),transparent 70%),var(--cobalt-d)}
+.ep .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:end}
+.ep h2{font:700 clamp(34px,3.8vw,56px)/1.04 var(--head);letter-spacing:-1.2px;text-wrap:balance}
+.ep .top p{font:600 clamp(16px,1.3vw,19px)/1.5 var(--head);color:rgba(255,255,255,.92)}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(28px,3.4vw,44px)}
+.track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:29px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,transparent 8px 14px)}
+.walker{position:absolute;top:24px;left:calc(12.5% - 6px);width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(162,250,163,.3);transition:left 1.1s var(--ease);z-index:1}
+.node{position:relative;z-index:2;border:0;background:none;color:#fff;padding:0 6px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border-radius:20px;min-height:44px}
+.node .c{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.16);box-shadow:0 0 0 2px rgba(255,255,255,.5);display:grid;place-items:center;font-size:25px;transition:background .4s,box-shadow .4s,transform .4s var(--ease)}
+.node .j{font:500 13.5px/1.3 var(--body);color:rgba(255,255,255,.92);margin-top:6px}
+.node b{font:700 clamp(16px,1.35vw,19px)/1.2 var(--head)}
+.node .w{font:600 11px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.node .bar{width:56%;height:2px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:4px}
+.node .bar i{display:block;height:100%;width:0;background:#fff}
+.node[aria-selected=true] .c{background:#fff;box-shadow:0 0 0 7px rgba(255,255,255,.2);transform:scale(1.06)}
+.node[aria-selected=true] .w{background:#fff;color:var(--cobalt-d)}
+.aw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font:500 14.5px/1.3 var(--body);color:rgba(255,255,255,.95)}
+.aw a{font:600 13.5px/1 var(--head);color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:9px 13px}
+.pp{margin-left:auto;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;height:40px;padding:0 16px;font:600 13.5px/1 var(--head);display:inline-flex;align-items:center;gap:8px}
+.pp svg{width:12px;height:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.txt{background:var(--card);border-radius:var(--r);padding:clamp(28px,3.6vw,52px) clamp(22px,3.6vw,52px)}
+.lab{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+.lab li{display:grid;grid-template-columns:30px 1fr;gap:0 12px;transition:opacity .5s var(--ease)}
+.lab .e{font-size:20px;line-height:1.15;grid-row:span 2}
+.lab b{font:700 11.5px/1.3 var(--head);letter-spacing:.7px;text-transform:uppercase}
+.lab li:first-child b{color:#b91c1c}
+.lab p{font:500 15.5px/1.5 var(--body);color:#262626;margin-top:2px}
+.lab p strong{font-weight:700;color:var(--ink)}
+.lab li.msg p{font:600 15.5px/1.45 var(--head);color:var(--kc,#262626)}
+.dim .lab li{opacity:.25}
+.dim .lab li.lit{opacity:1}
+.dat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font:600 13px/1.3 var(--head);color:var(--ink3)}
+.dat span{color:var(--ink);background:#f2f2f4;border-radius:999px;padding:7px 11px}
+.tint{border-radius:var(--r);padding:clamp(26px,3.2vw,40px) 24px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative;transition:background .5s,color .5s}
+.tint h4{font:700 clamp(19px,1.7vw,24px)/1.25 var(--head);text-align:center;max-width:22ch;text-wrap:balance}
+.tint .hint{font:600 11.5px/1 var(--head);letter-spacing:1px;text-transform:uppercase;opacity:1;margin:12px 0 18px}
+.phw{position:relative;width:min(300px,82%);margin-top:auto}
+.phone{background:#0b0b0d;border-radius:44px 44px 0 0;padding:9px 9px 0;box-shadow:0 40px 70px -30px rgba(0,0,0,.4)}
+.phone .vp{position:relative;border-radius:36px 36px 0 0;overflow:hidden;height:min(520px,62vw);background:#fff}
+.phone .vp>div{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;transition:opacity .35s}
+.phone .vp>div::-webkit-scrollbar{display:none}
+.phone .fr{position:relative}
+.phone img{width:100%}
+.ring{position:absolute;border-radius:12px;box-shadow:0 0 0 3px var(--cobalt),0 0 0 9px rgba(46,136,193,.25);pointer-events:none;opacity:0;transition:opacity .4s}
+.ring.on{opacity:1;animation:rp 1.8s var(--ease) infinite}
+@keyframes rp{50%{box-shadow:0 0 0 3px var(--cobalt),0 0 0 14px rgba(46,136,193,0)}}
+/* annotation pills, as in the Shoppers Stop component cards */
+.ann{position:absolute;right:calc(100% + 10px);display:flex;align-items:center;gap:4px;transform:translateY(-50%);opacity:0;transition:opacity .4s,transform .5s var(--ease);pointer-events:none;white-space:nowrap}
+.ann span{font:600 12px/1 var(--head);color:var(--tag);background:var(--tagbg);border:1px solid var(--tagbd);border-radius:999px;padding:6px 10px}
+.ann svg{width:12px;height:12px;color:var(--tag)}
+.ann.on{opacity:1}
+.ann.r{right:auto;left:calc(100% + 10px);flex-direction:row-reverse}
+.ann.r svg{transform:scaleX(-1)}
+.flipcard{margin-top:18px;display:flex;align-items:center;gap:14px}
+.flipcard .fc{width:118px;height:149px;perspective:900px;position:relative;flex:none}
+.flipcard .fc img{position:absolute;inset:0;width:100%;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 10px 22px -14px rgba(0,0,0,.3);backface-visibility:hidden}
+.flipcard .fc img:not(.on){opacity:0}
+.flipcard p{font:500 14px/1.45 var(--body);color:var(--ink3)}
+.flipcard[hidden]{display:none}
+.always{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.always>div{background:var(--card);border-radius:24px;padding:22px}
+.always h4{font:700 17px/1.25 var(--head)}
+.always p{font:500 14px/1.45 var(--body);color:var(--ink2);margin-top:6px}
+.always .im{margin-top:14px;height:136px;border-radius:16px;display:grid;place-items:center;padding:12px;overflow:hidden}
+.always .im img{max-width:100%;max-height:112px;width:auto;border-radius:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.25)}
+
+/* messages */
+.msgs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:16px;margin-top:28px}
+.dk{border-radius:var(--r);color:#fff;padding:clamp(30px,3.6vw,48px)}
+.dk .lab p{color:rgba(255,255,255,.72)}
+.dk .lab p strong{color:#fff}
+.dk .lab li:first-child b{color:#ff8a80}
+.prow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
+.prow::-webkit-scrollbar{display:none}
+.pc{flex:0 0 min(330px,84%);border-radius:var(--r);padding:28px 22px;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.pc .k{font:600 12px/1 var(--head);letter-spacing:.7px;text-transform:uppercase;opacity:.75}
+.pc h4{font:700 22px/1.2 var(--head);text-wrap:balance}
+.gpf{position:relative;perspective:1000px;min-height:132px}
+.gpf>div{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 26px -16px rgba(0,0,0,.3);transform-origin:50% 50%;backface-visibility:hidden;transition:transform .5s var(--io),opacity .5s var(--io)}
+.gpf .g{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px}
+.gpf .p{display:flex;flex-direction:column;gap:6px;transform:rotateX(90deg);opacity:0}
+.gpf.on .g{transform:rotateX(-90deg);opacity:0}
+.gpf.on .p{transform:none;opacity:1}
+.gpf .lb{font:600 11px/1 var(--head);letter-spacing:.7px;text-transform:uppercase;color:var(--ink3)}
+.gpf .g q{font:600 17px/1.35 var(--head);color:#737378;quotes:none}
+.gpf .p span{font:600 15.5px/1.42 var(--head);color:#1d1d1f}
+.gpf .p em{font:600 11.5px/1 var(--head);font-style:normal;color:#1d659a}
+.gpf .p em.d{color:#6b6b70}
+.fl{align-self:flex-start;border:1px solid currentColor;background:transparent;border-radius:999px;height:34px;padding:0 12px;font:600 12.5px/1 var(--head);color:inherit;opacity:.85}
+.meta{display:grid;gap:6px;font:600 12.5px/1.3 var(--head)}
+.meta>span{opacity:.75;margin-top:4px}
+.meta div{display:flex;flex-wrap:wrap;gap:6px}
+.meta div span{background:rgba(255,255,255,.78);border-radius:999px;padding:6px 10px;color:var(--ink)}
+.nhint{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:16px}
+.cap{font:500 13px/1.4 var(--body);color:var(--ink3)}
+/* data to message, on a light sky card */
+.dm{margin-top:16px;border-radius:var(--r);padding:clamp(28px,3.6vw,48px);background:radial-gradient(50% 80% at 100% 0%,rgba(127,171,228,.55),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(255,255,255,.6),transparent 70%),var(--sky);color:var(--k-sky)}
+.dm .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.dm h3{font:700 clamp(22px,2vw,28px)/1.2 var(--head);color:#14284f}
+.dm .hd p{font:500 15px/1.5 var(--body);color:#3b4f78;margin-top:6px;max-width:58ch}
+.rp{border:1px solid rgba(20,40,79,.3);background:rgba(255,255,255,.5);color:#14284f;border-radius:999px;height:40px;padding:0 16px;font:600 13.5px/1 var(--head)}
+.d3{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,430px) 48px auto 48px minmax(210px,1fr);align-items:start;gap:0 8px}
+.d3 h5{display:flex;align-items:center;gap:10px;font:700 15px/1.25 var(--head);color:#14284f;margin-bottom:14px}
+.d3 h5 span{width:26px;height:26px;flex:none;border-radius:50%;background:#14284f;color:#fff;display:grid;place-items:center;font:700 13px/1 var(--head)}
+.d3 .ar{color:rgba(20,40,79,.45);display:grid;place-items:center;align-self:center}
+.d3 .ar svg{width:26px;height:26px;transition:color .4s,transform .5s var(--ease)}
+.d3 .ar.on svg{color:var(--cobalt-d);transform:translateX(3px)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:430px}
+.facts li{display:grid;grid-template-columns:22px 92px 1fr;align-items:center;gap:10px;background:rgba(255,255,255,.6);border-radius:12px;padding:9px 12px;transition:background .4s,box-shadow .4s,opacity .4s}
+.facts i,.mc i{width:22px;height:22px;border-radius:50%;background:var(--cobalt-d);color:#fff;display:grid;place-items:center;font:700 11.5px/1 var(--head);font-style:normal}
+.facts small{font:600 12.5px/1.2 var(--head);color:#4c6191}
+.facts b{font:700 14.5px/1.25 var(--head);color:#14284f}
+.facts li.on,.facts li.hl{background:#fff;box-shadow:0 8px 18px -12px rgba(20,40,79,.5)}
+.mc{position:relative;width:190px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(20,40,79,.1);transition:box-shadow .5s,transform .5s var(--ease)}
+.mc img{display:block;width:100%;border-radius:16px}
+.mc i{position:absolute;right:-11px;transform:translateY(-50%) scale(.4);opacity:0;box-shadow:0 0 0 3px var(--sky);transition:opacity .35s,transform .45s var(--ease)}
+.mc i.on{opacity:1;transform:translateY(-50%) scale(1)}
+.mc i.hl{transform:translateY(-50%) scale(1.25)}
+.mc.on{box-shadow:0 0 0 3px var(--cobalt),0 24px 50px -20px rgba(20,40,79,.45)}
+.act{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#14284f;border-radius:999px;padding:11px 16px;font:700 14.5px/1 var(--head);transition:box-shadow .4s,opacity .4s;opacity:.55}
+.act.on{opacity:1;box-shadow:0 0 0 3px var(--cobalt)}
+.dlast p{font:500 14px/1.45 var(--body);color:#3b4f78;margin-top:12px;max-width:30ch}
+.js .d3:not(.go) .facts li{opacity:.55}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(20,40,79,.14)}
+.gr div{display:grid;grid-template-columns:26px 1fr;gap:2px 10px}
+.gr i{grid-row:span 2;width:26px;height:26px;border-radius:8px;background:#fff;color:#16794a;display:grid;place-items:center;font-style:normal;font:700 13px/1 var(--head)}
+.gr b{font:700 14.5px/1.3 var(--head);color:#14284f}
+.gr p{font:500 13.5px/1.45 var(--body);color:#3b4f78}
+
+/* flow + prototype */
+.flow{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;margin-top:28px}
+.stp{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:4px}
+.stp button{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:12px;border:0;background:none;padding:10px 12px;border-radius:16px;min-height:44px;transition:background .3s}
+.stp i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px solid #d4d4d8;display:grid;place-items:center;font:700 13px/1 var(--head);color:var(--ink3)}
+.stp b{display:block;font:700 15.5px/1.3 var(--head)}
+.stp span span{font:500 14px/1.45 var(--body);color:var(--ink3)}
+.stp .dn i{background:#e7f8ee;border-color:transparent;color:#16794a}
+.stp .on{background:var(--butter)}
+.stp .on i{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;margin-top:14px;font:500 14px/1 var(--body);color:var(--ink2);min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--ink)}
+.bt{border-radius:var(--r);padding:clamp(24px,3vw,40px) 20px;display:flex;flex-direction:column;align-items:center;background:radial-gradient(50% 50% at 15% 85%,rgba(220,182,91,.45),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(255,248,232,.9),transparent 70%),var(--butter);color:var(--k-butter)}
+.bt h4{font:700 clamp(19px,1.7vw,24px)/1.25 var(--head);text-align:center}
+.ent{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 18px}
+.ent button{border:1px solid rgba(122,90,14,.3);background:rgba(255,255,255,.55);color:var(--k-butter);border-radius:999px;height:36px;padding:0 13px;font:600 13px/1 var(--head)}
+.ent button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dev{width:min(300px,78vw);background:#050506;border-radius:46px;padding:9px;box-shadow:0 40px 70px -30px rgba(80,60,0,.45)}
+.dvp{position:relative;height:calc(min(300px,78vw)*2.06);border-radius:37px;overflow:hidden;background:#fff}
+.scr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.sheet{background:rgba(8,10,20,.55);overflow:hidden;display:flex;align-items:flex-end;animation:fd .3s}
+.scr.sheet .fr{max-height:100%;overflow-y:auto;animation:up .42s cubic-bezier(.32,.72,0,1)}
+.scr.sheet img{border-radius:24px 24px 0 0}
+@keyframes up{from{transform:translateY(40%)}}
+@keyframes fd{from{background:rgba(8,10,20,0)}}
+.scr .fr{position:relative;width:100%}
+.scr img{width:100%}
+.hs{position:absolute;border:0;background:transparent;padding:0;border-radius:12px}
+.hints .hs::after{content:"";position:absolute;inset:-3px;border-radius:14px;box-shadow:0 0 0 2.5px var(--cobalt);animation:hp 1.8s var(--ease) infinite}
+@keyframes hp{0%{opacity:1;transform:scale(.97)}70%{opacity:0;transform:scale(1.05)}100%{opacity:0}}
+.pcl{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.pcl button{border:1px solid rgba(122,90,14,.35);background:rgba(255,255,255,.55);color:var(--k-butter);border-radius:999px;height:40px;padding:0 16px;font:600 13.5px/1 var(--head)}
+.pst{text-align:center;font:500 14.5px/1.45 var(--head);color:#5c4410;margin:12px auto 0;max-width:320px;min-height:42px}
+
+/* trust */
+.trust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,.95fr);gap:16px;margin-top:28px}
+.trust .nb{font:500 13.5px/1.45 var(--body);color:var(--ink3);margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.t-pink{background:radial-gradient(50% 50% at 85% 85%,rgba(255,79,91,.22),transparent 70%),radial-gradient(50% 50% at 10% 10%,rgba(255,197,207,.9),transparent 70%),var(--pink);color:var(--k-pink)}
+.t-salmon{background:radial-gradient(50% 50% at 85% 15%,rgba(255,249,210,.7),transparent 70%),radial-gradient(50% 50% at 10% 90%,rgba(255,170,139,.4),transparent 70%),var(--salmon);color:var(--k-salmon)}
+
+/* results */
+.nm{color:#fff;padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
+.nm h2{font:600 clamp(30px,3.2vw,44px)/1.15 var(--head)}
+.nm .lead{font:600 clamp(16px,1.4vw,20px)/1.5 var(--head);color:rgba(255,255,255,.55);margin-top:14px;max-width:58ch}
+.nm .lead b{color:#fff;font-weight:600}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:12px;margin-top:clamp(30px,3.6vw,44px);align-items:stretch}
+.lv{border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:22px 20px;display:flex;flex-direction:column}
+.lv .k{font:600 12px/1 var(--head);letter-spacing:.9px;text-transform:uppercase;color:var(--lime)}
+.lv h4{font:700 18px/1.25 var(--head);margin-top:10px}
+.lv dl{margin:18px 0 0}
+.lv dt{font:500 clamp(42px,4.2vw,60px)/1 var(--head);letter-spacing:-1px}
+.lv dd{margin:8px 0 0;font:600 15px/1.4 var(--head);color:rgba(255,255,255,.8)}
+.lv .nd{font:500 clamp(28px,2.6vw,38px)/1.1 var(--head);color:rgba(255,255,255,.4);margin-top:18px}
+.lv .m{font:500 14px/1.5 var(--body);color:rgba(255,255,255,.66);margin-top:10px}
+.lv.dash{border-style:dashed;background:transparent}
+.bl{font:600 11.5px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:20px}
+.br{display:grid;grid-template-columns:52px 1fr 40px;align-items:center;gap:10px;margin-top:10px;font:600 13px/1 var(--head);color:rgba(255,255,255,.6)}
+.br s{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;text-decoration:none}
+.br u{display:block;height:100%;width:var(--v);border-radius:4px;background:rgba(255,255,255,.45);transition:width 1.2s var(--ease)}
+.br.a u{background:#fff}
+.br.dp u{background:#ffb3b3}
+.br em{font-style:normal;color:#fff;text-align:right}
+.js .fun:not(.in) .br u{width:0}
+.fun .ar{align-self:center;justify-self:center;color:rgba(255,255,255,.4)}
+.fun .ar svg{width:20px;height:20px}
+.dip{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font:500 14px/1.45 var(--body);color:rgba(255,255,255,.75)}
+.dip b{color:#ffb3b3;font:700 14.5px/1 var(--head)}
+.lrn{margin-top:clamp(28px,3.4vw,40px);font:900 clamp(22px,2.3vw,32px)/1.25 var(--disp);max-width:36ch}
+.lrn span{color:rgba(255,255,255,.55)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15)}
+.next h4{font:700 15.5px/1.3 var(--head)}
+.next ul{margin:10px 0 0;padding-left:18px;font:500 14.5px/1.55 var(--body);color:rgba(255,255,255,.72)}
+.next li{margin-bottom:6px}
+
+/* what this shows */
+.ws{padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
+.ws h2{font:600 clamp(30px,3vw,42px)/1.1 var(--head)}
+.ws ul{list-style:none;margin:22px 0 0;padding:0}
+.ws li{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr) 120px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.ws li:last-child{border:0}
+.ws b{font:700 17px/1.3 var(--head)}
+.ws p{font:500 15.5px/1.5 var(--body);color:var(--ink2)}
+.ws a{justify-self:end;font:600 13px/1 var(--head);background:#f2f2f4;border-radius:999px;padding:10px 14px;white-space:nowrap}
+
+/* cta + more */
+.cta{margin-top:clamp(48px,6vw,88px);padding:clamp(30px,4vw,48px) 24px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;text-align:center}
+.cta p{font:900 clamp(24px,2.4vw,34px)/1.2 var(--disp)}
+.more{margin-top:clamp(48px,6vw,88px);background:var(--navy);color:#fff;padding:clamp(48px,6vw,80px) 0}
+.more h4{font:600 13px/1 var(--head);letter-spacing:1px;text-transform:uppercase;text-align:center;color:rgba(255,255,255,.75)}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.mg a{display:block;transition:transform .6s var(--ease)}
+.mg img{border-radius:24px}
+.mg span{display:block;font:700 17px/1.3 var(--head);margin-top:14px}
+.mg em{font-style:normal;font:500 14px/1.4 var(--body);color:rgba(255,255,255,.6)}
+.foot{text-align:center;font:500 13.5px/1.4 var(--body);color:rgba(255,255,255,.5);margin-top:48px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* V7: scan layer + Know more */
+.hres{font:600 clamp(16px,1.3vw,19px)/1.4 var(--head);color:rgba(255,255,255,.8);max-width:36ch}
+.hres b{font:500 clamp(30px,2.6vw,38px)/1 var(--head);color:var(--lime);margin-right:6px;vertical-align:-3px}
+.role{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.role li{font:600 13px/1 var(--head);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 13px}
+.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.tldr .k{font:600 12.5px/1 var(--head);letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.tldr p{font:600 clamp(16px,1.35vw,19px)/1.45 var(--head);color:rgba(255,255,255,.78);margin-top:10px}
+.tldr p b{color:#fff;font-weight:600}
+.km{margin-top:20px}
+.km>summary{white-space:nowrap;list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font:600 14px/1.25 var(--head)}
+.km>summary::-webkit-details-marker{display:none}
+.km>summary span{font-weight:500;color:rgba(255,255,255,.72);white-space:normal}
+.km>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+.km[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.km[open]>.kmb{animation:kmIn .5s var(--ease)}
+@keyframes kmIn{from{opacity:0;transform:translateY(-8px)}}
+.km-w>summary{background:#fff;color:var(--ink)}
+.km-w>summary span{color:var(--ink3)}
+.kmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.kmg h4{font:700 15px/1.3 var(--head)}
+.kmg p{font:500 14.5px/1.55 var(--body);color:rgba(255,255,255,.78);margin-top:6px}
+.wh{margin:0 0 24px;max-width:22ch;text-wrap:balance}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.why .sc{min-height:0}
+.goal2{margin-top:22px;font:600 clamp(16px,1.35vw,19px)/1.5 var(--head);color:var(--ink2);max-width:62ch}
+.goal2 b{color:var(--ink);font-weight:700}
+.gfx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;padding-top:24px;border-top:1px solid #f0e4e4}
+.gfx>div{display:flex;flex-direction:column}
+.gp2{display:flex;align-items:center;gap:10px;font:700 17px/1.3 var(--head);color:#b91c1c}
+.gp2 i{width:30px;height:30px;border-radius:9px;background:#ffe5e5;display:grid;place-items:center;font-style:normal;font-size:16px;flex:none}
+.w2{font:500 15px/1.5 var(--body);color:var(--ink2);margin-top:8px}
+.fx{margin-top:14px;background:#fff;border:1px solid #f0e4e4;border-radius:20px;padding:18px;flex:1;display:flex;flex-direction:column}
+.fx span{font:600 12px/1 var(--head);letter-spacing:.7px;text-transform:uppercase;color:var(--ink3)}
+.fx b{font:700 18px/1.25 var(--head);margin-top:10px}
+.fx p{font:500 14.5px/1.5 var(--body);color:var(--ink2);margin-top:6px}
+.fx a{margin-top:auto;padding-top:12px;font:600 13.5px/1 var(--head);text-decoration:underline;text-underline-offset:3px}
+.eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,3vw,40px)}
+.epc{background:#fff;color:var(--ink);border-radius:22px;padding:12px 12px 18px;display:flex;flex-direction:column}
+.epc .im{height:150px;border-radius:14px;display:grid;place-items:center;padding:12px;overflow:hidden}
+.epc .im img{max-height:126px;max-width:100%;width:auto;border-radius:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.3)}
+.epc .w{align-self:flex-start;margin:14px 6px 0;font:600 11px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;color:#1d659a;background:#e6f1fa;border-radius:999px;padding:6px 9px}
+.epc h4{font:700 19px/1.2 var(--head);margin:10px 6px 0}
+.epc .when{font:500 13.5px/1.4 var(--body);color:var(--ink3);margin:4px 6px 0}
+.epc q{font:600 14px/1.45 var(--head);color:var(--ink2);margin:12px 6px 0;padding-top:12px;border-top:1px solid var(--line)}
+.ep .aw span{font:600 13.5px/1 var(--head);color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:9px 13px}
+.kmb>.epk{margin-top:16px;padding:22px clamp(20px,3vw,40px)}
+.epk .track{margin-top:8px}
+.aw2{border-top:0;margin-top:14px;padding-top:0;justify-content:flex-end}
+.mhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.mhd .tk{font:500 16px/1.55 var(--body);color:rgba(255,255,255,.75)}
+.mhd .tk b{color:#fff;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.cmp{background:#fff;border-radius:16px;padding:14px 16px;display:grid;gap:10px;box-shadow:0 12px 26px -16px rgba(0,0,0,.3)}
+.cmp p span{display:block;font:600 11px/1 var(--head);letter-spacing:.7px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.cmp .gen s{font:600 14.5px/1.35 var(--head);color:#737378;text-decoration-thickness:1.5px}
+.cmp .per{font:600 15.5px/1.42 var(--head);color:#1d1d1f;padding-top:10px;border-top:1px dashed #dcdce0}
+.cmp em{font:600 11.5px/1 var(--head);font-style:normal;color:#1d659a}
+.cmp em.d{color:#6b6b70}
+.mcap{margin-top:12px}
+.flw{background:radial-gradient(50% 50% at 15% 85%,rgba(220,182,91,.45),transparent 70%),var(--butter);border-radius:var(--r);padding:clamp(28px,3.6vw,48px)}
+.flw .tk{font:500 16px/1.55 var(--body);color:var(--ink2);margin-top:12px;max-width:70ch}
+.flw .tk b{color:var(--ink);font-weight:600}
+.strip{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.strip .sim{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(122,90,14,.12),0 16px 30px -20px rgba(80,60,0,.45)}
+.strip .sim img{width:100%;height:100%;object-fit:cover;object-position:top}
+.strip b{display:flex;align-items:center;gap:8px;font:700 15px/1.25 var(--head);margin-top:12px}
+.strip b i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 11.5px/1 var(--head);font-style:normal;flex:none}
+.strip span{display:block;font:500 13.5px/1.4 var(--body);color:var(--ink2);margin-top:4px;padding-left:30px}
+.fun2{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
+.next .km{margin-top:0}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+ .mg a:hover{transform:translateY(-8px) scale(1.02)}
+ .sc:hover .im{transform:translateY(-4px)}
+ .back:hover,.res:hover{background:#dedee2}
+ .node:hover .c{box-shadow:0 0 0 2px #fff}
+ .stp button:hover{background:#f6f1e3}
+ .stp .on:hover{background:var(--butter)}
+}
+
+@media(max-width:1100px){
+ .eps,.pgrid{grid-template-columns:1fr 1fr}
+ .nav{display:none}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .always{grid-template-columns:1fr 1fr}.always>div:first-child{grid-column:1/-1}
+ .msgs{grid-template-columns:1fr}
+ .trust{grid-template-columns:1fr 1fr}.trust .txt{grid-column:1/-1}
+ .fun{grid-template-columns:1fr}.fun .ar{transform:rotate(90deg)}
+ .ann{display:none}
+}
+@media(max-width:820px){
+ .pg{padding:0 12px}
+ .hero{grid-template-columns:1fr}
+ .hero .r{min-height:520px}
+ .ov{grid-template-columns:1fr}
+ .fnl{grid-template-columns:1fr;row-gap:6px}
+ .fnl .b{display:grid;grid-template-columns:110px 1fr;align-items:center}
+ .fnl .b s{height:32px}
+ .fnl .b s u{top:0;bottom:auto;height:100%;width:var(--w);border-radius:6px 12px 12px 6px;transform-origin:left}
+ .js .fnl:not(.in) s u{transform:scaleX(0)}
+ .fnl .b b{text-align:left;order:-1}
+ .fnl .gp{flex-direction:row;padding:4px 0 4px 110px;gap:10px;text-align:left}
+ .fnl .gp i{width:30px;height:30px}
+ .gx,.gg,.gr{grid-template-columns:1fr}
+ .ep .top{grid-template-columns:1fr}
+ .track{grid-template-columns:1fr 1fr;gap:20px 8px;padding-top:8px}
+ .track::before,.walker{display:none}
+ .node .c{width:50px;height:50px;font-size:21px}
+ .pp{margin-left:0}
+ .pair,.flow{grid-template-columns:1fr}
+ .pair .tint{order:-1}
+ .trust{grid-template-columns:1fr}
+ .tldr,.why,.gfx,.kmg,.mhd{grid-template-columns:1fr}
+ .pgrid{grid-template-columns:1fr}
+ .strip{grid-template-columns:1fr;gap:12px}
+ .strip li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center}
+ .strip .sim{grid-row:span 2;aspect-ratio:3/4;border-radius:12px}
+ .strip b{margin-top:0;align-self:end}
+ .strip span{padding-left:0;margin-top:0;align-self:start}
+ .d3{grid-template-columns:1fr;justify-items:start;gap:14px}
+ .d3 .dstep{width:100%}
+ .d3 .ar svg{transform:rotate(90deg)}
+ .d3 .ar.on svg{transform:rotate(90deg) translateX(3px)}
+ .facts li{grid-template-columns:22px 84px 1fr}
+ .next{grid-template-columns:1fr}
+ .ws li{grid-template-columns:1fr;gap:6px}
+ .ws a{justify-self:start;margin-top:6px}
+ .mg{grid-template-columns:1fr;padding:0 12px}
+ .ttl,.res{display:none}
+ .row{margin:0 -12px;padding-inline:12px}
+}
+@media(max-width:520px){
+ .eps{gap:10px}
+ .epc .im{height:112px;padding:8px}
+ .epc .im img{max-height:96px}
+ .epc h4{font-size:17px}
+ .figs,.always{grid-template-columns:1fr}
+ .ov .stats b{font-size:20px}
+ .hdr .pg{gap:10px}
+ .pill{padding:0 16px}
+ .came{--bh:42px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hdr">
+ <div class="pg">
+  <a class="pill back" href="../../home/#work" aria-label="Back to all work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg>Back</a>
+  <span class="ttl">CoverSure · Share Policy</span>
+  <nav class="nav" aria-label="Sections">
+   <a href="#summary">Summary</a><a href="#why">Why</a><a href="#problem">Problem</a><a href="#entry">Entry Points</a><a href="#messages">Messages</a><a href="#flow">Flow</a><a href="#trust">Trust</a><a href="#results">Results</a>
+  </nav>
+  <div class="end">
+   <a class="pill res" href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+   <a class="pill git" href="../../home/#contact">Get In Touch</a>
+  </div>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<main class="pg">
+ <section class="hero blk" aria-label="Introduction">
+  <div class="l glow-char">
+   <h1><span>Right Place.</span> <span>Right Moment.</span> <span>Right Reason to Share.</span></h1>
+   <p class="dek">Share Policy was already in the app. I brought it to <b>the moments where sharing makes sense</b>, with a reason written from <b>the user's own policy.</b></p>
+   <p class="hres"><b>3.2x</b> more people started sharing in the first week after launch.</p>
+   <ul class="role" aria-label="My role and skills"><li>Senior Product Designer</li><li>UX strategy</li><li>UX copy</li><li>Interaction design</li></ul>
+  </div>
+  <div class="r" id="hr" aria-hidden="true">
+   <div class="scene" id="scene">
+    <div class="hphone"><div><img src="../img/home_term.webp" alt=""></div></div>
+    <span class="tagf tg2"><i>Reason</i>Their own ₹80L</span>
+    <img class="float f2" src="../img/crop_home.webp" alt="">
+    <span class="tagf tg1"><i>Place</i>The nominee's own row</span>
+    <img class="float f1" src="../img/crop_nominee.webp" alt="">
+   </div>
+  </div>
+ </section>
+
+ <section class="brand card blk rv" id="summary" aria-labelledby="tr">
+  <h2 id="tr">The Short Version</h2>
+  <div class="tldr">
+   <div><span class="k">⊘ The problem</span><p><b>Share Policy was available, but not discovered.</b> And "share your policy" gave nobody a reason to.</p></div>
+   <div><span class="k">🔥 What I did</span><p><b>Put it inside 7 moments people already have</b>, each with a message built from their own policy.</p></div>
+   <div><span class="k">👤 My role</span><p><b>Senior product designer.</b> Entry-point strategy, copy for each policy type, the share flow, the report and access control.</p></div>
+  </div>
+  <dl class="figs">
+   <div><dt data-n="3.2" data-s="x">3.2x</dt><dd>people entering the share flow<span>first 6 days after launch</span></dd></div>
+   <div><dt data-n="2" data-s="x">2x</dt><dd>completed shares<span>same week, same baseline</span></dd></div>
+   <div><dt data-n="7" data-s="">7</dt><dd>entry points<span>4 built for a moment, 3 always on</span></dd></div>
+   <div><dt data-n="0" data-s="">0</dt><dd>banners or push pop-ups<span>by design</span></dd></div>
+  </dl>
+  <p class="fn">Completion fell from 46% to 29% the same week: the next problem. <a href="#results">What that means</a></p>
+  <details class="km km-w"><summary>Know more <span>the brief, the platform and the screens</span></summary><div class="kmb">
+  <div class="kmg">
+   <div><h4>About the brief</h4><p>CoverSure helps people in India understand the insurance they already hold. Share Policy lets a policyholder send their policies to family, so the people who need them can find them. The feature existed. The job was bringing more people to it, with a reason to use it. Launched 30 July 2025.</p></div>
+   <div><h4>Platform</h4><p>CoverSure mobile app, plus a PDF report sent to family by WhatsApp or email and refreshed every 3 months.</p></div>
+   <div><h4>A note on screens</h4><p>Every screen here comes from the design file. Names and figures in them are placeholders.</p></div>
+  </div>
+</div></details>
+ </section>
+
+ <section class="sec" id="why" aria-labelledby="why-h">
+  <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2>
+  <div class="why">
+   <article class="sc s2 rv"><span class="q">Who it's for</span><p><b>The one person</b> who manages every policy for parents, spouse and siblings. <b>Everyone else</b> has no idea what cover they hold.</p><div class="im"><img src="../img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
+   <article class="sc s3 rv"><span class="q">Why the family needs it</span><p>At a hospital desk or a claim, <b>the family needs the policy details</b>, and often <b>only one person has them.</b></p><div class="im"><img src="../img/st_risk.webp" alt="Design copy: hospital may ask for an upfront payment if family can't access policy details in time" loading="lazy"></div></article>
+   <article class="sc s4 rv"><span class="q">What CoverSure gains</span><p>Every share puts CoverSure in front of <b>someone new</b>, and the report <b>comes back every 3 months.</b></p><div class="im"><img src="../img/st_pdf.webp" alt="The shared report: insurance shared by Harshit Jain" loading="lazy"></div></article>
+  </div>
+ </section>
+
+ <section class="pb card sec rv" id="problem" aria-labelledby="pbh">
+  <h2 id="pbh">Share Policy Was Available, but Not Discovered</h2>
+  <p class="came rv">
+   <span class="ln">Nobody opens CoverSure to share. They come to</span>
+   <span class="bd"><img src="../img/badge-1.svg" alt="manage their policies," style="--i:0"><img src="../img/badge-2.svg" alt="renew policies" style="--i:1"><img src="../img/badge-3.svg" alt="or know their policy," style="--i:2"></span>
+   <span class="ln">so <img class="sh" src="../img/badge-4.svg" alt="Share Policies"> has to meet them there.</span>
+  </p>
+  <p class="goal2"><b>The goal:</b> make it discoverable when it's relevant, meaningful when they see it, and effortless when they use it.</p>
+  <div class="gfx">
+   <div><p class="gp2"><i aria-hidden="true">⊘</i>Not where people are</p><p class="w2">A feature people must look for is found only by the few who already want it.</p><div class="fx"><span>📍 The fix</span><b>Right place, right moment</b><p>7 entry points inside journeys they already take. No banners, no push.</p><a href="#entry">See the 7 places</a></div></div>
+   <div><p class="gp2"><i aria-hidden="true">⊘</i>No reason to care</p><p class="w2">"Share your policy with your family" leaves them to work out why it matters.</p><div class="fx"><span>💬 The fix</span><b>Right message, right user</b><p>Their insurer, their amount, a reason for each policy type.</p><a href="#messages">See the messages</a></div></div>
+   <div><p class="gp2"><i aria-hidden="true">⊘</i>Effort and doubt</p><p class="w2">Whom to send it to, what gets sent, and whether it can be taken back.</p><div class="fx"><span>⚡ The fix</span><b>Less friction, faster sharing</b><p>Family pre-tagged, details in one sheet, a demo first, access you can take back.</p><a href="#flow">See the flow</a></div></div>
+  </div>
+ </section>
+
+ <section class="sec" id="entry" aria-labelledby="eh">
+  <div class="ep rv">
+   <div class="top">
+    <h2 id="eh">Seven Places Where Sharing Already Makes Sense</h2>
+    <p>I asked one question of every screen: is the person they'd share with already on their mind here? Four journeys passed. Three always-on paths serve people who come looking.</p>
+   </div>
+   <div class="eps">
+    <article class="epc"><div class="im" style="background:var(--mint)"><img src="../img/crop_home.webp" alt="Home card: HDFC Life Click 2 Protect Ultimate, your family will lose 80L future security if you are not shared" loading="lazy"></div><span class="w">Widest reach</span><h4>Home card</h4><p class="when">When they open the app</p><q>Your family will lose 80L future security if you are not shared.</q></article>
+    <article class="epc"><div class="im" style="background:var(--apricot)"><img src="../img/crop_nominee.webp" alt="Nominee row with Share and a red warning" loading="lazy"></div><span class="w">Strongest reason</span><h4>Beside the nominee</h4><p class="when">When they check a life policy</p><q>Policy is not shared with the nominee, your family could lose 14 lakhs of future security.</q></article>
+    <article class="epc"><div class="im" style="background:var(--ice)"><img src="../img/crop_success.webp" alt="After purchase: share policy with insured members Ramesh and Rohan" loading="lazy"></div><span class="w">People already known</span><h4>After purchase</h4><p class="when">When they've just bought a group policy</p><q>If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.</q></article>
+    <article class="epc"><div class="im" style="background:var(--pink)"><img src="../img/crop_empty.webp" alt="First visit: what if your family can't find policy in time? Three risks" loading="lazy"></div><span class="w">Explains first</span><h4>First visit</h4><p class="when">When they open Share Policy with nothing shared</p><q>What if your family can't find policy in time?</q></article>
+   </div>
+   <div class="aw">Always on, for people who come looking: <span>Explore</span><span>Policy page</span><span>Portfolio card</span></div>
+  </div>
+  <details class="km"><summary>Know more <span>each one on the real screen, with the reasoning behind it</span></summary><div class="kmb">
+  <div class="ep epk" id="jm">
+   <div class="track" role="tablist" aria-label="Entry points along the user's journeys">
+    <span class="walker" id="walker" aria-hidden="true"></span>
+    <button class="node" role="tab" id="t-home" data-ep="home" aria-selected="true" aria-controls="stage"><span class="c" aria-hidden="true">🏠</span><span class="j">Opens the app</span><b>Home card</b><span class="w">Widest reach</span><span class="bar"><i></i></span></button>
+    <button class="node" role="tab" id="t-detail" data-ep="detail" aria-selected="false" aria-controls="stage" tabindex="-1"><span class="c" aria-hidden="true">📄</span><span class="j">Checks a policy</span><b>Beside the nominee</b><span class="w">Strongest reason</span><span class="bar"><i></i></span></button>
+    <button class="node" role="tab" id="t-buy" data-ep="buy" aria-selected="false" aria-controls="stage" tabindex="-1"><span class="c" aria-hidden="true">🛒</span><span class="j">Buys a policy</span><b>After purchase</b><span class="w">People already known</span><span class="bar"><i></i></span></button>
+    <button class="node" role="tab" id="t-empty" data-ep="empty" aria-selected="false" aria-controls="stage" tabindex="-1"><span class="c" aria-hidden="true">👋</span><span class="j">Opens Share Policy</span><b>First visit</b><span class="w">Explains first</span><span class="bar"><i></i></span></button>
+   </div>
+   <div class="aw">Always on, for people who come looking: <a href="#always">Explore</a><a href="#always">Policy page</a><a href="#always">Portfolio card</a>
+    <button class="pp" id="pp" aria-pressed="false"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg><span>Pause</span></button>
+   </div>
+  </div>
+  <div class="pair" id="stage" role="tabpanel" aria-labelledby="t-home">
+   <div class="txt" id="stx">
+    <h3 class="mx" id="sh"><span id="sw">Widest reach:</span> <b id="st">A Home Card About Their Own Policy</b></h3>
+    <ul class="lab" id="sl">
+     <li><span class="e">📍</span><b>User context</b><p>Opening the app. <strong>Home cards compete for a glance.</strong></p></li>
+     <li><span class="e">🧠</span><b>Opportunity</b><p>Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.</p></li>
+     <li class="msg"><span class="e">💬</span><b>Message</b><p>"Your family will lose 80L future security if you are not shared."</p></li>
+     <li><span class="e">💡</span><b>Intervention</b><p>Their own policy card, insurer logo and amount, with <strong>Share policy</strong>.</p></li>
+     <li><span class="e">➡️</span><b>Intended behaviour</b><p>They recognise their own policy and tap Share policy.</p></li>
+    </ul>
+    <div class="flipcard" id="sv"><div class="fc" id="vfc"><img class="on" src="../img/card_v1.webp" alt="Rotating card: policy helps only if family can access it while emergency" loading="lazy"><img src="../img/card_v2.webp" alt="Rotating card: emergencies aren't the time to search policy" loading="lazy"><img src="../img/card_v3.webp" alt="Rotating card: what if your family never knew they were covered?" loading="lazy"><img src="../img/card_v4.webp" alt="Rotating card: one small share can help later in emergency situation" loading="lazy"></div><p>The card rotates after a few visits, so it never goes blind. First-timers see these; term policy holders see their own policy.</p></div>
+    <div class="dat" id="sd">Built from their data: <span>Insurer</span><span>Plan</span><span>Sum assured</span><span>Shared or not</span></div>
+   </div>
+   <div class="tint" id="stt" style="background:var(--mint);color:var(--k-mint)"><h4 id="sc">Their own policy, logo and amount on Home</h4><span class="hint">Scroll inside to explore more</span>
+    <div class="phw"><span class="ann" id="an1"><span>Nudge</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4.5 3 3 3-3 3"/></svg></span><span class="ann" id="an2"><span>CTA</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4.5 3 3 3-3 3"/></svg></span>
+     <div class="phone"><div class="vp"><div id="svp" tabindex="0" role="region" aria-label="Entry point screen, scroll inside"><div class="fr"><img id="si" src="../img/home_term.webp" alt="Homepage with the HDFC Click 2 Protect card: your family will lose 80L"><span class="ring" id="sr" style="left:52%;top:44%;width:43%;height:22.5%"></span></div></div></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="always rv" id="always">
+   <div><h4>Plus Three Paths That Are Always There</h4><p>For people who come looking. When a share starts from a policy, its insured members and nominee are already tagged.</p></div>
+   <div><h4>Explore</h4><p>Under building family cover.</p><div class="im" style="background:var(--apricot)"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"></div></div>
+   <div><h4>Every Policy Page</h4><p>Share at the top right.</p><div class="im" style="background:var(--ice)"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"></div></div>
+   <div><h4>Portfolio Cards</h4><p>Share on each policy's card.</p><div class="im" style="background:var(--pink)"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"></div></div>
+  </div>
+</div></details>
+ </section>
+
+ <section class="sec" id="messages" aria-labelledby="mh2">
+  <div class="dk glow-char mhd rv"><h2 class="mx" id="mh2">Not every policy needs <b>the same reason to share</b> 💬</h2>
+   <p class="tk"><b>People notice their own insurer and amount faster than any generic line.</b> So each policy type names what the family needs it for, and who to share with.</p></div>
+  <div class="pgrid">
+   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(111,180,255,.35),transparent 70%),var(--mint);color:var(--k-mint)"><span class="k">Health</span><h4>The family needs it at the hospital desk</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your health insurance policy.</s></p><p class="per"><span>Personalised</span>Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.</p><em>Proposed</em></div>
+    <div class="meta"><span>Built from</span><div><span>Sum insured</span><span>Insured members</span></div><span>Share with</span><div><span>Spouse</span><span>Insured parents</span></div></div></article>
+   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,170,139,.5),transparent 70%),var(--apricot);color:var(--k-apricot)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your life policy with your family.</s></p><p class="per"><span>Personalised</span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.</p><em class="d">In the app design</em></div>
+    <div class="meta"><span>Built from</span><div><span>Nominee</span><span>Sum assured</span></div><span>Share with</span><div><span>Nominee</span><span>Spouse</span></div></div></article>
+   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(68,171,255,.35),transparent 70%),var(--ice);color:var(--k-ice)"><span class="k">Group</span><h4>Other people are covered too</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your group insurance policy.</s></p><p class="per"><span>Personalised</span>Ramesh and Rohan are covered by this policy. Do they know where to find it?</p><em>Proposed</em></div>
+    <div class="meta"><span>Built from</span><div><span>Insured members</span><span>Policy just bought</span></div><span>Share with</span><div><span>Every insured member</span></div></div></article>
+   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,79,91,.22),transparent 70%),var(--pink);color:var(--k-pink)"><span class="k">Motor</span><h4>Whoever drives may need it</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your motor policy.</s></p><p class="per"><span>Personalised</span>Your car is insured with ICICI Lombard. Whoever drives it may need the policy number after an accident.</p><em>Proposed</em></div>
+    <div class="meta"><span>Built from</span><div><span>Insurer</span><span>Vehicle</span><span>Renewal date</span></div><span>Share with</span><div><span>Family members who drive</span></div></div></article>
+  </div>
+  <p class="cap mcap">"In the app design" lines come from the design file. "Proposed" lines were written for this case study. The app fills in each user's own names and amounts.</p>
+
+  <div class="dm rv" id="dm">
+   <div class="hd"><div><h3>Their own data becomes their reason to share</h3><p>How one home card is built for a term policy holder who hasn't shared yet.</p></div><button class="rp" id="rp">Replay</button></div>
+   <ol class="d3">
+    <li class="dstep"><h5><span>1</span>What the app already knows</h5>
+     <ul class="facts">
+      <li data-k="1"><i>1</i><small>Insurer</small><b>HDFC Life</b></li>
+      <li data-k="2"><i>2</i><small>Plan</small><b>Click 2 Protect Ultimate</b></li>
+      <li data-k="3"><i>3</i><small>Policy type</small><b>Term life</b></li>
+      <li data-k="4"><i>4</i><small>Sum assured</small><b>₹80L</b></li>
+      <li data-k="5"><i>5</i><small>Shared with</small><b>No one yet</b></li>
+     </ul>
+    </li>
+    <li class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></li>
+    <li class="dstep"><h5><span>2</span>What they see on Home</h5>
+     <div class="mc"><img src="../img/crop_home.webp" alt="Home card: HDFC Life, Click 2 Protect Ultimate. Your family will lose 80L future security if you are not shared. Share policy." loading="lazy"><i data-k="1" style="top:12%">1</i><i data-k="2" style="top:27%">2</i><i data-k="3" style="top:42.5%">3</i><i data-k="4" style="top:52.5%">4</i><i data-k="5" style="top:70%">5</i></div>
+    </li>
+    <li class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></li>
+    <li class="dstep dlast"><h5><span>3</span>What one tap does</h5><span class="act">↗ Share policy</span><p>Opens the share flow with this policy selected and the family already tagged.</p></li>
+   </ol>
+   <div class="gr">
+    <div><i>✓</i><b>Only data the app already holds</b><p>Insurer, plan, amount, nominee, insured members.</p></div>
+    <div><i>✓</i><b>On their own screens</b><p>Inside the signed-in app. No banner, no push.</p></div>
+    <div><i>✓</i><b>Information, not promises</b><p>What the family can find, not what an insurer will pay.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="flow" aria-labelledby="fh">
+  <div class="flw rv">
+   <h2 class="mx" id="fh">Once they decide, <b>get out of the way</b> ⚡</h2>
+   <p class="tk"><b>Every step answers a question before it stops them:</b> which policies, whom to send to, what they'll get, and whether it can be undone.</p>
+   <ol class="strip">
+    <li><div class="sim"><img src="../img/share_landing.webp" alt="All policies selected, a hint on each" loading="lazy"></div><b><i>1</i>Pick policies</b><span>All selected, a hint on each</span></li>
+    <li><div class="sim"><img src="../img/share_selected.webp" alt="Pick people: family avatars, Viraj already shared" loading="lazy"></div><b><i>2</i>Pick people</b><span>Family pre-tagged from the policy</span></li>
+    <li><div class="sim"><img src="../img/share_single.webp" alt="Add details: WhatsApp number, optional email, share future policies" loading="lazy"></div><b><i>3</i>Add details</b><span>WhatsApp, optional email, one sheet</span></li>
+    <li><div class="sim"><img src="../img/share_success.webp" alt="Shared: four policies shared with Rohit, share the same with Ramesh or Arya" loading="lazy"></div><b><i>4</i>Shared</b><span>Offers the rest of the family, one tap each</span></li>
+    <li><div class="sim"><img src="../img/shared_with.webp" alt="Shared with: who has access to which policies" loading="lazy"></div><b><i>5</i>Manage access</b><span>Who has what; untick to take it back</span></li>
+   </ol>
+  </div>
+  <details class="km"><summary>Know more <span>try the clickable prototype from any entry point</span></summary><div class="kmb">
+  <div class="flow">
+   <div class="txt rv"><h3 class="mx">Tap a step, <b>see it on the phone</b></h3>
+    <ol class="stp" id="stp"></ol>
+    <label class="tog"><input type="checkbox" id="hints" checked> Show where to tap</label>
+   </div>
+   <div class="bt rv"><h4>Try it from any entry point</h4>
+    <div class="ent" id="ent">
+     <button data-s="home" aria-pressed="true">Home card</button><button data-s="detail" aria-pressed="false">Policy detail</button><button data-s="buy" aria-pressed="false">After purchase</button><button data-s="empty" aria-pressed="false">First visit</button>
+    </div>
+    <div class="dev" aria-hidden="true"><div class="dvp" id="dvp"></div></div>
+    <div class="pcl"><button id="bk">Back</button><button id="rs">Restart</button></div>
+    <p class="pst" role="status" id="pst"></p>
+   </div>
+  </div>
+</div></details>
+ </section>
+
+ <section class="sec" id="trust" aria-labelledby="th">
+  <div class="trust">
+   <div class="txt rv"><h2 class="mx" id="th">Show it before. <b>Undo it after.</b> 🔐</h2>
+    <ul class="lab">
+     <li><span class="e">🚧</span><b>The worry</b><p>Sending financial details blind feels risky. A send you can't undo feels final.</p></li>
+     <li><span class="e">💡</span><b>The design</b><p>"Demo shared PDF" beside every Share Now. A Shared with tab with <strong>access per policy</strong> and history.</p></li>
+     <li><span class="e">✅</span><b>What the family gets</b><p>A report that opens with <strong>three emergency steps</strong>, refreshed every 3 months.</p></li>
+    </ul>
+    <p class="nb">Taking access back stops future reports reaching that person. It can't recall a PDF they already downloaded.</p>
+   </div>
+   <div class="tint t-pink rv"><h4>The report the family receives</h4><span class="hint">Scroll inside to explore more</span>
+    <div class="phw"><div class="phone"><div class="vp"><div tabindex="0" role="region" aria-label="The report, scroll inside"><div class="fr"><img src="../img/pdf_page1.webp" alt="Report: insurance shared by Harshit Jain, in an emergency three steps, what is inside" loading="lazy"></div></div></div></div></div>
+   </div>
+   <div class="tint t-salmon rv"><h4>Access per policy, any time</h4><span class="hint">Scroll inside to explore more</span>
+    <div class="phw"><div class="phone"><div class="vp"><div tabindex="0" role="region" aria-label="Access control screen, scroll inside"><div class="fr"><img src="../img/access_control.webp" alt="One person's access with a tick per policy" loading="lazy"></div></div></div></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="nm card sec rv glow-char" id="results" aria-labelledby="nmh">
+  <h2 id="nmh">3.2x More People Started Sharing in the First Week</h2>
+  <p class="lead">First 6 days after launch, <b>30 July to 4 August 2025</b>, against an estimated weekly average for the previous design. <b>A direction, not proof of cause.</b></p>
+  <div class="fun fun2" id="fun">
+   <div class="lv"><span class="k">Engagement</span><h4>Did they come in?</h4><dl><dt data-n="3.2" data-s="x">3.2x</dt><dd>people entering the share flow</dd></dl>
+    <p class="bl">Flow starts</p><div class="br"><span>Before</span><s><u style="--v:31%"></u></s><em>1x</em></div><div class="br a"><span>After</span><s><u style="--v:100%"></u></s><em>3.2x</em></div></div>
+   <div class="ar" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 4 6 6-6 6"/></svg></div>
+   <div class="lv"><span class="k">Conversion</span><h4>Did they finish?</h4><dl><dt data-n="2" data-s="x">2x</dt><dd>completed shares</dd></dl>
+    <p class="bl">Completion rate</p><div class="br"><span>Before</span><s><u style="--v:46%"></u></s><em>46%</em></div><div class="br dp"><span>After</span><s><u style="--v:29%"></u></s><em>29%</em></div>
+    <p class="dip"><b>Completion rate fell 17 points</b>, from 46% to 29% of starters.</p></div>
+  </div>
+  <p class="lrn">More people came in. <span>The next problem is inside the flow: shares doubled, but fewer starters finished.</span></p>
+  <div class="next">
+   <div><h4>What I'd measure next</h4><ul><li>Per entry point: impressions, click-through and completed shares. Not measured in this review.</li><li>Which message wins, for each policy type.</li><li>Where starters drop: policies, people or send.</li></ul></div>
+   <div><details class="km km-w"><summary>Know more <span>how the numbers were read</span></summary><div class="kmb">
+<ul><li>Ratios only: six days against an estimated weekly baseline.</li><li>Still to confirm: were all seven entry points live from day one, did "starter" mean the same in both periods, and is a completed share one send, one policy or one person?</li></ul>
+</div></details></div>
+  </div>
+ </section>
+
+ <section class="ws card blk rv" aria-labelledby="wsh">
+  <h2 id="wsh">What This Shows</h2>
+  <ul>
+   <li><b>UX strategy</b><p>Found the moments where sharing is already relevant, and put the feature there.</p><a href="#entry">Entry points</a></li>
+   <li><b>Behavioural thinking</b><p>Asked what is on the user's mind at each moment, and who they would share with.</p><a href="#entry">Entry points</a></li>
+   <li><b>Personalised communication</b><p>Turned data the app already holds into a reason to share, different for each policy type.</p><a href="#messages">Messages</a></li>
+   <li><b>Interaction design</b><p>People pre-tagged, details in one sheet, a demo before sending, access that can be taken back.</p><a href="#flow">The flow</a></li>
+   <li><b>Product measurement</b><p>Read engagement and conversion apart, named the dip as the next problem, and set what to measure next.</p><a href="#results">Results</a></li>
+  </ul>
+ </section>
+
+ <section class="cta card rv"><p>Want to explore this further? I'd love to discuss.</p><a class="pill git" href="../../home/#contact">Get In Touch</a></section>
+</main>
+
+<section class="more" aria-labelledby="mwh">
+ <div class="pg">
+  <h4 id="mwh">Next Project</h4>
+  <div class="mg">
+   <a href="../../home/work/kotak/"><img src="../img/work-kotak.webp" alt="Kotak Bank case study" loading="lazy"><span>Kotak Bank</span><em>A scalable design language for digital banking</em></a>
+   <a href="../../home/work/shoppers-stop/"><img src="../img/work-shoppers.webp" alt="Shoppers Stop case study" loading="lazy"><span>Shoppers Stop</span><em>A shopping experience that learns from every interaction</em></a>
+   <a href="../../home/work/invesco/"><img src="../img/work-invesco.webp" alt="Invesco Mutual Fund case study" loading="lazy"><span>Invesco Mutual Fund</span><em>Investing made simpler</em></a>
+  </div>
+  <p class="foot">CoverSure · Share Policy · Earlier versions: <a href="../">V6</a> · <a href="../v5/">V5</a> · <a href="../v4/">V4</a> · <a href="../v3/">V3</a> · <a href="../v2/">V2</a> · <a href="../v1/">V1</a></p>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const IO=(fn,opt)=>new IntersectionObserver(fn,opt);
+
+/* reveal: only what is below the fold at load waits for a scroll */
+if(!RM&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('js');
+ const rio=IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv,.fnl,.fun').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in');else rio.observe(el)});
+}
+
+/* header: progress + active section */
+const prog=$('prog'),links=[...document.querySelectorAll('.nav a')];
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const nio=IO(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)nio.observe(t)});
+
+/* hero lean */
+if(FINE&&!RM){const hr=$('hr'),sc=$('scene');
+ hr.addEventListener('pointermove',e=>{const r=hr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  sc.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`;sc.querySelectorAll('.float,.tagf').forEach((f,i)=>f.style.transform=`translate(${x*(16+i*4)}px,${y*(12+i*3)}px)`)});
+ hr.addEventListener('pointerleave',()=>{sc.style.transform='';sc.querySelectorAll('.float,.tagf').forEach(f=>f.style.transform='')})}
+
+/* count up */
+const cio=IO(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+ e.target.querySelectorAll('dt[data-n]').forEach(dt=>{const n=+dt.dataset.n,s=dt.dataset.s,d=n%1?1:0;if(RM||n===0)return;const t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/1100),v=n*(1-(1-k)**3);dt.textContent=v.toFixed(d)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4});
+document.querySelectorAll('.figs,.fun').forEach(f=>cio.observe(f));
+
+/* CoverSure flip (from the CoverSure-animation repo): rotateX 90 -> 0 in, 0 -> -90 out, 0.5s ease-in-out, every 2s */
+function flipper(box,ms){const im=[...box.querySelectorAll('img')];let i=0,t=null,vis=false;
+ const step=()=>{const a=im[i],b=im[(i+1)%im.length];i=(i+1)%im.length;
+  im.forEach(x=>x.getAnimations().forEach(y=>y.cancel()));
+  const out=a.animate([{transform:'rotateX(0)',opacity:1},{transform:'rotateX(-90deg)',opacity:0}],{duration:250,easing:'ease-in',fill:'forwards'});
+  out.onfinish=()=>{a.classList.remove('on');out.cancel()};
+  b.classList.add('on');b.animate([{transform:'rotateX(90deg)',opacity:0},{transform:'rotateX(0)',opacity:1}],{duration:250,delay:250,easing:'ease-out',fill:'backwards'})};
+ const run=()=>{clearInterval(t);if(vis&&!RM&&!box.hidden)t=setInterval(step,ms)};
+ IO(es=>{vis=es[0].isIntersecting;run()},{threshold:.3}).observe(box);
+ return {run}}
+const vflip=flipper($('vfc'),2400);
+
+/* tablist keyboard */
+function tabs(list,sel){const t=[...list.querySelectorAll('[role=tab]')];
+ list.addEventListener('keydown',e=>{const i=t.indexOf(document.activeElement);if(i<0)return;let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%t.length;else if(e.key==='ArrowLeft')j=(i-1+t.length)%t.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=t.length-1;
+  if(j!==null){e.preventDefault();t[j].focus();sel(t[j])}});
+ t.forEach(b=>b.addEventListener('click',()=>sel(b)))}
+
+/* entry points: journey map + five layers + phone with annotations */
+const EP={
+ home:{w:"Widest reach:",t:"A Home Card About Their Own Policy",c:"Their own policy, logo and amount on Home",img:"home_term",alt:"Homepage with the HDFC Click 2 Protect card: your family will lose 80L",ring:[52,44,43,22.5],bg:"--mint",k:"--k-mint",a:[56,63],side:"r",v:1,
+  L:["Opening the app. <strong>Home cards compete for a glance.</strong>","Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.","\"Your family will lose 80L future security if you are not shared.\"","Their own policy card, insurer logo and amount, with <strong>Share policy</strong>.","They recognise their own policy and tap Share policy."],
+  d:["Insurer","Plan","Sum assured","Shared or not"]},
+ detail:{w:"Strongest reason:",t:"Right Beside the Nominee",c:"Share sits on the nominee's own row",img:"detail_nominee",alt:"Policy detail page, nominee row with Share and a red warning",ring:[73,40.5,21,5.5],bg:"--apricot",k:"--k-apricot",a:[51.5,43.2],
+  L:["Reading a life policy: cover, premium, <strong>the nominee.</strong>","The nominee's name is on screen. <strong>The person to share with is already on their mind.</strong>","\"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.\"","<strong>Share on the nominee's own row</strong>, plus a share card further down the page.","They share with the nominee in one tap, already chosen."],
+  d:["Nominee","Relationship","Share of cover","Sum assured"]},
+ buy:{w:"People already known:",t:"The Next Step After Buying",c:"Insured members, ready to tap",img:"success_group",alt:"Payment successful, share policy with insured members Ramesh and Rohan",ring:[3,55.5,94,27],bg:"--ice",k:"--k-ice",a:[79,66],
+  L:["Just bought a group policy, after entering <strong>every member's details.</strong>","The task feels done and <strong>the people are already known.</strong> One more small step is easy.","\"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.\"","The insured members' faces on the success screen, <strong>one tap each.</strong>","They share with each insured member before leaving the screen."],
+  d:["Insured members","Policy just bought"]},
+ empty:{w:"Explains first:",t:"A First Visit That Explains",c:"Why it matters, before Share Now",img:"empty_state",alt:"What if your family can't find policy in time? Three risks, Demo shared PDF, Share Now",ring:[3,91,94,8.5],bg:"--pink",k:"--k-pink",a:[75.5,95],
+  L:["Opening Share Policy for the first time. <strong>Nothing shared yet.</strong>","They came looking, but <strong>a blank list gives them no reason to act.</strong>","\"What if your family can't find policy in time?\" Three risks, then \"10 seconds now to share, saves hours in emergencies.\"","<strong>Explain before asking:</strong> the risks, how it works, a demo of the report, then Share Now.","They open the demo report, or tap Share Now."],
+  d:[]}};
+const ORDER=["home","detail","buy","empty"],DUR=9000;
+const nodes=[...document.querySelectorAll('.node')],stx=$('stx'),stt=$('stt'),svp=$('svp'),si=$('si'),sr=$('sr'),sl=[...$('sl').children],walker=$('walker'),an=[$('an1'),$('an2')];
+let cur="home",timer=null,auto=!RM,inView=false,seen=false,lightT=[];
+function anns(){const e=EP[cur],h=si.offsetHeight,vh=svp.clientHeight,st=svp.scrollTop,top=svp.parentElement.offsetTop+svp.parentElement.parentElement.offsetTop;
+ an.forEach((a,i)=>{const y=e.a[i]/100*h-st;a.style.top=(top+y)+'px';a.classList.toggle('r',e.side==='r');a.classList.toggle('on',y>12&&y<vh-12)})}
+svp.addEventListener('scroll',anns,{passive:true});
+function place(){const top=parseFloat(sr.style.top)/100*si.offsetHeight-svp.clientHeight/2+sr.offsetHeight/2;svp.scrollTo({top:Math.max(0,top),behavior:RM?'auto':'smooth'});setTimeout(()=>{sr.classList.add('on');anns()},RM?0:650)}
+function light(){lightT.forEach(clearTimeout);lightT=[];if(RM){stx.classList.remove('dim');return}stx.classList.add('dim');sl.forEach(l=>l.classList.remove('lit'));sl.forEach((l,i)=>lightT.push(setTimeout(()=>l.classList.add('lit'),250+i*400)))}
+function bar(){nodes.forEach(n=>{const i=n.querySelector('.bar i');i.style.transition='none';i.style.width='0'});
+ if(!auto||!inView)return;const i=document.querySelector('.node[aria-selected=true] .bar i');void i.offsetWidth;i.style.transition=`width ${DUR}ms linear`;i.style.width='100%'}
+function show(k){const e=EP[k];cur=k;
+ nodes.forEach(n=>{const on=n.dataset.ep===k;n.setAttribute('aria-selected',on);n.tabIndex=on?0:-1});
+ $('stage').setAttribute('aria-labelledby','t-'+k);
+ walker.style.left=`calc(${12.5+ORDER.indexOf(k)*25}% - 6px)`;
+ stt.style.background=`var(${e.bg})`;stt.style.color=`var(${e.k})`;stx.style.setProperty('--kc',`var(${e.k})`);
+ $('sw').textContent=e.w;$('st').textContent=e.t;$('sc').textContent=e.c;
+ sl.forEach((l,i)=>l.querySelector('p').innerHTML=e.L[i]);
+ $('sv').hidden=!e.v;vflip.run();
+ $('sd').innerHTML=e.d.length?'Built from their data: '+e.d.map(x=>`<span>${x}</span>`).join(''):'Built from their data: nothing personal yet. This one explains first.';
+ sr.classList.remove('on');an.forEach(a=>a.classList.remove('on'));svp.style.opacity=RM?1:0;
+ const swap=()=>{si.src=`../img/${e.img}.webp`;si.alt=e.alt;const[l,t,w,h]=e.ring;Object.assign(sr.style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%'});
+  const go=()=>{svp.scrollTop=0;svp.style.opacity=1;place()};if(si.complete&&si.naturalWidth)go();else si.addEventListener('load',go,{once:true})};
+ RM?swap():setTimeout(swap,200);
+ light();bar();schedule()}
+function schedule(){clearTimeout(timer);if(auto&&inView)timer=setTimeout(()=>show(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]),DUR)}
+const PAUSE='<rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/>',PLAY='<path d="M3 1.8v8.4c0 .6.6 1 1.1.7l6.8-4.2c.5-.3.5-1 0-1.3L4.1 1.1C3.6.8 3 1.2 3 1.8Z"/>';
+function setAuto(on){auto=on;const p=$('pp');p.setAttribute('aria-pressed',String(!on));p.querySelector('span').textContent=on?'Pause':'Play';p.querySelector('svg').innerHTML=on?PAUSE:PLAY;bar();schedule()}
+tabs(document.querySelector('.track'),b=>{if(auto)setAuto(false);show(b.dataset.ep)});
+$('pp').addEventListener('click',()=>setAuto(!auto));
+if(RM)$('pp').hidden=true;
+IO(es=>{inView=es[0].isIntersecting;if(inView&&!seen){seen=true;show(cur)}else{bar();schedule()}},{threshold:.25}).observe($('stage'));
+addEventListener('resize',anns);
+$('jm').closest('details').addEventListener('toggle',e=>{if(e.target.open)setTimeout(()=>{if(seen)place()},80)});
+
+/* data to message sequence */
+const d3=document.querySelector('.d3'),facts=[...d3.querySelectorAll('.facts li')],mks=[...d3.querySelectorAll('.mc i')],d3ar=[...d3.querySelectorAll('.ar')],d3mc=d3.querySelector('.mc'),d3act=d3.querySelector('.act');let dmT=[];
+const mk=k=>mks.find(m=>m.dataset.k===k);
+function dmPlay(){dmT.forEach(clearTimeout);dmT=[];[...facts,...mks,...d3ar,d3mc,d3act].forEach(el=>el.classList.remove('on'));d3.classList.add('go');
+ const at=(ms,f)=>dmT.push(setTimeout(f,RM?0:ms));
+ at(150,()=>d3ar[0].classList.add('on'));
+ facts.forEach((f,i)=>at(500+i*520,()=>{facts.forEach(x=>x.classList.remove('on'));f.classList.add('on');mk(f.dataset.k).classList.add('on')}));
+ at(500+facts.length*520,()=>{facts.forEach(x=>x.classList.remove('on'));d3mc.classList.add('on');d3ar[1].classList.add('on')});
+ at(900+facts.length*520,()=>{d3mc.classList.remove('on');d3act.classList.add('on')})}
+facts.forEach(f=>{const on=v=>{f.classList.toggle('hl',v);const m=mk(f.dataset.k);m.classList.add('on');m.classList.toggle('hl',v)};
+ f.addEventListener('mouseenter',()=>on(true));f.addEventListener('mouseleave',()=>on(false))});
+IO((es,o)=>{if(es[0].isIntersecting){dmPlay();o.disconnect()}},{threshold:.4}).observe($('dm'));
+$('rp').addEventListener('click',dmPlay);
+
+/* prototype, driven by the step list */
+const STEPS=[["Entry point","Where sharing starts, with context"],["Pick policies","All selected, a hint on each"],["Pick people","Family pre-tagged; Shared shows who has access"],["Add details","WhatsApp, optional email, future policies, one sheet"],["Shared","Offers the rest of the family, one tap each"],["Manage access","Who has what; untick to take it back"]];
+const S={
+ home:{img:"home_term",st:0,label:"Home. Their own term policy and amount. Tap Share policy.",hs:[[.52,.44,.95,.67,"landing"]]},
+ detail:{img:"detail_nominee",st:0,label:"Policy detail. Tap Share on the nominee's row.",hs:[[.72,.40,.95,.465,"send"]]},
+ buy:{img:"success_group",st:0,label:"Purchase done. Tap an insured member to share with them.",hs:[[.07,.60,.52,.75,"send"]]},
+ empty:{img:"empty_state",st:0,label:"First visit. Tap Share Now, or Demo shared PDF to see the report.",hs:[[.45,.91,.96,.995,"landing"],[.03,.91,.43,.995,"pdf"]]},
+ landing:{img:"share_landing",st:1,label:"All policies selected, a hint on each. Tap Share 5/5 policies at the bottom.",hs:[[.3,.893,.7,.93,"how"],[.04,.952,.96,.995,"people"]]},
+ how:{img:"how_it_works",st:1,label:"How it works. Tap Share Now, or Demo shared PDF.",hs:[[.45,.952,.96,.995,"landing"],[.03,.952,.43,.995,"pdf"]]},
+ pdf:{img:"pdf_page1",st:1,label:"The report the family receives. Use Back to return.",hs:[]},
+ people:{img:"share_selected",st:2,sheet:1,label:"Pick people. Viraj already has access. Tap a family member.",hs:[[.03,.24,.97,.44,"send"]]},
+ send:{img:"share_single",st:3,sheet:1,label:"WhatsApp, optional email, future policies included. Tap Share policy.",hs:[[.04,.82,.96,.94,"done"]]},
+ done:{img:"share_success",st:4,sheet:1,label:"Shared. Tap Ramesh or Arya to share the same policies, or close to see who has access.",hs:[[.16,.5,.62,.72,"send"],[.28,.85,.72,.95,"landing"],[.84,.02,.98,.11,"shared"]]},
+ shared:{img:"shared_with",st:5,label:"Shared with. Tap a person to manage access, or the clock for history.",hs:[[.04,.17,.96,.33,"access"],[.83,.25,.93,.32,"history"]]},
+ access:{img:"access_control",st:5,label:"Untick any policy to take it back. Close, or open Shared history at the bottom.",hs:[[.84,.02,.98,.065,"shared"],[.55,.95,.97,.98,"history"]]},
+ history:{img:"history",st:5,sheet:1,label:"Every past share, each report downloadable. Use Back to return.",hs:[]}};
+const CANON=[null,"landing","people","send","done","shared"];
+let entry="home",hist=[];const dvp=$('dvp'),stp=$('stp');
+stp.innerHTML=STEPS.map((s,i)=>`<li><button data-k="${i}"><i>${i+1}</i><span><b>${s[0]}</b><span>${s[1]}</span></span></button></li>`).join('');
+const sb=[...stp.querySelectorAll('button')];
+function go(id,push=true){const s=S[id];if(push&&hist[hist.length-1]===id)push=false;if(push)hist.push(id);
+ dvp.innerHTML=`<div class="scr${s.sheet?' sheet':''}"><div class="fr"><img src="../img/${s.img}.webp" alt="">${s.hs.map(h=>`<button class="hs" tabindex="-1" data-to="${h[4]}" style="left:${h[0]*100}%;top:${h[1]*100}%;width:${(h[2]-h[0])*100}%;height:${(h[3]-h[1])*100}%" aria-label="${STEPS[S[h[4]].st][0]}"></button>`).join('')}</div></div>`;
+ $('pst').textContent=s.label;sb.forEach((b,k)=>{b.classList.toggle('on',k===s.st);b.classList.toggle('dn',k<s.st);b.setAttribute('aria-current',k===s.st?'step':'false')});
+ if(id==='landing'){const sc=dvp.querySelector('.scr');setTimeout(()=>sc.scrollTo({top:sc.scrollHeight,behavior:RM?'auto':'smooth'}),RM?0:800)}}
+let warm=false;const warmup=()=>{if(warm)return;warm=true;Object.values(S).forEach(s=>{const im=new Image();im.src='../img/'+s.img+'.webp'})};
+IO((es,o)=>{if(es[0].isIntersecting){warmup();o.disconnect()}},{rootMargin:'600px'}).observe(dvp);
+dvp.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)go(b.dataset.to)});
+$('bk').addEventListener('click',()=>{if(hist.length>1){hist.pop();go(hist[hist.length-1],false)}});
+$('rs').addEventListener('click',()=>{hist=[];go(entry)});
+const eb=[...$('ent').querySelectorAll('button')];
+eb.forEach(b=>b.addEventListener('click',()=>{entry=b.dataset.s;eb.forEach(x=>x.setAttribute('aria-pressed',x===b));hist=[];go(entry)}));
+sb.forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;go(k===0?entry:CANON[k])}));
+const hc=$('hints'),shh=()=>dvp.classList.toggle('hints',hc.checked);hc.addEventListener('change',shh);shh();
+go(entry);
+}
+</script>
+</body>
+</html>
