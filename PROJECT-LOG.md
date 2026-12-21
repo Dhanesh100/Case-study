@@ -1156,3 +1156,6 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   Badge SVGs from CoverSure-animation copied to `share-policy/img/`. The note (V5 check and V6 changes) is a Claude Doc.
 - Checked in Chrome at 1440 and 390: no horizontal overflow, no script errors, axe WCAG 2 AA clean, every image and
   font loads from the repo copies; the stage, flip cards and prototype work. Context in CONTEXT.md §25.
+- Same day: Dhanesh said the badge flip in the Challenge sentence blinked and was hard to understand. The three badges
+  now sit together in a static sentence (staggered in once). Fixed a flip bug that left old frames stuck invisible,
+  which also affected the rotating home cards.

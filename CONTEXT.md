@@ -1270,11 +1270,14 @@ repos for motion and design (CoverSure-animation was used).
   Challenges card; dark Design Goal; a cobalt entry-point card; text card + pastel tint card pairs (mint, apricot,
   ice, pink, butter, salmon) with emoji labels (🚧 Blocks, 🧠 Psychology, 💡 Behind the process); pink "Nudge" and
   "CTA" annotation pills; CTA card; navy Next Project band.
-- Motion: the CoverSure-animation pill flip (rotateX, 0.5 s, every 2 s) on "They come to [Manage / Renew / Know
-  Your Policies]"; the journey walker auto-advancing the four entry points (9 s each, pauses on any interaction);
+- Motion: the journey walker auto-advancing the four entry points (9 s each, pauses on any interaction);
   the stage's tint colour, phone scroll, ring and annotation pills change per entry point; the rotating home cards
   flip; each policy-type card flips from the generic line to the personalised one when it comes into view (tap to
   compare); the data → message diagram replays; a six-step list drives the prototype.
+- The Challenge sentence is static (Dhanesh, 21 Dec 2026: the looping badge flip "blinks", was hard to understand;
+  keep the sentence clear up front). It reads "They come to [Manage Your Policies] [Renew Policies] [Know Your
+  Policy] so [Share Policies] has to meet them there", the CoverSure-animation badges shown together and staggered in
+  once. Do not loop-swap words inside a key sentence.
 - About 10.9k px tall on desktop (V5 12.5k) and 18k on a phone (V5 19k). The flow strip and the prototype are merged.
 - Checked at 1440 and 390: no overflow, no script errors, axe WCAG 2 AA clean; reduced motion stops every movement.
 
