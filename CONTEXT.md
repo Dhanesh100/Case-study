@@ -1285,6 +1285,14 @@ repos for motion and design (CoverSure-animation was used).
 - About 10.9k px tall on desktop (V5 12.5k) and 18k on a phone (V5 19k). The flow strip and the prototype are merged.
 - Checked at 1440 and 390: no overflow, no script errors, axe WCAG 2 AA clean; reduced motion stops every movement.
 
+**How the audience reads (Dhanesh, 21 Dec 2026).** Founders and product leads scan first: headings, bold, numbers,
+visuals. They read further only if the scan impresses them; if the scan is hard to follow they skip the case study.
+So the problem, the solution, how he solved it and his skills must come through in a scan, with detail behind
+"Know more". A scan audit of V6 (Claude Doc, 21 Dec) found: result and role not on the first screen; label headings
+instead of claims; half the story behind carousels, auto-play, flips and a prototype; no before state; repetition;
+illustrative bars that look like data; results opening with "Not in this review"; "New in this set" reads as
+internal language.
+
 **Still open (asked 17 Dec 2026):** where Share Policy was reachable before the redesign (for a real before/after);
 impressions or clicks per entry point; whether all seven entry points were live from 30 July; what one completed share
 counts (a send, a policy or a person); who he worked with; his check of the "New in this set" lines.

@@ -1161,3 +1161,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   which also affected the rotating home cards.
 - Same day: Dhanesh found the data → message diagram hard to understand. Redrawn as three numbered steps (facts the
   app knows → the home card with matching numbers → what one tap does), stacked on phones.
+- Same day: Dhanesh asked for an audit from a founder's scan. Written as a Claude Doc (what works, what doesn't, a
+  proposed scan layer + Know more structure); findings in CONTEXT.md §25.
