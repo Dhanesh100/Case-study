@@ -1172,3 +1172,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   the app holds", "In-app, no banner or push", "Information, not promises") in V6 and the V7 preview.
 - Dhanesh: no capsules for "manage / renew / know your policy". The Problem sentence is now plain text with the key
   phrases in bold, in V6 and V7. The badge SVGs stay in img/ for the older versions.
+- Dhanesh: the three "why" cards (who it's for / why the family needs it / what CoverSure gains) needed compact text.
+  Each is now one short sentence of about 10 words, in V6 and V7.
