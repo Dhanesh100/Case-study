@@ -1170,3 +1170,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 
 - Dhanesh: the three guardrails under the data diagram needed to be more compact. Now one row of chips ("Only data
   the app holds", "In-app, no banner or push", "Information, not promises") in V6 and the V7 preview.
+- Dhanesh: no capsules for "manage / renew / know your policy". The Problem sentence is now plain text with the key
+  phrases in bold, in V6 and V7. The badge SVGs stay in img/ for the older versions.

@@ -130,13 +130,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* discovery problem (Shoppers Stop "Challenges" card) */
 .pb{background:var(--redbg);padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
 .pb h2{font:600 clamp(30px,3vw,42px)/1.12 var(--head)}
-.came{--bh:50px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px;font:600 clamp(18px,1.6vw,22px)/1.3 var(--head);color:var(--ink2)}
-.came .ln{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
-.came .bd{display:flex;flex-wrap:wrap;gap:2px 6px;margin-left:-6px}
-.came img{height:var(--bh);width:auto;max-width:none}
-.came .sh{margin:0 -4px}
-.js .came .bd img,.js .came .sh{transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,3)*140ms + 250ms)}
-.js .came:not(.in) .bd img,.js .came:not(.in) .sh{opacity:0;transform:translateY(10px)}
+.came{margin-top:20px;font:600 clamp(19px,1.8vw,25px)/1.45 var(--head);color:var(--ink3);max-width:46ch;text-wrap:pretty}
+.came b{color:var(--ink);font-weight:700}
 .fnl{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.25fr 1fr 1.25fr 1fr;align-items:end;margin-top:34px;column-gap:8px}
 .fnl .b{display:flex;flex-direction:column;gap:10px}
 .fnl .b s{display:block;height:150px;position:relative;text-decoration:none}
@@ -537,7 +532,6 @@ button{font:inherit;color:inherit;cursor:pointer}
  .ov .stats b{font-size:20px}
  .hdr .pg{gap:10px}
  .pill{padding:0 16px}
- .came{--bh:42px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -611,11 +605,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="pb card sec rv" id="problem" aria-labelledby="pbh">
   <h2 id="pbh">Share Policy Was Available, but Not Discovered</h2>
-  <p class="came rv">
-   <span class="ln">Nobody opens CoverSure to share. They come to</span>
-   <span class="bd"><img src="../img/badge-1.svg" alt="manage their policies," style="--i:0"><img src="../img/badge-2.svg" alt="renew policies" style="--i:1"><img src="../img/badge-3.svg" alt="or know their policy," style="--i:2"></span>
-   <span class="ln">so <img class="sh" src="../img/badge-4.svg" alt="Share Policies"> has to meet them there.</span>
-  </p>
+  <p class="came rv">Nobody opens CoverSure to share. They come to <b>manage, renew or know their policies</b>, so <b>Share Policy has to meet them there.</b></p>
   <p class="goal2"><b>The goal:</b> make it discoverable when it's relevant, meaningful when they see it, and effortless when they use it.</p>
   <div class="gfx">
    <div><p class="gp2"><i aria-hidden="true">⊘</i>Not where people are</p><p class="w2">A feature people must look for is found only by the few who already want it.</p><div class="fx"><span>📍 The fix</span><b>Right place, right moment</b><p>7 entry points inside journeys they already take. No banners, no push.</p><a href="#entry">See the 7 places</a></div></div>
