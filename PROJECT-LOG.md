@@ -1174,3 +1174,6 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   phrases in bold, in V6 and V7. The badge SVGs stay in img/ for the older versions.
 - Dhanesh: the three "why" cards (who it's for / why the family needs it / what CoverSure gains) needed compact text.
   Each is now one short sentence of about 10 words, in V6 and V7.
+- Dhanesh: no title plus sub-text on the story cards, one line only. Labels removed; each card is one white line
+  ("One person holds every family policy." / "At a hospital, the family needs the details." / "Each share reaches
+  someone new, with a report every 3 months."), in V6 and V7.
