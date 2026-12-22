@@ -1165,3 +1165,8 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   proposed scan layer + Know more structure); findings in CONTEXT.md §25.
 - Same day: V7 built from the audit as a preview at `share-policy/v7/` (V6 stays at `share-policy/` until Dhanesh
   chooses). Checked at 1440 and 390: no overflow, no script errors, axe clean.
+
+## 22 Dec 2026 — Share policy: guardrails as one line
+
+- Dhanesh: the three guardrails under the data diagram needed to be more compact. Now one row of chips ("Only data
+  the app holds", "In-app, no banner or push", "Information, not promises") in V6 and the V7 preview.
