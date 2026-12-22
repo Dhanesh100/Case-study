@@ -1177,3 +1177,8 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Dhanesh: no title plus sub-text on the story cards, one line only. Labels removed; each card is one white line
   ("One person holds every family policy." / "At a hospital, the family needs the details." / "Each share reaches
   someone new, with a report every 3 months."), in V6 and V7.
+- Dhanesh: the entry points are the main part of the case study and looked secondary. V7's entry-point section
+  rebuilt: "The key decision" heading ("People Weren't Coming to Share Policy. So It Went to Them."), 3.2x beside it,
+  three one-line reasons (rare visits for manage/pay/buy; a better flow can't help if nobody reaches it; so start at
+  the entry points), then the four real screens on phones along the user's journey with each entry point lit and
+  lifted off the screen. V6 unchanged.

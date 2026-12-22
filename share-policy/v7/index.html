@@ -425,15 +425,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fx b{font:700 18px/1.25 var(--head);margin-top:10px}
 .fx p{font:500 14.5px/1.5 var(--body);color:var(--ink2);margin-top:6px}
 .fx a{margin-top:auto;padding-top:12px;font:600 13.5px/1 var(--head);text-decoration:underline;text-underline-offset:3px}
-.eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,3vw,40px)}
-.epc{background:#fff;color:var(--ink);border-radius:22px;padding:12px 12px 18px;display:flex;flex-direction:column}
-.epc .im{height:150px;border-radius:14px;display:grid;place-items:center;padding:12px;overflow:hidden}
-.epc .im img{max-height:126px;max-width:100%;width:auto;border-radius:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.3)}
-.epc .w{align-self:flex-start;margin:14px 6px 0;font:600 11px/1 var(--head);letter-spacing:.6px;text-transform:uppercase;color:#1d659a;background:#e6f1fa;border-radius:999px;padding:6px 9px}
-.epc h4{font:700 19px/1.2 var(--head);margin:10px 6px 0}
-.epc .when{font:500 13.5px/1.4 var(--body);color:var(--ink3);margin:4px 6px 0}
-.epc q{font:600 14px/1.45 var(--head);color:var(--ink2);margin:12px 6px 0;padding-top:12px;border-top:1px solid var(--line)}
-.ep .aw span{font:600 13.5px/1 var(--head);color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:9px 13px}
 .kmb>.epk{margin-top:16px;padding:22px clamp(20px,3vw,40px)}
 .epk .track{margin-top:8px}
 .aw2{border-top:0;margin-top:14px;padding-top:0;justify-content:flex-end}
@@ -461,6 +452,60 @@ button{font:inherit;color:inherit;cursor:pointer}
 .next .km{margin-top:0}
 
 /* reveal */
+/* entry points: the key decision, then four real screens along the user's journey */
+.epx{padding:clamp(30px,4.4vw,64px);background:radial-gradient(55% 60% at 0% 100%,rgba(0,40,90,.5),transparent 70%),radial-gradient(45% 55% at 100% 100%,rgba(7,7,67,.35),transparent 70%),var(--cobalt-d)}
+.ehd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.kick{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.epx h2{font:800 clamp(36px,4.4vw,64px)/1.02 var(--head);letter-spacing:-1.6px;max-width:21ch;text-wrap:balance}
+.epay{display:flex;flex-direction:column;gap:6px;max-width:230px;padding-left:26px;border-left:2px solid rgba(255,255,255,.3)}
+.epay b{flex:none;font:900 clamp(56px,6vw,92px)/.9 var(--disp);color:var(--lime)}
+.epay span{font:600 15px/1.35 var(--head);color:#fff}
+.epay:hover span{text-decoration:underline}
+.why3{list-style:none;margin:clamp(28px,3.4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why3 li{display:flex;gap:14px;align-items:flex-start;background:rgba(0,28,66,.22);border-radius:20px;padding:18px 20px}
+.why3 b{flex:none;font:900 28px/1 var(--disp);color:var(--lime)}
+.why3 span{font:600 clamp(16px,1.3vw,19px)/1.35 var(--head);color:#fff}
+.why3 li:last-child{background:#fff}
+.why3 li:last-child b{color:var(--cobalt-d)}
+.why3 li:last-child span{color:var(--ink)}
+.jr{margin-top:clamp(40px,5vw,64px)}
+.jl{font:700 clamp(20px,1.7vw,26px)/1.2 var(--head);color:#fff}
+.jsc{margin:0 -8px;padding:0 8px}
+.jrow{list-style:none;margin:22px 0 0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.jrow::before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:rgba(255,255,255,.45);transform-origin:left;transition:transform 1.4s var(--ease)}
+.jrow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.jm{position:relative;padding-top:30px;font:600 15px/1.2 var(--head);color:#fff}
+.jm::before{content:"";position:absolute;left:50%;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(162,250,163,.25);transition:transform .5s var(--ease) calc(var(--i)*220ms + 300ms)}
+.ph{position:relative;width:100%;max-width:300px;margin-top:16px;aspect-ratio:.52;border-radius:34px;background:#0d1117;padding:7px;box-shadow:0 30px 60px -28px rgba(0,20,50,.75),0 0 0 1px rgba(255,255,255,.14);transition:opacity .8s var(--ease) calc(var(--i)*220ms + 200ms),transform .8s var(--ease) calc(var(--i)*220ms + 200ms),translate .35s var(--ease)}
+.ph::after{content:"";position:absolute;inset:7px;border-radius:27px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+.fr{position:relative;transform:translateY(var(--y))}
+.ph>.fr{border-radius:27px}
+.ph{overflow:hidden}
+.fr img{width:100%;border-radius:27px 27px 0 0}
+.spot{position:absolute;border-radius:14px;box-shadow:0 0 0 2000px rgba(6,22,48,.55);transition:box-shadow .9s var(--ease) calc(var(--i)*220ms + 900ms)}
+.pop{position:absolute;max-width:none;height:auto;border-radius:12px;transform:scale(var(--s));transform-origin:var(--o,50% 50%);box-shadow:0 0 0 3px var(--lime),0 22px 40px -14px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*220ms + 1100ms),opacity .3s calc(var(--i)*220ms + 1100ms)}
+.jt{margin-top:18px;font:500 clamp(15px,1.15vw,17px)/1.35 var(--head);color:#fff;max-width:260px;text-wrap:balance}
+.jt b{color:#fff;font-weight:700}
+.jal{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font:500 15px/1.4 var(--head);color:#fff}
+.jal b{color:#fff;font-weight:700}
+.js .jr:not(.in) .jrow::before{transform:scaleX(0)}
+.js .jr:not(.in) .jm::before{transform:scale(0)}
+.js .jr:not(.in) .ph{opacity:0;transform:translateY(40px)}
+.js .jr:not(.in) .spot{box-shadow:0 0 0 2000px rgba(6,22,48,0)}
+.js .jr:not(.in) .pop{transform:none;opacity:0}
+@media (hover:hover) and (pointer:fine){.jrow li:hover .ph{translate:0 -8px}}
+@media(max-width:1100px){
+ .ehd{grid-template-columns:1fr}
+ .epay{flex-direction:row;align-items:center;gap:16px;max-width:none;padding-left:0;border-left:0}
+ .epay span{max-width:240px}
+ .jsc{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+ .jrow{grid-template-columns:repeat(4,260px);width:max-content}
+ .jrow li{scroll-snap-align:start}
+}
+@media(max-width:820px){
+ .why3{grid-template-columns:1fr}
+ .jrow{grid-template-columns:repeat(4,min(72vw,260px))}
+}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -473,7 +518,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 @media(max-width:1100px){
- .eps,.pgrid{grid-template-columns:1fr 1fr}
+ .pgrid{grid-template-columns:1fr 1fr}
  .nav{display:none}
  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .always{grid-template-columns:1fr 1fr}.always>div:first-child{grid-column:1/-1}
@@ -524,10 +569,6 @@ button{font:inherit;color:inherit;cursor:pointer}
  .row{margin:0 -12px;padding-inline:12px}
 }
 @media(max-width:520px){
- .eps{gap:10px}
- .epc .im{height:112px;padding:8px}
- .epc .im img{max-height:96px}
- .epc h4{font-size:17px}
  .figs,.always{grid-template-columns:1fr}
  .ov .stats b{font-size:20px}
  .hdr .pg{gap:10px}
@@ -615,18 +656,39 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="sec" id="entry" aria-labelledby="eh">
-  <div class="ep rv">
-   <div class="top">
-    <h2 id="eh">Seven Places Where Sharing Already Makes Sense</h2>
-    <p>I asked one question of every screen: is the person they'd share with already on their mind here? Four journeys passed. Three always-on paths serve people who come looking.</p>
+  <div class="ep epx">
+   <div class="ehd rv">
+    <div>
+     <p class="kick">The key decision</p>
+     <h2 id="eh">People Weren't Coming to Share Policy. So It Went to Them.</h2>
+    </div>
+    <a class="epay" href="#results"><b>3.2x</b><span>more people started sharing in the first week</span></a>
    </div>
-   <div class="eps">
-    <article class="epc"><div class="im" style="background:var(--mint)"><img src="../img/crop_home.webp" alt="Home card: HDFC Life Click 2 Protect Ultimate, your family will lose 80L future security if you are not shared" loading="lazy"></div><span class="w">Widest reach</span><h4>Home card</h4><p class="when">When they open the app</p><q>Your family will lose 80L future security if you are not shared.</q></article>
-    <article class="epc"><div class="im" style="background:var(--apricot)"><img src="../img/crop_nominee.webp" alt="Nominee row with Share and a red warning" loading="lazy"></div><span class="w">Strongest reason</span><h4>Beside the nominee</h4><p class="when">When they check a life policy</p><q>Policy is not shared with the nominee, your family could lose 14 lakhs of future security.</q></article>
-    <article class="epc"><div class="im" style="background:var(--ice)"><img src="../img/crop_success.webp" alt="After purchase: share policy with insured members Ramesh and Rohan" loading="lazy"></div><span class="w">People already known</span><h4>After purchase</h4><p class="when">When they've just bought a group policy</p><q>If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.</q></article>
-    <article class="epc"><div class="im" style="background:var(--pink)"><img src="../img/crop_empty.webp" alt="First visit: what if your family can't find policy in time? Three risks" loading="lazy"></div><span class="w">Explains first</span><h4>First visit</h4><p class="when">When they open Share Policy with nothing shared</p><q>What if your family can't find policy in time?</q></article>
+   <ol class="why3 rv" aria-label="Why entry points came first">
+    <li><b aria-hidden="true">01</b><span>People open CoverSure rarely, to manage, pay or buy.</span></li>
+    <li><b aria-hidden="true">02</b><span>A better share flow can't help if nobody reaches it.</span></li>
+    <li><b aria-hidden="true">03</b><span>So I started at the entry points, not the flow.</span></li>
+   </ol>
+   <div class="jr rv" id="jr">
+    <p class="jl">Where Share Policy now meets them</p>
+    <div class="jsc" tabindex="0" role="region" aria-label="Four entry points on real screens, scroll sideways on small screens">
+     <ol class="jrow">
+      <li style="--i:0"><span class="jm">Opens the app</span>
+       <div class="ph"><div class="fr" style="--y:-17%"><img src="../img/home_term.webp" alt="Home screen: their own HDFC Life policy card says your family will lose 80L future security if you are not shared, with Share policy" loading="lazy"><span class="spot" style="left:51%;top:43.3%;width:45%;height:24%"></span><img class="pop" src="../img/crop_home.webp" alt="" loading="lazy" style="left:51%;top:43.3%;width:45%;height:24%;--s:1.22;--o:96% 50%"></div></div>
+       <p class="jt"><b>Home card</b>, seen on every app open.</p></li>
+      <li style="--i:1"><span class="jm">Checks a life policy</span>
+       <div class="ph"><div class="fr" style="--y:-3%"><img src="../img/detail_nominee.webp" alt="Policy page: Share on the nominee's own row, with a warning that the family could lose 14 lakhs if the nominee is unaware" loading="lazy"><span class="spot" style="left:3%;top:35%;width:94%;height:21.3%"></span><img class="pop" src="../img/crop_nominee.webp" alt="" loading="lazy" style="left:3%;top:35%;width:94%;height:21.3%;--s:1.05"></div></div>
+       <p class="jt"><b>Beside the nominee</b>, who is already on screen.</p></li>
+      <li style="--i:2"><span class="jm">Buys a policy</span>
+       <div class="ph"><div class="fr" style="--y:-9%"><img src="../img/success_group.webp" alt="Payment successful: share the policy with insured members Ramesh and Rohan, one tap each" loading="lazy"><span class="spot" style="left:3%;top:54.5%;width:93.5%;height:28%"></span><img class="pop" src="../img/crop_success.webp" alt="" loading="lazy" style="left:3%;top:54.5%;width:93.5%;height:28%;--s:1.05"></div></div>
+       <p class="jt"><b>After purchase</b>, insured members one tap away.</p></li>
+      <li style="--i:3"><span class="jm">Opens Share Policy</span>
+       <div class="ph"><div class="fr" style="--y:0%"><img src="../img/empty_state.webp" alt="First visit to Share Policy: what if your family can't find policy in time, three risks, then Share Now" loading="lazy"><span class="spot" style="left:4%;top:13.5%;width:91%;height:52.5%"></span><img class="pop" src="../img/crop_empty.webp" alt="" loading="lazy" style="left:4%;top:13.5%;width:91%;height:52.5%;--s:1.06"></div></div>
+       <p class="jt"><b>First visit</b>, explaining why before asking.</p></li>
+     </ol>
+    </div>
+    <p class="jal">Always there for people who look: <b>Explore</b>, <b>every policy page</b> and <b>portfolio cards</b>.</p>
    </div>
-   <div class="aw">Always on, for people who come looking: <span>Explore</span><span>Policy page</span><span>Portfolio card</span></div>
   </div>
   <details class="km"><summary>Know more <span>each one on the real screen, with the reasoning behind it</span></summary><div class="kmb">
   <div class="ep epk" id="jm">

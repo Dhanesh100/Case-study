@@ -1277,7 +1277,10 @@ repos for motion and design (CoverSure-animation was used).
 - The Challenge sentence is static (Dhanesh, 21 Dec 2026: the looping badge flip "blinks", was hard to understand;
   keep the sentence clear up front). It reads "They come to [Manage Your Policies] [Renew Policies] [Know Your
   Policy] so [Share Policies] has to meet them there", the CoverSure-animation badges shown together and staggered in
-  once. Do not loop-swap words inside a key sentence. Keep key sentences as plain text with bold for emphasis, not capsules or pill badges (Dhanesh, 22 Dec). Cards carry one line, not a title plus sub-text: readers will not read both (Dhanesh, 22 Dec).
+  once. Do not loop-swap words inside a key sentence. Keep key sentences as plain text with bold for emphasis, not capsules or pill badges (Dhanesh, 22 Dec). Cards carry one line, not a title plus sub-text: readers will not read both (Dhanesh, 22 Dec). Entry points are the main part of the case study and must look it (Dhanesh, 22 Dec). His reasoning: people use
+CoverSure rarely and come to manage insurance, pay premiums or buy, not to explore; the share flow needed changes too,
+but the work had to start at the entry points; so instead of waiting for users to reach Share Policy, it reaches them
+at the right place with the right reason, and shares went up.
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
   each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What
