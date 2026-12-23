@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 14 December 2026 · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 23 December 2026 (30-day funnels, §6) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -194,6 +194,36 @@ increae numbers in add and buy policy."*
   its figure is kept out of this public repo too). The gap between Add Policy taps and uploads shows only as two ratios, not
   interpreted.
 
+**Funnel numbers, last 30 days, shared 23 Dec 2026.** Eight funnel screenshots from the same analytics, each
+starting at *Visited Portfolio page*. Ratios only on the page; the absolute counts stay out of this repo as well.
+
+*What Portfolio had before the engine (Dhanesh, 23 Dec 2026):* one fixed entry point each for Add policy and Add
+family member, the same for every user, whether or not they had added a policy or done CoverRisk. There was **no
+entry point in Portfolio for Buy policy, CoverRisk or Claim Pass**. Now the page adapts to each user's scenario, Buy
+and CoverRisk have entry points, Add policy and Add family member have several, and there is a Claim Pass entry point.
+His framing: these paths create opportunity where there was none, without disturbing the user.
+
+| Funnel (of Portfolio visitors) | Step ratios |
+|---|---|
+| Buy policy | 31.4% open Buy Insurance → 15.5% of them pick a product card (4.9% of visitors) → 28.8% Check Premium (1.4%) → 3.2% buy CI, PA, Cyber, Home or Super Top-up (<0.1%). Health and term purchases are not in this funnel's last step. |
+| Add policy | 78.4% tap Add policy → 61.3% reach the Add Policy page → 10.2% of those open the options sheet (6.3%) → 78.6% choose a method (4.9%). The page → sheet step loses 9 in 10. |
+| CoverRisk | 17.2% reach the start screen → 48% of them start (8.3%) → step 5 4.7% → step 11 3.9% → finish 3.3%. About **2 in 5 who start, finish**. |
+| Add family member | 0.4% tap Add Family Member → 8.6% of them Add and Assign (<0.1%). |
+| Claim Pass | The card is shown to 3.2% (targeted) → 3.4% of those tap it. Payment counts are too small to publish. |
+| Renew now | 3.8% tap Renew Now on Portfolio → 0.2% pay. Not one of the new entry points. |
+
+*How these may be read:*
+- **Only two funnels prove the step started in Portfolio:** Claim Pass (`entry_point = portfolio`) and Renew Now
+  (`Screen_Name = Portfolio Summary Page`). Buy (`Buy_Insurance_Initiated`) and CoverRisk (`Cpro Start Calculation`)
+  carry no entry point, so a visitor may have reached them from Home. Until Dhanesh confirms otherwise, say "of people
+  who opened Portfolio, X went on to …", not "X came through the engine".
+- **No before.** Buy, CoverRisk and Claim Pass had no Portfolio entry point before, but there is no pre-launch data
+  for the same funnels, so no rise may be claimed.
+- **Not comparable with the 13 Dec report.** Add Policy is 78.4% here against 46–49% there; the windows and
+  definitions differ (that report counted an hour after a visit). Do not present it as growth.
+- **Add family member is weak** (0.4% tap). Do not hide it; and the *Any path* count for Add and Assign is far above
+  this funnel's, so members are probably added from another path. Ask which.
+
 Claims removed in review, which must not come back:
 
 | Claim | Why it was removed |
@@ -278,6 +308,13 @@ panel's marker breaks when that panel is hidden. Give every panel its own prefix
      must be exported before they expire. Optional: V14 does not depend on them.
 5. **Older versions carry corrected copy.** "Engagement rises" still appears in V6 and V7;
    "nothing here was newly built" in Compact. Fix them, or keep them as an honest archive?
+4a. **The 23 Dec funnels (§6)** — to use them on the page:
+   - Is *Button_navigation = Buy Insurance Card* the engine's card in Portfolio? If so, it is the first engine-card
+     tap event, and §6's "the engine's cards send no seen or tapped events" is out of date.
+   - Do *Buy_Insurance_Initiated* and *Cpro Start Calculation* record where the user came from?
+   - The funnel's time window (same session, an hour, a day).
+   - Why only 1 in 10 on the Add Policy page opens the options sheet: is the sheet one of several ways to add?
+   - Which path adds most family members (the *Any path* count for Add and Assign is far higher).
 6. **Project facts still missing** (asked 13 Dec 2026): how long the project ran, team size, platform (Android,
    iOS or both) and launch month. V14's facts show only role, who he worked with, "CoverSure's mobile app" and
    "Shipped in 2026".

@@ -1189,3 +1189,11 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   didn't say what it was about before reading. Now in V6 and V7: "The problem" label, heading "Why People Didn't
   Share", the static sentence, then three rows read left to right: what stopped them (red) → what I changed (green,
   linking to Entry points, Messages, Flow). One line per side. Funnel, illustrative note and V7's goal line removed.
+
+## 23 Dec 2026 — Portfolio: 30-day funnel numbers
+
+- Dhanesh shared eight funnels (last 30 days, each from *Visited Portfolio page*): Buy policy, Add policy, CoverRisk,
+  Add family member, Claim Pass, Renew now. He also stated the before: one fixed Add policy and one fixed Add family
+  member entry point, and none for Buy, CoverRisk or Claim Pass. Both recorded in CONTEXT.md §6 as ratios only, with
+  how they may and may not be read; the questions needed before they go on the page are in §9 item 4a. No case-study
+  page changed.
