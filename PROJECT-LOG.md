@@ -1182,3 +1182,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   three one-line reasons (rare visits for manage/pay/buy; a better flow can't help if nobody reaches it; so start at
   the entry points), then the four real screens on phones along the user's journey with each entry point lit and
   lifted off the screen. V6 unchanged.
+
+## 23 Dec 2026 — Share policy: Problem section rebuilt for a scan
+
+- Dhanesh: the Problem section (funnel bars, then three gap columns with "Fixed by" pills) was hard to understand and
+  didn't say what it was about before reading. Now in V6 and V7: "The problem" label, heading "Why People Didn't
+  Share", the static sentence, then three rows read left to right: what stopped them (red) → what I changed (green,
+  linking to Entry points, Messages, Flow). One line per side. Funnel, illustrative note and V7's goal line removed.

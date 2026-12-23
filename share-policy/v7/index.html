@@ -132,22 +132,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pb h2{font:600 clamp(30px,3vw,42px)/1.12 var(--head)}
 .came{margin-top:20px;font:600 clamp(19px,1.8vw,25px)/1.45 var(--head);color:var(--ink3);max-width:46ch;text-wrap:pretty}
 .came b{color:var(--ink);font-weight:700}
-.fnl{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.25fr 1fr 1.25fr 1fr;align-items:end;margin-top:34px;column-gap:8px}
-.fnl .b{display:flex;flex-direction:column;gap:10px}
-.fnl .b s{display:block;height:150px;position:relative;text-decoration:none}
-.fnl .b s u{position:absolute;left:0;right:0;bottom:0;height:var(--h);border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#6ea8e0,var(--peri));opacity:var(--o,1);transform-origin:bottom;transition:transform 1s var(--ease)}
-.fnl .b b{font:700 15px/1.25 var(--head);text-align:center}
-.fnl .gp{align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-bottom:30px}
-.fnl .gp i{width:38px;height:38px;border-radius:10px;background:#ffe5e5;display:grid;place-items:center;transition:transform .5s var(--ease)}
-.fnl .gp i svg{width:19px;height:19px}
-.fnl .gp span{font:700 14px/1.25 var(--head);color:#b91c1c}
-.js .fnl:not(.in) s u{transform:scaleY(0)}
-.js .fnl:not(.in) .gp i{transform:scale(.4)}
-.fnote{font:500 13px/1.4 var(--body);color:var(--ink3);margin-top:14px}
-.gx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px;padding-top:26px;border-top:1px solid #f0e4e4}
-.gx h4{font:700 17px/1.3 var(--head)}
-.gx p{font:500 15px/1.5 var(--body);color:var(--ink2);margin-top:6px}
-.gx a{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 13px/1 var(--head);background:#fff;border:1px solid #eadede;border-radius:999px;padding:9px 12px}
 
 /* design goal (dark, Shoppers Stop) */
 .goal{color:#fff;padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
@@ -413,18 +397,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wh{margin:0 0 24px;max-width:22ch;text-wrap:balance}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .why .sc{min-height:0}
-.goal2{margin-top:22px;font:600 clamp(16px,1.35vw,19px)/1.5 var(--head);color:var(--ink2);max-width:62ch}
-.goal2 b{color:var(--ink);font-weight:700}
-.gfx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;padding-top:24px;border-top:1px solid #f0e4e4}
-.gfx>div{display:flex;flex-direction:column}
-.gp2{display:flex;align-items:center;gap:10px;font:700 17px/1.3 var(--head);color:#b91c1c}
-.gp2 i{width:30px;height:30px;border-radius:9px;background:#ffe5e5;display:grid;place-items:center;font-style:normal;font-size:16px;flex:none}
-.w2{font:500 15px/1.5 var(--body);color:var(--ink2);margin-top:8px}
-.fx{margin-top:14px;background:#fff;border:1px solid #f0e4e4;border-radius:20px;padding:18px;flex:1;display:flex;flex-direction:column}
-.fx span{font:600 12px/1 var(--head);letter-spacing:.7px;text-transform:uppercase;color:var(--ink3)}
-.fx b{font:700 18px/1.25 var(--head);margin-top:10px}
-.fx p{font:500 14.5px/1.5 var(--body);color:var(--ink2);margin-top:6px}
-.fx a{margin-top:auto;padding-top:12px;font:600 13.5px/1 var(--head);text-decoration:underline;text-underline-offset:3px}
 .kmb>.epk{margin-top:16px;padding:22px clamp(20px,3vw,40px)}
 .epk .track{margin-top:8px}
 .aw2{border-top:0;margin-top:14px;padding-top:0;justify-content:flex-end}
@@ -506,6 +478,38 @@ button{font:inherit;color:inherit;cursor:pointer}
  .why3{grid-template-columns:1fr}
  .jrow{grid-template-columns:repeat(4,min(72vw,260px))}
 }
+/* problem: what stopped people -> what I changed, one line each */
+.pk{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase;color:var(--k-salmon);margin-bottom:12px}
+.pfx{margin-top:clamp(26px,3vw,38px)}
+.pfh,.pfl li{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)}
+.pfh{padding:0 6px 4px;font:600 12.5px/1 var(--head);letter-spacing:1px;text-transform:uppercase}
+.pfh span:first-child{color:var(--k-salmon)}
+.pfh span:last-child{color:var(--k-mint)}
+.pfl{list-style:none;margin:0;padding:0}
+.pfl li{margin-top:10px;align-items:stretch}
+.pbp,.pbf{display:flex;align-items:center;gap:14px;border-radius:18px;padding:16px 20px;font:500 clamp(15px,1.2vw,17px)/1.4 var(--head);color:var(--ink2)}
+.pbp{background:var(--card);border:1px solid color-mix(in srgb,var(--salmon) 70%,var(--card))}
+.pbf{background:color-mix(in srgb,var(--mint) 38%,var(--card));border:1px solid color-mix(in srgb,var(--mint) 90%,var(--card));transition:border-color .25s,transform .25s var(--ease)}
+.pbp b,.pbf b{color:var(--ink);font-weight:700}
+.pbp i,.pbf i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--head);font-style:normal}
+.pbp i{background:var(--salmon);color:var(--k-salmon)}
+.pbf i{background:var(--mint);color:var(--k-mint)}
+.pbf .go{margin-left:auto;flex:none;font:600 13.5px/1 var(--head);color:var(--k-mint);white-space:nowrap}
+.pbf:hover{border-color:var(--k-mint);transform:translateX(3px)}
+.pba{display:grid;place-items:center;color:var(--ink3)}
+.pba svg{width:24px;height:24px}
+.pbp,.pba,.pbf{transition:opacity .6s var(--ease) calc(var(--i)*160ms + var(--d,0ms)),transform .6s var(--ease) calc(var(--i)*160ms + var(--d,0ms)),border-color .25s}
+.pba{--d:250ms}.pbf{--d:420ms}
+.js .pfx:not(.in) .pbp{opacity:0;transform:translateX(-18px)}
+.js .pfx:not(.in) .pba{opacity:0;transform:translateX(-10px)}
+.js .pfx:not(.in) .pbf{opacity:0;transform:translateX(18px)}
+@media(max-width:820px){
+ .pfh{display:none}
+ .pfl li{grid-template-columns:1fr;margin-top:24px}
+ .pba{height:30px}
+ .pba svg{transform:rotate(90deg);width:20px;height:20px}
+ .pbf .go{display:none}
+}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -532,15 +536,6 @@ button{font:inherit;color:inherit;cursor:pointer}
  .hero{grid-template-columns:1fr}
  .hero .r{min-height:520px}
  .ov{grid-template-columns:1fr}
- .fnl{grid-template-columns:1fr;row-gap:6px}
- .fnl .b{display:grid;grid-template-columns:110px 1fr;align-items:center}
- .fnl .b s{height:32px}
- .fnl .b s u{top:0;bottom:auto;height:100%;width:var(--w);border-radius:6px 12px 12px 6px;transform-origin:left}
- .js .fnl:not(.in) s u{transform:scaleX(0)}
- .fnl .b b{text-align:left;order:-1}
- .fnl .gp{flex-direction:row;padding:4px 0 4px 110px;gap:10px;text-align:left}
- .fnl .gp i{width:30px;height:30px}
- .gx,.gg{grid-template-columns:1fr}
  .ep .top{grid-template-columns:1fr}
  .track{grid-template-columns:1fr 1fr;gap:20px 8px;padding-top:8px}
  .track::before,.walker{display:none}
@@ -549,7 +544,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .pair,.flow{grid-template-columns:1fr}
  .pair .tint{order:-1}
  .trust{grid-template-columns:1fr}
- .tldr,.why,.gfx,.kmg,.mhd{grid-template-columns:1fr}
+ .tldr,.why,.kmg,.mhd{grid-template-columns:1fr}
  .pgrid{grid-template-columns:1fr}
  .strip{grid-template-columns:1fr;gap:12px}
  .strip li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center}
@@ -645,13 +640,16 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="pb card sec rv" id="problem" aria-labelledby="pbh">
-  <h2 id="pbh">Share Policy Was Available, but Not Discovered</h2>
+  <p class="pk">The problem</p>
+  <h2 id="pbh">Why People Didn't Share</h2>
   <p class="came rv">Nobody opens CoverSure to share. They come to <b>manage, renew or know their policies</b>, so <b>Share Policy has to meet them there.</b></p>
-  <p class="goal2"><b>The goal:</b> make it discoverable when it's relevant, meaningful when they see it, and effortless when they use it.</p>
-  <div class="gfx">
-   <div><p class="gp2"><i aria-hidden="true">⊘</i>Not where people are</p><p class="w2">A feature people must look for is found only by the few who already want it.</p><div class="fx"><span>📍 The fix</span><b>Right place, right moment</b><p>7 entry points inside journeys they already take. No banners, no push.</p><a href="#entry">See the 7 places</a></div></div>
-   <div><p class="gp2"><i aria-hidden="true">⊘</i>No reason to care</p><p class="w2">"Share your policy with your family" leaves them to work out why it matters.</p><div class="fx"><span>💬 The fix</span><b>Right message, right user</b><p>Their insurer, their amount, a reason for each policy type.</p><a href="#messages">See the messages</a></div></div>
-   <div><p class="gp2"><i aria-hidden="true">⊘</i>Effort and doubt</p><p class="w2">Whom to send it to, what gets sent, and whether it can be taken back.</p><div class="fx"><span>⚡ The fix</span><b>Less friction, faster sharing</b><p>Family pre-tagged, details in one sheet, a demo first, access you can take back.</p><a href="#flow">See the flow</a></div></div>
+  <div class="pfx rv">
+   <div class="pfh" aria-hidden="true"><span>What stopped them</span><span></span><span>What I changed</span></div>
+   <ol class="pfl" aria-label="What stopped people, and what I changed">
+    <li style="--i:0"><p class="pbp"><i aria-hidden="true">✕</i><span><b>Not where people are.</b> They had to go looking for it.</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#entry"><i aria-hidden="true">✓</i><span><b>Right place, right moment.</b> 7 entry points.</span><span class="go" aria-hidden="true">See ↓</span></a></li>
+    <li style="--i:1"><p class="pbp"><i aria-hidden="true">✕</i><span><b>No reason to care.</b> "Share your policy" never said why.</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#messages"><i aria-hidden="true">✓</i><span><b>A reason from their own policy.</b> Insurer, amount.</span><span class="go" aria-hidden="true">See ↓</span></a></li>
+    <li style="--i:2"><p class="pbp"><i aria-hidden="true">✕</i><span><b>Effort and doubt.</b> Whom to send, what goes, can I undo it?</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#flow"><i aria-hidden="true">✓</i><span><b>Less friction.</b> Family pre-tagged, revoke anytime.</span><span class="go" aria-hidden="true">See ↓</span></a></li>
+   </ol>
   </div>
  </section>
 
@@ -884,7 +882,7 @@ const IO=(fn,opt)=>new IntersectionObserver(fn,opt);
 if(!RM&&'IntersectionObserver' in window){
  document.documentElement.classList.add('js');
  const rio=IO(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll('.rv,.fnl,.fun').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in');else rio.observe(el)});
+ document.querySelectorAll('.rv,.fun').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)el.classList.add('in');else rio.observe(el)});
 }
 
 /* header: progress + active section */
