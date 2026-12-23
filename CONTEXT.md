@@ -223,6 +223,12 @@ create opportunity."* So:
 - **The primary job stays first, the opportunity stays subtle.** Managing policies is why people open Portfolio; the
   entry points sit beside that job and never block it. Supporting ratio: 3 in 4 visitors still tap Add policy.
 
+*CoverRisk's denominator is wrong (Dhanesh, 23 Dec 2026):* the CoverRisk entry point is not shown to everyone. It is
+the primary action **only for users with no policy**, so they find out what cover they need. The funnel divides by
+all Portfolio visitors and cannot tell how many had no policy or tapped this entry point. So **do not publish "1 in 6
+opened CoverRisk"**. It needs the number of visitors who were shown the CoverRisk card (or who had no policy), like
+Claim Pass's `claim_pass_entry_viewed`.
+
 *How these may be read:*
 - **Only two funnels prove the step started in Portfolio:** Claim Pass (`entry_point = portfolio`) and Renew Now
   (`Screen_Name = Portfolio Summary Page`). Buy (`Buy_Insurance_Initiated`) and CoverRisk (`Cpro Start Calculation`)
@@ -326,6 +332,8 @@ panel's marker breaks when that panel is hidden. Give every panel its own prefix
    - The funnel's time window (same session, an hour, a day).
    - Why only 1 in 10 on the Add Policy page opens the options sheet: is the sheet one of several ways to add?
    - Which path adds most family members (the *Any path* count for Add and Assign is far higher).
+   - For CoverRisk: how many Portfolio visitors were shown the CoverRisk card (users with no policy), and how many
+     tapped it. Without that, CoverRisk gets no ratio on the page.
 6. **Project facts still missing** (asked 13 Dec 2026): how long the project ran, team size, platform (Android,
    iOS or both) and launch month. V14's facts show only role, who he worked with, "CoverSure's mobile app" and
    "Shipped in 2026".

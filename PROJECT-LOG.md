@@ -1200,3 +1200,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Same day: Dhanesh set the framing. The result is the new traffic Portfolio sends into Buy, CoverRisk and Claim Pass
   without disturbing the primary job; completion inside each journey is that journey's own analysis. Recorded in
   CONTEXT.md §6.
+- Same day: Dhanesh: the CoverRisk entry point shows only to users with no policy, so "1 in 6 of all visitors" has
+  the wrong denominator. Dropped from the draft; the eligible-user count is asked for in CONTEXT.md §9 item 4a.
