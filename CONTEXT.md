@@ -229,6 +229,10 @@ all Portfolio visitors and cannot tell how many had no policy or tapped this ent
 opened CoverRisk"**. It needs the number of visitors who were shown the CoverRisk card (or who had no policy), like
 Claim Pass's `claim_pass_entry_viewed`.
 
+*On the page (23 Dec 2026):* V15 §07 now shows these instead of the 13 Dec baseline: **1 in 3** went on to start
+buying · **3 in 100** shown Claim Pass, only where it applies · **4 in 5** still tapped Add Policy (78%). CoverRisk is
+named with no ratio. V14 §07 keeps the 13 Dec ratios.
+
 *How these may be read:*
 - **Only two funnels prove the step started in Portfolio:** Claim Pass (`entry_point = portfolio`) and Renew Now
   (`Screen_Name = Portfolio Summary Page`). Buy (`Buy_Insurance_Initiated`) and CoverRisk (`Cpro Start Calculation`)

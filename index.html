@@ -4634,6 +4634,7 @@
   .v15-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
   .v15-nums > div { padding: 0 28px; }
   .v15-nums > div:first-child { padding-left: 0; }
+  .v15-nums.v15-nums-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .v15-nums > div + div { box-shadow: inset 1px 0 0 var(--pf-line); }
   .v15-nums dt { font: 500 60px/1 var(--pf-pangram); letter-spacing: -0.03em; color: var(--pf-ink); white-space: nowrap; }
   .v15-nums dd { margin: 14px 0 0; font: 500 16px/1.45 var(--pf-pangram); color: var(--pf-body); }
@@ -4738,7 +4739,7 @@
     .v15-hero-r { min-height: 760px; }
     .v15-fh, .v15-fh.one { grid-template-columns: minmax(0, 1fr); align-items: start; padding: 0 8px; }
     .v15-role { grid-template-columns: minmax(0, 1fr); }
-    .v15-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+    .v15-nums, .v15-nums.v15-nums-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
     .v15-nums > div:nth-child(3) { padding-left: 0; box-shadow: none; }
     .v15-nm, .v15-ov-g { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .v15-more-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -8856,32 +8857,30 @@
       <div class="v15-fh one v15-rv">
         <div class="v15-fh-t">
           <p class="v15-tag"><i>07</i>Early numbers</p>
-          <h2 class="v15-h2" id="v15-s7-h">The first numbers are a baseline, <span class="g">not yet a result.</span></h2>
+          <h2 class="v15-h2" id="v15-s7-h">Portfolio now leads somewhere new, <span class="g">without moving the job people came for.</span></h2>
         </div>
-        <p class="v15-p v15-lede"><b>The data starts after launch, so there is no &ldquo;before&rdquo; to compare against.</b> It covers three full months, September to November 2026, from the app&rsquo;s analytics, shown as ratios.</p>
+        <p class="v15-p v15-lede"><b>Before the engine, Portfolio offered no way to buy cover, run CoverRisk or reach Claim Pass.</b> Add Policy and Add Family Member were one fixed button each, the same for every user. Now the page changes with each user&rsquo;s situation. Of people who opened Portfolio in the last 30 days:</p>
       </div>
       <div class="v15-box v15-numc v15-rv">
-        <dl class="v15-nums">
-          <div><dt>1 in 4</dt><dd>active app users open Portfolio in a month<small>25&#8211;27% each month</small></dd></div>
-          <div><dt>~1 in 2</dt><dd>Portfolio visitors tap Add Policy<small>46&#8211;49% each month</small></dd></div>
-          <div><dt>1 in 7</dt><dd>visitors upload a policy<small>13&#8211;15% each month</small></dd></div>
-          <div><dt>2 in 5</dt><dd>visitors open a policy&rsquo;s details<small>38&#8211;39% each month</small></dd></div>
+        <dl class="v15-nums v15-nums-3">
+          <div><dt>1 in 3</dt><dd>went on to start buying insurance<small>31% &#183; no entry point in Portfolio before</small></dd></div>
+          <div><dt>3 in 100</dt><dd>were shown Claim Pass, only where it applies<small>3% &#183; no entry point in Portfolio before</small></dd></div>
+          <div><dt>4 in 5</dt><dd>still tapped Add Policy, the job they came for<small>78% &#183; managing policies stays first</small></dd></div>
         </dl>
-        <p class="v15-small v15-nnote">Each action is counted when it happens within an hour of a Portfolio visit.</p>
+        <p class="v15-small v15-nnote">Whether people finish buying or paying is each journey&rsquo;s own analysis; this section counts the paths Portfolio opens. CoverRisk has no ratio here: it is the first action only for users with no policy, and the count of those users is not in this data.</p>
         <div class="v15-nm">
           <div>
             <h3 class="v15-st"><i class="v15-em" aria-hidden="true">&#128679;</i>Not measurable yet</h3>
             <ul>
-              <li><b>Which suggestion was seen or tapped.</b> The engine&rsquo;s cards send no events yet.</li>
-              <li><b>Which Add Policy button was used,</b> so a policy added cannot be credited to the engine.</li>
-              <li><b>Family members added.</b> No event fires.</li>
-              <li><b>Purchases that start in Portfolio.</b> Not in this data.</li>
+              <li><b>Where a purchase started.</b> The buying event does not record the screen it came from, so some of these people may have come in from Home.</li>
+              <li><b>CoverRisk&rsquo;s real rate.</b> It needs how many visitors had no policy and saw the card.</li>
+              <li><b>A before.</b> These paths did not exist, so there is no earlier figure to compare against.</li>
             </ul>
           </div>
           <div>
             <h3 class="v15-st"><i class="v15-em" aria-hidden="true">&#128073;</i>Next</h3>
             <ul>
-              <li><b>Add the missing events,</b> then compare later months against these.</li>
+              <li><b>Record the entry point on every event,</b> as Claim Pass already does.</li>
               <li><b>Judge the engine on state changes, not clicks.</b> A high tap rate could rebuild the banner problem.</li>
             </ul>
             <p class="v12-chips"><span>State changes</span><span>Suggested step completed</span><span>Policy tasks not slowed</span><span>Irrelevant suggestions</span></p>

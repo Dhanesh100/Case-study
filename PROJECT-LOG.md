@@ -1202,3 +1202,7 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   CONTEXT.md §6.
 - Same day: Dhanesh: the CoverRisk entry point shows only to users with no policy, so "1 in 6 of all visitors" has
   the wrong denominator. Dropped from the draft; the eligible-user count is asked for in CONTEXT.md §9 item 4a.
+- Same day: V15 §07 rebuilt on the 30-day numbers: heading "Portfolio now leads somewhere new, without moving the job
+  people came for."; the before state in the lede; three ratios (1 in 3 start buying, 3 in 100 shown Claim Pass, 4 in
+  5 still tap Add Policy); CoverRisk named without a ratio; "Not measurable yet" updated. Checked at 1440: no script
+  errors, no overflow.
