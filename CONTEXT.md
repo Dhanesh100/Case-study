@@ -212,6 +212,17 @@ His framing: these paths create opportunity where there was none, without distur
 | Claim Pass | The card is shown to 3.2% (targeted) → 3.4% of those tap it. Payment counts are too small to publish. |
 | Renew now | 3.8% tap Renew Now on Portfolio → 0.2% pay. Not one of the new entry points. |
 
+*The framing, settled by Dhanesh (23 Dec 2026):* *"how many users actually end the journey is that journey's
+seprete analyse, but from here we sent new users that not happing before is creating new opprtunity for coversure is
+achivment and without distrib users actual task. user primary focus to manage policy and keep this subtal but still
+create opportunity."* So:
+- **The result to show is the traffic Portfolio now sends** into Buy, CoverRisk and Claim Pass, paths it did not
+  offer before. That is the achievement.
+- **Completion inside each journey** (purchase, CoverRisk finished, Claim Pass paid, the Add Policy page → options
+  sheet drop) belongs to that journey's own analysis, not to this case study's result.
+- **The primary job stays first, the opportunity stays subtle.** Managing policies is why people open Portfolio; the
+  entry points sit beside that job and never block it. Supporting ratio: 3 in 4 visitors still tap Add policy.
+
 *How these may be read:*
 - **Only two funnels prove the step started in Portfolio:** Claim Pass (`entry_point = portfolio`) and Renew Now
   (`Screen_Name = Portfolio Summary Page`). Buy (`Buy_Insurance_Initiated`) and CoverRisk (`Cpro Start Calculation`)

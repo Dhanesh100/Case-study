@@ -1197,3 +1197,6 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   member entry point, and none for Buy, CoverRisk or Claim Pass. Both recorded in CONTEXT.md §6 as ratios only, with
   how they may and may not be read; the questions needed before they go on the page are in §9 item 4a. No case-study
   page changed.
+- Same day: Dhanesh set the framing. The result is the new traffic Portfolio sends into Buy, CoverRisk and Claim Pass
+  without disturbing the primary job; completion inside each journey is that journey's own analysis. Recorded in
+  CONTEXT.md §6.
