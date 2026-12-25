@@ -20,6 +20,11 @@ time. Do not ask him for details that are already in it.
 
 `./sync.sh` does the pull and prints the brief plus what is open.
 
+Before writing or designing **any case study**, also read
+[`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md): how every case study must read, look and move.
+When Dhanesh sets a new general rule, add it there in the same turn; `CONTEXT.md` keeps the
+facts of each project.
+
 ## After every change — push, without being asked
 
 > *"push every update without any prompt, every prompt result push to github"*
