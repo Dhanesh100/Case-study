@@ -414,12 +414,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .flw{background:radial-gradient(50% 50% at 15% 85%,rgba(220,182,91,.45),transparent 70%),var(--butter);border-radius:var(--r);padding:clamp(28px,3.6vw,48px)}
 .flw .tk{font:500 16px/1.55 var(--body);color:var(--ink2);margin-top:12px;max-width:70ch}
 .flw .tk b{color:var(--ink);font-weight:600}
-.strip{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.strip .sim{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(122,90,14,.12),0 16px 30px -20px rgba(80,60,0,.45)}
-.strip .sim img{width:100%;height:100%;object-fit:cover;object-position:top}
-.strip b{display:flex;align-items:center;gap:8px;font:700 15px/1.25 var(--head);margin-top:12px}
-.strip b i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 11.5px/1 var(--head);font-style:normal;flex:none}
-.strip span{display:block;font:500 13.5px/1.4 var(--body);color:var(--ink2);margin-top:4px;padding-left:30px}
 .fun2{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
 .next .km{margin-top:0}
 
@@ -510,6 +504,52 @@ button{font:inherit;color:inherit;cursor:pointer}
  .pba svg{transform:rotate(90deg);width:20px;height:20px}
  .pbf .go{display:none}
 }
+/* scan layer: a plain label over every section heading */
+.kk{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.flw .kk{color:var(--k-butter)}
+.nm .kick{margin-bottom:14px}
+.mhd .kick{margin-bottom:14px}
+/* messages: one reason per policy type */
+.r4{margin-top:16px}
+.r4h{font:700 clamp(18px,1.5vw,22px)/1.25 var(--head);margin:8px 0 12px}
+.r4 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.r4 li{background:var(--b);color:var(--c);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.r4 span{font:600 12px/1 var(--head);letter-spacing:.8px;text-transform:uppercase}
+.r4 b{font:700 clamp(16px,1.3vw,18px)/1.3 var(--head);color:var(--ink)}
+.kmb>.pgrid{margin-top:16px}
+/* flow: one screen at a time, five steps beside it */
+.flw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.fsl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px}
+.fsl button{position:relative;width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:rgba(255,255,255,.45);border-radius:16px;padding:14px 16px;overflow:hidden;font:500 clamp(15px,1.15vw,16.5px)/1.35 var(--head);color:var(--ink2);transition:background .3s}
+.fsl button i{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(122,90,14,.14);color:var(--k-butter);display:grid;place-items:center;font:700 13px/1 var(--head);font-style:normal;transition:background .3s,color .3s}
+.fsl button b{color:var(--ink);font-weight:700}
+.fsl button[aria-pressed=true]{background:#fff}
+.fsl button[aria-pressed=true] i{background:var(--ink);color:#fff}
+.fsl u{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
+.fsl u s{display:block;height:100%;width:0;background:var(--k-butter)}
+.fsl button[aria-pressed=true] u s{animation:fbar var(--fd,3200ms) linear forwards}
+.flw.paused .fsl button[aria-pressed=true] u s{animation:none;width:100%}
+@keyframes fbar{to{width:100%}}
+.fwr{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fsc{position:relative;width:min(100%,340px);aspect-ratio:3/4.4;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(122,90,14,.14),0 30px 50px -28px rgba(80,60,0,.55)}
+.fsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.fsc img.on{opacity:1;transform:none}
+.fpp{border:0;background:rgba(255,255,255,.6);border-radius:999px;padding:9px 16px;min-height:40px;font:600 13px/1 var(--head);color:var(--ink)}
+/* trust: one line each */
+.tl3{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.tl3 li{display:flex;gap:12px;align-items:flex-start}
+.tl3 span{font-size:20px;line-height:1.3;flex:none}
+.tl3 p{font:500 16px/1.45 var(--body);color:var(--ink2)}
+.tl3 b{color:var(--ink);font-weight:700}
+@media(max-width:1100px){.r4 ul{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+ .flw{grid-template-columns:1fr;gap:0}
+ .fwl{display:contents}
+ .fwr{order:4;margin-top:22px}
+ .fsl{order:5}
+ .fsc{width:min(100%,300px)}
+}
+@media(max-width:520px){.r4 ul{grid-template-columns:1fr}}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -546,12 +586,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .trust{grid-template-columns:1fr}
  .tldr,.why,.kmg,.mhd{grid-template-columns:1fr}
  .pgrid{grid-template-columns:1fr}
- .strip{grid-template-columns:1fr;gap:12px}
- .strip li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center}
- .strip .sim{grid-row:span 2;aspect-ratio:3/4;border-radius:12px}
- .strip b{margin-top:0;align-self:end}
- .strip span{padding-left:0;margin-top:0;align-self:start}
- .d3{grid-template-columns:1fr;justify-items:start;gap:14px}
+      .d3{grid-template-columns:1fr;justify-items:start;gap:14px}
  .d3 .dstep{width:100%}
  .d3 .ar svg{transform:rotate(90deg)}
  .d3 .ar.on svg{transform:rotate(90deg) translateX(3px)}
@@ -594,7 +629,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <h1><span>Right Place.</span> <span>Right Moment.</span> <span>Right Reason to Share.</span></h1>
    <p class="dek">Share Policy was already in the app. I brought it to <b>the moments where sharing makes sense</b>, with a reason written from <b>the user's own policy.</b></p>
    <p class="hres"><b>3.2x</b> more people started sharing in the first week after launch.</p>
-   <ul class="role" aria-label="My role and skills"><li>Senior Product Designer</li><li>UX strategy</li><li>UX copy</li><li>Interaction design</li></ul>
+   <ul class="role" aria-label="My role and skills"><li>Senior Product Designer</li><li>UX strategy</li><li>UI design</li><li>UX copy</li><li>Interaction design</li></ul>
   </div>
   <div class="r" id="hr" aria-hidden="true">
    <div class="scene" id="scene">
@@ -631,6 +666,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="sec" id="why" aria-labelledby="why-h">
+  <p class="kk">Why it matters</p>
   <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2>
   <div class="why">
    <article class="sc s2 rv"><p class="one">One person holds every family policy.</p><div class="im"><img src="../img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
@@ -646,9 +682,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="pfx rv">
    <div class="pfh" aria-hidden="true"><span>What stopped them</span><span></span><span>What I changed</span></div>
    <ol class="pfl" aria-label="What stopped people, and what I changed">
-    <li style="--i:0"><p class="pbp"><i aria-hidden="true">✕</i><span><b>Not where people are.</b> They had to go looking for it.</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#entry"><i aria-hidden="true">✓</i><span><b>Right place, right moment.</b> 7 entry points.</span><span class="go" aria-hidden="true">See ↓</span></a></li>
-    <li style="--i:1"><p class="pbp"><i aria-hidden="true">✕</i><span><b>No reason to care.</b> "Share your policy" never said why.</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#messages"><i aria-hidden="true">✓</i><span><b>A reason from their own policy.</b> Insurer, amount.</span><span class="go" aria-hidden="true">See ↓</span></a></li>
-    <li style="--i:2"><p class="pbp"><i aria-hidden="true">✕</i><span><b>Effort and doubt.</b> Whom to send, what goes, can I undo it?</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#flow"><i aria-hidden="true">✓</i><span><b>Less friction.</b> Family pre-tagged, revoke anytime.</span><span class="go" aria-hidden="true">See ↓</span></a></li>
+    <li style="--i:0"><p class="pbp"><i aria-hidden="true">✕</i><span><b>Not where people are.</b> They had to go looking for it.</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#entry"><i aria-hidden="true">✓</i><span><b>Right place, right moment.</b> 7 entry points.</span><span class="go" aria-hidden="true">Solution 1 ↓</span></a></li>
+    <li style="--i:1"><p class="pbp"><i aria-hidden="true">✕</i><span><b>No reason to care.</b> "Share your policy" never said why.</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#messages"><i aria-hidden="true">✓</i><span><b>A reason from their own policy.</b> Insurer, amount.</span><span class="go" aria-hidden="true">Solution 2 ↓</span></a></li>
+    <li style="--i:2"><p class="pbp"><i aria-hidden="true">✕</i><span><b>Effort and doubt.</b> Whom to send, what goes, can I undo it?</span></p><span class="pba" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span><a class="pbf" href="#flow"><i aria-hidden="true">✓</i><span><b>Less friction.</b> Family pre-tagged, revoke anytime.</span><span class="go" aria-hidden="true">Solution 3 ↓</span></a></li>
    </ol>
   </div>
  </section>
@@ -657,7 +693,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="ep epx">
    <div class="ehd rv">
     <div>
-     <p class="kick">The key decision</p>
+     <p class="kick">Solution 1 · The key decision</p>
      <h2 id="eh">People Weren't Coming to Share Policy. So It Went to Them.</h2>
     </div>
     <a class="epay" href="#results"><b>3.2x</b><span>more people started sharing in the first week</span></a>
@@ -688,7 +724,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="jal">Always there for people who look: <b>Explore</b>, <b>every policy page</b> and <b>portfolio cards</b>.</p>
    </div>
   </div>
-  <details class="km"><summary>Know more <span>each one on the real screen, with the reasoning behind it</span></summary><div class="kmb">
+  <details class="km"><summary>Know more <span>how each entry point was chosen, on the real screen</span></summary><div class="kmb">
   <div class="ep epk" id="jm">
    <div class="track" role="tablist" aria-label="Entry points along the user's journeys">
     <span class="walker" id="walker" aria-hidden="true"></span>
@@ -730,26 +766,10 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="sec" id="messages" aria-labelledby="mh2">
-  <div class="dk glow-char mhd rv"><h2 class="mx" id="mh2">Not every policy needs <b>the same reason to share</b> 💬</h2>
-   <p class="tk"><b>People notice their own insurer and amount faster than any generic line.</b> So each policy type names what the family needs it for, and who to share with.</p></div>
-  <div class="pgrid">
-   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(111,180,255,.35),transparent 70%),var(--mint);color:var(--k-mint)"><span class="k">Health</span><h4>The family needs it at the hospital desk</h4>
-    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your health insurance policy.</s></p><p class="per"><span>Personalised</span>Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.</p><em>Proposed</em></div>
-    <div class="meta"><span>Built from</span><div><span>Sum insured</span><span>Insured members</span></div><span>Share with</span><div><span>Spouse</span><span>Insured parents</span></div></div></article>
-   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,170,139,.5),transparent 70%),var(--apricot);color:var(--k-apricot)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4>
-    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your life policy with your family.</s></p><p class="per"><span>Personalised</span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.</p><em class="d">In the app design</em></div>
-    <div class="meta"><span>Built from</span><div><span>Nominee</span><span>Sum assured</span></div><span>Share with</span><div><span>Nominee</span><span>Spouse</span></div></div></article>
-   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(68,171,255,.35),transparent 70%),var(--ice);color:var(--k-ice)"><span class="k">Group</span><h4>Other people are covered too</h4>
-    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your group insurance policy.</s></p><p class="per"><span>Personalised</span>Ramesh and Rohan are covered by this policy. Do they know where to find it?</p><em>Proposed</em></div>
-    <div class="meta"><span>Built from</span><div><span>Insured members</span><span>Policy just bought</span></div><span>Share with</span><div><span>Every insured member</span></div></div></article>
-   <article class="pc rv" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,79,91,.22),transparent 70%),var(--pink);color:var(--k-pink)"><span class="k">Motor</span><h4>Whoever drives may need it</h4>
-    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your motor policy.</s></p><p class="per"><span>Personalised</span>Your car is insured with ICICI Lombard. Whoever drives it may need the policy number after an accident.</p><em>Proposed</em></div>
-    <div class="meta"><span>Built from</span><div><span>Insurer</span><span>Vehicle</span><span>Renewal date</span></div><span>Share with</span><div><span>Family members who drive</span></div></div></article>
-  </div>
-  <p class="cap mcap">"In the app design" lines come from the design file. "Proposed" lines were written for this case study. The app fills in each user's own names and amounts.</p>
-
+  <div class="dk glow-char mhd rv"><div><p class="kick">Solution 2 · Right reason</p><h2 class="mx" id="mh2">A Reason to Share, <b>Written From Their Own Policy</b></h2></div>
+   <p class="tk"><b>People notice their own insurer and amount faster than any generic line.</b> So the app writes the reason from data it already holds.</p></div>
   <div class="dm rv" id="dm">
-   <div class="hd"><div><h3>Their own data becomes their reason to share</h3><p>How one home card is built for a term policy holder who hasn't shared yet.</p></div><button class="rp" id="rp">Replay</button></div>
+   <div class="hd"><div><h3>How one home card is built</h3><p>For a term policy holder who hasn't shared yet.</p></div><button class="rp" id="rp">Replay</button></div>
    <ol class="d3">
     <li class="dstep"><h5><span>1</span>What the app already knows</h5>
      <ul class="facts">
@@ -774,19 +794,48 @@ button{font:inherit;color:inherit;cursor:pointer}
     <span><i>✓</i>Information, not promises</span>
    </div>
   </div>
+  <div class="r4 rv"><p class="r4h">One reason for each policy type</p>
+   <ul>
+    <li style="--b:var(--mint);--c:var(--k-mint)"><span>Health</span><b>The family needs it at the hospital desk.</b></li>
+    <li style="--b:var(--apricot);--c:var(--k-apricot)"><span>Life and term</span><b>Only the nominee can claim.</b></li>
+    <li style="--b:var(--ice);--c:var(--k-ice)"><span>Group</span><b>Other people are covered too.</b></li>
+    <li style="--b:var(--pink);--c:var(--k-pink)"><span>Motor</span><b>Whoever drives may need it.</b></li>
+   </ul>
+  </div>
+  <details class="km"><summary>Know more <span>the message for each policy type, before and after</span></summary><div class="kmb">
+  <div class="pgrid">
+   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(111,180,255,.35),transparent 70%),var(--mint);color:var(--k-mint)"><span class="k">Health</span><h4>The family needs it at the hospital desk</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your health insurance policy.</s></p><p class="per"><span>Personalised</span>Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.</p><em>Proposed</em></div>
+    <div class="meta"><span>Built from</span><div><span>Sum insured</span><span>Insured members</span></div><span>Share with</span><div><span>Spouse</span><span>Insured parents</span></div></div></article>
+   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,170,139,.5),transparent 70%),var(--apricot);color:var(--k-apricot)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your life policy with your family.</s></p><p class="per"><span>Personalised</span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.</p><em class="d">In the app design</em></div>
+    <div class="meta"><span>Built from</span><div><span>Nominee</span><span>Sum assured</span></div><span>Share with</span><div><span>Nominee</span><span>Spouse</span></div></div></article>
+   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(68,171,255,.35),transparent 70%),var(--ice);color:var(--k-ice)"><span class="k">Group</span><h4>Other people are covered too</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your group insurance policy.</s></p><p class="per"><span>Personalised</span>Ramesh and Rohan are covered by this policy. Do they know where to find it?</p><em>Proposed</em></div>
+    <div class="meta"><span>Built from</span><div><span>Insured members</span><span>Policy just bought</span></div><span>Share with</span><div><span>Every insured member</span></div></div></article>
+   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,79,91,.22),transparent 70%),var(--pink);color:var(--k-pink)"><span class="k">Motor</span><h4>Whoever drives may need it</h4>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your motor policy.</s></p><p class="per"><span>Personalised</span>Your car is insured with ICICI Lombard. Whoever drives it may need the policy number after an accident.</p><em>Proposed</em></div>
+    <div class="meta"><span>Built from</span><div><span>Insurer</span><span>Vehicle</span><span>Renewal date</span></div><span>Share with</span><div><span>Family members who drive</span></div></div></article>
+  </div>
+  <p class="cap mcap">"In the app design" lines come from the design file. "Proposed" lines were written for this case study. The app fills in each user's own names and amounts.</p>
+</div></details>
  </section>
 
  <section class="sec" id="flow" aria-labelledby="fh">
-  <div class="flw rv">
-   <h2 class="mx" id="fh">Once they decide, <b>get out of the way</b> ⚡</h2>
-   <p class="tk"><b>Every step answers a question before it stops them:</b> which policies, whom to send to, what they'll get, and whether it can be undone.</p>
-   <ol class="strip">
-    <li><div class="sim"><img src="../img/share_landing.webp" alt="All policies selected, a hint on each" loading="lazy"></div><b><i>1</i>Pick policies</b><span>All selected, a hint on each</span></li>
-    <li><div class="sim"><img src="../img/share_selected.webp" alt="Pick people: family avatars, Viraj already shared" loading="lazy"></div><b><i>2</i>Pick people</b><span>Family pre-tagged from the policy</span></li>
-    <li><div class="sim"><img src="../img/share_single.webp" alt="Add details: WhatsApp number, optional email, share future policies" loading="lazy"></div><b><i>3</i>Add details</b><span>WhatsApp, optional email, one sheet</span></li>
-    <li><div class="sim"><img src="../img/share_success.webp" alt="Shared: four policies shared with Rohit, share the same with Ramesh or Arya" loading="lazy"></div><b><i>4</i>Shared</b><span>Offers the rest of the family, one tap each</span></li>
-    <li><div class="sim"><img src="../img/shared_with.webp" alt="Shared with: who has access to which policies" loading="lazy"></div><b><i>5</i>Manage access</b><span>Who has what; untick to take it back</span></li>
-   </ol>
+  <div class="flw rv" id="flw">
+   <div class="fwl">
+    <p class="kk">Solution 3 · Less effort</p>
+    <h2 class="mx" id="fh">Once They Decide, <b>Get Out of the Way</b></h2>
+    <p class="tk"><b>Five steps, each answering a question before it stops them.</b></p>
+    <ol class="fsl" id="fsl" aria-label="Share flow steps, tap one to see it">
+     <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies.</b> All selected, a hint on each.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><span><b>Pick people.</b> Family pre-tagged from the policy.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><span><b>Add details.</b> WhatsApp, optional email, one sheet.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><span><b>Shared.</b> Offers the rest of the family, one tap each.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access.</b> Who has what; untick to take it back.</span><u aria-hidden="true"><s></s></u></button></li>
+    </ol>
+   </div>
+   <div class="fwr"><div class="fsc" id="fsc"><img src="../img/share_landing.webp" alt="Step 1, pick policies: all selected, a hint on each" loading="lazy" class="on"><img src="../img/share_selected.webp" alt="Step 2, pick people: family avatars, Viraj already shared" loading="lazy" aria-hidden="true"><img src="../img/share_single.webp" alt="Step 3, add details: WhatsApp number, optional email" loading="lazy" aria-hidden="true"><img src="../img/share_success.webp" alt="Step 4, shared: four policies shared with Rohit, share the same with Ramesh or Arya" loading="lazy" aria-hidden="true"><img src="../img/shared_with.webp" alt="Step 5, manage access: who has access to which policies" loading="lazy" aria-hidden="true"></div><button type="button" class="fpp" id="fpp">Pause</button></div>
   </div>
   <details class="km"><summary>Know more <span>try the clickable prototype from any entry point</span></summary><div class="kmb">
   <div class="flow">
@@ -808,11 +857,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="sec" id="trust" aria-labelledby="th">
   <div class="trust">
-   <div class="txt rv"><h2 class="mx" id="th">Show it before. <b>Undo it after.</b> 🔐</h2>
-    <ul class="lab">
-     <li><span class="e">🚧</span><b>The worry</b><p>Sending financial details blind feels risky. A send you can't undo feels final.</p></li>
-     <li><span class="e">💡</span><b>The design</b><p>"Demo shared PDF" beside every Share Now. A Shared with tab with <strong>access per policy</strong> and history.</p></li>
-     <li><span class="e">✅</span><b>What the family gets</b><p>A report that opens with <strong>three emergency steps</strong>, refreshed every 3 months.</p></li>
+   <div class="txt rv"><p class="kk">Solution 3 · Less doubt</p>
+    <h2 class="mx" id="th">Show It Before. <b>Undo It After.</b></h2>
+    <ul class="tl3">
+     <li><span aria-hidden="true">🚧</span><p><b>The worry:</b> sending policy details blind, with no way back.</p></li>
+     <li><span aria-hidden="true">💡</span><p><b>The design:</b> a demo PDF beside every Share Now, and <b>access per policy</b>.</p></li>
+     <li><span aria-hidden="true">✅</span><p><b>The family gets:</b> a report that opens with <b>three emergency steps</b>.</p></li>
     </ul>
     <p class="nb">Taking access back stops future reports reaching that person. It can't recall a PDF they already downloaded.</p>
    </div>
@@ -826,6 +876,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="nm card sec rv glow-char" id="results" aria-labelledby="nmh">
+  <p class="kick">Results</p>
   <h2 id="nmh">3.2x More People Started Sharing in the First Week</h2>
   <p class="lead">First 6 days after launch, <b>30 July to 4 August 2025</b>, against an estimated weekly average for the previous design. <b>A direction, not proof of cause.</b></p>
   <div class="fun fun2" id="fun">
@@ -846,12 +897,14 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="ws card blk rv" aria-labelledby="wsh">
+  <p class="kk">My skills</p>
   <h2 id="wsh">What This Shows</h2>
   <ul>
    <li><b>UX strategy</b><p>Found the moments where sharing is already relevant, and put the feature there.</p><a href="#entry">Entry points</a></li>
    <li><b>Behavioural thinking</b><p>Asked what is on the user's mind at each moment, and who they would share with.</p><a href="#entry">Entry points</a></li>
    <li><b>Personalised communication</b><p>Turned data the app already holds into a reason to share, different for each policy type.</p><a href="#messages">Messages</a></li>
    <li><b>Interaction design</b><p>People pre-tagged, details in one sheet, a demo before sending, access that can be taken back.</p><a href="#flow">The flow</a></li>
+   <li><b>UI design</b><p>The home card, nominee row, first-visit screen, share flow and the family report.</p><a href="#flow">The flow</a></li>
    <li><b>Product measurement</b><p>Read engagement and conversion apart, named the dip as the next problem, and set what to measure next.</p><a href="#results">Results</a></li>
   </ul>
  </section>
@@ -921,6 +974,18 @@ function tabs(list,sel){const t=[...list.querySelectorAll('[role=tab]')];
   if(e.key==='ArrowRight')j=(i+1)%t.length;else if(e.key==='ArrowLeft')j=(i-1+t.length)%t.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=t.length-1;
   if(j!==null){e.preventDefault();t[j].focus();sel(t[j])}});
  t.forEach(b=>b.addEventListener('click',()=>sel(b)))}
+
+/* flow: one screen at a time, auto-advances while in view, any step can be tapped */
+{const flw=$('flw'),bs=[...document.querySelectorAll('#fsl button')],im=[...document.querySelectorAll('#fsc img')],pp=$('fpp');
+ let i=0,t=null,vis=false,paused=RM;const D=3200;
+ const setP=p=>{paused=p;flw.classList.toggle('paused',p);pp.textContent=p?'Play':'Pause'};
+ const show=n=>{i=n;bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));im.forEach((m,k)=>{m.classList.toggle('on',k===n);if(k===n)m.removeAttribute('aria-hidden');else m.setAttribute('aria-hidden','true')});
+  const bar=bs[n].querySelector('u s');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
+  clearTimeout(t);if(vis&&!paused)t=setTimeout(()=>show((i+1)%bs.length),D)};
+ bs.forEach((b,k)=>b.addEventListener('click',()=>{setP(true);show(k)}));
+ pp.addEventListener('click',()=>{setP(!paused);show(paused?i:(i+1)%bs.length)});
+ if('IntersectionObserver' in window)IO(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)show(i);else clearTimeout(t)}),{threshold:.35}).observe(flw);
+ setP(paused)}
 
 /* entry points: journey map + five layers + phone with annotations */
 const EP={

@@ -1212,3 +1212,18 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Dhanesh asked for one browser link that stays the same after every change. Given
   https://dhanesh100.github.io/Case-study/share-policy/v7/ (has every change, including the entry-point redesign).
   Pages deploys after each push; deploy for f22e4a5 (which includes b06b14d) reported success.
+
+## 25 Dec 2026 — Share policy V7: whole case study made scan-first
+
+- Dhanesh restated the rule for every case study: scan layer first (what it is, problem, solution, skills), a little
+  more detail next, depth inside a Know more named after its topic, and motion or a prototype instead of screen after
+  screen. Applied to V7:
+  - Every section now opens with a plain label: Why it matters, The problem, Solution 1 · The key decision,
+    Solution 2 · Right reason, Solution 3 · Less effort, Solution 3 · Less doubt, Results, My skills. The Problem rows
+    point to "Solution 1/2/3".
+  - Messages: heading "A Reason to Share, Written From Their Own Policy"; the animated data diagram comes first, then
+    one line per policy type; the four before/after cards moved into Know more ("the message for each policy type").
+  - Flow: the five-screen strip became one screen that steps through the five steps on its own (tap any step, pause).
+  - Trust: three one-line points instead of label plus paragraph.
+  - Hero and skills list add UI design. Entry Know more renamed "how each entry point was chosen".
+  - Phone height 14,655px to 13,593px; desktop 9,762px to 9,669px.

@@ -1344,7 +1344,10 @@ at the right place with the right reason, and shares went up. A section must say
 (e.g. "Why People Didn't Share"), then one visual that reads left to right (Dhanesh, 23 Dec). Abstract diagrams such as
 the illustrative funnel failed that test. Review link (25 Dec): Dhanesh checks every update at https://dhanesh100.github.io/Case-study/share-policy/v7/
 . Keep that address working and current whatever happens to the version numbers; if V7 is promoted to share-policy/,
-leave share-policy/v7/ serving the same latest page.
+leave share-policy/v7/ serving the same latest page. Layers for every case study (Dhanesh, 25 Dec): (1) scan: label + literal heading + one visual, so problem,
+solution and skills (UX, UI, strategy) read without reading; (2) a little more detail upfront, one line each; (3) depth
+inside a Know more whose label names its topic. Explain a solution with motion or a prototype rather than screen after
+screen, to keep each case study short; a fast read is what sends founders on to the other case studies.
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
   each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What
