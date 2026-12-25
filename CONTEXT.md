@@ -61,6 +61,9 @@ to follow a decision.
 
 A section that disappears under this test is not finished.
 
+**The general rules for every case study** (25 Dec 2026) are merged from this file, the log and the Share policy
+feedback into [`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md). Where an older section here differs, that file is newer.
+
 ---
 
 ## 3 · What the work actually was

@@ -1212,3 +1212,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Dhanesh asked for one browser link that stays the same after every change. Given
   https://dhanesh100.github.io/Case-study/share-policy/v7/ (has every change, including the entry-point redesign).
   Pages deploys after each push; deploy for f22e4a5 (which includes b06b14d) reported success.
+
+## 25 Dec 2026 — One set of rules for every case study
+
+- Dhanesh asked for the reusable case study prompt to include the rules he had set across this repo and the Share
+  policy work. Merged into `CASE-STUDY-RULES.md`; `CLAUDE.md` now points to it. Where rules changed over time, the
+  latest one was kept (Shoppers Stop style over the October Apple styling; plain bold over pills and chips; tabs on the
+  visual itself).
