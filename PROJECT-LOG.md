@@ -1244,3 +1244,18 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   the largest; Why cards no longer leave half a card empty.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean, five Know more panels, diagram, stage, flow
   stepper and prototype work. Desktop 9,669px to 9,459px.
+
+## 25 Dec 2026 — Share policy V7: more room for the entry points
+
+- Follow-up to the interface pass, per the rule that the main idea takes the most space. Entry-point section 15% to
+  19% of the desktop page (1,434px to 1,688px of 8,707px; page was 9,459px).
+  - Why it matters: 579px to 258px. Heading on the left, three one-line cards with cropped real UI on the right.
+  - Trust folded into Flow: one section "Solution 3 · Less effort, less doubt". The stage has six steps; step 5 shows
+    the access screen (a tick per policy), step 6 the family's report. The caveat about downloaded PDFs stays visible
+    under the steps. The two scrollable phones moved to "Know more: the full family report and the access screen".
+    Nav item "Trust" removed; #trust still resolves to that Know more.
+  - Entry points: all seven are now visible. "4 moments" on the phones, then "3 more, always there" as real crops
+    (Explore, every policy page, portfolio cards) in place of the one text line. The duplicate strip inside Know more
+    is gone.
+- Checked at 1440, 1024, 950 and 390: no overflow, no script errors, axe clean, six Know more panels, stage steps to 6
+  and loops, pause and tap work.

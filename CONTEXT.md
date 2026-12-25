@@ -1357,6 +1357,13 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   `.g-cream .g-mint .g-sky .g-rose .g-lilac` in share-policy/v7. Only the main idea (hero text side and the entry-point
   section) stays dark, so it reads as the heaviest block. OPEN: Dhanesh to send a screenshot or Figma link of the real
   banners; adjust the tones to them when it arrives.
+- V7 section sizes (25 Dec, after Dhanesh's rule that the main idea gets the most space): Why it matters is one
+  compact row (heading left, three one-line cards right). Trust is no longer a section: its two points sit in the Flow
+  section, now "Solution 3 · Less effort, less doubt", as steps 5 (access, a tick per policy) and 6 (the family's
+  report) of the one auto-stepping screen, with the full scrollable report and access screen in "Know more: the full
+  family report and the access screen". The entry-point section shows all seven upfront: "4 moments" on phones and
+  "3 more, always there" as real crops (Explore, every policy page, portfolio cards). At 1440 the entry section is
+  about 19% of the page (was 15%); with Solution 2, the reason shown on each entry point, about 30%.
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
   each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What

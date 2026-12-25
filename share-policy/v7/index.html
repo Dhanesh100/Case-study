@@ -210,12 +210,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .flipcard .fc img:not(.on){opacity:0}
 .flipcard p{font:500 14px/1.45 var(--body);color:var(--ink3)}
 .flipcard[hidden]{display:none}
-.always{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.always>div{background:var(--card);border-radius:24px;padding:22px}
-.always h4{font:700 17px/1.25 var(--head)}
-.always p{font:500 14px/1.45 var(--body);color:var(--ink2);margin-top:6px}
-.always .im{margin-top:14px;height:136px;border-radius:16px;display:grid;place-items:center;padding:12px;overflow:hidden}
-.always .im img{max-width:100%;max-height:112px;width:auto;border-radius:10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.25)}
 
 /* messages */
 .msgs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:16px;margin-top:28px}
@@ -312,8 +306,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pst{text-align:center;font:500 14.5px/1.45 var(--head);color:#5c4410;margin:12px auto 0;max-width:320px;min-height:42px}
 
 /* trust */
-.trust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,.95fr);gap:16px;margin-top:28px}
-.trust .nb{font:500 13.5px/1.45 var(--body);color:var(--ink3);margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;max-width:820px}
 .t-pink{color:var(--k-pink)}
 .t-salmon{color:var(--k-salmon)}
 
@@ -394,7 +387,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
 .kmg h4{font:700 15px/1.3 var(--head)}
 .kmg p{font:500 14.5px/1.55 var(--body);color:rgba(255,255,255,.78);margin-top:6px}
-.wh{margin:0 0 24px;max-width:22ch;text-wrap:balance}
+.wh{margin:0;max-width:16ch;text-wrap:balance}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .why .sc{min-height:0}
 .kmb>.epk{margin-top:16px;padding:22px clamp(20px,3vw,40px)}
@@ -452,8 +445,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pop{position:absolute;max-width:none;height:auto;border-radius:12px;transform:scale(var(--s));transform-origin:var(--o,50% 50%);box-shadow:0 0 0 3px var(--lime),0 22px 40px -14px rgba(0,0,0,.6);transition:transform .7s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*220ms + 1100ms),opacity .3s calc(var(--i)*220ms + 1100ms)}
 .jt{margin-top:18px;font:500 clamp(15px,1.15vw,17px)/1.35 var(--head);color:#fff;max-width:260px;text-wrap:balance}
 .jt b{color:#fff;font-weight:700}
-.jal{margin-top:clamp(28px,3vw,40px);padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font:500 15px/1.4 var(--head);color:#fff}
-.jal b{color:#fff;font-weight:700}
+.jal{margin-top:clamp(28px,3vw,40px);padding-top:clamp(22px,2.4vw,30px);border-top:1px solid rgba(255,255,255,.22)}
 .js .jr:not(.in) .jrow::before{transform:scaleX(0)}
 .js .jr:not(.in) .jm::before{transform:scale(0)}
 .js .jr:not(.in) .ph{opacity:0;transform:translateY(40px)}
@@ -544,6 +536,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:820px){
  .flw{grid-template-columns:1fr;gap:0}
  .fwl{display:contents}
+ .flw .nb{order:6;margin-top:0}
  .fwr{order:4;margin-top:22px}
  .fsl{order:5}
  .fsc{width:min(100%,300px)}
@@ -639,6 +632,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* one heading style for every section; the main idea keeps the largest */
 .sh2,.pb h2,.nm h2,.ws h2,.brand h2,h2.mx{font:700 clamp(30px,3vw,42px)/1.1 var(--head);letter-spacing:-.9px;text-wrap:balance}
 .kk,.pk,.kick{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase}
+/* ---- supporting sections stay small so the entry points keep the room (25 Dec) ---- */
+.whx{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,2fr);gap:20px clamp(24px,3vw,48px);align-items:center}
+.whx .kk{margin-bottom:14px}
+.whx .sc{padding:22px 22px 0;gap:14px;border-radius:24px}
+.whx .sc .one{font:700 clamp(17px,1.3vw,19px)/1.3 var(--head)}
+.whx .sc .im{max-height:128px;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
+.whx .sc .im::after{height:36px}
+.whx .s2 .im img{width:100%}
+.whx .s2 .im::after{display:none}
+.jl b{color:var(--lime)}
+.al3{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.al3 li{background:color-mix(in srgb,var(--card) 8%,transparent);border-radius:20px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
+.al3 .im{height:152px;border-radius:12px;background:var(--card);display:grid;place-items:center;padding:12px;overflow:hidden}
+.al3 .im img{max-width:100%;max-height:128px;width:auto}
+.al3 p{font:500 15px/1.4 var(--head);color:var(--card);padding:0 4px}
+.al3 p b{font-weight:700}
+.flw .nb{font:500 13.5px/1.45 var(--body);color:var(--ink2);margin-top:14px}
+.fsl{gap:6px}
+.fsl button{padding:11px 16px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -651,12 +663,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 @media(max-width:1100px){
+ .whx{grid-template-columns:1fr}.wh{max-width:22ch}
  .pgrid{grid-template-columns:1fr 1fr}
  .nav{display:none}
  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
- .always{grid-template-columns:1fr 1fr}.always>div:first-child{grid-column:1/-1}
  .msgs{grid-template-columns:1fr}
- .trust{grid-template-columns:1fr 1fr}.trust .txt{grid-column:1/-1}
  .fun{grid-template-columns:1fr}.fun .ar{transform:rotate(90deg)}
  .ann{display:none}
 }
@@ -673,7 +684,9 @@ button{font:inherit;color:inherit;cursor:pointer}
  .pair,.flow{grid-template-columns:1fr}
  .pair .tint{order:-1}
  .trust{grid-template-columns:1fr}
- .tldr,.why,.kmg,.mhd{grid-template-columns:1fr}
+ .tldr,.why,.kmg,.mhd,.whx,.al3{grid-template-columns:1fr}
+ .wh{max-width:22ch}
+ .al3 li{flex-direction:row;align-items:center;padding:12px}.al3 .im{flex:0 0 46%;height:96px;padding:8px}.al3 .im img{max-height:80px}
  .pgrid{grid-template-columns:1fr}
       .d3{grid-template-columns:1fr;justify-items:start;gap:14px}
  .d3 .dstep{width:100%}
@@ -688,7 +701,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .row{margin:0 -12px;padding-inline:12px}
 }
 @media(max-width:520px){
- .figs,.always{grid-template-columns:1fr}
+ .figs{grid-template-columns:1fr}
  .ov .stats b{font-size:20px}
  .hdr .pg{gap:10px}
  .pill{padding:0 16px}
@@ -702,7 +715,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <a class="pill back" href="../../home/#work" aria-label="Back to all work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg>Back</a>
   <span class="ttl">CoverSure · Share Policy</span>
   <nav class="nav" aria-label="Sections">
-   <a href="#summary">Summary</a><a href="#why">Why</a><a href="#problem">Problem</a><a href="#entry">Entry Points</a><a href="#messages">Messages</a><a href="#flow">Flow</a><a href="#trust">Trust</a><a href="#results">Results</a>
+   <a href="#summary">Summary</a><a href="#why">Why</a><a href="#problem">Problem</a><a href="#entry">Entry Points</a><a href="#messages">Messages</a><a href="#flow">Flow</a><a href="#results">Results</a>
   </nav>
   <div class="end">
    <a class="pill res" href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
@@ -755,9 +768,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div></details>
  </section>
 
- <section class="sec" id="why" aria-labelledby="why-h">
-  <p class="kk">Why it matters</p>
-  <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2>
+ <section class="sec whx" id="why" aria-labelledby="why-h">
+  <div class="whl"><p class="kk">Why it matters</p>
+  <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2></div>
   <div class="why">
    <article class="sc s2 g-mint rv"><p class="one">One person holds every family policy.</p><div class="im"><img src="../img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
    <article class="sc g-cream rv"><p class="one">At a hospital, the family needs the details.</p><div class="im"><img src="../img/st_risk.webp" alt="Design copy: hospital may ask for an upfront payment if family can't access policy details in time" loading="lazy"></div></article>
@@ -794,7 +807,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <li><b aria-hidden="true">03</b><span>So I started at the entry points, not the flow.</span></li>
    </ol>
    <div class="jr rv" id="jr">
-    <p class="jl">Where Share Policy now meets them</p>
+    <p class="jl"><b>4 moments</b> where Share Policy now meets them</p>
     <div class="jsc" tabindex="0" role="region" aria-label="Four entry points on real screens, scroll sideways on small screens">
      <ol class="jrow">
       <li style="--i:0"><span class="jm">Opens the app</span>
@@ -811,7 +824,14 @@ button{font:inherit;color:inherit;cursor:pointer}
        <p class="jt"><b>First visit</b>, explaining why before asking.</p></li>
      </ol>
     </div>
-    <p class="jal">Always there for people who look: <b>Explore</b>, <b>every policy page</b> and <b>portfolio cards</b>.</p>
+    <div class="jal" id="always">
+     <p class="jl"><b>3 more</b>, always there for people who come looking</p>
+     <ul class="al3">
+      <li><div class="im"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"></div><p><b>Explore</b>, under family cover.</p></li>
+      <li><div class="im"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"></div><p><b>Every policy page</b>, Share at the top right.</p></li>
+      <li><div class="im"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"></div><p><b>Portfolio cards</b>, Share on each card.</p></li>
+     </ul>
+    </div>
    </div>
   </div>
   <details class="km"><summary>Know more: <span>how each entry point was chosen, on the real screen</span></summary><div class="kmb">
@@ -845,12 +865,6 @@ button{font:inherit;color:inherit;cursor:pointer}
      <div class="phone"><div class="vp"><div id="svp" tabindex="0" role="region" aria-label="Entry point screen, scroll inside"><div class="fr"><img id="si" src="../img/home_term.webp" alt="Homepage with the HDFC Click 2 Protect card: your family will lose 80L"><span class="ring" id="sr" style="left:52%;top:44%;width:43%;height:22.5%"></span></div></div></div></div>
     </div>
    </div>
-  </div>
-  <div class="always rv" id="always">
-   <div><h4>Plus Three Paths That Are Always There</h4><p>For people who come looking. When a share starts from a policy, its insured members and nominee are already tagged.</p></div>
-   <div><h4>Explore</h4><p>Under building family cover.</p><div class="im" style="background:var(--apricot)"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"></div></div>
-   <div><h4>Every Policy Page</h4><p>Share at the top right.</p><div class="im" style="background:var(--ice)"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"></div></div>
-   <div><h4>Portfolio Cards</h4><p>Share on each policy's card.</p><div class="im" style="background:var(--pink)"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"></div></div>
   </div>
 </div></details>
  </section>
@@ -909,18 +923,20 @@ button{font:inherit;color:inherit;cursor:pointer}
  <section class="sec" id="flow" aria-labelledby="fh">
   <div class="flw rv" id="flw">
    <div class="fwl">
-    <p class="kk">Solution 3 · Less effort</p>
+    <p class="kk">Solution 3 · Less effort, less doubt</p>
     <h2 class="mx" id="fh">Once They Decide, <b>Get Out of the Way</b></h2>
-    <p class="tk"><b>Five steps, each answering a question before it stops them.</b></p>
-    <ol class="fsl" id="fsl" aria-label="Share flow steps, tap one to see it">
+    <p class="tk">Five steps to send, each answering a question before it stops them. <b>A demo report before sending, access they can take back after.</b></p>
+    <ol class="fsl" id="fsl" aria-label="Six steps from sending to the family's report, tap one to see it">
      <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies.</b> All selected, a hint on each.</span><u aria-hidden="true"><s></s></u></button></li>
      <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><span><b>Pick people.</b> Family pre-tagged from the policy.</span><u aria-hidden="true"><s></s></u></button></li>
      <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><span><b>Add details.</b> WhatsApp, optional email, one sheet.</span><u aria-hidden="true"><s></s></u></button></li>
      <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><span><b>Shared.</b> Offers the rest of the family, one tap each.</span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access.</b> Who has what; untick to take it back.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access.</b> A tick per policy; untick to take it back.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="5" aria-pressed="false"><i>6</i><span><b>The family's report.</b> Opens with three emergency steps.</span><u aria-hidden="true"><s></s></u></button></li>
     </ol>
+    <p class="nb">Taking access back stops future reports. It can't recall a PDF already downloaded.</p>
    </div>
-   <div class="fwr"><div class="fsc" id="fsc"><img src="../img/share_landing.webp" alt="Step 1, pick policies: all selected, a hint on each" loading="lazy" class="on"><img src="../img/share_selected.webp" alt="Step 2, pick people: family avatars, Viraj already shared" loading="lazy" aria-hidden="true"><img src="../img/share_single.webp" alt="Step 3, add details: WhatsApp number, optional email" loading="lazy" aria-hidden="true"><img src="../img/share_success.webp" alt="Step 4, shared: four policies shared with Rohit, share the same with Ramesh or Arya" loading="lazy" aria-hidden="true"><img src="../img/shared_with.webp" alt="Step 5, manage access: who has access to which policies" loading="lazy" aria-hidden="true"></div><button type="button" class="fpp" id="fpp">Pause</button></div>
+   <div class="fwr"><div class="fsc" id="fsc"><img src="../img/share_landing.webp" alt="Step 1, pick policies: all selected, a hint on each" loading="lazy" class="on"><img src="../img/share_selected.webp" alt="Step 2, pick people: family avatars, Viraj already shared" loading="lazy" aria-hidden="true"><img src="../img/share_single.webp" alt="Step 3, add details: WhatsApp number, optional email" loading="lazy" aria-hidden="true"><img src="../img/share_success.webp" alt="Step 4, shared: four policies shared with Rohit, share the same with Ramesh or Arya" loading="lazy" aria-hidden="true"><img src="../img/access_control.webp" alt="Step 5, manage access: one person's access with a tick per policy" loading="lazy" aria-hidden="true"><img src="../img/pdf_page1.webp" alt="Step 6, the report the family receives: insurance shared by Harshit Jain, three steps for an emergency" loading="lazy" aria-hidden="true"></div><button type="button" class="fpp" id="fpp">Pause</button></div>
   </div>
   <details class="km"><summary>Know more: <span>try the clickable prototype from any entry point</span></summary><div class="kmb">
   <div class="flow">
@@ -938,19 +954,8 @@ button{font:inherit;color:inherit;cursor:pointer}
    </div>
   </div>
 </div></details>
- </section>
-
- <section class="sec" id="trust" aria-labelledby="th">
+  <details class="km" id="trust"><summary>Know more: <span>the full family report and the access screen</span></summary><div class="kmb">
   <div class="trust">
-   <div class="txt rv"><p class="kk">Solution 3 · Less doubt</p>
-    <h2 class="mx" id="th">Show It Before. <b>Undo It After.</b></h2>
-    <ul class="tl3">
-     <li><span aria-hidden="true">🚧</span><p><i>The worry</i> Sending policy details blind, with no way back.</p></li>
-     <li><span aria-hidden="true">💡</span><p><i>The design</i> <b>A demo report before sending, access per policy after.</b></p></li>
-     <li><span aria-hidden="true">✅</span><p><i>The family gets</i> A report that opens with three emergency steps.</p></li>
-    </ul>
-    <p class="nb">Taking access back stops future reports reaching that person. It can't recall a PDF they already downloaded.</p>
-   </div>
    <div class="tint t-pink g-rose rv"><h4>The report the family receives</h4><span class="hint">Scroll inside to explore more</span>
     <div class="phw"><div class="phone"><div class="vp"><div tabindex="0" role="region" aria-label="The report, scroll inside"><div class="fr"><img src="../img/pdf_page1.webp" alt="Report: insurance shared by Harshit Jain, in an emergency three steps, what is inside" loading="lazy"></div></div></div></div></div>
    </div>
@@ -958,6 +963,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="phw"><div class="phone"><div class="vp"><div tabindex="0" role="region" aria-label="Access control screen, scroll inside"><div class="fr"><img src="../img/access_control.webp" alt="One person's access with a tick per policy" loading="lazy"></div></div></div></div></div>
    </div>
   </div>
+</div></details>
  </section>
 
  <section class="nm card sec rv" id="results" aria-labelledby="nmh">
