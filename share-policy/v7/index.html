@@ -21,6 +21,14 @@
 --k-mint:#1a6e5c;--k-apricot:#a2520f;--k-ice:#1d5b9a;--k-sky:#2c4f8f;--k-butter:#7a5a0e;--k-salmon:#a3352a;--k-pink:#b0275f;
 --lime:#a2faa3;--tag:#a0219a;--tagbg:rgba(255,229,254,.92);--tagbd:#f0a5ec;
 --disp:"PP Eiko",Didot,Georgia,serif;--head:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--body:"PP Neue Montreal",-apple-system,"Helvetica Neue",Arial,sans-serif;
+/* banner backgrounds: a light base (0) and two glow tones (1 top left, 2 bottom right) that merge */
+--b-cream:#fff3df;--b-cream-1:#ffda91;--b-cream-2:#e9bd97;
+--b-mint:#ecfbf3;--b-mint-1:#a9f5c4;--b-mint-2:#9dedd9;
+--b-sky:#edf4ff;--b-sky-1:#a9d3ff;--b-sky-2:#c2c6ff;
+--b-rose:#fff3f1;--b-rose-1:#ffc6cf;--b-rose-2:#ffd8b0;
+--b-lilac:#f5f1ff;--b-lilac-1:#d6c6ff;--b-lilac-2:#ffc9ea;
+--b-butter:#fff8e2;--b-butter-1:#fff1a2;--b-butter-2:#ffd6a0;
+--b-night:#0e1a3c;--b-night-1:#2456d6;--b-night-2:#5a2bc4;
 --ease:cubic-bezier(.2,.75,.2,1);--io:cubic-bezier(.42,0,.58,1);--r:32px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -70,7 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .unlock{display:inline-flex;align-items:center;gap:12px;font:600 18px/1.1 var(--head);color:#fff}
 .unlock i{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .unlock i svg{width:14px;height:14px}
-.hero .r{position:relative;overflow:hidden;perspective:1200px;background:radial-gradient(55% 55% at 80% 12%,rgba(255,219,165,.75),transparent 70%),radial-gradient(60% 60% at 10% 95%,rgba(255,151,53,.45),transparent 70%),linear-gradient(160deg,#e39a74,var(--terra) 55%,#c9724e)}
+.hero .r{position:relative;overflow:hidden;perspective:1200px}
 .scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--ease)}
 .hphone{position:absolute;left:50%;top:9%;width:min(300px,52%);transform:translateX(-50%);background:#0b0b0d;border-radius:46px;padding:9px;box-shadow:0 50px 80px -30px rgba(80,30,0,.55)}
 .hphone div{border-radius:38px;overflow:hidden;aspect-ratio:412/880;background:#fff}
@@ -84,7 +92,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tg2{right:5%;top:calc(14% - 46px)}
 
 /* transformed (periwinkle, Shoppers Stop) */
-.brand{background:radial-gradient(50% 80% at 100% 0%,rgba(120,163,210,.35),transparent 70%),var(--peri);color:#fff;padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
+.brand{padding:clamp(36px,5vw,72px) clamp(24px,6vw,96px)}
 .brand h2{font:600 clamp(30px,3.2vw,44px)/1.15 var(--head)}
 .brand .lead{font:600 clamp(17px,1.5vw,21px)/1.5 var(--head);color:rgba(255,255,255,.7);margin-top:18px;max-width:54ch}
 .brand .lead b{color:#fff;font-weight:600}
@@ -123,9 +131,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sc .one{font:700 clamp(20px,1.6vw,23px)/1.3 var(--head);color:#fff;text-wrap:balance}
 .sc .im{margin-top:auto;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);transition:transform .5s var(--ease)}
 .s1{background:radial-gradient(70% 60% at 30% 100%,rgba(69,25,21,.9),transparent 70%),#141515}
-.s2{background:radial-gradient(70% 60% at 80% 10%,rgba(53,255,90,.22),transparent 70%),#1a6e5c}
-.s3{background:radial-gradient(60% 60% at 90% 90%,rgba(255,191,118,.3),transparent 70%),radial-gradient(60% 60% at 0% 0%,rgba(113,42,20,.5),transparent 70%),#6d461a}
-.s4{background:radial-gradient(60% 60% at 80% 90%,rgba(155,189,230,.35),transparent 70%),#466991}
 
 /* discovery problem (Shoppers Stop "Challenges" card) */
 .pb{background:var(--redbg);padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
@@ -145,7 +150,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gg a{display:inline-block;margin-top:12px;font:600 14px/1 var(--head);color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px}
 
 /* entry points */
-.ep{border-radius:var(--r);color:#fff;padding:clamp(30px,4vw,56px);background:radial-gradient(45% 70% at 100% 0%,rgba(255,219,165,.45),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(0,47,98,.45),transparent 70%),var(--cobalt-d)}
+.ep{border-radius:var(--r);color:#fff;padding:clamp(30px,4vw,56px)}
 .ep .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:end}
 .ep h2{font:700 clamp(34px,3.8vw,56px)/1.04 var(--head);letter-spacing:-1.2px;text-wrap:balance}
 .ep .top p{font:600 clamp(16px,1.3vw,19px)/1.5 var(--head);color:rgba(255,255,255,.92)}
@@ -242,7 +247,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nhint{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:16px}
 .cap{font:500 13px/1.4 var(--body);color:var(--ink3)}
 /* data to message, on a light sky card */
-.dm{margin-top:16px;border-radius:var(--r);padding:clamp(28px,3.6vw,48px);background:radial-gradient(50% 80% at 100% 0%,rgba(127,171,228,.55),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(255,255,255,.6),transparent 70%),var(--sky);color:var(--k-sky)}
+.dm{margin-top:16px;border-radius:var(--r);padding:clamp(28px,3.6vw,48px);color:var(--k-sky)}
 .dm .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .dm h3{font:700 clamp(22px,2vw,28px)/1.2 var(--head);color:#14284f}
 .dm .hd p{font:500 15px/1.5 var(--body);color:#3b4f78;margin-top:6px;max-width:58ch}
@@ -269,10 +274,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .act.on{opacity:1;box-shadow:0 0 0 3px var(--cobalt)}
 .dlast p{font:500 14px/1.45 var(--body);color:#3b4f78;margin-top:12px;max-width:30ch}
 .js .d3:not(.go) .facts li{opacity:.55}
-.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(20,40,79,.14)}
-.gr .gl{font:600 11.5px/1 var(--head);letter-spacing:.8px;text-transform:uppercase;color:#4c6191;margin-right:4px}
-.gr span:not(.gl){display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px 7px 7px;font:600 14px/1.2 var(--head);color:#14284f}
-.gr i{width:22px;height:22px;border-radius:50%;background:#fff;color:#16794a;display:grid;place-items:center;font:700 12px/1 var(--head);font-style:normal;flex:none}
+.gr{margin-top:24px;padding-top:20px;border-top:1px solid rgba(20,40,79,.14)}
 
 /* flow + prototype */
 .flow{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;margin-top:28px}
@@ -312,11 +314,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* trust */
 .trust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,.95fr);gap:16px;margin-top:28px}
 .trust .nb{font:500 13.5px/1.45 var(--body);color:var(--ink3);margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
-.t-pink{background:radial-gradient(50% 50% at 85% 85%,rgba(255,79,91,.22),transparent 70%),radial-gradient(50% 50% at 10% 10%,rgba(255,197,207,.9),transparent 70%),var(--pink);color:var(--k-pink)}
-.t-salmon{background:radial-gradient(50% 50% at 85% 15%,rgba(255,249,210,.7),transparent 70%),radial-gradient(50% 50% at 10% 90%,rgba(255,170,139,.4),transparent 70%),var(--salmon);color:var(--k-salmon)}
+.t-pink{color:var(--k-pink)}
+.t-salmon{color:var(--k-salmon)}
 
 /* results */
-.nm{color:#fff;padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
+.nm{padding:clamp(36px,5vw,64px) clamp(24px,6vw,96px)}
 .nm h2{font:600 clamp(30px,3.2vw,44px)/1.15 var(--head)}
 .nm .lead{font:600 clamp(16px,1.4vw,20px)/1.5 var(--head);color:rgba(255,255,255,.55);margin-top:14px;max-width:58ch}
 .nm .lead b{color:#fff;font-weight:600}
@@ -389,8 +391,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .km[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .km[open]>.kmb{animation:kmIn .5s var(--ease)}
 @keyframes kmIn{from{opacity:0;transform:translateY(-8px)}}
-.km-w>summary{background:#fff;color:var(--ink)}
-.km-w>summary span{color:var(--ink3)}
 .kmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
 .kmg h4{font:700 15px/1.3 var(--head)}
 .kmg p{font:500 14.5px/1.55 var(--body);color:rgba(255,255,255,.78);margin-top:6px}
@@ -411,7 +411,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cmp em{font:600 11.5px/1 var(--head);font-style:normal;color:#1d659a}
 .cmp em.d{color:#6b6b70}
 .mcap{margin-top:12px}
-.flw{background:radial-gradient(50% 50% at 15% 85%,rgba(220,182,91,.45),transparent 70%),var(--butter);border-radius:var(--r);padding:clamp(28px,3.6vw,48px)}
+.flw{border-radius:var(--r);padding:clamp(28px,3.6vw,48px)}
 .flw .tk{font:500 16px/1.55 var(--body);color:var(--ink2);margin-top:12px;max-width:70ch}
 .flw .tk b{color:var(--ink);font-weight:600}
 .fun2{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
@@ -419,7 +419,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* reveal */
 /* entry points: the key decision, then four real screens along the user's journey */
-.epx{padding:clamp(30px,4.4vw,64px);background:radial-gradient(55% 60% at 0% 100%,rgba(0,40,90,.5),transparent 70%),radial-gradient(45% 55% at 100% 100%,rgba(7,7,67,.35),transparent 70%),var(--cobalt-d)}
+.epx{padding:clamp(30px,4.4vw,64px)}
 .ehd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
 .kick{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase;color:#fff;margin-bottom:16px}
 .epx h2{font:800 clamp(36px,4.4vw,64px)/1.02 var(--head);letter-spacing:-1.6px;max-width:21ch;text-wrap:balance}
@@ -507,11 +507,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* scan layer: a plain label over every section heading */
 .kk{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
 .flw .kk{color:var(--k-butter)}
-.nm .kick{margin-bottom:14px}
-.mhd .kick{margin-bottom:14px}
 /* messages: one reason per policy type */
 .r4{margin-top:16px}
-.r4h{font:700 clamp(18px,1.5vw,22px)/1.25 var(--head);margin:8px 0 12px}
+.r4h{font:700 clamp(18px,1.5vw,22px)/1.25 var(--head);margin:24px 0 12px}
 .r4 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .r4 li{background:var(--b);color:var(--c);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .r4 span{font:600 12px/1 var(--head);letter-spacing:.8px;text-transform:uppercase}
@@ -541,6 +539,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tl3 span{font-size:20px;line-height:1.3;flex:none}
 .tl3 p{font:500 16px/1.45 var(--body);color:var(--ink2)}
 .tl3 b{color:var(--ink);font-weight:700}
+.tl3 i{display:block;font:600 12px/1.2 var(--head);font-style:normal;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
 @media(max-width:1100px){.r4 ul{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){
  .flw{grid-template-columns:1fr;gap:0}
@@ -550,6 +549,96 @@ button{font:inherit;color:inherit;cursor:pointer}
  .fsc{width:min(100%,300px)}
 }
 @media(max-width:520px){.r4 ul{grid-template-columns:1fr}}
+/* ---- banner backgrounds (25 Dec): a light base and two soft glows in neighbouring tones that merge, one from the
+   top left and one from the bottom right, the way CoverSure's own banners are built. Text sits dark on light. ---- */
+.g-cream{--g0:var(--b-cream);--g1:var(--b-cream-1);--g2:var(--b-cream-2)}
+.g-mint{--g0:var(--b-mint);--g1:var(--b-mint-1);--g2:var(--b-mint-2)}
+.g-sky{--g0:var(--b-sky);--g1:var(--b-sky-1);--g2:var(--b-sky-2)}
+.g-rose{--g0:var(--b-rose);--g1:var(--b-rose-1);--g2:var(--b-rose-2)}
+.g-lilac{--g0:var(--b-lilac);--g1:var(--b-lilac-1);--g2:var(--b-lilac-2)}
+.hero .r{--g0:var(--b-cream);--g1:var(--b-cream-1);--g2:var(--b-cream-2)}
+.hero .l,.epx{--g0:var(--b-night);--g1:var(--b-night-1);--g2:var(--b-night-2)}
+.brand{--g0:var(--b-lilac);--g1:var(--b-lilac-1);--g2:var(--b-lilac-2)}
+.pb{--g0:var(--redbg);--g1:var(--b-rose-1);--g2:var(--b-rose-2)}
+.dm{--g0:var(--b-sky);--g1:var(--b-sky-1);--g2:var(--b-sky-2)}
+.flw{--g0:var(--b-butter);--g1:var(--b-butter-1);--g2:var(--b-butter-2)}
+.nm{--g0:var(--b-mint);--g1:var(--b-mint-1);--g2:var(--b-mint-2)}
+.hero .l,.hero .r,.brand,.sc,.pb,.epx,.dm,.r4 li,.flw,.tint.g-rose,.tint.g-lilac,.nm,.pc{
+ background:
+  radial-gradient(56% 84% at 0% -12%,color-mix(in srgb,var(--g1) 62%,transparent) 0,color-mix(in srgb,var(--g1) 28%,transparent) 40%,transparent 76%),
+  radial-gradient(38% 62% at 36% -26%,color-mix(in srgb,var(--g1) 42%,transparent) 0,transparent 74%),
+  radial-gradient(68% 96% at 104% 114%,color-mix(in srgb,var(--g2) 58%,transparent) 0,color-mix(in srgb,var(--g2) 24%,transparent) 42%,transparent 78%),
+  var(--g0);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g2) 26%,transparent)}
+.hero .l,.hero .r{box-shadow:none}
+.pb{background:
+  radial-gradient(46% 70% at 0% -12%,color-mix(in srgb,var(--g1) 34%,transparent) 0,transparent 74%),
+  radial-gradient(56% 80% at 104% 114%,color-mix(in srgb,var(--g2) 30%,transparent) 0,transparent 76%),
+  var(--g0)}
+/* hero */
+.hk{font:600 14px/1.4 var(--head);color:color-mix(in srgb,var(--card) 72%,transparent);margin-bottom:-10px}
+.hk b{color:var(--card);font-weight:700}
+.role{gap:6px 0;align-items:center}
+.role li{border:0;padding:0;font:600 14px/1.3 var(--head)}
+.role li:not(.rl):not(:last-child)::after{content:"·";margin:0 10px;opacity:.5}
+.role .rl{font:600 12px/1.3 var(--head);letter-spacing:1px;text-transform:uppercase;opacity:.65;margin-right:12px}
+.hphone{box-shadow:0 50px 80px -34px color-mix(in srgb,var(--k-apricot) 55%,transparent)}
+.float{box-shadow:0 26px 46px -22px color-mix(in srgb,var(--k-apricot) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--b-cream-2) 40%,transparent)}
+.tagf{padding:8px 12px;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--k-apricot) 45%,transparent)}
+.tagf i{background:none;border:0;padding:0;font-weight:700}
+/* the short version, on a light banner */
+.brand{color:var(--ink)}
+.brand .lead{color:var(--ink2)}.brand .lead b{color:var(--ink)}
+.tldr .k{color:var(--ink3)}
+.tldr p{color:var(--ink2)}.tldr p b{color:var(--ink)}
+.figs{border-top-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.figs dd{color:var(--ink)}.figs dd span{color:var(--ink3)}
+.fn{color:var(--ink2)}.fn a{color:var(--ink)}
+.kmg p{color:var(--ink2)}
+/* why it matters */
+.sc{color:var(--ink)}
+.sc .im{max-height:300px;position:relative}
+.sc .im::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none}
+.s2 .im img{width:150%;max-width:none}
+.txt{display:flex;flex-direction:column;justify-content:center}
+.sc .one{color:var(--ink)}
+.sc p{color:var(--ink2)}.sc p b{color:var(--ink)}
+.sc .im{box-shadow:0 22px 40px -26px color-mix(in srgb,var(--ink) 45%,transparent),0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
+/* the main idea stays the one dark block */
+.why3 li{background:color-mix(in srgb,var(--card) 8%,transparent)}
+.why3 li:last-child{background:var(--card)}
+.why3 li:last-child b{color:var(--b-night-1)}
+/* messages */
+.mhd{padding:0 clamp(4px,1vw,12px);margin-bottom:22px}
+.mhd .tk{color:var(--ink2)}.mhd .tk b{color:var(--ink)}
+.gr{display:block;font:500 14.5px/1.6 var(--head);color:var(--k-sky)}
+.gr b{font-weight:700;margin-right:6px}
+.gr span{display:inline-block;margin-right:18px;background:none;padding:0;border-radius:0;font:inherit;color:inherit}
+.gr i{display:inline;width:auto;height:auto;background:none;color:var(--k-mint);font:700 14px/1 var(--head);margin-right:6px}
+/* results, on a light banner */
+.nm{color:var(--ink)}
+.nm .lead{color:var(--ink3)}.nm .lead b{color:var(--ink)}
+.lv{background:color-mix(in srgb,var(--card) 72%,transparent);border-color:color-mix(in srgb,var(--k-mint) 14%,transparent)}
+.lv .k{color:var(--k-mint)}
+.lv dd{color:var(--ink2)}
+.lv .m{color:var(--ink2)}
+.bl,.br{color:var(--ink3)}
+.br s{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.br u{background:color-mix(in srgb,var(--ink) 34%,transparent)}
+.br.a u{background:var(--k-mint)}
+.br.dp u{background:var(--k-salmon)}
+.br em{color:var(--ink)}
+.fun .ar{color:var(--ink3)}
+.dip{border-top-color:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink2)}
+.dip b{color:var(--k-salmon)}
+.lrn span{color:var(--ink3)}
+.next{border-top-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.next ul{color:var(--ink2)}
+/* skills: plain links */
+.ws a{background:none;padding:0;border-radius:0;text-decoration:underline;text-underline-offset:3px}
+/* one heading style for every section; the main idea keeps the largest */
+.sh2,.pb h2,.nm h2,.ws h2,.brand h2,h2.mx{font:700 clamp(30px,3vw,42px)/1.1 var(--head);letter-spacing:-.9px;text-wrap:balance}
+.kk,.pk,.kick{font:600 13px/1 var(--head);letter-spacing:1.4px;text-transform:uppercase}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -625,11 +714,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <main class="pg">
  <section class="hero blk" aria-label="Introduction">
-  <div class="l glow-char">
+  <div class="l">
+   <p class="hk">CoverSure insurance app · <b>Share Policy</b> sends your policies to family</p>
    <h1><span>Right Place.</span> <span>Right Moment.</span> <span>Right Reason to Share.</span></h1>
    <p class="dek">Share Policy was already in the app. I brought it to <b>the moments where sharing makes sense</b>, with a reason written from <b>the user's own policy.</b></p>
    <p class="hres"><b>3.2x</b> more people started sharing in the first week after launch.</p>
-   <ul class="role" aria-label="My role and skills"><li>Senior Product Designer</li><li>UX strategy</li><li>UI design</li><li>UX copy</li><li>Interaction design</li></ul>
+   <ul class="role" aria-label="My role and skills"><li class="rl">My role</li><li>Senior Product Designer</li><li>UX strategy</li><li>UI design</li><li>UX copy</li><li>Interaction design</li></ul>
   </div>
   <div class="r" id="hr" aria-hidden="true">
    <div class="scene" id="scene">
@@ -656,7 +746,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <div><dt data-n="0" data-s="">0</dt><dd>banners or push pop-ups<span>by design</span></dd></div>
   </dl>
   <p class="fn">Completion fell from 46% to 29% the same week: the next problem. <a href="#results">What that means</a></p>
-  <details class="km km-w"><summary>Know more <span>the brief, the platform and the screens</span></summary><div class="kmb">
+  <details class="km"><summary>Know more: <span>the brief, the platform and the screens</span></summary><div class="kmb">
   <div class="kmg">
    <div><h4>About the brief</h4><p>CoverSure helps people in India understand the insurance they already hold. Share Policy lets a policyholder send their policies to family, so the people who need them can find them. The feature existed. The job was bringing more people to it, with a reason to use it. Launched 30 July 2025.</p></div>
    <div><h4>Platform</h4><p>CoverSure mobile app, plus a PDF report sent to family by WhatsApp or email and refreshed every 3 months.</p></div>
@@ -669,9 +759,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="kk">Why it matters</p>
   <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2>
   <div class="why">
-   <article class="sc s2 rv"><p class="one">One person holds every family policy.</p><div class="im"><img src="../img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
-   <article class="sc s3 rv"><p class="one">At a hospital, the family needs the details.</p><div class="im"><img src="../img/st_risk.webp" alt="Design copy: hospital may ask for an upfront payment if family can't access policy details in time" loading="lazy"></div></article>
-   <article class="sc s4 rv"><p class="one">Each share reaches someone new, with a report every 3 months.</p><div class="im"><img src="../img/st_pdf.webp" alt="The shared report: insurance shared by Harshit Jain" loading="lazy"></div></article>
+   <article class="sc s2 g-mint rv"><p class="one">One person holds every family policy.</p><div class="im"><img src="../img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
+   <article class="sc g-cream rv"><p class="one">At a hospital, the family needs the details.</p><div class="im"><img src="../img/st_risk.webp" alt="Design copy: hospital may ask for an upfront payment if family can't access policy details in time" loading="lazy"></div></article>
+   <article class="sc g-sky rv"><p class="one">Each share reaches someone new, with a report every 3 months.</p><div class="im"><img src="../img/st_pdf.webp" alt="The shared report: insurance shared by Harshit Jain" loading="lazy"></div></article>
   </div>
  </section>
 
@@ -724,7 +814,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="jal">Always there for people who look: <b>Explore</b>, <b>every policy page</b> and <b>portfolio cards</b>.</p>
    </div>
   </div>
-  <details class="km"><summary>Know more <span>how each entry point was chosen, on the real screen</span></summary><div class="kmb">
+  <details class="km"><summary>Know more: <span>how each entry point was chosen, on the real screen</span></summary><div class="kmb">
   <div class="ep epk" id="jm">
    <div class="track" role="tablist" aria-label="Entry points along the user's journeys">
     <span class="walker" id="walker" aria-hidden="true"></span>
@@ -766,7 +856,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="sec" id="messages" aria-labelledby="mh2">
-  <div class="dk glow-char mhd rv"><div><p class="kick">Solution 2 · Right reason</p><h2 class="mx" id="mh2">A Reason to Share, <b>Written From Their Own Policy</b></h2></div>
+  <div class="mhd rv"><div><p class="kk">Solution 2 · Right reason</p><h2 class="mx" id="mh2">A Reason to Share, <b>Written From Their Own Policy</b></h2></div>
    <p class="tk"><b>People notice their own insurer and amount faster than any generic line.</b> So the app writes the reason from data it already holds.</p></div>
   <div class="dm rv" id="dm">
    <div class="hd"><div><h3>How one home card is built</h3><p>For a term policy holder who hasn't shared yet.</p></div><button class="rp" id="rp">Replay</button></div>
@@ -787,33 +877,28 @@ button{font:inherit;color:inherit;cursor:pointer}
     <li class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></li>
     <li class="dstep dlast"><h5><span>3</span>What one tap does</h5><span class="act">↗ Share policy</span><p>Opens the share flow with this policy selected and the family already tagged.</p></li>
    </ol>
-   <div class="gr" aria-label="Guardrails">
-    <span class="gl">Guardrails</span>
-    <span><i>✓</i>Only data the app holds</span>
-    <span><i>✓</i>In-app, no banner or push</span>
-    <span><i>✓</i>Information, not promises</span>
-   </div>
+   <p class="gr"><b>Guardrails:</b> <span><i aria-hidden="true">✓</i>only data the app holds</span> <span><i aria-hidden="true">✓</i>in-app, no banner or push</span> <span><i aria-hidden="true">✓</i>information, not promises</span></p>
   </div>
   <div class="r4 rv"><p class="r4h">One reason for each policy type</p>
    <ul>
-    <li style="--b:var(--mint);--c:var(--k-mint)"><span>Health</span><b>The family needs it at the hospital desk.</b></li>
-    <li style="--b:var(--apricot);--c:var(--k-apricot)"><span>Life and term</span><b>Only the nominee can claim.</b></li>
-    <li style="--b:var(--ice);--c:var(--k-ice)"><span>Group</span><b>Other people are covered too.</b></li>
-    <li style="--b:var(--pink);--c:var(--k-pink)"><span>Motor</span><b>Whoever drives may need it.</b></li>
+    <li class="g-mint" style="--c:var(--k-mint)"><span>Health</span><b>The family needs it at the hospital desk.</b></li>
+    <li class="g-cream" style="--c:var(--k-apricot)"><span>Life and term</span><b>Only the nominee can claim.</b></li>
+    <li class="g-sky" style="--c:var(--k-ice)"><span>Group</span><b>Other people are covered too.</b></li>
+    <li class="g-rose" style="--c:var(--k-pink)"><span>Motor</span><b>Whoever drives may need it.</b></li>
    </ul>
   </div>
-  <details class="km"><summary>Know more <span>the message for each policy type, before and after</span></summary><div class="kmb">
+  <details class="km"><summary>Know more: <span>the message for each policy type, before and after</span></summary><div class="kmb">
   <div class="pgrid">
-   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(111,180,255,.35),transparent 70%),var(--mint);color:var(--k-mint)"><span class="k">Health</span><h4>The family needs it at the hospital desk</h4>
+   <article class="pc g-mint" style="color:var(--k-mint)"><span class="k">Health</span><h4>The family needs it at the hospital desk</h4>
     <div class="cmp"><p class="gen"><span>Generic</span><s>Share your health insurance policy.</s></p><p class="per"><span>Personalised</span>Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.</p><em>Proposed</em></div>
     <div class="meta"><span>Built from</span><div><span>Sum insured</span><span>Insured members</span></div><span>Share with</span><div><span>Spouse</span><span>Insured parents</span></div></div></article>
-   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,170,139,.5),transparent 70%),var(--apricot);color:var(--k-apricot)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4>
+   <article class="pc g-cream" style="color:var(--k-apricot)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4>
     <div class="cmp"><p class="gen"><span>Generic</span><s>Share your life policy with your family.</s></p><p class="per"><span>Personalised</span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.</p><em class="d">In the app design</em></div>
     <div class="meta"><span>Built from</span><div><span>Nominee</span><span>Sum assured</span></div><span>Share with</span><div><span>Nominee</span><span>Spouse</span></div></div></article>
-   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(68,171,255,.35),transparent 70%),var(--ice);color:var(--k-ice)"><span class="k">Group</span><h4>Other people are covered too</h4>
+   <article class="pc g-sky" style="color:var(--k-ice)"><span class="k">Group</span><h4>Other people are covered too</h4>
     <div class="cmp"><p class="gen"><span>Generic</span><s>Share your group insurance policy.</s></p><p class="per"><span>Personalised</span>Ramesh and Rohan are covered by this policy. Do they know where to find it?</p><em>Proposed</em></div>
     <div class="meta"><span>Built from</span><div><span>Insured members</span><span>Policy just bought</span></div><span>Share with</span><div><span>Every insured member</span></div></div></article>
-   <article class="pc" style="background:radial-gradient(60% 50% at 90% 10%,rgba(255,79,91,.22),transparent 70%),var(--pink);color:var(--k-pink)"><span class="k">Motor</span><h4>Whoever drives may need it</h4>
+   <article class="pc g-rose" style="color:var(--k-pink)"><span class="k">Motor</span><h4>Whoever drives may need it</h4>
     <div class="cmp"><p class="gen"><span>Generic</span><s>Share your motor policy.</s></p><p class="per"><span>Personalised</span>Your car is insured with ICICI Lombard. Whoever drives it may need the policy number after an accident.</p><em>Proposed</em></div>
     <div class="meta"><span>Built from</span><div><span>Insurer</span><span>Vehicle</span><span>Renewal date</span></div><span>Share with</span><div><span>Family members who drive</span></div></div></article>
   </div>
@@ -837,7 +922,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    </div>
    <div class="fwr"><div class="fsc" id="fsc"><img src="../img/share_landing.webp" alt="Step 1, pick policies: all selected, a hint on each" loading="lazy" class="on"><img src="../img/share_selected.webp" alt="Step 2, pick people: family avatars, Viraj already shared" loading="lazy" aria-hidden="true"><img src="../img/share_single.webp" alt="Step 3, add details: WhatsApp number, optional email" loading="lazy" aria-hidden="true"><img src="../img/share_success.webp" alt="Step 4, shared: four policies shared with Rohit, share the same with Ramesh or Arya" loading="lazy" aria-hidden="true"><img src="../img/shared_with.webp" alt="Step 5, manage access: who has access to which policies" loading="lazy" aria-hidden="true"></div><button type="button" class="fpp" id="fpp">Pause</button></div>
   </div>
-  <details class="km"><summary>Know more <span>try the clickable prototype from any entry point</span></summary><div class="kmb">
+  <details class="km"><summary>Know more: <span>try the clickable prototype from any entry point</span></summary><div class="kmb">
   <div class="flow">
    <div class="txt rv"><h3 class="mx">Tap a step, <b>see it on the phone</b></h3>
     <ol class="stp" id="stp"></ol>
@@ -860,23 +945,23 @@ button{font:inherit;color:inherit;cursor:pointer}
    <div class="txt rv"><p class="kk">Solution 3 · Less doubt</p>
     <h2 class="mx" id="th">Show It Before. <b>Undo It After.</b></h2>
     <ul class="tl3">
-     <li><span aria-hidden="true">🚧</span><p><b>The worry:</b> sending policy details blind, with no way back.</p></li>
-     <li><span aria-hidden="true">💡</span><p><b>The design:</b> a demo PDF beside every Share Now, and <b>access per policy</b>.</p></li>
-     <li><span aria-hidden="true">✅</span><p><b>The family gets:</b> a report that opens with <b>three emergency steps</b>.</p></li>
+     <li><span aria-hidden="true">🚧</span><p><i>The worry</i> Sending policy details blind, with no way back.</p></li>
+     <li><span aria-hidden="true">💡</span><p><i>The design</i> <b>A demo report before sending, access per policy after.</b></p></li>
+     <li><span aria-hidden="true">✅</span><p><i>The family gets</i> A report that opens with three emergency steps.</p></li>
     </ul>
     <p class="nb">Taking access back stops future reports reaching that person. It can't recall a PDF they already downloaded.</p>
    </div>
-   <div class="tint t-pink rv"><h4>The report the family receives</h4><span class="hint">Scroll inside to explore more</span>
+   <div class="tint t-pink g-rose rv"><h4>The report the family receives</h4><span class="hint">Scroll inside to explore more</span>
     <div class="phw"><div class="phone"><div class="vp"><div tabindex="0" role="region" aria-label="The report, scroll inside"><div class="fr"><img src="../img/pdf_page1.webp" alt="Report: insurance shared by Harshit Jain, in an emergency three steps, what is inside" loading="lazy"></div></div></div></div></div>
    </div>
-   <div class="tint t-salmon rv"><h4>Access per policy, any time</h4><span class="hint">Scroll inside to explore more</span>
+   <div class="tint t-salmon g-lilac rv"><h4>Access per policy, any time</h4><span class="hint">Scroll inside to explore more</span>
     <div class="phw"><div class="phone"><div class="vp"><div tabindex="0" role="region" aria-label="Access control screen, scroll inside"><div class="fr"><img src="../img/access_control.webp" alt="One person's access with a tick per policy" loading="lazy"></div></div></div></div></div>
    </div>
   </div>
  </section>
 
- <section class="nm card sec rv glow-char" id="results" aria-labelledby="nmh">
-  <p class="kick">Results</p>
+ <section class="nm card sec rv" id="results" aria-labelledby="nmh">
+  <p class="kk">Results</p>
   <h2 id="nmh">3.2x More People Started Sharing in the First Week</h2>
   <p class="lead">First 6 days after launch, <b>30 July to 4 August 2025</b>, against an estimated weekly average for the previous design. <b>A direction, not proof of cause.</b></p>
   <div class="fun fun2" id="fun">
@@ -890,7 +975,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <p class="lrn">More people came in. <span>The next problem is inside the flow: shares doubled, but fewer starters finished.</span></p>
   <div class="next">
    <div><h4>What I'd measure next</h4><ul><li>Per entry point: impressions, click-through and completed shares. Not measured in this review.</li><li>Which message wins, for each policy type.</li><li>Where starters drop: policies, people or send.</li></ul></div>
-   <div><details class="km km-w"><summary>Know more <span>how the numbers were read</span></summary><div class="kmb">
+   <div><details class="km"><summary>Know more: <span>how the numbers were read</span></summary><div class="kmb">
 <ul><li>Ratios only: six days against an estimated weekly baseline.</li><li>Still to confirm: were all seven entry points live from day one, did "starter" mean the same in both periods, and is a completed share one send, one policy or one person?</li></ul>
 </div></details></div>
   </div>

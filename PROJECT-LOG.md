@@ -1227,3 +1227,20 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   - Trust: three one-line points instead of label plus paragraph.
   - Hero and skills list add UI design. Entry Know more renamed "how each entry point was chosen".
   - Phone height 14,655px to 13,593px; desktop 9,762px to 9,669px.
+
+## 25 Dec 2026 — Share policy V7: banner-style backgrounds and interface pass
+
+- Dhanesh asked to improve the interface and to style backgrounds the way the pre-purchase entry point banners are
+  styled (tones and how they merge, not exact colour codes). The banners were not found; asked him for a screenshot or
+  link and built from the cream advisor banner in CoverSure-design-system meanwhile. Recorded in CONTEXT.md §25.
+- V7 backgrounds: every coloured surface is now a light base with two soft glows that merge (top left, bottom right)
+  and a faint toned edge. Summary (lilac), three Why cards (mint, cream, sky), Problem (rose), data diagram (sky), the
+  four policy-type tiles, Flow (butter), Trust panels (rose, lilac), Results (mint) and the hero image side (cream)
+  moved from dark or saturated fills to this, with dark text. Only the hero text side and the entry-point section stay
+  dark (navy with blue and violet glows), so the main idea is the heaviest block on the page.
+- Rules pass: first screen now says what the product is ("CoverSure insurance app · Share Policy sends your policies
+  to family"); role, guardrails, hero tags and skills links are plain text, not pills; every Know more reads
+  "Know more: topic"; Trust keeps one bold claim; one heading style for every section, with the entry-point heading
+  the largest; Why cards no longer leave half a card empty.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean, five Know more panels, diagram, stage, flow
+  stepper and prototype work. Desktop 9,669px to 9,459px.

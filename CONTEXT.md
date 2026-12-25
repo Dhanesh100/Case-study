@@ -1348,6 +1348,15 @@ leave share-policy/v7/ serving the same latest page. Layers for every case study
 solution and skills (UX, UI, strategy) read without reading; (2) a little more detail upfront, one line each; (3) depth
 inside a Know more whose label names its topic. Explain a solution with motion or a prototype rather than screen after
 screen, to keep each case study short; a fast read is what sends founders on to the other case studies.
+- Backgrounds (Dhanesh, 25 Dec): section and card backgrounds take the treatment of the pre-purchase entry point
+  banners: not their exact colour codes but how the shades and tones sit and merge and how the result looks. Different
+  hues are fine; the treatment must match. The real banners were not found in the repo, the design system or the Share
+  Policy screens, so V7 follows the closest reference, the cream advisor banner in CoverSure-design-system (base
+  #fff3df, two blurred ellipses #ffda91 top left and #e1bb99 bottom right, about half opacity): a light base, two soft
+  glows in neighbouring tones that merge, a faint toned edge, dark text. Tokens `--b-<tone>` / `-1` / `-2` and classes
+  `.g-cream .g-mint .g-sky .g-rose .g-lilac` in share-policy/v7. Only the main idea (hero text side and the entry-point
+  section) stays dark, so it reads as the heaviest block. OPEN: Dhanesh to send a screenshot or Figma link of the real
+  banners; adjust the tones to them when it arrives.
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
   each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What
