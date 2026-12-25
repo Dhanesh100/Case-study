@@ -1342,7 +1342,9 @@ CoverSure rarely and come to manage insurance, pay premiums or buy, not to explo
 but the work had to start at the entry points; so instead of waiting for users to reach Share Policy, it reaches them
 at the right place with the right reason, and shares went up. A section must say what it is about before the reader starts reading: a plain label and a literal heading
 (e.g. "Why People Didn't Share"), then one visual that reads left to right (Dhanesh, 23 Dec). Abstract diagrams such as
-the illustrative funnel failed that test.
+the illustrative funnel failed that test. Review link (25 Dec): Dhanesh checks every update at https://dhanesh100.github.io/Case-study/share-policy/v7/
+. Keep that address working and current whatever happens to the version numbers; if V7 is promoted to share-policy/,
+leave share-policy/v7/ serving the same latest page.
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
   each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What

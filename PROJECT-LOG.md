@@ -1206,3 +1206,9 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   people came for."; the before state in the lede; three ratios (1 in 3 start buying, 3 in 100 shown Claim Pass, 4 in
   5 still tap Add Policy); CoverRisk named without a ratio; "Not measurable yet" updated. Checked at 1440: no script
   errors, no overflow.
+
+## 25 Dec 2026 — Share policy: one fixed review link
+
+- Dhanesh asked for one browser link that stays the same after every change. Given
+  https://dhanesh100.github.io/Case-study/share-policy/v7/ (has every change, including the entry-point redesign).
+  Pages deploys after each push; deploy for f22e4a5 (which includes b06b14d) reported success.
