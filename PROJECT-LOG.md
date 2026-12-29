@@ -1320,3 +1320,12 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   phrase now breaks as "Right Reason / to Share." The six My skills lines and the Messages lead were shortened too.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean.
 
+## 29 Dec 2026 — Share policy V7: crisp stage pieces, Why it matters without screens
+
+- Dhanesh: the stage did not look good, pieces had extra rounded corners; use Claude or Figma for images. The seven
+  scenes are rebuilt from 3x Figma exports: each piece is its own sharp image in its true shape, lifted from where
+  it lives, with the product's own 3D illustrations as objects. Hero crops and the six screens are now 2x.
+- Dhanesh: Why it matters is not about the UI, so no screens there. The three cards now show people and objects.
+- The Figma file has a newer nominee warning line; the page quotes now match it. Open: which line shipped.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean, auto-advance and reduced motion as before.
+

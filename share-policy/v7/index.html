@@ -605,8 +605,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .whx .kk{margin-bottom:14px}
 .whx .sc{padding:22px 22px 0;gap:14px;border-radius:24px}
 .whx .sc .one{font:700 clamp(17px,1.3vw,19px)/1.3 var(--head)}
-.whx .sc .im{max-height:128px;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
-.whx .sc .im::after{height:36px}
+.whx .sc{padding-bottom:0}
+.whx .wi{margin-top:auto;display:flex;justify-content:flex-end;height:clamp(132px,11.5vw,164px)}
+.whx .wi img{height:100%;width:auto;max-width:none}
 .whx .s2 .im img{width:100%}
 .whx .s2 .im::after{display:none}
 .jl b{color:var(--lime)}
@@ -653,14 +654,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .p3{position:relative;width:calc(var(--pw)*var(--w,1));aspect-ratio:var(--ar,412/910);transform-style:preserve-3d;transform:rotateY(96deg) rotateX(8deg) rotateZ(2deg) scale(.84)}
 .es3.on .p3{transform:rotateY(-22deg) rotateX(8deg) rotateZ(2deg);transition:transform 1.5s cubic-bezier(.12,.9,.2,1)}
 .es3.on.out .p3{transform:rotateY(-98deg) rotateX(8deg) rotateZ(2deg) scale(.84);transition:transform .24s cubic-bezier(.6,0,.9,.4)}
-.vw{position:absolute;inset:0;border-radius:calc(var(--pw)*var(--vr,.105));overflow:hidden;background:var(--card);box-shadow:0 50px 70px -40px color-mix(in srgb,var(--b-night) 80%,transparent)}
+.vw{position:absolute;inset:0;border-radius:calc(var(--pw)*var(--vr,.085));overflow:hidden;background:var(--card);box-shadow:0 50px 70px -40px color-mix(in srgb,var(--b-night) 80%,transparent)}
 .vw img{display:block;width:100%}
-.ho{position:absolute;border-radius:var(--r,14px);background:color-mix(in srgb,var(--b-night-1) 9%,var(--card));opacity:0}
-.es3.on .ho{opacity:1;transition:opacity .3s var(--ease) .12s}
-.es3.on.out .ho{opacity:0;transition:opacity .1s}
-.lp{position:absolute;background-repeat:no-repeat;background-color:var(--card);border-radius:var(--r,14px);opacity:0;transform:scale(.4);transform-origin:var(--o,50% 50%);box-shadow:0 24px 40px -18px color-mix(in srgb,var(--b-night) 62%,transparent),0 3px 8px -2px color-mix(in srgb,var(--b-night) 20%,transparent)}
-.es3.on .lp{opacity:1;transform:translate3d(calc(var(--pw)*var(--dx,0)),calc(var(--pw)*var(--dy,0)),calc(var(--pw)*var(--z,.2))) scale(var(--s,1.1));transition:opacity .12s,transform 1.15s cubic-bezier(.18,1.16,.32,1);transition-delay:calc(var(--k,0)*55ms + 70ms)}
-.es3.on.out .lp{opacity:0;transform:scale(.6);transition:opacity .1s .14s,transform .24s cubic-bezier(.6,0,.9,.4)}
+.el{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:auto;opacity:0;transform:translate3d(calc(var(--fx,0)*1%),calc(var(--fy,0)*1%),0) scale(var(--fs,.4));filter:drop-shadow(0 calc(var(--pw)*.05) calc(var(--pw)*.055) color-mix(in srgb,var(--b-night) 46%,transparent)) drop-shadow(0 1px 3px color-mix(in srgb,var(--b-night) 18%,transparent))}
+.el.ob{filter:drop-shadow(0 calc(var(--pw)*.04) calc(var(--pw)*.04) color-mix(in srgb,var(--b-night) 38%,transparent))}
+.el.fd{-webkit-mask-image:linear-gradient(var(--ink) 80%,transparent);mask-image:linear-gradient(var(--ink) 80%,transparent)}
+.es3.on .el{opacity:1;transform:translate3d(calc(var(--pw)*var(--z,.2)*.4),calc(var(--pw)*var(--z,.2)*var(--cy,0)),calc(var(--pw)*var(--z,.2))) scale(1);transition:opacity .12s,transform 1.15s cubic-bezier(.18,1.16,.32,1);transition-delay:calc(var(--k,0)*55ms + 70ms)}
+.es3.on.out .el{opacity:0;transform:translate3d(calc(var(--fx,0)*1%),calc(var(--fy,0)*1%),0) scale(var(--fs,.4));transition:opacity .1s .14s,transform .24s cubic-bezier(.6,0,.9,.4);transition-delay:0s}
 .epp{position:absolute;left:50%;top:calc(var(--th) - 56px);translate:-50% 0;border:0;border-radius:999px;min-height:40px;padding:9px 18px;font:600 13px/1 var(--head);background:color-mix(in srgb,var(--card) 18%,transparent);color:var(--card)}
 .epp:hover,.epp:focus-visible{background:color-mix(in srgb,var(--card) 30%,transparent)}
 @media(max-width:820px){
@@ -831,9 +831,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div><p class="kk">Why it matters</p>
   <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2></div>
   <div class="why ub">
-   <article class="sc s2 g-mint rv"><p class="one">One person holds every family policy.</p><div class="im"><img src="../img/st_family.webp" alt="Family members to share with: Rohan, Ramesh, Arya, Viraj marked shared" loading="lazy"></div></article>
-   <article class="sc g-cream rv"><p class="one">At a hospital, the family needs the details.</p><div class="im"><img src="../img/st_risk.webp" alt="Design copy: hospital may ask for an upfront payment if family can't access policy details in time" loading="lazy"></div></article>
-   <article class="sc g-sky rv"><p class="one">Each share reaches someone new, with a report every 3 months.</p><div class="im"><img src="../img/st_pdf.webp" alt="The shared report: insurance shared by Harshit Jain" loading="lazy"></div></article>
+   <article class="sc s2 g-mint rv"><p class="one">One person holds every family policy.</p><div class="wi"><img src="../img/why_one.webp" alt="One family member holding a locked folder of policies" loading="lazy"></div></article>
+   <article class="sc g-cream rv"><p class="one">At a hospital, the family needs the details.</p><div class="wi"><img src="../img/why_hospital.webp" alt="A medical report clipboard marked no" loading="lazy"></div></article>
+   <article class="sc g-sky rv"><p class="one">Each share reaches someone new, with a report every 3 months.</p><div class="wi"><img src="../img/why_family.webp" alt="A family of four under one umbrella" loading="lazy"></div></article>
   </div>
  </section>
 
@@ -884,62 +884,56 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="esv" id="esv" role="group" aria-label="The selected entry point, lifted off its real screen">
      <div class="es3 on">
       <div class="p3">
-       <div class="vw"><img src="../img/home_term.webp" alt="Home screen: their own HDFC Life policy card says your family will lose 80L future security if you are not shared, with Share policy" loading="lazy" decoding="async"><span class="ho" style="left:3.40%;top:13.41%;width:93.20%;height:7.25%;--r:16px"></span><span class="ho" style="left:51.46%;top:50.33%;width:44.17%;height:27.25%;--r:16px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:3.40%;top:13.41%;width:93.20%;height:7.25%;background-image:url(../img/home_term.webp);background-size:107.3% 1595.5%;background-position:50.00% 12.36%;--z:0.1;--s:1.1;--k:0;--dx:-0.05;--dy:-0.03;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:51.46%;top:50.33%;width:44.17%;height:27.25%;background-image:url(../img/home_term.webp);background-size:226.4% 424.6%;background-position:92.17% 56.89%;--z:0.2;--s:1.42;--k:1;--dx:0.08;--r:16px;--o:70% 50%"></span>
-       <span class="lp" aria-hidden="true" style="left:54.85%;top:70.99%;width:28.64%;height:3.74%;background-image:url(../img/home_term.webp);background-size:349.2% 3097.1%;background-position:76.87% 63.40%;--z:0.36;--s:1.6;--k:2;--dx:0.1;--dy:0.115;--r:10px"></span>
+       <div class="vw"><img src="../img/home_term.webp" alt="Home screen: their own HDFC Life policy card says your family will lose 80L future security if you are not shared, with Share policy" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_homecard.webp" alt="" aria-hidden="true" decoding="async" style="--x:51.98;--y:46.62;--w:65.93;--z:0.34;--k:0;--fx:-15.5;--fy:-4.3;--fs:0.704">
+       <img class="el ob fd" src="../img/ob_family.webp" alt="" aria-hidden="true" decoding="async" style="--x:-15.05;--y:71.54;--w:44.66;--z:0.2;--k:1">
       </div>
      </div>
      <div class="es3">
       <div class="p3">
-       <div class="vw"><img src="../img/detail_nominee.webp" alt="Policy page: Share on the nominee's own row, with a warning that the family could lose 14 lakhs if the nominee is unaware" loading="lazy" decoding="async"><span class="ho" style="left:3.88%;top:35.38%;width:92.23%;height:11.21%"></span><span class="ho" style="left:3.88%;top:47.03%;width:92.23%;height:8.13%;--r:12px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:3.88%;top:35.38%;width:92.23%;height:11.21%;background-image:url(../img/detail_nominee.webp);background-size:108.4% 892.2%;background-position:50.00% 39.85%;--z:0.14;--s:1.14;--k:0;--dx:-0.035"></span>
-       <span class="lp" aria-hidden="true" style="left:3.88%;top:47.03%;width:92.23%;height:8.13%;background-image:url(../img/detail_nominee.webp);background-size:108.4% 1229.7%;background-position:50.00% 51.20%;--z:0.22;--s:1.14;--k:1;--dx:0.06;--dy:0.05;--r:12px"></span>
-       <span class="lp" aria-hidden="true" style="left:74.51%;top:41.54%;width:18.45%;height:3.30%;background-image:url(../img/detail_nominee.webp);background-size:542.1% 3033.3%;background-position:91.37% 42.95%;--z:0.36;--s:1.55;--k:2;--dx:0.095;--dy:0.037;--r:8px"></span>
+       <div class="vw"><img src="../img/detail_nominee.webp" alt="Policy page: Share on the nominee's own row, with a warning that 14 lakhs of future protection becomes useless if nominees can't access the policy" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_nominee.webp" alt="" aria-hidden="true" decoding="async" style="--x:-7.84;--y:34.04;--w:107.91;--z:0.26;--k:0;--fx:3.6;--fy:-2.0;--fs:0.855">
+       <img class="el" src="../img/el_sharebtn.webp" alt="" aria-hidden="true" decoding="async" style="--x:69.54;--y:40.86;--w:35.68;--z:0.44;--k:1;--fx:-10.2;--fy:-4.0;--fs:0.476">
+       <img class="el ob" src="../img/ob_folder.webp" alt="" aria-hidden="true" decoding="async" style="--x:-7.77;--y:18.18;--w:34.95;--z:0.16;--k:2">
       </div>
      </div>
      <div class="es3">
       <div class="p3">
-       <div class="vw"><img src="../img/success_group.webp" alt="Payment successful: share the policy with insured members Ramesh and Rohan, one tap each" loading="lazy" decoding="async"><span class="ho" style="left:64.08%;top:20.77%;width:22.33%;height:3.30%;--r:15px"></span><span class="ho" style="left:2.91%;top:55.16%;width:94.17%;height:21.54%;--r:16px"></span><span class="ho" style="left:3.40%;top:77.25%;width:93.20%;height:5.49%;--r:12px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:64.08%;top:20.77%;width:22.33%;height:3.30%;background-image:url(../img/success_group.webp);background-size:447.8% 3053.3%;background-position:82.50% 21.33%;--z:0.12;--s:1.3;--k:0;--dx:0.065;--dy:0.012;--r:15px"></span>
-       <span class="lp" aria-hidden="true" style="left:2.91%;top:55.16%;width:94.17%;height:21.54%;background-image:url(../img/success_group.webp);background-size:106.2% 467.3%;background-position:50.00% 69.72%;--z:0.16;--s:1.1;--k:1;--dx:-0.02;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:7.28%;top:61.65%;width:21.36%;height:14.51%;background-image:url(../img/success_group.webp);background-size:468.2% 693.9%;background-position:9.26% 71.56%;--z:0.3;--s:1.2;--k:2;--dx:-0.02;--dy:0.027;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:29.61%;top:61.65%;width:21.36%;height:14.51%;background-image:url(../img/success_group.webp);background-size:468.2% 693.9%;background-position:37.65% 71.56%;--z:0.34;--s:1.2;--k:3;--dx:0.058;--dy:0.032;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:3.40%;top:77.25%;width:93.20%;height:5.49%;background-image:url(../img/success_group.webp);background-size:107.3% 1832.0%;background-position:50.00% 81.18%;--z:0.22;--s:1.1;--k:4;--dx:0.05;--dy:0.05;--r:12px"></span>
+       <div class="vw"><img src="../img/success_group.webp" alt="After purchase: payment successful, then a question to share the policy with the insured members Ramesh and Rohan" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_question.webp" alt="" aria-hidden="true" decoding="async" style="--x:-6.06;--y:55.06;--w:105.32;--z:0.24;--k:0;--fx:3.2;--fy:-4.3;--fs:0.885">
+       <img class="el" src="../img/el_ramesh.webp" alt="" aria-hidden="true" decoding="async" style="--x:-4.47;--y:59.96;--w:26.41;--z:0.42;--k:1;--fx:34.9;--fy:4.6;--fs:0.735">
+       <img class="el" src="../img/el_rohan.webp" alt="" aria-hidden="true" decoding="async" style="--x:22.48;--y:59.96;--w:26.41;--z:0.43;--k:2;--fx:17.5;--fy:4.6;--fs:0.735">
+       <img class="el ob" src="../img/ob_shield.webp" alt="" aria-hidden="true" decoding="async" style="--x:37.33;--y:4.42;--w:29.22;--z:0.3;--k:3;--fx:-7.5;--fy:6.6;--fs:0.450">
       </div>
      </div>
      <div class="es3">
       <div class="p3">
-       <div class="vw"><img src="../img/empty_state.webp" alt="First visit to Share Policy: what if your family can't find policy in time, three risks, then Share Now" loading="lazy" decoding="async"><span class="ho" style="left:13.59%;top:13.41%;width:72.82%;height:14.07%;--r:18px"></span><span class="ho" style="left:6.31%;top:32.09%;width:87.38%;height:9.23%"></span><span class="ho" style="left:6.31%;top:41.76%;width:87.38%;height:10.33%"></span><span class="ho" style="left:6.31%;top:52.53%;width:87.38%;height:10.55%"></span><span class="ho" style="left:45.15%;top:92.31%;width:49.51%;height:6.59%;--r:12px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:13.59%;top:13.41%;width:72.82%;height:14.07%;background-image:url(../img/empty_state.webp);background-size:137.3% 710.9%;background-position:50.00% 15.60%;--z:0.12;--s:1.1;--k:0;--dy:-0.035;--r:18px"></span>
-       <span class="lp" aria-hidden="true" style="left:6.31%;top:32.09%;width:87.38%;height:9.23%;background-image:url(../img/empty_state.webp);background-size:114.4% 1083.3%;background-position:50.00% 35.35%;--z:0.18;--s:1.1;--k:1;--dx:-0.05"></span>
-       <span class="lp" aria-hidden="true" style="left:6.31%;top:41.76%;width:87.38%;height:10.33%;background-image:url(../img/empty_state.webp);background-size:114.4% 968.1%;background-position:50.00% 46.57%;--z:0.23;--s:1.1;--k:2;--dx:0.05;--dy:0.012"></span>
-       <span class="lp" aria-hidden="true" style="left:6.31%;top:52.53%;width:87.38%;height:10.55%;background-image:url(../img/empty_state.webp);background-size:114.4% 947.9%;background-position:50.00% 58.72%;--z:0.28;--s:1.1;--k:3;--dx:-0.05;--dy:0.025"></span>
-       <span class="lp" aria-hidden="true" style="left:45.15%;top:92.31%;width:49.51%;height:6.59%;background-image:url(../img/empty_state.webp);background-size:202.0% 1516.7%;background-position:89.42% 98.82%;--z:0.36;--s:1.22;--k:4;--dx:0.04;--r:12px"></span>
+       <div class="vw"><img src="../img/empty_state.webp" alt="First visit to Share Policy: what if your family can't find the policy in time, three risks, then Share Now" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_risk.webp" alt="" aria-hidden="true" decoding="async" style="--x:0.83;--y:29.02;--w:95.42;--z:0.22;--k:0;--fx:1.5;--fy:-1.4;--fs:0.926">
+       <img class="el ob" src="../img/ob_clip.webp" alt="" aria-hidden="true" decoding="async" style="--x:-3.46;--y:29.21;--w:25.36;--z:0.38;--k:1;--fx:36.4;--fy:8.9;--fs:0.500">
+       <img class="el ob" src="../img/ob_family.webp" alt="" aria-hidden="true" decoding="async" style="--x:0.00;--y:40.76;--w:25.24;--z:0.41;--k:2;--fx:23.1;--fy:-9.4;--fs:0.500">
+       <img class="el ob" src="../img/ob_money.webp" alt="" aria-hidden="true" decoding="async" style="--x:-3.46;--y:52.40;--w:25.36;--z:0.44;--k:3;--fx:36.4;--fy:-9.8;--fs:0.500">
+       <img class="el" src="../img/el_sharenow.webp" alt="" aria-hidden="true" decoding="async" style="--x:38.83;--y:93.52;--w:64.08;--z:0.46;--k:4;--fx:-1.5;--fy:-24.4;--fs:0.758">
       </div>
      </div>
      <div class="es3">
       <div class="p3" style="--w:.864;--ar:360/920">
-       <div class="vw"><img src="../img/explore.webp" alt="Explore screen: Share Policy sits in the Build your and family cover row, beside Buy Insurance and Family Cover" loading="lazy" decoding="async"><span class="ho" style="left:63.33%;top:92.61%;width:33.89%;height:5.65%;--r:26px"></span><span class="ho" style="left:2.78%;top:43.26%;width:94.44%;height:16.09%;--r:16px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:63.33%;top:92.61%;width:33.89%;height:5.65%;background-image:url(../img/explore.webp);background-size:295.1% 1769.2%;background-position:95.80% 98.16%;--z:0.12;--s:1.15;--k:0;--dx:-0.02;--r:26px"></span>
-       <span class="lp" aria-hidden="true" style="left:2.78%;top:43.26%;width:45.00%;height:16.09%;background-image:url(../img/explore.webp);background-size:222.2% 621.6%;background-position:5.05% 51.55%;--z:0.18;--s:1.12;--k:1;--dx:-0.03;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:48.89%;top:47.83%;width:24.44%;height:9.57%;background-image:url(../img/explore.webp);background-size:409.1% 1045.5%;background-position:64.71% 52.88%;--z:0.34;--s:1.45;--k:2;--dx:0.12;--dy:0.035"></span>
+       <div class="vw"><img src="../img/explore.webp" alt="Explore tab: Share Policy sits under Build your and family cover" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_tile.webp" alt="" aria-hidden="true" decoding="async" style="--x:39.78;--y:43.61;--w:49.33;--z:0.4;--k:0;--fx:-6.8;--fy:-3.4;--fs:0.541">
+       <img class="el" src="../img/el_pill.webp" alt="" aria-hidden="true" decoding="async" style="--x:55.00;--y:92.50;--w:46.67;--z:0.3;--k:1;--fx:3.6;--fy:1.9;--fs:0.667">
       </div>
      </div>
      <div class="es3">
       <div class="p3">
-       <div class="vw"><img src="../img/detail_top.webp" alt="Policy page for ICICI Lombard Click 2 protect: Share sits at the top right, beside Emergency" loading="lazy" decoding="async"><span class="ho" style="left:2.91%;top:3.74%;width:94.17%;height:5.71%;--r:16px"></span><span class="ho" style="left:23.30%;top:11.43%;width:53.40%;height:14.95%;--r:16px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:2.91%;top:3.74%;width:94.17%;height:5.71%;background-image:url(../img/detail_top.webp);background-size:106.2% 1750.0%;background-position:50.00% 3.96%;--z:0.18;--s:1.1;--k:0;--dx:-0.03;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:23.30%;top:11.43%;width:53.40%;height:14.95%;background-image:url(../img/detail_top.webp);background-size:187.3% 669.1%;background-position:50.00% 13.44%;--z:0.1;--s:1.1;--k:1;--dy:0.015;--r:16px"></span>
-       <span class="lp" aria-hidden="true" style="left:76.21%;top:4.40%;width:21.36%;height:4.40%;background-image:url(../img/detail_top.webp);background-size:468.2% 2275.0%;background-position:96.91% 4.60%;--z:0.34;--s:1.5;--k:2;--dx:0.067;--dy:0.022;--r:20px"></span>
+       <div class="vw"><img src="../img/detail_top.webp" alt="Every policy page: Share at the top right, beside Emergency" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_sharechip.webp" alt="" aria-hidden="true" decoding="async" style="--x:65.89;--y:3.21;--w:42.99;--z:0.44;--k:0;--fx:-1.4;--fy:-8.2;--fs:0.435">
+       <img class="el" src="../img/el_logo.webp" alt="" aria-hidden="true" decoding="async" style="--x:38.35;--y:9.45;--w:23.30;--z:0.3;--k:1;--fx:-1.4;--fy:4.9;--fs:0.417">
       </div>
      </div>
      <div class="es3">
-      <div class="p3" style="--w:1.5;--ar:389/124;--vr:.055">
-       <div class="vw"><img src="../img/crop_pcard.webp" alt="Portfolio policy card for ICICI Health with a Share Policy button beside View details" loading="lazy" decoding="async"><span class="ho" style="left:2.06%;top:3.23%;width:51.41%;height:46.77%;--r:12px"></span><span class="ho" style="left:51.41%;top:58.87%;width:44.22%;height:33.87%;--r:10px"></span><span class="ho" style="left:4.63%;top:58.87%;width:44.22%;height:33.87%;--r:10px"></span></div>
-       <span class="lp" aria-hidden="true" style="left:2.06%;top:3.23%;width:51.41%;height:46.77%;background-image:url(../img/crop_pcard.webp);background-size:194.5% 213.8%;background-position:4.23% 6.06%;--z:0.12;--s:1.1;--k:0;--dx:-0.03;--dy:-0.035;--r:12px"></span>
-       <span class="lp" aria-hidden="true" style="left:51.41%;top:58.87%;width:44.22%;height:33.87%;background-image:url(../img/crop_pcard.webp);background-size:226.2% 295.2%;background-position:92.17% 89.02%;--z:0.14;--s:1.08;--k:1;--dx:0.03;--dy:0.02;--r:10px"></span>
-       <span class="lp" aria-hidden="true" style="left:4.63%;top:58.87%;width:44.22%;height:33.87%;background-image:url(../img/crop_pcard.webp);background-size:226.2% 295.2%;background-position:8.29% 89.02%;--z:0.3;--s:1.3;--k:2;--dx:-0.02;--dy:0.045;--r:10px"></span>
+      <div class="p3" style="--w:1.3;--ar:389/124;--vr:.05">
+       <div class="vw"><img src="../img/crop_pcard.webp" alt="Portfolio policy card for ICICI Health with a Share Policy button beside View details" loading="lazy" decoding="async"></div>
+       <img class="el" src="../img/el_pbtn.webp" alt="" aria-hidden="true" decoding="async" style="--x:-1.11;--y:59.98;--w:53.63;--z:0.3;--k:0;--fx:1.7;--fy:-11.7;--fs:0.820">
       </div>
      </div>
     </div>
@@ -1022,7 +1016,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="cmp"><p class="gen"><span>Generic</span><s>Share your health insurance policy.</s></p><p class="per"><span>Personalised</span>Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.</p><em>Proposed</em></div>
     <div class="meta"><span>Built from</span><div><span>Sum insured</span><span>Insured members</span></div><span>Share with</span><div><span>Spouse</span><span>Insured parents</span></div></div></article>
    <article class="pc g-cream" style="color:var(--k-apricot)"><span class="k">Life and term</span><h4>Only the nominee can claim</h4>
-    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your life policy with your family.</s></p><p class="per"><span>Personalised</span>Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.</p><em class="d">In the app design</em></div>
+    <div class="cmp"><p class="gen"><span>Generic</span><s>Share your life policy with your family.</s></p><p class="per"><span>Personalised</span>₹14 lakhs of future protection becomes useless if nominees can't access the policy.</p><em class="d">In the app design</em></div>
     <div class="meta"><span>Built from</span><div><span>Nominee</span><span>Sum assured</span></div><span>Share with</span><div><span>Nominee</span><span>Spouse</span></div></div></article>
    <article class="pc g-sky" style="color:var(--k-ice)"><span class="k">Group</span><h4>Other people are covered too</h4>
     <div class="cmp"><p class="gen"><span>Generic</span><s>Share your group insurance policy.</s></p><p class="per"><span>Personalised</span>Ramesh and Rohan are covered by this policy. Do they know where to find it?</p><em>Proposed</em></div>
@@ -1220,7 +1214,7 @@ const EP={
   L:["Opening the app. <strong>Home cards compete for a glance.</strong>","Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.","\"Your family will lose 80L future security if you are not shared.\"","Their own policy card, insurer logo and amount, with <strong>Share policy</strong>.","They recognise their own policy and tap Share policy."],
   d:["Insurer","Plan","Sum assured","Shared or not"]},
  detail:{w:"Strongest reason:",t:"Right Beside the Nominee",c:"Share sits on the nominee's own row",img:"detail_nominee",alt:"Policy detail page, nominee row with Share and a red warning",ring:[73,40.5,21,5.5],bg:"--apricot",k:"--k-apricot",a:[51.5,43.2],
-  L:["Reading a life policy: cover, premium, <strong>the nominee.</strong>","The nominee's name is on screen. <strong>The person to share with is already on their mind.</strong>","\"Policy is not shared with the nominee, your family could lose 14 lakhs of future security if the nominee is unaware of it.\"","<strong>Share on the nominee's own row</strong>, plus a share card further down the page.","They share with the nominee in one tap, already chosen."],
+  L:["Reading a life policy: cover, premium, <strong>the nominee.</strong>","The nominee's name is on screen. <strong>The person to share with is already on their mind.</strong>","\"₹14 lakhs of future protection becomes useless if nominees can't access the policy.\"","<strong>Share on the nominee's own row</strong>, plus a share card further down the page.","They share with the nominee in one tap, already chosen."],
   d:["Nominee","Relationship","Share of cover","Sum assured"]},
  buy:{w:"People already known:",t:"The Next Step After Buying",c:"Insured members, ready to tap",img:"success_group",alt:"Payment successful, share policy with insured members Ramesh and Rohan",ring:[3,55.5,94,27],bg:"--ice",k:"--k-ice",a:[79,66],
   L:["Just bought a group policy, after entering <strong>every member's details.</strong>","The task feels done and <strong>the people are already known.</strong> One more small step is easy.","\"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.\"","The insured members' faces on the success screen, <strong>one tap each.</strong>","They share with each insured member before leaving the screen."],

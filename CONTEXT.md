@@ -1409,6 +1409,27 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   Every policy page and Portfolio cards; the stage plays all seven. The stray corner was a highlight outline drawn
   on the Explore source screen; the lifted tile is now cropped inside it and the slot covers the rest. Portfolio
   cards shows the real card crop only, because there is no full Portfolio screen in the assets (ask Dhanesh for it).
+- Stage pieces rebuilt crisp (Dhanesh, 29 Dec): "its not looking good ... see how they use elements and make it UI
+  stunning. also avoid those extra rounded corners. for images use can use claude or figma". What the reference
+  does (his recording, studied as stills): one big card in front of the screen, small chips beside it, real objects
+  around it, every piece sharp and in its own shape. Built: the six screens re-exported from Figma at 3x (saved at
+  2x under the same file names and framing); each lifted piece is its own image cut in its true shape (home card,
+  nominee card, black Share button, question card, the two insured-member avatars, risk card, Share Now, Share
+  Policy tile, Explore pill, Share chip, insurer logo); pieces sit over where they live on the screen and grow out
+  of that spot; the product's own 3D illustrations (family, locked folder, shield, clipboard, cash) are the
+  objects. Removed: pale slots, blob radii, crops with cut-off text. Class `el` (+ `ob` for illustrations).
+  The designer's black outline round Share Policy on the Explore frame is painted out in the export.
+  Portfolio cards still has only a 1x crop: the real Portfolio screen is still needed.
+- Figma export (works from the cloud session): `download_assets` with `defaultScale` 3 gives a URL on
+  www.figma.com, which is allowed. `get_screenshot` stays at 1x. Exports have a white background, so shapes are cut
+  by flood fill. `download_assets` on a whole screen returns a very long list; small nodes are cheap.
+- The nominee warning in the Figma file now reads "₹14 lakhs of future protection becomes useless if nominees
+  can't access the policy." The page's two quotes of the older line were changed to match the screen. **Open:**
+  which line shipped.
+- Why it matters (Dhanesh, 29 Dec): "its about why share matter so its not directly related to UI and UX that
+  created, so dont use screens. here we can use people or other image". The three cards now carry a family member
+  with a locked folder, a medical clipboard marked no, and a family under an umbrella, all from the product's own
+  illustration set in the Figma file. Rule: screens only where the point is about the UI.
 - First screen copy (Dhanesh, 29 Dec): "this is too much text to read on hero section". It is now one line per
   point: what it is (small line above), the headline, "I brought Share Policy to the moments where sharing makes
   sense.", "3.2x more people started sharing in the first week.", and the role as "Senior Product Designer ·
