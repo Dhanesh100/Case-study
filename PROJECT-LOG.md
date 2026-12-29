@@ -1347,3 +1347,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   under the same names. Each was compared with the old image first; framing is identical, so nothing else moved.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean; the flow prototype plays through.
 
+## 29 Dec 2026 — Share policy V7: flat charcoal instead of the navy gradient
+
+- Dhanesh: the dark blue gradient background does not look good and should go with the overall look. The hero text
+  side and the entry section are now flat charcoal, as in the Shoppers Stop case study; the stage tile is flat blue.
+  Flat CoverSure blue and an all-light version were rendered as alternatives and offered to him.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean.
+
