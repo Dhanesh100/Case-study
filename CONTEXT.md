@@ -1401,6 +1401,20 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   the screen, and every phone there (entry stage, prototype, report and access screens) lost its black frame. Still
   as before: the thin pulse on tappable parts of the prototype (it shows what is clickable, and has its own switch)
   and the small pink labels beside the Know more stage.
+- All seven entry points in one stage (Dhanesh, 29 Dec, on the "3 more" row): "these 3 also in same style ... that
+  extra round corner not looking good ... motion and transaction from one entry point to another is not coming well
+  ... speed pace need to be bit fast initially and then slower and those other elements also need to be ... bit late
+  than main screen, means it will feel like those other elements following that main screen". Done: the separate row
+  of three tiles is gone. The list beside the stage now has the 4 moments and, under "3 more, always there", Explore,
+  Every policy page and Portfolio cards; the stage plays all seven. The stray corner was a highlight outline drawn
+  on the Explore source screen; the lifted tile is now cropped inside it and the slot covers the rest. Portfolio
+  cards shows the real card crop only, because there is no full Portfolio screen in the assets (ask Dhanesh for it).
+- Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
+  edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
+  behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
+  in 1.5s with a very fast start and a long slow finish; pieces start 70 ms after the screen, 55 ms apart, from 40%
+  size, with a slight overshoot; the Share control is last. There is no flat pause any more. Each entry point shows
+  for 3.8s. On phones the stage sits above the names, and tapping a name brings the stage into view.
 - Motion for the whole page (Dhanesh, 29 Dec): a second recording (a Starling Bank motion set) as the reference for
   "unfold content one by one ... clutter free and easy to focus and scan". What it does: one short line and one
   visual per beat, a piece or a number popping in on each beat, the key number coloured. Applied so far: the first

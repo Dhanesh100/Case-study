@@ -1303,3 +1303,14 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   of ringed; Know more's entry stage lifts the entry point instead of pulsing a ring; all phones in Know more are
   clean cards without a black frame. Checked at 1440 and 390: no overflow, no script errors, axe clean.
 
+## 29 Dec 2026 — Share policy V7: seven entry points in one stage, motion matched to the reference
+
+- Dhanesh: put the three always-on entry points in the same style, fix the extra round corner, and make the change
+  from one entry point to the next fast at first and then slower, with the smaller pieces following the screen.
+- The reference recording was sampled at 30 frames a second and our transition sampled the same way in slow motion.
+- Built: one stage for all seven (4 moments, then 3 more: Explore, every policy page, portfolio cards); the row of
+  three tiles is removed. One continuous turn with no flat pause; the screen leads and its pieces trail by 70 ms and
+  up. The Explore highlight outline no longer shows. On phones the stage is above the names.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, auto-advance through all
+  seven and wrap, tap and pause, reduced motion static.
+
