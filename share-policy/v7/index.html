@@ -190,9 +190,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .phone .vp>div::-webkit-scrollbar{display:none}
 .phone .fr{position:relative}
 .phone img{width:100%}
-.ring{position:absolute;border-radius:12px;box-shadow:0 0 0 3px var(--cobalt),0 0 0 9px rgba(46,136,193,.25);pointer-events:none;opacity:0;transition:opacity .4s}
-.ring.on{opacity:1;animation:rp 1.8s var(--ease) infinite}
-@keyframes rp{50%{box-shadow:0 0 0 3px var(--cobalt),0 0 0 14px rgba(46,136,193,0)}}
 /* annotation pills, as in the Shoppers Stop component cards */
 .ann{position:absolute;right:calc(100% + 10px);display:flex;align-items:center;gap:4px;transform:translateY(-50%);opacity:0;transition:opacity .4s,transform .5s var(--ease);pointer-events:none;white-space:nowrap}
 .ann span{font:600 12px/1 var(--head);color:var(--tag);background:var(--tagbg);border:1px solid var(--tagbd);border-radius:999px;padding:6px 10px}
@@ -637,7 +634,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .al3 .im{height:184px;border-radius:14px;display:grid;place-items:center;padding:16px;overflow:hidden}
 .al3 .cw{position:relative;display:block;max-width:100%}
 .al3 .im img{display:block;max-width:100%;max-height:140px;width:auto;border-radius:12px;box-shadow:0 18px 30px -18px color-mix(in srgb,var(--navy) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--navy) 7%,transparent)}
-.hit{position:absolute;border-radius:10px;box-shadow:0 0 0 2.5px var(--b-night-1),0 0 0 7px color-mix(in srgb,var(--b-night-1) 22%,transparent);pointer-events:none}
 /* ---- 29 Dec: entry points one at a time (the screen flips in flat, tilts, and the entry point lifts off) ---- */
 .es{--pw:clamp(220px,20vw,288px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,72px);align-items:center;margin-top:10px}
 .esh{min-width:0}
@@ -705,6 +701,15 @@ button{font:inherit;color:inherit;cursor:pointer}
  .fpc{gap:7px}
  .fpc .tagf{font-size:11.5px;padding:6px 9px}
 }
+/* ---- 29 Dec: no rings, glows or device frames; the control or the entry point lifts off as its own piece ---- */
+.hit{position:absolute;border-radius:8px;background-repeat:no-repeat;background-color:var(--card);transform:scale(var(--hs,1.2));box-shadow:0 14px 22px -10px color-mix(in srgb,var(--navy) 55%,transparent),0 2px 5px -1px color-mix(in srgb,var(--navy) 22%,transparent);pointer-events:none}
+.js .ub.in .hit{animation:hpop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--k,0)*130ms + 650ms)}
+@keyframes hpop{from{transform:none;box-shadow:none}}
+.phone{background:var(--card);padding:0;border-radius:36px 36px 0 0;box-shadow:0 40px 70px -34px color-mix(in srgb,var(--navy) 45%,transparent),0 0 0 1px color-mix(in srgb,var(--navy) 7%,transparent)}
+.ring{position:absolute;border-radius:12px;background-repeat:no-repeat;background-color:var(--card);pointer-events:none;opacity:0;box-shadow:0 18px 30px -14px color-mix(in srgb,var(--navy) 55%,transparent),0 2px 6px -1px color-mix(in srgb,var(--navy) 20%,transparent);transition:opacity .3s,transform .7s cubic-bezier(.3,1.35,.5,1)}
+.ring.on{opacity:1;transform:scale(1.045)}
+.dev{background:var(--card);padding:0;border-radius:38px;box-shadow:0 40px 70px -34px color-mix(in srgb,var(--k-butter) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--k-butter) 10%,transparent)}
+.dvp{border-radius:38px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -740,7 +745,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .trust{grid-template-columns:1fr}
  .tldr,.why,.kmg,.mhd,.whx,.al3{grid-template-columns:1fr}
  .wh{max-width:22ch}
- .al3 li{flex-direction:row;align-items:center;padding:10px}.al3 .im{flex:0 0 52%;height:112px;padding:10px}.al3 .im img{max-height:92px;border-radius:8px}.hit{border-radius:6px;box-shadow:0 0 0 2px var(--b-night-1),0 0 0 5px color-mix(in srgb,var(--b-night-1) 22%,transparent)}
+ .al3 li{flex-direction:row;align-items:center;padding:10px}.al3 .im{flex:0 0 52%;height:112px;padding:10px}.al3 .im img{max-height:92px;border-radius:8px}.hit{border-radius:6px}
  .pgrid{grid-template-columns:1fr}
       .d3{grid-template-columns:1fr;justify-items:start;gap:14px}
  .d3 .dstep{width:100%}
@@ -914,9 +919,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="jal" id="always">
      <p class="jl"><b>3 more</b>, always there for people who come looking</p>
      <ul class="al3 ub">
-      <li class="g-cream"><div class="im"><span class="cw"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"><i class="hit" style="left:59.4%;top:27%;width:36.6%;height:65%"></i></span></div><p><b>Explore</b>, under family cover.</p></li>
-      <li class="g-sky"><div class="im"><span class="cw"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"><i class="hit" style="left:77.7%;top:11.5%;width:18.5%;height:14%"></i></span></div><p><b>Every policy page</b>, Share at the top right.</p></li>
-      <li class="g-rose"><div class="im"><span class="cw"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"><i class="hit" style="left:5.2%;top:61%;width:42.8%;height:28%"></i></span></div><p><b>Portfolio cards</b>, Share on each card.</p></li>
+      <li class="g-cream"><div class="im"><span class="cw"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"><i class="hit" style="--hs:1.1;left:59.4%;top:27%;width:36.6%;height:65%;background-image:url(../img/crop_explore.webp);background-size:273.2% 153.8%;background-position:93.69% 77.14%"></i></span></div><p><b>Explore</b>, under family cover.</p></li>
+      <li class="g-sky"><div class="im"><span class="cw"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"><i class="hit" style="left:77.7%;top:11.5%;width:18.5%;height:14%;background-image:url(../img/crop_ptop.webp);background-size:540.5% 714.3%;background-position:95.34% 13.37%"></i></span></div><p><b>Every policy page</b>, Share at the top right.</p></li>
+      <li class="g-rose"><div class="im"><span class="cw"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"><i class="hit" style="left:5.2%;top:61%;width:42.8%;height:28%;background-image:url(../img/crop_pcard.webp);background-size:233.6% 357.1%;background-position:9.09% 84.72%"></i></span></div><p><b>Portfolio cards</b>, Share on each card.</p></li>
      </ul>
     </div>
    </div>
@@ -949,7 +954,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    </div>
    <div class="tint" id="stt" style="background:var(--mint);color:var(--k-mint)"><h4 id="sc">Their own policy, logo and amount on Home</h4><span class="hint">Scroll inside to explore more</span>
     <div class="phw"><span class="ann" id="an1"><span>Nudge</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4.5 3 3 3-3 3"/></svg></span><span class="ann" id="an2"><span>CTA</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4.5 3 3 3-3 3"/></svg></span>
-     <div class="phone"><div class="vp"><div id="svp" tabindex="0" role="region" aria-label="Entry point screen, scroll inside"><div class="fr"><img id="si" src="../img/home_term.webp" alt="Homepage with the HDFC Click 2 Protect card: your family will lose 80L"><span class="ring" id="sr" style="left:52%;top:44%;width:43%;height:22.5%"></span></div></div></div></div>
+     <div class="phone"><div class="vp"><div id="svp" tabindex="0" role="region" aria-label="Entry point screen, scroll inside"><div class="fr"><img id="si" src="../img/home_term.webp" alt="Homepage with the HDFC Click 2 Protect card: your family will lose 80L"><span class="ring" id="sr" style="left:52%;top:44%;width:43%;height:22.5%;background-image:url(../img/home_term.webp);background-size:232.6% 444.4%;background-position:91.23% 56.77%"></span></div></div></div></div>
     </div>
    </div>
   </div>
@@ -1220,7 +1225,7 @@ function show(k){const e=EP[k];cur=k;
  $('sv').hidden=!e.v;vflip.run();
  $('sd').innerHTML=e.d.length?'Built from their data: '+e.d.map(x=>`<span>${x}</span>`).join(''):'Built from their data: nothing personal yet. This one explains first.';
  sr.classList.remove('on');an.forEach(a=>a.classList.remove('on'));svp.style.opacity=RM?1:0;
- const swap=()=>{si.src=`../img/${e.img}.webp`;si.alt=e.alt;const[l,t,w,h]=e.ring;Object.assign(sr.style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%'});
+ const swap=()=>{si.src=`../img/${e.img}.webp`;si.alt=e.alt;const[l,t,w,h]=e.ring;Object.assign(sr.style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%',backgroundImage:`url(../img/${e.img}.webp)`,backgroundSize:`${1e4/w}% ${1e4/h}%`,backgroundPosition:`${l/(100-w)*100}% ${t/(100-h)*100}%`});
   const go=()=>{svp.scrollTop=0;svp.style.opacity=1;place()};if(si.complete&&si.naturalWidth)go();else si.addEventListener('load',go,{once:true})};
  RM?swap():setTimeout(swap,200);
  light();bar();schedule()}

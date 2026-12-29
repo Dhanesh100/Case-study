@@ -1299,4 +1299,7 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   black frame too.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, auto-advance, tap, pause
   and reduced motion all work.
+- Later the same day, the same rule applied to the rest of V7: always-on tiles show the Share control lifted instead
+  of ringed; Know more's entry stage lifts the entry point instead of pulsing a ring; all phones in Know more are
+  clean cards without a black frame. Checked at 1440 and 390: no overflow, no script errors, axe clean.
 

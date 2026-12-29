@@ -1396,6 +1396,11 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   always the last and highest piece. Where a piece left the screen there is only a pale slot. The first screen's
   phone lost its black frame the same day. Rule for every case study: no dark overlays, device frames, glows or
   thick outlines on UI.
+  The same day the rule was carried through the rest of V7: the rings on the three always-on tiles became the Share
+  control lifted as its own piece; in Know more the entry stage's pulsing ring became the entry point lifted off
+  the screen, and every phone there (entry stage, prototype, report and access screens) lost its black frame. Still
+  as before: the thin pulse on tappable parts of the prototype (it shows what is clickable, and has its own switch)
+  and the small pink labels beside the Know more stage.
 - Motion for the whole page (Dhanesh, 29 Dec): a second recording (a Starling Bank motion set) as the reference for
   "unfold content one by one ... clutter free and easy to focus and scan". What it does: one short line and one
   visual per beat, a piece or a number popping in on each beat, the key number coloured. Applied so far: the first
