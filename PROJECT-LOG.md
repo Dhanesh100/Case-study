@@ -1341,3 +1341,9 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, entry stage auto-advance
   and reduced motion as before, flow prototype plays one full loop and pauses on a tapped step.
 
+## 29 Dec 2026 — Share policy V7: share flow screens re-exported sharp
+
+- Nine screens (six in the flow, three more in the clickable prototype) re-exported from Figma at 3x and saved at 2x
+  under the same names. Each was compared with the old image first; framing is identical, so nothing else moved.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean; the flow prototype plays through.
+

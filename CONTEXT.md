@@ -1462,7 +1462,11 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   a tap dot presses Share, the people sheet rises, a tap on a person brings the details, Share policy brings the
   success sheet, it closes, the Shared With tab pushes the access page in from the right, then the report rises. The
   six step names beside it follow along; tapping a step pauses on it; Pause and Play; static under reduced motion.
-  Screens are still the 1x exports.
+- Share flow screens are sharp (29 Dec): the six flow screens and the three extra screens of the clickable prototype
+  (shared with, history, how it works) were re-exported from Figma at 3x and saved at 2x under the same names and
+  framing, so hotspots and tap positions did not move. Nodes: landing 1227:36752, people 1227:34640, details
+  1227:34643, success 1227:34642, access 1595:45541, report page 1313:36560, shared with 1562:36358, history
+  1562:35996, how it works 515:29750.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
