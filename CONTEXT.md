@@ -1371,8 +1371,8 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   open and the picture beside it changes; step cards in a row that scrolls with arrow buttons. Its motion is sparse:
   a 6-second looping hero video, one slow marquee, a nav that hides on scroll, snap rows, tabs. No scroll fade-ins,
   no parallax. Taken into V7: Summary figures as four white stat cards; Flow steps show only the active step's line;
-  the three always-on entry points sit on tinted tiles with a ring on the Share control; arrow buttons under the four
-  moments where that row scrolls. Not taken, by rule: the marquee and the swapping heading word (key sentences stay
+  the three always-on entry points sit on tinted tiles with a ring on the Share control. (The arrow buttons under the
+  four moments went the same day, when that row became one stage.) Not taken, by rule: the marquee and the swapping heading word (key sentences stay
   static, motion must replace text or screens), tag pills on cards (no capsules), saturated full-bleed bands (colour).
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
