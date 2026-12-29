@@ -1409,6 +1409,12 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   Every policy page and Portfolio cards; the stage plays all seven. The stray corner was a highlight outline drawn
   on the Explore source screen; the lifted tile is now cropped inside it and the slot covers the rest. Portfolio
   cards shows the real card crop only, because there is no full Portfolio screen in the assets (ask Dhanesh for it).
+- First screen copy (Dhanesh, 29 Dec): "this is too much text to read on hero section". It is now one line per
+  point: what it is (small line above), the headline, "I brought Share Policy to the moments where sharing makes
+  sense.", "3.2x more people started sharing in the first week.", and the role as "Senior Product Designer ·
+  Strategy · UX · UI · Copy". Removed from the first screen and still stated in The Short Version just below: that
+  Share Policy already existed, and that the reason is written from the user's own policy (the Reason label on the
+  hero visual also shows it). The same cut was made in My skills (six lines shortened) and the Messages lead.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;

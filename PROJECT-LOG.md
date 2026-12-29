@@ -1314,3 +1314,9 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, auto-advance through all
   seven and wrap, tap and pause, reduced motion static.
 
+## 29 Dec 2026 — Share policy V7: less text in the first screen
+
+- Dhanesh: the hero has too much text to read. Cut to one line per point (idea, result, role); the headline's last
+  phrase now breaks as "Right Reason / to Share." The six My skills lines and the Messages lead were shortened too.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean.
+
