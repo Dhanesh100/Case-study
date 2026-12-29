@@ -1329,3 +1329,15 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - The Figma file has a newer nominee warning line; the page quotes now match it. Open: which line shipped.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean, auto-advance and reduced motion as before.
 
+## 29 Dec 2026 — Share policy V7: one palette, one grid, less text; flow as an autoplay prototype
+
+- Dhanesh's comments on the page: remove the role and the line under the headline from the first screen, write only
+  CoverSure above it, make the background subtle, remove What This Shows, and show the flow as an autoplay prototype
+  where a tap leads to the next screen. All six done.
+- Dhanesh: the overall UI has too many colours, too much text, and poor alignment, placement and layout. Rebuilt on
+  one palette (white cards on a neutral page, navy and blue for the main idea, one pale blue behind UI) and one grid
+  (same edges, label, heading and Know more position in every section). Visible text cut in every section; reasoning
+  that left the page moved into Know more.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, entry stage auto-advance
+  and reduced motion as before, flow prototype plays one full loop and pauses on a tapped step.
+

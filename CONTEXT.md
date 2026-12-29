@@ -1436,6 +1436,33 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   Strategy · UX · UI · Copy". Removed from the first screen and still stated in The Short Version just below: that
   Share Policy already existed, and that the reason is written from the user's own policy (the Reason label on the
   hero visual also shows it). The same cut was made in My skills (six lines shortened) and the Messages lead.
+- First screen, cut again (Dhanesh, 29 Dec, comments on the page): "remove role from here", "remove this as well"
+  (the line under the headline), "just write CoverSure". The first screen is now CoverSure, the headline, the 3.2x
+  line and the real UI. What Share Policy is and the role sit in the first section below it (heading "Share Policy
+  Sends Your Insurance to Family. It Existed, but Wasn't Discovered." and the "My role" column). This departs from
+  rule 6 (what it is and the role on the first screen) at his ask; he was told.
+- Palette (Dhanesh, 29 Dec): "this BG not looking good, its not looking subtal" and "overall UI of this case study
+  not looking good, to many colours, text and not proper alginment and placement and layout as well. need to improve
+  alot". The 25 Dec banner-style backgrounds (one pastel per section) are retired. Now: neutral page, every section a
+  white card; navy with one blue glow only for the hero text side and the entry section; one pale blue (`--tint`)
+  behind real UI and tiles; brand blue (`--blue`) for numbers, ticks and progress; lime only on navy; red only on the
+  completion dip. Know more panels use the same palette. Do not bring back a different tint per section.
+- One grid (same message): every section is a card with the same padding (`--px`, `--py`), so labels and headings
+  share one left edge. Order is always label, heading, one lead line, the visual, then Know more at the bottom left
+  inside the card (the entry Know more sits inside the navy card). Sections are 24px apart.
+- Text cut (same message): the Summary heading now says what the product is, with three one-line columns, four stat
+  tiles of one line each and one base line. The Problem lead is gone (the pairs carry it; "people open the app to
+  manage, pay or buy" lives in the entry section only). Entry: the 3.2x beside the heading is gone (it is in the hero,
+  Summary and Results), the three reasons are a plain numbered row, each entry point is one line "name, when".
+  Messages and Flow leads are one line. Flow's "can't recall a downloaded PDF" note and Results' "What I'd measure
+  next" moved into their Know more.
+- "What This Shows" (My skills) section removed at his ask (29 Dec, comment on the page).
+- Flow is an autoplay prototype (Dhanesh, 29 Dec): "create auto play prototype for each screen and flow. like real and
+  proper motion. because this is not feel like user click and next screen will appeaed". One phone: the list scrolls,
+  a tap dot presses Share, the people sheet rises, a tap on a person brings the details, Share policy brings the
+  success sheet, it closes, the Shared With tab pushes the access page in from the right, then the report rises. The
+  six step names beside it follow along; tapping a step pauses on it; Pause and Play; static under reduced motion.
+  Screens are still the 1x exports.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
