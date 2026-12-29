@@ -1474,6 +1474,37 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   framing, so hotspots and tap positions did not move. Nodes: landing 1227:36752, people 1227:34640, details
   1227:34643, success 1227:34642, access 1595:45541, report page 1313:36560, shared with 1562:36358, history
   1562:35996, how it works 515:29750.
+- **Art direction 2 (Dhanesh, 29 Dec, 15:02 UTC):** "Still overall look and feel of case study not looking good for
+  10 plus years of design experience designer. And also not looking modern ui. So solve this", after "That dark blue
+  tone not looking good but use another blue tone that suits and goes well" and "Suggest option". He also asked for a
+  full design audit (expert designer, product lead, founder); its ranked fixes were taken in. What changed, and what
+  now holds for V7 (it supersedes the "every section is a card" and charcoal bullets above):
+  - **One blue.** `--blue` (#2456d6) fills the first screen, the key decision chapter and the ending. `--pale`
+    (#dfe9fb) sits behind real UI and behind the Right Reason chapter. No charcoal, no navy. A comparison of pale,
+    bright and steel blue was shown to him; bright is applied, his pick is open.
+  - **Open chapters.** No white card around every section. The page is white; text chapters sit straight on it;
+    colour appears only on the first screen, the key decision (blue), Right Reason (pale) and tiles behind UI.
+  - **The page is built around the title.** Place and Moment (the seven entry points) and Reason (the message from
+    their own policy) are one main idea in two attached chapters, about 42% of the desktop page (was 19%). Why it
+    matters and Why people didn't share are one set-up chapter. Nav: Summary, Problem, Place and Moment, Reason,
+    Flow, Results.
+  - **One type scale:** display (PP Eiko, the title and the key decision), numeral, heading, lead, body 17px, small
+    14px. Two typefaces (PP Eiko, PP Pangram Sans). Labels are sentence case, not tracked capitals.
+  - **Three corner sizes:** 32 (chapters), 16 (panels and cards), pill.
+  - **Know more is a quiet underlined link**, not a black pill.
+  - **Key decision** now reads What I saw, What it meant, What I chose, What I left out (banners and push pop-ups;
+    his reason for leaving them out is not recorded, so none is stated).
+  - **First screen:** two sharp real pieces (the nominee row with its warning, the after-purchase question) with
+    three labels, Place, Moment, Reason. The home card that reads "loose 80L" is no longer in the first screen; it is
+    still in the stage and the message diagram because it is the real design. Whether "loose" is live is open.
+  - **Stage:** tilt reduced to 12 degrees so the screen stays sharp; the 3D illustrations no longer sit over the UI.
+  - The four stat tiles under the short version are gone (3.2x and 2x live in the first screen and Results; 7 entry
+    points and no banners live in the key decision). Footer links to V1 to V6 removed.
+  - Every new rule sits under `body.v8` in one block at the end of the stylesheet, "29 Dec: art direction 2".
+  - **Photo for the first screen (his ask, 29 Dec):** a relaxed person doing an everyday thing, in the style of his
+    Pinterest photography board (he sent the link on 29 Dec; it opens only when signed in, so it was not
+    seen). "Don't use magnific directly without confirmation." His personal Figma team had no AI credits on 29 Dec. A
+    card asks him where the photo comes from; until then the first screen shows the two product pieces.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;

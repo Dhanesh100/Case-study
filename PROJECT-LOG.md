@@ -1354,3 +1354,17 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   Flat CoverSure blue and an all-light version were rendered as alternatives and offered to him.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean.
 
+## 29 Dec 2026 — Share policy V7: one art direction for the whole page
+
+- Dhanesh: the overall look still does not read as the work of a designer with ten years' experience, and is not
+  modern. He also asked for a full design audit; its ranked fixes were used.
+- One blue for the first screen, the key decision and the ending; pale blue behind real UI. Open chapters instead of a
+  card around every section. One type scale, two typefaces, three corner sizes, sentence-case labels, Know more as a
+  quiet link.
+- The page is rebuilt around the title: Place and Moment, then Reason, as one main idea (about 42% of the desktop
+  page, was 19%). Why it matters and the problem are one set-up chapter. Stat tiles and the links to earlier versions
+  are gone.
+- First screen: two sharp real pieces with three labels; the person photo waits on his choice of source.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean; stage, flow prototype, reduced motion and all six
+  Know more panels work.
+
