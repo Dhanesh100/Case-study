@@ -1272,3 +1272,19 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
     ring on the Share control, the same ring language as the prototype's tap hints.
   - Entry points: previous and next buttons under the four moments at widths where that row scrolls sideways.
 - Checked at 1440, 1024 and 390: no overflow, no script errors, axe clean, six Know more panels, stage and arrows work.
+
+## 29 Dec 2026 — Share policy V7: entry points one at a time, and the page unfolds in beats
+
+- Dhanesh sent two screen recordings and 18 reference images. First recording (Linktree's phone cluster): show each
+  entry point one after another instead of all at once. Second recording (a Starling Bank motion set): content that
+  unfolds one piece at a time across the whole case study. Both were studied from stills.
+- Built into V7:
+  - Entry points: the row of four phones is now one stage. The four moments stay listed beside it; the selected
+    screen flips in flat, tilts, and the entry point lifts off it with a ring on the Share control. Auto-advance in
+    view, tap to choose, Pause/Play, static under reduced motion. Phones get a 2x2 grid of names above the stage.
+  - First screen: three real crops (nominee row, after-purchase card, home card) labelled Place, Moment and Reason
+    pop in one by one as the matching phrase of the headline lights up. The headline itself never moves.
+  - Lists unfold one item at a time when scrolled to: summary, figures, why cards, why-first steps, always-on tiles.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, stage auto-advances,
+  tap and pause work, reduced motion shows the lifted state with no auto-advance, every list ends fully visible.
+

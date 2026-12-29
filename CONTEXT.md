@@ -1380,6 +1380,24 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   one tap does. Heading: "Their own data becomes their reason to share". Facts light up one by one with their marker.
 - About 10.9k px tall on desktop (V5 12.5k) and 18k on a phone (V5 19k). The flow strip and the prototype are merged.
 - Checked at 1440 and 390: no overflow, no script errors, axe WCAG 2 AA clean; reduced motion stops every movement.
+- Entry points, one after another (Dhanesh, 29 Dec): "instead of current showing all entry point at once, showcase
+  one after the another ... so it will look interesting and reduce users load and less clutter". Reference: his
+  screen recording of Linktree's phone cluster (studied from stills only, the moving video was not watched). V7 now
+  has one stage for the four moments: all four names stay listed beside it; the selected one shows its real screen,
+  which flips in flat, tilts, and has the entry point lift off the screen with a ring on the Share control. It
+  auto-advances while in view, stops when a name is tapped, has Pause/Play, and is static under reduced motion.
+  On phones the names are a 2x2 grid above the stage. Do not go back to four phones side by side.
+- Motion for the whole page (Dhanesh, 29 Dec): a second recording (a Starling Bank motion set) as the reference for
+  "unfold content one by one ... clutter free and easy to focus and scan". What it does: one short line and one
+  visual per beat, a piece or a number popping in on each beat, the key number coloured. Applied so far: the first
+  screen builds in three beats (Place, Moment, Reason, each a real crop that pops in as its phrase of the headline
+  lights up) and the lists (summary, figures, why cards, why-first steps, always-on tiles) unfold one item at a time
+  when scrolled to. Kept from his rules: headings and key sentences never move, swap or hide; nothing a scanning
+  reader needs sits only inside a step. Not done yet: turning Problem or Messages into the same one-at-a-time stage.
+- 18 UI reference images (Dhanesh, 29 Dec): people in a real situation with a few floating product UI pieces, and
+  overlapping cropped cards with small labels on a flat tint. Used: the first screen's three overlapping real crops
+  with labels. Not used: a person or lifestyle photo, because there is no real one for Share Policy yet (the only
+  real people asset found is the 3D family illustration in CoverSure-design-system, home-insurance landing).
 
 **How the audience reads (Dhanesh, 21 Dec 2026).** Founders and product leads scan first: headings, bold, numbers,
 visuals. They read further only if the scan impresses them; if the scan is hard to follow they skip the case study.
