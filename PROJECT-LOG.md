@@ -1259,3 +1259,16 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
     is gone.
 - Checked at 1440, 1024, 950 and 390: no overflow, no script errors, axe clean, six Know more panels, stage steps to 6
   and loops, pause and tap work.
+
+## 29 Dec 2026 — Share policy V7: ideas from Linktree's link-in-bio page
+
+- Dhanesh asked for a review of https://linktr.ee/features/link-in-bio (screens, section layout, motion) and for the
+  ideas that fit to be used in the case study, keeping our colours. The page was opened in a browser and scrolled
+  frame by frame; findings recorded in CONTEXT.md §25.
+- Built into V7:
+  - Summary: the four figures are white stat cards in a row instead of numbers under a rule.
+  - Flow: only the active step shows its line; the other five are dimmed titles. Auto-step, tap and pause unchanged.
+  - Entry points: the three always-on entry points sit on cream, sky and rose tiles at a larger size, each with a
+    ring on the Share control, the same ring language as the prototype's tap hints.
+  - Entry points: previous and next buttons under the four moments at widths where that row scrolls sideways.
+- Checked at 1440, 1024 and 390: no overflow, no script errors, axe clean, six Know more panels, stage and arrows work.

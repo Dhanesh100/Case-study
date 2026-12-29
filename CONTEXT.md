@@ -1364,6 +1364,16 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   family report and the access screen". The entry-point section shows all seven upfront: "4 moments" on phones and
   "3 more, always there" as real crops (Explore, every policy page, portfolio cards). At 1440 the entry section is
   about 19% of the page (was 15%); with Solution 2, the reason shown on each entry point, about 30%.
+- Reference (Dhanesh, 29 Dec): https://linktr.ee/features/link-in-bio, for how it presents screens, lays out sections
+  and uses motion; keep our colours. What it does: never a bare full screenshot, always the part that matters cropped
+  onto a flat colour tile, often with a cursor on the control to tap; one message per band (label, big heading, two
+  lines, visual on the other side); a row of white stat cards under the hero; a list where only the active item is
+  open and the picture beside it changes; step cards in a row that scrolls with arrow buttons. Its motion is sparse:
+  a 6-second looping hero video, one slow marquee, a nav that hides on scroll, snap rows, tabs. No scroll fade-ins,
+  no parallax. Taken into V7: Summary figures as four white stat cards; Flow steps show only the active step's line;
+  the three always-on entry points sit on tinted tiles with a ring on the Share control; arrow buttons under the four
+  moments where that row scrolls. Not taken, by rule: the marquee and the swapping heading word (key sentences stay
+  static, motion must replace text or screens), tag pills on cards (no capsules), saturated full-bleed bands (colour).
 - The data → message diagram was hard to understand as a 2x2 grid of chips (Dhanesh, 21 Dec 2026). It is now three
   numbered steps, left to right: 1 What the app already knows (insurer, plan, policy type, sum assured, shared with,
   each numbered) → 2 What they see on Home (the real card with the same numbers on the line each fact feeds) → 3 What

@@ -556,7 +556,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dm{--g0:var(--b-sky);--g1:var(--b-sky-1);--g2:var(--b-sky-2)}
 .flw{--g0:var(--b-butter);--g1:var(--b-butter-1);--g2:var(--b-butter-2)}
 .nm{--g0:var(--b-mint);--g1:var(--b-mint-1);--g2:var(--b-mint-2)}
-.hero .l,.hero .r,.brand,.sc,.pb,.epx,.dm,.r4 li,.flw,.tint.g-rose,.tint.g-lilac,.nm,.pc{
+.hero .l,.hero .r,.brand,.sc,.pb,.epx,.dm,.r4 li,.flw,.tint.g-rose,.tint.g-lilac,.nm,.pc,.al3 .im{
  background:
   radial-gradient(56% 84% at 0% -12%,color-mix(in srgb,var(--g1) 62%,transparent) 0,color-mix(in srgb,var(--g1) 28%,transparent) 40%,transparent 76%),
   radial-gradient(38% 62% at 36% -26%,color-mix(in srgb,var(--g1) 42%,transparent) 0,transparent 74%),
@@ -644,13 +644,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .jl b{color:var(--lime)}
 .al3{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .al3 li{background:color-mix(in srgb,var(--card) 8%,transparent);border-radius:20px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
-.al3 .im{height:152px;border-radius:12px;background:var(--card);display:grid;place-items:center;padding:12px;overflow:hidden}
-.al3 .im img{max-width:100%;max-height:128px;width:auto}
 .al3 p{font:500 15px/1.4 var(--head);color:var(--card);padding:0 4px}
 .al3 p b{font-weight:700}
 .flw .nb{font:500 13.5px/1.45 var(--body);color:var(--ink2);margin-top:14px}
-.fsl{gap:6px}
-.fsl button{padding:11px 16px}
+/* ---- 29 Dec: stat cards, one open step, tiles that show where to tap ---- */
+.figs{gap:14px;padding-top:0;border-top:0}
+.figs>div{background:color-mix(in srgb,var(--card) 74%,transparent);border-radius:22px;padding:22px 24px 20px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g2) 26%,transparent)}
+.figs dt{font-size:clamp(36px,3.8vw,54px)}
+.fsl{gap:4px}
+.fsl button{align-items:flex-start;background:none;padding:8px 14px;transition:background .35s,padding .35s var(--ease)}
+.fsl button>span{display:block;flex:1;padding-top:2px}
+.fsl button b{display:block;font:700 clamp(16px,1.25vw,18px)/1.35 var(--head);color:var(--ink3);transition:color .3s}
+.fsl button em{display:grid;grid-template-rows:0fr;font-style:normal;transition:grid-template-rows .45s var(--ease)}
+.fsl button em>span{overflow:hidden;min-height:0}
+.fsl button[aria-pressed=true]{background:var(--card);padding:14px 14px 17px}
+.fsl button[aria-pressed=true] b{color:var(--ink)}
+.fsl button[aria-pressed=true] em{grid-template-rows:1fr}
+.fsl button:hover b,.fsl button:focus-visible b{color:var(--ink)}
+.al3 li{padding:12px 12px 16px}
+.al3 .im{height:184px;border-radius:14px;display:grid;place-items:center;padding:16px;overflow:hidden}
+.al3 .cw{position:relative;display:block;max-width:100%}
+.al3 .im img{display:block;max-width:100%;max-height:140px;width:auto;border-radius:12px;box-shadow:0 18px 30px -18px color-mix(in srgb,var(--navy) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--navy) 7%,transparent)}
+.hit{position:absolute;border-radius:10px;box-shadow:0 0 0 2.5px var(--b-night-1),0 0 0 7px color-mix(in srgb,var(--b-night-1) 22%,transparent);pointer-events:none}
+.jnav{display:none;justify-content:center;gap:10px;margin-top:14px}
+.jnav button{width:44px;height:44px;border-radius:14px;border:1px solid color-mix(in srgb,var(--card) 45%,transparent);background:color-mix(in srgb,var(--card) 10%,transparent);color:var(--card);display:grid;place-items:center;transition:opacity .25s}
+.jnav button svg{width:18px;height:18px}
+.jnav button:disabled{opacity:.35}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
@@ -663,6 +682,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 @media(max-width:1100px){
+ .jnav{display:flex}
  .whx{grid-template-columns:1fr}.wh{max-width:22ch}
  .pgrid{grid-template-columns:1fr 1fr}
  .nav{display:none}
@@ -686,7 +706,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  .trust{grid-template-columns:1fr}
  .tldr,.why,.kmg,.mhd,.whx,.al3{grid-template-columns:1fr}
  .wh{max-width:22ch}
- .al3 li{flex-direction:row;align-items:center;padding:12px}.al3 .im{flex:0 0 46%;height:96px;padding:8px}.al3 .im img{max-height:80px}
+ .al3 li{flex-direction:row;align-items:center;padding:10px}.al3 .im{flex:0 0 52%;height:112px;padding:10px}.al3 .im img{max-height:92px;border-radius:8px}.hit{border-radius:6px;box-shadow:0 0 0 2px var(--b-night-1),0 0 0 5px color-mix(in srgb,var(--b-night-1) 22%,transparent)}
  .pgrid{grid-template-columns:1fr}
       .d3{grid-template-columns:1fr;justify-items:start;gap:14px}
  .d3 .dstep{width:100%}
@@ -824,12 +844,13 @@ button{font:inherit;color:inherit;cursor:pointer}
        <p class="jt"><b>First visit</b>, explaining why before asking.</p></li>
      </ol>
     </div>
+    <div class="jnav"><button type="button" id="jpv" aria-label="Previous entry point" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button><button type="button" id="jnx" aria-label="Next entry point"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button></div>
     <div class="jal" id="always">
      <p class="jl"><b>3 more</b>, always there for people who come looking</p>
      <ul class="al3">
-      <li><div class="im"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"></div><p><b>Explore</b>, under family cover.</p></li>
-      <li><div class="im"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"></div><p><b>Every policy page</b>, Share at the top right.</p></li>
-      <li><div class="im"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"></div><p><b>Portfolio cards</b>, Share on each card.</p></li>
+      <li class="g-cream"><div class="im"><span class="cw"><img src="../img/crop_explore.webp" alt="Share Policy tile in Explore" loading="lazy"><i class="hit" style="left:59.4%;top:27%;width:36.6%;height:65%"></i></span></div><p><b>Explore</b>, under family cover.</p></li>
+      <li class="g-sky"><div class="im"><span class="cw"><img src="../img/crop_ptop.webp" alt="Policy page header with Emergency and Share" loading="lazy"><i class="hit" style="left:77.7%;top:11.5%;width:18.5%;height:14%"></i></span></div><p><b>Every policy page</b>, Share at the top right.</p></li>
+      <li class="g-rose"><div class="im"><span class="cw"><img src="../img/crop_pcard.webp" alt="Portfolio policy card with a Share Policy button" loading="lazy"><i class="hit" style="left:5.2%;top:61%;width:42.8%;height:28%"></i></span></div><p><b>Portfolio cards</b>, Share on each card.</p></li>
      </ul>
     </div>
    </div>
@@ -927,12 +948,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h2 class="mx" id="fh">Once They Decide, <b>Get Out of the Way</b></h2>
     <p class="tk">Five steps to send, each answering a question before it stops them. <b>A demo report before sending, access they can take back after.</b></p>
     <ol class="fsl" id="fsl" aria-label="Six steps from sending to the family's report, tap one to see it">
-     <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies.</b> All selected, a hint on each.</span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><span><b>Pick people.</b> Family pre-tagged from the policy.</span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><span><b>Add details.</b> WhatsApp, optional email, one sheet.</span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><span><b>Shared.</b> Offers the rest of the family, one tap each.</span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access.</b> A tick per policy; untick to take it back.</span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="5" aria-pressed="false"><i>6</i><span><b>The family's report.</b> Opens with three emergency steps.</span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies</b><em><span>All selected, a hint on each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><span><b>Pick people</b><em><span>Family pre-tagged from the policy.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><span><b>Add details</b><em><span>WhatsApp, optional email, one sheet.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><span><b>Shared</b><em><span>Offers the rest of the family, one tap each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access</b><em><span>A tick per policy; untick to take it back.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="5" aria-pressed="false"><i>6</i><span><b>The family's report</b><em><span>Opens with three emergency steps.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
     </ol>
     <p class="nb">Taking access back stops future reports. It can't recall a PDF already downloaded.</p>
    </div>
@@ -1077,6 +1098,14 @@ function tabs(list,sel){const t=[...list.querySelectorAll('[role=tab]')];
  pp.addEventListener('click',()=>{setP(!paused);show(paused?i:(i+1)%bs.length)});
  if('IntersectionObserver' in window)IO(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)show(i);else clearTimeout(t)}),{threshold:.35}).observe(flw);
  setP(paused)}
+
+/* four moments: arrows where the row scrolls sideways */
+{const sc=document.querySelector('.jsc'),pv=$('jpv'),nx=$('jnx');
+ const step=()=>{const li=sc.querySelector('li');return li.getBoundingClientRect().width+parseFloat(getComputedStyle(li.parentElement).columnGap||0)};
+ const upd=()=>{pv.disabled=sc.scrollLeft<16;nx.disabled=sc.scrollLeft>sc.scrollWidth-sc.clientWidth-16};
+ pv.addEventListener('click',()=>sc.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));
+ nx.addEventListener('click',()=>sc.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
+ sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}
 
 /* entry points: journey map + five layers + phone with annotations */
 const EP={
