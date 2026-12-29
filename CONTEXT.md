@@ -1450,7 +1450,8 @@ screen, to keep each case study short; a fast read is what sends founders on to 
 - No navy gradient (Dhanesh, 29 Dec, after the palette pass): "This dark blue gradient bg not looking good. Need
   better than this that goes well with overall look". The hero text side and the entry section are now flat charcoal
   (`--char`, the Shoppers Stop hero colour), which matches the black buttons and Know more pills; the stage tile is
-  flat brand blue; the footer is back to the family navy. No gradients remain on the page. Two alternatives were
+  flat brand blue; the footer is charcoal too, so no dark blue background is left anywhere (his other case
+  studies keep a navy footer). No gradients remain on the page. Two alternatives were
   shown to him on a card: flat CoverSure blue, and a light version with no dark blocks. Where the palette bullet
   above says navy, read charcoal.
 - One grid (same message): every section is a card with the same padding (`--px`, `--py`), so labels and headings
