@@ -1288,3 +1288,15 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, stage auto-advances,
   tap and pause work, reduced motion shows the lifted state with no auto-advance, every list ends fully visible.
 
+## 29 Dec 2026 — Share policy V7: entry-point stage rebuilt to look modern
+
+- Dhanesh on the first one-at-a-time stage: the reference has no black overlay and uses several elements of the UI;
+  ours looked seven or eight years old. He wants it modern and seamless.
+- Rebuilt: bright blue tile; the real screen as a clean card, no phone frame, no veil; three to five real pieces of
+  each screen lift off at different depths one after another (home: policies row, the policy card, Share policy;
+  nominee: the row, the warning, Share; after purchase: Activated, the question card, both members, the hospital-bill
+  line; first visit: the question, three risks, Share Now). No rings or outlines. The first screen's phone lost its
+  black frame too.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean, six Know more panels, auto-advance, tap, pause
+  and reduced motion all work.
+

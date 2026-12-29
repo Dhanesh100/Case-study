@@ -1387,6 +1387,15 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   which flips in flat, tilts, and has the entry point lift off the screen with a ring on the Share control. It
   auto-advances while in view, stops when a name is tapped, has Pause/Play, and is static under reduced motion.
   On phones the names are a 2x2 grid above the stage. Do not go back to four phones side by side.
+- The stage must look modern and seamless (Dhanesh, 29 Dec, on the first build): "in reference they are not using
+  black overlay and also used few multiple elements related to or of that UI ... current what we created is looking
+  like 7 to 8 years old UI styling". The first build had a dark veil over the screen, a black phone frame, a dark
+  cut-out, an outlined card and a glowing ring. Rebuilt: a bright blue tile in the section's own blue, the real screen
+  as a clean card with no device frame and no overlay, and three to five real pieces of that screen (cropped from the
+  screenshot itself) lifting off at different depths, one after another, with soft shadows; the Share control is
+  always the last and highest piece. Where a piece left the screen there is only a pale slot. The first screen's
+  phone lost its black frame the same day. Rule for every case study: no dark overlays, device frames, glows or
+  thick outlines on UI.
 - Motion for the whole page (Dhanesh, 29 Dec): a second recording (a Starling Bank motion set) as the reference for
   "unfold content one by one ... clutter free and easy to focus and scan". What it does: one short line and one
   visual per beat, a piece or a number popping in on each beat, the key number coloured. Applied so far: the first

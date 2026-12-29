@@ -639,7 +639,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .al3 .im img{display:block;max-width:100%;max-height:140px;width:auto;border-radius:12px;box-shadow:0 18px 30px -18px color-mix(in srgb,var(--navy) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--navy) 7%,transparent)}
 .hit{position:absolute;border-radius:10px;box-shadow:0 0 0 2.5px var(--b-night-1),0 0 0 7px color-mix(in srgb,var(--b-night-1) 22%,transparent);pointer-events:none}
 /* ---- 29 Dec: entry points one at a time (the screen flips in flat, tilts, and the entry point lifts off) ---- */
-.es{--pw:clamp(232px,21vw,296px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,72px);align-items:center;margin-top:10px}
+.es{--pw:clamp(220px,20vw,288px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,72px);align-items:center;margin-top:10px}
 .esh{min-width:0}
 .esl{list-style:none;margin:clamp(18px,2vw,28px) -16px 0;padding:0;display:grid;gap:6px}
 .ecap{display:none;margin:0 0 8px;text-align:center;font:500 15.5px/1.4 var(--head);color:color-mix(in srgb,var(--card) 86%,transparent);text-wrap:balance}
@@ -656,43 +656,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .esl u{position:absolute;left:0;right:0;bottom:0;height:3px}
 .esl u s{display:block;height:100%;width:0;background:var(--lime)}
 .es.run .esl button[aria-pressed=true] u s{animation:fbar var(--fd,4400ms) linear forwards}
-.esw{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.esv{position:relative;width:100%;height:calc(var(--pw)*2.153 + 84px);perspective:1500px;background:radial-gradient(46% 44% at 50% 47%,color-mix(in srgb,var(--b-night-1) 50%,transparent),transparent)}
-.es3{position:absolute;inset:0;display:grid;place-items:center;visibility:hidden}
+.esw{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.esv{position:relative;width:100%;height:calc(var(--pw)*2.209 + 132px);padding-bottom:28px;perspective:1600px;border-radius:var(--r);background:radial-gradient(70% 60% at 0% 0%,color-mix(in srgb,var(--card) 14%,transparent),transparent 62%),radial-gradient(80% 70% at 100% 100%,color-mix(in srgb,var(--b-night-2) 55%,transparent),transparent 72%),var(--b-night-1);overflow:hidden}
+.es3{position:absolute;inset:0 0 28px;display:grid;place-items:center;visibility:hidden}
 .es3.on{visibility:visible}
-.p3{position:relative;width:var(--pw);aspect-ratio:1/2.153;transform-style:preserve-3d;transform:rotateY(90deg) scale(.94)}
+.p3{position:relative;width:var(--pw);aspect-ratio:412/910;transform-style:preserve-3d;transform:rotateY(90deg) scale(.94)}
 .es3.on .p3{transform:none;transition:transform .46s var(--ease)}
-.es3.on.open .p3{transform:rotateY(-23deg) rotateX(7deg) rotateZ(1.5deg);transition:transform .9s cubic-bezier(.2,.9,.25,1)}
+.es3.on.open .p3{transform:rotateY(-22deg) rotateX(8deg) rotateZ(2deg);transition:transform .9s cubic-bezier(.2,.9,.25,1)}
 .es3.on.out .p3{transform:rotateY(-90deg) scale(.94);transition:transform .3s cubic-bezier(.5,0,.9,.4)}
-.bz{position:absolute;inset:0;padding:2.3%;border-radius:calc(var(--pw)*.125);background:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 18%,transparent),0 44px 70px -32px color-mix(in srgb,var(--ink) 92%,transparent)}
-.vw{height:100%;border-radius:calc(var(--pw)*.104);overflow:hidden;background:var(--card)}
-.sf{position:relative;width:100%;aspect-ratio:var(--ar)}
-.vw .sf img{display:block;width:100%}
-.vw .sf::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--b-night) 58%,transparent);opacity:0;transition:opacity .6s var(--ease)}
-.sk{position:absolute;border-radius:14px;background:color-mix(in srgb,var(--b-night) 62%,transparent);opacity:0;transition:opacity .6s var(--ease)}
-.open .vw .sf::after,.open .sk{opacity:1}
-.lf{position:absolute;inset:0;padding:2.3%;pointer-events:none;transition:transform .9s cubic-bezier(.2,.9,.25,1)}
-.open .lf{transform:translateZ(calc(var(--pw)*.27))}
-.lp{position:absolute;border-radius:14px;opacity:0;transform-origin:var(--o,50% 50%);box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 70%,transparent),0 34px 46px -18px color-mix(in srgb,var(--ink) 88%,transparent);transition:opacity .2s,transform .9s cubic-bezier(.3,1.35,.5,1)}
-.lp img{display:block;width:100%;height:100%;border-radius:inherit}
-.open .lp{opacity:1;transform:scale(var(--s,1.1))}
-.pz{background-repeat:no-repeat;border-radius:10px;box-shadow:0 0 0 3px var(--lime),0 0 0 9px color-mix(in srgb,var(--lime) 30%,transparent),0 30px 40px -16px color-mix(in srgb,var(--ink) 88%,transparent)}
-.open .pz{transition-delay:.0s,.45s}
-.tp{position:absolute;border-radius:10px;box-shadow:0 0 0 2.5px var(--b-night-1),0 0 0 7px color-mix(in srgb,var(--b-night-1) 26%,transparent);opacity:0;transform:scale(1.4);transition:opacity .3s,transform .5s cubic-bezier(.3,1.5,.5,1)}
-.open .tp{opacity:1;transform:none;transition-delay:.8s}
-.epp{border:0;border-radius:999px;min-height:40px;padding:9px 18px;font:600 13px/1 var(--head);background:color-mix(in srgb,var(--card) 14%,transparent);color:var(--card)}
-.epp:hover,.epp:focus-visible{background:color-mix(in srgb,var(--card) 24%,transparent)}
+.vw{position:absolute;inset:0;border-radius:calc(var(--pw)*.105);overflow:hidden;background:var(--card);box-shadow:0 50px 70px -40px color-mix(in srgb,var(--b-night) 80%,transparent)}
+.vw img{display:block;width:100%}
+.ho{position:absolute;border-radius:var(--r,14px);background:color-mix(in srgb,var(--b-night-1) 9%,var(--card));opacity:0;transition:opacity .4s var(--ease)}
+.open .ho{opacity:1;transition-delay:.35s}
+.lp{position:absolute;background-repeat:no-repeat;background-color:var(--card);border-radius:var(--r,14px);opacity:0;transform-origin:var(--o,50% 50%);box-shadow:0 24px 40px -18px color-mix(in srgb,var(--b-night) 62%,transparent),0 3px 8px -2px color-mix(in srgb,var(--b-night) 20%,transparent);transition:opacity .2s,transform .5s var(--ease)}
+.open .lp{opacity:1;transform:translate3d(calc(var(--pw)*var(--dx,0)),calc(var(--pw)*var(--dy,0)),calc(var(--pw)*var(--z,.2))) scale(var(--s,1.1));transition:opacity .15s,transform .9s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--k,0)*150ms + 280ms)}
+.epp{position:absolute;left:50%;bottom:16px;translate:-50% 0;border:0;border-radius:999px;min-height:40px;padding:9px 18px;font:600 13px/1 var(--head);background:color-mix(in srgb,var(--card) 18%,transparent);color:var(--card)}
+.epp:hover,.epp:focus-visible{background:color-mix(in srgb,var(--card) 30%,transparent)}
 @media(max-width:820px){
- .es{grid-template-columns:1fr;gap:6px;--pw:min(232px,58vw)}
+ .es{grid-template-columns:1fr;gap:12px;--pw:min(216px,54vw)}
  .esl{grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 0}
  .esl button{height:100%;padding:10px 10px 12px;gap:8px;font-size:15px;line-height:1.3;border-radius:14px;background:color-mix(in srgb,var(--card) 6%,transparent)}
  .esl button>i{width:22px;height:22px;font-size:12px}
  .esl small{font-size:10.5px;letter-spacing:.5px}
  .esl .x{display:none}
- .esv{height:calc(var(--pw)*2.153 + 64px)}
- .ecap{display:block}
+ .esv{height:calc(var(--pw)*2.209 + 112px);border-radius:24px}
+ .ecap{display:block;margin:12px 0 0}
 }
 /* ---- 29 Dec: the first screen builds in three beats, one per phrase of the headline; lists unfold one item at a time ---- */
+.hphone{background:var(--card);padding:0;border-radius:40px}
+.hphone div{border-radius:40px}
 .fpc{position:absolute;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fpc .tagf,.fpc .float{position:static}
 .fpc .float{display:block;width:100%}
@@ -878,33 +870,45 @@ button{font:inherit;color:inherit;cursor:pointer}
     </ol></div>
     <div class="esw">
     <div class="esv" id="esv" role="group" aria-label="The selected entry point, lifted off its real screen">
-     <div class="es3 on open" style="--ar:412/1053">
+     <div class="es3 on open">
       <div class="p3">
-       <div class="bz"><div class="vw"><div class="sf"><img src="../img/home_term.webp" alt="Home screen: their own HDFC Life policy card says your family will lose 80L future security if you are not shared, with Share policy" loading="lazy" decoding="async"><span class="sk" style="left:51%;top:43.3%;width:45%;height:24%"></span></div></div></div>
-       <div class="lf"><div class="sf"><span class="lp" style="left:51%;top:43.3%;width:45%;height:24%;--s:1.5;--o:80% 50%"><img src="../img/crop_home.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="left:7%;top:76%;width:64%;height:15%"></i></span></div></div>
+       <div class="vw"><img src="../img/home_term.webp" alt="Home screen: their own HDFC Life policy card says your family will lose 80L future security if you are not shared, with Share policy" loading="lazy" decoding="async"><span class="ho" style="left:3.40%;top:13.41%;width:93.20%;height:7.25%;--r:16px"></span><span class="ho" style="left:51.46%;top:50.33%;width:44.17%;height:27.25%;--r:16px"></span></div>
+       <span class="lp" aria-hidden="true" style="left:3.40%;top:13.41%;width:93.20%;height:7.25%;background-image:url(../img/home_term.webp);background-size:107.3% 1595.5%;background-position:50.00% 12.36%;--z:0.1;--s:1.1;--k:0;--dx:-0.05;--dy:-0.03;--r:16px"></span>
+       <span class="lp" aria-hidden="true" style="left:51.46%;top:50.33%;width:44.17%;height:27.25%;background-image:url(../img/home_term.webp);background-size:226.4% 424.6%;background-position:92.17% 56.89%;--z:0.2;--s:1.42;--k:1;--dx:0.08;--r:16px;--o:70% 50%"></span>
+       <span class="lp" aria-hidden="true" style="left:54.85%;top:70.99%;width:28.64%;height:3.74%;background-image:url(../img/home_term.webp);background-size:349.2% 3097.1%;background-position:76.87% 63.40%;--z:0.36;--s:1.6;--k:2;--dx:0.1;--dy:0.115;--r:10px"></span>
       </div>
      </div>
-     <div class="es3" style="--ar:412/910">
+     <div class="es3">
       <div class="p3">
-       <div class="bz"><div class="vw"><div class="sf"><img src="../img/detail_nominee.webp" alt="Policy page: Share on the nominee's own row, with a warning that the family could lose 14 lakhs if the nominee is unaware" loading="lazy" decoding="async"><span class="sk" style="left:3%;top:35%;width:94%;height:21.3%"></span></div></div></div>
-       <div class="lf"><div class="sf"><span class="lp" style="left:3%;top:35%;width:94%;height:21.3%;--s:1.16"><img src="../img/crop_nominee.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="left:75.5%;top:31.5%;width:21.5%;height:16.5%"></i></span></div></div>
+       <div class="vw"><img src="../img/detail_nominee.webp" alt="Policy page: Share on the nominee's own row, with a warning that the family could lose 14 lakhs if the nominee is unaware" loading="lazy" decoding="async"><span class="ho" style="left:3.88%;top:35.38%;width:92.23%;height:11.21%"></span><span class="ho" style="left:3.88%;top:47.03%;width:92.23%;height:8.13%;--r:12px"></span></div>
+       <span class="lp" aria-hidden="true" style="left:3.88%;top:35.38%;width:92.23%;height:11.21%;background-image:url(../img/detail_nominee.webp);background-size:108.4% 892.2%;background-position:50.00% 39.85%;--z:0.14;--s:1.14;--k:0;--dx:-0.035"></span>
+       <span class="lp" aria-hidden="true" style="left:3.88%;top:47.03%;width:92.23%;height:8.13%;background-image:url(../img/detail_nominee.webp);background-size:108.4% 1229.7%;background-position:50.00% 51.20%;--z:0.22;--s:1.14;--k:1;--dx:0.06;--dy:0.05;--r:12px"></span>
+       <span class="lp" aria-hidden="true" style="left:74.51%;top:41.54%;width:18.45%;height:3.30%;background-image:url(../img/detail_nominee.webp);background-size:542.1% 3033.3%;background-position:91.37% 42.95%;--z:0.36;--s:1.55;--k:2;--dx:0.095;--dy:0.037;--r:8px"></span>
       </div>
      </div>
-     <div class="es3" style="--ar:412/916">
+     <div class="es3">
       <div class="p3">
-       <div class="bz"><div class="vw"><div class="sf"><img src="../img/success_group.webp" alt="Payment successful: share the policy with insured members Ramesh and Rohan, one tap each" loading="lazy" decoding="async"><span class="sk" style="left:3%;top:54.5%;width:93.5%;height:28%"></span></div></div></div>
-       <div class="lf"><div class="sf"><span class="lp" style="left:3%;top:54.5%;width:93.5%;height:28%;--s:1.16"><img src="../img/crop_success.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="left:4.5%;top:22%;width:47%;height:52%"></i></span></div></div>
+       <div class="vw"><img src="../img/success_group.webp" alt="Payment successful: share the policy with insured members Ramesh and Rohan, one tap each" loading="lazy" decoding="async"><span class="ho" style="left:64.08%;top:20.77%;width:22.33%;height:3.30%;--r:15px"></span><span class="ho" style="left:2.91%;top:55.16%;width:94.17%;height:21.54%;--r:16px"></span><span class="ho" style="left:3.40%;top:77.25%;width:93.20%;height:5.49%;--r:12px"></span></div>
+       <span class="lp" aria-hidden="true" style="left:64.08%;top:20.77%;width:22.33%;height:3.30%;background-image:url(../img/success_group.webp);background-size:447.8% 3053.3%;background-position:82.50% 21.33%;--z:0.12;--s:1.3;--k:0;--dx:0.065;--dy:0.012;--r:15px"></span>
+       <span class="lp" aria-hidden="true" style="left:2.91%;top:55.16%;width:94.17%;height:21.54%;background-image:url(../img/success_group.webp);background-size:106.2% 467.3%;background-position:50.00% 69.72%;--z:0.16;--s:1.1;--k:1;--dx:-0.02;--r:16px"></span>
+       <span class="lp" aria-hidden="true" style="left:7.28%;top:61.65%;width:21.36%;height:14.51%;background-image:url(../img/success_group.webp);background-size:468.2% 693.9%;background-position:9.26% 71.56%;--z:0.3;--s:1.2;--k:2;--dx:-0.02;--dy:0.027;--r:16px"></span>
+       <span class="lp" aria-hidden="true" style="left:29.61%;top:61.65%;width:21.36%;height:14.51%;background-image:url(../img/success_group.webp);background-size:468.2% 693.9%;background-position:37.65% 71.56%;--z:0.34;--s:1.2;--k:3;--dx:0.058;--dy:0.032;--r:16px"></span>
+       <span class="lp" aria-hidden="true" style="left:3.40%;top:77.25%;width:93.20%;height:5.49%;background-image:url(../img/success_group.webp);background-size:107.3% 1832.0%;background-position:50.00% 81.18%;--z:0.22;--s:1.1;--k:4;--dx:0.05;--dy:0.05;--r:12px"></span>
       </div>
      </div>
-     <div class="es3" style="--ar:412/910">
+     <div class="es3">
       <div class="p3">
-       <div class="bz"><div class="vw"><div class="sf"><img src="../img/empty_state.webp" alt="First visit to Share Policy: what if your family can't find policy in time, three risks, then Share Now" loading="lazy" decoding="async"><span class="sk" style="left:4%;top:13.5%;width:91%;height:52.5%"></span><span class="sk" style="left:45%;top:92%;width:50%;height:7%"></span></div></div></div>
-       <div class="lf"><div class="sf"><span class="lp" style="left:4%;top:13.5%;width:91%;height:52.5%;--s:1.1"><img src="../img/crop_empty.webp" alt="" loading="lazy" decoding="async"></span><span class="lp pz" style="left:45%;top:92%;width:50%;height:7%;--s:1.22;--o:70% 50%;background-image:url(../img/empty_state.webp);background-size:200% 1428.6%;background-position:90% 98.92%"></span></div></div>
+       <div class="vw"><img src="../img/empty_state.webp" alt="First visit to Share Policy: what if your family can't find policy in time, three risks, then Share Now" loading="lazy" decoding="async"><span class="ho" style="left:13.59%;top:13.41%;width:72.82%;height:14.07%;--r:18px"></span><span class="ho" style="left:6.31%;top:32.09%;width:87.38%;height:9.23%"></span><span class="ho" style="left:6.31%;top:41.76%;width:87.38%;height:10.33%"></span><span class="ho" style="left:6.31%;top:52.53%;width:87.38%;height:10.55%"></span><span class="ho" style="left:45.15%;top:92.31%;width:49.51%;height:6.59%;--r:12px"></span></div>
+       <span class="lp" aria-hidden="true" style="left:13.59%;top:13.41%;width:72.82%;height:14.07%;background-image:url(../img/empty_state.webp);background-size:137.3% 710.9%;background-position:50.00% 15.60%;--z:0.12;--s:1.1;--k:0;--dy:-0.035;--r:18px"></span>
+       <span class="lp" aria-hidden="true" style="left:6.31%;top:32.09%;width:87.38%;height:9.23%;background-image:url(../img/empty_state.webp);background-size:114.4% 1083.3%;background-position:50.00% 35.35%;--z:0.18;--s:1.1;--k:1;--dx:-0.05"></span>
+       <span class="lp" aria-hidden="true" style="left:6.31%;top:41.76%;width:87.38%;height:10.33%;background-image:url(../img/empty_state.webp);background-size:114.4% 968.1%;background-position:50.00% 46.57%;--z:0.23;--s:1.1;--k:2;--dx:0.05;--dy:0.012"></span>
+       <span class="lp" aria-hidden="true" style="left:6.31%;top:52.53%;width:87.38%;height:10.55%;background-image:url(../img/empty_state.webp);background-size:114.4% 947.9%;background-position:50.00% 58.72%;--z:0.28;--s:1.1;--k:3;--dx:-0.05;--dy:0.025"></span>
+       <span class="lp" aria-hidden="true" style="left:45.15%;top:92.31%;width:49.51%;height:6.59%;background-image:url(../img/empty_state.webp);background-size:202.0% 1516.7%;background-position:89.42% 98.82%;--z:0.36;--s:1.22;--k:4;--dx:0.04;--r:12px"></span>
       </div>
      </div>
     </div>
-    <p class="ecap" id="ecap"><b>Home card</b>, seen on every app open.</p>
     <button type="button" class="epp" id="epp">Pause</button>
+    <p class="ecap" id="ecap"><b>Home card</b>, seen on every app open.</p>
     </div>
    </div>
     <div class="jal" id="always">
