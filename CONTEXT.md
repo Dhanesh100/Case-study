@@ -1628,6 +1628,35 @@ screen, to keep each case study short; a fast read is what sends founders on to 
     work; under reduced motion the sheets and the hint pulse stay still.
   - Still open with him: the photo source for a person image (not needed by this direction); his check of the six
     flow questions, the Next steps wording and the "Proposed" lines; whether "loose 80L" is live.
+- **The Share Policy card on the portfolio home page (Dhanesh, 30 Dec 2026, 15:35 UTC).** His words: "And when
+  create homepage entry point of this. Create like other bento cards entry point card. But do one thing. Do
+  animation motion in one or 2 screens those are relevant and make that entry card impactful and stunning".
+  - Where: first in the work grid of the live `home/` page, linking to `share-policy/v7/`. It is live HTML, not an
+    image, in the shape of the six image cards beside it (1180 x 840, every size in card units, so it scales with
+    them). Source: `tools/share-policy-card/` (`card.py` rewrites three marked blocks in `home/index.html`:
+    styles, the card, its script; `card.css`; `card.js`). Screens come from `share-policy/img/`; nothing is copied.
+  - Five tiles: (1) blue: CoverSure Share Policy, the title, and his one line on what it is and what he designed;
+    (2) pale, the largest: the real entry point screens one at a time (home card, beside the nominee, after
+    purchase, first visit), each with its share control lifted out; (3) lime: 3.2x more people started sharing, in
+    the first week after launch, against the weekly average before; (4) tint: "Then a short flow, already filled
+    in.", the real details sheet, then the real "shared" sheet; (5) blue: 7 entry points, 4 moments, 3 always
+    there, the four names with a marker beside the one on stage.
+  - Motion, two tiles on one timeline, never both at once: the screen arrives and its pieces lift a beat later, a
+    tap lands on its share control, the sheet rises in the next tile, a tap on Share policy, the shared sheet, then
+    the next entry point (3.9s each). The names never swap; only the marker moves. Starts when 30% in view, stops
+    out of view or in a hidden tab, and a Pause button on the stage (outside the link) sticks. Reduced motion: the
+    still card (beside the nominee, the shared sheet), no button.
+  - Narrow cards (under 760px wide) restack the same tiles at a readable size; the sheet tile is left out there.
+  - What it must not claim: the sheet is labelled "Then a short flow", not "one tap", because only the nominee row
+    and the after purchase faces open that sheet in one tap; the home card and the first visit go through the
+    policy picker first. The home card screen carries the real "loose 80L" text at small size; not retouched.
+  - Checked at 1920, 1440, 1024, 820, 390 and 320: same width as the cards beside it, no text outside its tile, no
+    sideways scroll, no script errors, axe clean, hover lift and the pointer pill work, keyboard reaches the link
+    then Pause, the case study link resolves.
+  - `home/v2/` (the portfolio preview, §27) has its own large Share Policy card and is not changed. If V2 replaces
+    `home/`, carry this card over or decide between the two with him.
+  - `tools/add-ux.py` rewrites `home/index.html`; the card's blocks are marked and its hover rule is already behind
+    the pointer media query, so a re-run should leave it alone. Check after any re-run.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;

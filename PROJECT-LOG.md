@@ -1447,3 +1447,14 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   prototype from any entry point, the full family report and access screen. Resume is back in the header.
 - Checked at 1440 and 390 with every Know more open: no sideways scroll, no script errors, axe clean, prototype
   paths and reduced motion behave. Details: CONTEXT.md §25.
+
+## 30 Dec 2026 — Share Policy card on the portfolio home page
+
+- Dhanesh: "Create like other bento cards entry point card ... Do animation motion in one or 2 screens those are
+  relevant and make that entry card impactful and stunning".
+- A live bento card, first in the work grid of `home/`, in the shape of the six image cards: title and what he
+  designed, the real entry point screens one at a time, 3.2x with its period and base, the share sheet, the seven
+  entry points named. One timeline moves two tiles in turn: screen, tap, sheet, shared, next entry point.
+- Pause on the stage; stops out of view; reduced motion shows the still card. Source in `tools/share-policy-card/`.
+- Checked at six widths: matches the sibling cards' width, no overflow, no script errors, axe clean.
+  Details: CONTEXT.md §25.
