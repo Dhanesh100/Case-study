@@ -1385,3 +1385,13 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   family. I designed where it shows up, what it says and the share flow."
 - The short version heading no longer repeats the definition: "Share Policy Existed, but Wasn't Discovered."
 - Checked at 1440 and 390: no overflow, no script errors, axe clean.
+
+## 30 Dec 2026 — Rule page saved; full portfolio design audit
+
+- Dhanesh sent his rule page for all case-study work. Saved as he wrote it in `CASE-STUDY-RULES.md`; `CLAUDE.md` and
+  CONTEXT.md §0 now point to it.
+- Dhanesh: the case studies still do not look like 10+ years of experience or modern UI; asked for a full audit of
+  every case study, the home page and every other page, as an expert designer, a product lead and a founder.
+- Audited 9 main pages and 5 side pages at 1440 and 390. Report written as a private Claude Doc (*Portfolio design
+  audit*). Verdict, scores, the errors found and the recommendations waiting on him are in CONTEXT.md §26.
+- No page was changed.

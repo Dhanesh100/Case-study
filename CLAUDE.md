@@ -20,6 +20,10 @@ time. Do not ask him for details that are already in it.
 
 `./sync.sh` does the pull and prints the brief plus what is open.
 
+Then **read [`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md).** It is Dhanesh's own rule page for every case study and
+every reply (30 Dec 2026): the reader, the scan test, one main idea, three layers, copy, visuals, motion, honesty and
+how to work with him. If two rules conflict, honesty wins first, then the scan test. His newest message beats the page.
+
 ## After every change — push, without being asked
 
 > *"push every update without any prompt, every prompt result push to github"*
