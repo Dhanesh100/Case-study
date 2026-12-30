@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 30 December 2026 (rule page saved, portfolio audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 30 December 2026 (portfolio V2 preview from the audit, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1563,9 +1563,45 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   - Person photo: Figma AI on his personal team was tried again after the credits reset (two calls, credits used).
     Both models draw people as illustrations, not photographs, so nothing was used. The photo still waits on his
     pick: licensed stock through Magnific (needs his yes) or his own photos.
+  - Photo source (Dhanesh, 30 Dec 07:25 UTC, on the card): "Figma AI on the CoverSure plan". Tried there in a scratch
+    file ("Case study photo scratch (Claude)", CoverSure team drafts): two more calls, a third model. Result is the
+    same: Figma AI's image tool draws people as flat illustrations, never photographs, with or without a face in
+    frame. Figma Weave has a photographic model (Flux Pro 1.1 Ultra, quoted at 7 Weave credits a run), but Weave
+    credits are a separate workspace pool and every run needs his explicit approval; a card asks. Layout for the
+    first screen with a person image is ready: image fills the right panel with the person on the left, the two real
+    UI pieces sit over the right side (question card 40% wide at the top, nominee row 60% wide at the bottom).
   - Audit fixes still waiting on his words: the goal number, how he knew people open rarely, the before screen, why
     banners and push were left out, collaborators, a later result, whether "loose 80L" is live. Phone pass comes
     after he approves desktop.
+- Photo, later on 30 Dec: he approved one Weave photo on the card (12:27 UTC). Figma refused the run: the account
+  has used its two free Weave model runs and needs a paid Weave plan. Nothing was spent. A new card asks for another
+  source (Magnific licensed stock with his yes, his own photos, the Figma illustration, or no person image). If a
+  photo arrives it goes into the two new directions below, not the current page.
+- **Two bolder directions, live (Dhanesh, 30 Dec 2026, 12:26 UTC).** His words: "design wise its still not that
+  impactful and visually not that good, and motion and interaction not user that impactfully , so user feel
+  impresive". He has now said this several times, so another pass over the same layout was not the answer. Two
+  clearly different directions for the first screen and the entry points were built, each at its own address. The
+  review link `share-policy/v7/` is unchanged until he picks; the pick then gets carried through the rest of the
+  page. Both use only real UI crops, the same tokens and fonts, ratios only, and need no photo.
+  - **Direction A, "scroll film"** at `share-policy/v7-direction-a/`. Blue first screen, the title at about four
+    times its old size, one real policy page rising in with the nominee row lifted out of it, labels Place, Moment
+    and Reason on the pieces, pieces at different depths answering the pointer, 3.2x counting up once. The key
+    decision is a white sheet that slides over the first screen. The entry points are a pinned stage: the page
+    stays put and the reader's own scroll steps through 4 moments and the 3 always-there places; each real screen
+    arrives first and its pieces lift out a beat later; a rail of names shows progress and is clickable.
+  - **Direction B, "hands-on deck"** at `share-policy/v7-direction-b/`. Light first screen, title centred, real
+    pieces around it that fly in, float and answer the pointer; pointing at a line of the title brings its own
+    piece forward. The entry points are a deck of 7 cards the reader drags, flicks, taps, steps with the arrows
+    or picks by name; the card in front turns blue, leans to the pointer and lifts its pieces. It plays by itself
+    while in view and stops for good once the reader touches it; Pause, Play and Replay stay.
+  - Motion rules kept in both: headings and key sentences never move after they land; nothing loops in the text;
+    controls look clickable and sit on what they change; reduced motion gets a still page with instant steps.
+    Entrances decelerate, exits are shorter and accelerate, pieces follow their screen (his 29 Dec note).
+  - Checked at 1440 and 390: no sideways scroll, no script errors, axe clean, every image and font loads from the
+    repo paths, drag, flick, tap, keys, rail, autoplay and reduced motion behave. Route used: portfolio page in
+    Experience mode, one style source (the brief's type and CoverSure colours), motion decided with the motion
+    design principles skill.
+  - Open with him: which direction (or which parts of each); then the rest of the page follows.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
@@ -1676,3 +1712,79 @@ whether the Invesco quote is real; what Kingdom was; any Shoppers Stop result; a
 once to trigger reveals and lazy images, then captured in 2000px slices; a 390 x 844 phone first screen; text sizes,
 typefaces, radii and the heading outline read from the live DOM. Text sizes on the Figma-built pages include the UI
 mock-ups' own text, so only body sizes and headings are compared across pages.
+
+---
+
+## 27 · Portfolio V2, from the audit · 30 December 2026
+
+Dhanesh: *"create new version of portfolio and apply this audit report feedback and share link to preview"*. Said on
+the audit (§26). His newest message beats the rule page, so the audit's recommendations were applied, **in a new
+version that does not replace anything live.**
+
+**Where things are.**
+- **Preview:** `home/v2/` (https://dhanesh100.github.io/Case-study/home/v2/). The live `home/` is unchanged apart from
+  one typo fix. When he approves, V2 moves to `home/` and the old page is kept at a version address.
+- **Policy Portfolio without the version bar:** `index.html?case` (https://dhanesh100.github.io/Case-study/?case).
+  Hides the version bar and the sound button; Back returns to `home/v2/#work`. **The plain address still shows every
+  version tab**, so his 13 Dec decision (§1) stands at the review address. Each V15 stage keeps its own play/pause,
+  so hiding the bar's "Pause motion" leaves a pause control on every animation.
+
+**What V2's home page is** (one HTML file, V7's system: page `#f5f5f5`, white 32px cards, charcoal footer, one
+CoverSure blue, PP Eiko / Pangram / Neue Montreal, 7 text sizes, sentence case, no stock photos, emoji or per-section
+colours, every colour a token):
+1. First screen: "Senior product designer · 10+ years · Bombay", the claim "I find the product problem behind the
+   design request.", one line on what he designs and what CoverSure is, and the first case study's real UI.
+2. **Two CoverSure case studies first, as large cards** with live text: what it is, the main idea, the result with
+   base and period, the honest weak number, his role, and real UI on a flat tint.
+   - Share Policy: 3.2x more people started sharing (30 Jul–4 Aug 2025 vs the weekly average before); completed
+     shares 2x; completion 46% → 29%. Visual: the nominee row with V7's Place / Reason annotations. Links to
+     `share-policy/v7/` (the root `share-policy/` still serves V6; promoting V7 is the other project's call).
+   - Policy Portfolio: 1 in 3 Portfolio visitors went on to start buying; 4 in 5 still tapped Add Policy (last 30
+     days, Dec 2026; "where each purchase started isn't recorded yet"). Visual: "Same page, three users, three next
+     steps", the three shipped cards (Add your policy, CoverRisk, ₹1 Cr life cover) taken from V15's own assets.
+3. **Earlier work**: Shoppers Stop, Invesco, Kotak as cards whose heading is the decision buried on each page (65% scroll
+   only 5–6 times → 8–10 of 16 sections per person; distributors start the investment so the investor only pays; 26
+   services on 26 websites → one dashboard), with his role from each page. Real UI crops from each page's own images.
+4. **Also**: ICICI Ozone, Shapoorji Pallonji, Kingdom OTT and the Tiimo teardown as small cards (the audit's
+   "Earlier work" row). Their pages stay reachable.
+5. **How I work**: three habits, each pointing at the case study that shows it (start from what we already know; write
+   the words, not only the screens; say what the numbers can't prove yet). Replaces "My core values".
+6. **About**: role now, the clients from his pages, the mutual fund platforms from his old home, the stammer line.
+7. Footer: email, LinkedIn, Dribbble, Figma; the Get in touch popover (`home/pop.js`) as on every page.
+
+**Left off V2 on purpose:** the "Notable numbers" (19+, 64M+, 22.8M, 4 industries) and every card number without a base
+(32.7M, 25%, 2x, 40,000, 680%, 5x, 30K+, 45%), the stock avatar photo, the floating cursor tags, the colour blocks.
+Only "10+ years" stays. They come back when he gives a base, period and source.
+
+**Policy Portfolio V15, changed for every address:** the first screen now says what CoverSure is, his role and the
+strongest number ("1 in 3 Portfolio visitors went on to start buying insurance. Portfolio had no path to buying
+before. Last 30 days, December 2026."), in place of "Unlock the Policy Portfolio insights" (audit row 3).
+
+**Trust errors corrected on the live pages** (audit fix step 1; text only):
+- Kotak: "About Invesco Mutual Fund" → "About Kotak Mahindra Bank". **32 million vs 32.7 million is not changed:**
+  which is right is his answer.
+- Kingdom: "MeWatch"/"Mewatch" → "Kingdom", 14 times.
+- Invesco: "Mutul" → "Mutual"; the uncredited quote is now stated as the goal ("The Goal for Distributors: In Control
+  of Every Step, With No Guesswork", no quotation marks, no "I'm"); "Distributors feel empowered… making every
+  action." → "The aim: distributors who feel empowered, efficient and in control, with less friction in every action."
+  If a distributor really said the quote, it can go back with a credit.
+- Shoppers Stop: "About Shoppers Shop" → "Stop"; "system That Evolve With user's every interaction" → "system that
+  evolves with every interaction"; "Base on" → "Based on"; "for Explore Sections" → "to Explore Sections"; the title
+  now "…That Transformed the Shopping Experience"; the five "The Impact" labels → "Intended Effect" (they list
+  outcomes with no number). The phone layout's images still carry "THE IMPACT", "Base on" and "for Explore".
+- ICICI: "cafeteaia" → "cafeteria"; the hidden leftover layers ("Altin", "iPhone 12 Pro", "Graphite") emptied.
+- Shapoorji: "Managed one UI designers" → "designer"; "comprises of" → "comprises"; "Uncover My Role" → "My Role".
+- Old home: "a design veteran Bombay" → "from Bombay". The grammar inside three card images is not fixable in text;
+  V2 does not use those images.
+- **These pages are built from Figma by `tools/build-case.py`. A rebuild would undo the fixes**: re-apply them, or
+  fix the Figma text first.
+
+**Not done in this pass, still waiting:**
+- Policy Portfolio in V7's look (audit step 4): type scale, rest states, emoji labels, the engine as the dominant
+  block. Only the first screen and the version bar were done.
+- Rebuilding Shoppers Stop and Invesco in the same system (step 5): needs year, title, team, results and number
+  sources from him (§26).
+- Shoppers Stop emoji, Kotak's citations and "See How We Transformed" headings: wait for those rebuilds.
+- `notes/` (internal notes on a public address) and the older Share Policy versions: his call.
+- Tablet, phone and dark mode: after he approves desktop. V2 already has no sideways scroll at 390.
+
