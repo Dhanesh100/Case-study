@@ -1565,6 +1565,35 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   - Audit fixes still waiting on his words: the goal number, how he knew people open rarely, the before screen, why
     banners and push were left out, collaborators, a later result, whether "loose 80L" is live. Phone pass comes
     after he approves desktop.
+- Photo, later on 30 Dec: he approved one Weave photo on the card (12:27 UTC). Figma refused the run: the account
+  has used its two free Weave model runs and needs a paid Weave plan. Nothing was spent. A new card asks for another
+  source (Magnific licensed stock with his yes, his own photos, the Figma illustration, or no person image). If a
+  photo arrives it goes into the two new directions below, not the current page.
+- **Two bolder directions, live (Dhanesh, 30 Dec 2026, 12:26 UTC).** His words: "design wise its still not that
+  impactful and visually not that good, and motion and interaction not user that impactfully , so user feel
+  impresive". He has now said this several times, so another pass over the same layout was not the answer. Two
+  clearly different directions for the first screen and the entry points were built, each at its own address. The
+  review link `share-policy/v7/` is unchanged until he picks; the pick then gets carried through the rest of the
+  page. Both use only real UI crops, the same tokens and fonts, ratios only, and need no photo.
+  - **Direction A, "scroll film"** at `share-policy/v7-direction-a/`. Blue first screen, the title at about four
+    times its old size, one real policy page rising in with the nominee row lifted out of it, labels Place, Moment
+    and Reason on the pieces, pieces at different depths answering the pointer, 3.2x counting up once. The key
+    decision is a white sheet that slides over the first screen. The entry points are a pinned stage: the page
+    stays put and the reader's own scroll steps through 4 moments and the 3 always-there places; each real screen
+    arrives first and its pieces lift out a beat later; a rail of names shows progress and is clickable.
+  - **Direction B, "hands-on deck"** at `share-policy/v7-direction-b/`. Light first screen, title centred, real
+    pieces around it that fly in, float and answer the pointer; pointing at a line of the title brings its own
+    piece forward. The entry points are a deck of 7 cards the reader drags, flicks, taps, steps with the arrows
+    or picks by name; the card in front turns blue, leans to the pointer and lifts its pieces. It plays by itself
+    while in view and stops for good once the reader touches it; Pause, Play and Replay stay.
+  - Motion rules kept in both: headings and key sentences never move after they land; nothing loops in the text;
+    controls look clickable and sit on what they change; reduced motion gets a still page with instant steps.
+    Entrances decelerate, exits are shorter and accelerate, pieces follow their screen (his 29 Dec note).
+  - Checked at 1440 and 390: no sideways scroll, no script errors, axe clean, every image and font loads from the
+    repo paths, drag, flick, tap, keys, rail, autoplay and reduced motion behave. Route used: portfolio page in
+    Experience mode, one style source (the brief's type and CoverSure colours), motion decided with the motion
+    design principles skill.
+  - Open with him: which direction (or which parts of each); then the rest of the page follows.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;

@@ -1419,3 +1419,16 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked at 1440: no script errors, every link and image resolves, no duplicate ids, no colour literal outside the
   tokens, every class defined. At 390: no sideways scroll. Get in touch popover opens.
 
+## 30 Dec 2026 — Share policy: two bolder directions, live
+
+- Dhanesh: "design wise its still not that impactful and visually not that good, and motion and interaction not
+  user that impactfully , so user feel impresive".
+- Two different directions for the first screen and the entry points, each a working page:
+  `share-policy/v7-direction-a/` (scroll film: big blue first screen, entry points stepped by the reader's scroll on
+  a pinned stage) and `share-policy/v7-direction-b/` (hands-on deck: light first screen whose pieces answer the
+  pointer, entry points as a deck to drag, flick or tap). The review link `share-policy/v7/` is unchanged until he
+  picks.
+- Weave photo run he approved was refused by Figma (needs a paid Weave plan); nothing spent. Neither direction
+  needs a photo.
+- Checked at 1440 and 390: no sideways scroll, no script errors, axe clean; drag, flick, tap, keys, rail, autoplay
+  and reduced motion behave. Details: CONTEXT.md §25.
