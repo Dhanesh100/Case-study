@@ -1531,8 +1531,11 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   - Results end with "First test, proposed: find where starters drop: picking policies, picking people or sending."
   - Still needs his words (asked in the audit thread): the number this was meant to move, how he knew people open
     CoverSure rarely, why banners and push were left out, who he worked with, a later result. Nothing was invented.
-  - A card asks whether the first screen should carry one line on what Share Policy is and what he did (his 29 Dec
-    comments removed both).
+  - First screen line (Dhanesh, 30 Dec, picked "Add one line" on the card): under the title, one line says what
+    Share Policy is and what he did: "Share Policy lets people send their insurance to family. I designed where it
+    shows up, what it says and the share flow." His 29 Dec comments had removed the role line and the description;
+    this one sentence is the settled middle. No job title on the first screen (it stays in the short version, My
+    role). The short version heading dropped the repeat and reads "Share Policy Existed, but Wasn't Discovered."
   - Type and shape scale, measured on the visible page: 7 text sizes (display 76, numeral 66, heading 40, statement
     27, lead 22, body 17, small 14 at 1440 wide), 2 typefaces, corners 32, 16 and pill (plus circles and thin bars).
     It was 24 sizes and 15 radii in the audit. Headings stay in Title Case, as in his other case studies.
