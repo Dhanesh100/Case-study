@@ -1,0 +1,29 @@
+# What this case study taught, for the next one
+
+Drawn from seven versions and about fifty notes from Dhanesh between 13 and 30 Dec 2026. Each line names what happened here, so it can be checked against [`FEEDBACK.md`](FEEDBACK.md). These are Claude's readings, not his words, unless quoted.
+
+## Before designing anything
+
+1. **Ask for the main idea first.** The entry-points-first framing arrived on day 4 (17 Dec) and was restated on day 9 ("its look like secondary"). V1 to V4 told the wrong story. Ask on day one: "which one decision is this case study about?"
+2. **Collect the thinker's facts before the page exists:** the goal number, how he knew, what he rejected and why, who he worked with, the latest result. On 30 Dec five of these were still missing, and they are what a product lead looks for.
+3. **Start in the family style.** V1 to V3 used another structure and were called unpolished. Start from Shoppers Stop (`home/work/shoppers-stop/`) and the current Share policy page.
+4. **Read `CASE-STUDY-RULES.md` and this folder first.** Most of his notes repeated a rule he had already set elsewhere.
+
+## While designing
+
+5. **Set one art direction, then build.** Three "overall look not good" notes on 29 Dec came after days of fixing single sections. A direction means: one colour, one type scale (7 sizes, 2 typefaces), three radii, one grid, decided once.
+6. **Size shows importance.** The main idea went from 15% to 19% to 42% of the page before it read as the main idea. Measure it.
+7. **Thinking at reading size.** "What I saw, what it meant, what I chose, what I left out" sat in small captions until 30 Dec. It belongs before any screen.
+8. **Real UI, sharp, in its own shape.** Export from Figma at 3x. No frames, veils, glows or extra rounding. Blurry 1x crops were the cause of "not looking good" on the stage.
+9. **Screens only where the point is the UI.** For why-it-matters points he wants people or objects.
+10. **Motion earns its place by removing clutter:** one stage that plays seven entry points beat four phones in a row. Fast start, slow finish, pieces trailing the screen.
+11. **Fewer words every pass.** He cut text on the hero, cards, guardrails and Why section in separate notes. Write one line, then stop.
+12. **When he fixes one part, fix the same thing everywhere** in the same pass.
+
+## Working with him
+
+13. **He reviews in the browser at one fixed link.** Never move it. Add `?v=N` when a phone may show an old copy.
+14. **He comments by screenshot and by pinning comments on the page.** Short notes like "remove this as well" depend on where they are pinned, so record the place with the words.
+15. **His later note wins over the rules, but say when it conflicts.** He removed the role and intro line from the first screen (29 Dec), the audit showed new readers miss them, and he added one line back (30 Dec).
+16. **Never invent.** Numbers, sources and reasons that only he knows stay as open questions, listed in `DECISIONS.md`.
+17. **Ask before using a paid or outside tool** (Magnific), and before publishing anything sensitive. The repository is public.

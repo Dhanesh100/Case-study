@@ -1379,3 +1379,24 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   banners and push wait on him.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean; stage, flow prototype and reduced motion work.
 
+## 25 Dec 2026 — One set of rules for every case study
+
+- Dhanesh asked for the reusable case study prompt to include the rules he had set across this repo and the Share
+  policy work. Merged into `CASE-STUDY-RULES.md`; `CLAUDE.md` now points to it. Where rules changed over time, the
+  latest one was kept (Shoppers Stop style over the October Apple styling; plain bold over pills and chips; tabs on the
+  visual itself).
+
+## 30 Dec 2026 — Share policy: the whole context saved in the repo
+
+- Dhanesh asked for everything behind the case study to be pushed, so it helps the next case studies: design, code,
+  resources, references, discussions, decisions, and the notes and observations he shared. Then: do this every time he
+  says push, and read it every time he says pull.
+- New folder `share-policy/context/`: `BRIEF.md` (his first brief, verbatim), `FEEDBACK.md` (52 dated notes in his
+  words, each with what it changed), `DECISIONS.md` (settled, dropped, 13 open questions), `LEARNINGS.md`, `notes/`
+  (look, motion, assets) and `references/` (17 of his feedback screenshots, the 17 Dec review report, 17 pictures of
+  the page's states).
+- `CASE-STUDY-RULES.md` updated to the latest text (rules added 29 and 30 Dec). `CLAUDE.md` now carries the push and
+  pull rule.
+- Left out because the repository is public, pending his answer: the two launch slides with absolute counts, other
+  companies' reference images and recordings, and the design audit report.
+

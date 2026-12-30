@@ -61,6 +61,9 @@ to follow a decision.
 
 A section that disappears under this test is not finished.
 
+**The general rules for every case study** (25 Dec 2026) are merged from this file, the log and the Share policy
+feedback into [`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md). Where an older section here differs, that file is newer.
+
 ---
 
 ## 3 · What the work actually was
@@ -1258,6 +1261,11 @@ A second CoverSure case study: **Share policy**, which lets a policyholder share
 a separate Claude project from Figma file `MGjEUuja2nBwOazM9NHUCM`, section `1790:10309`. **V6** (`share-policy/`, current since 21 Dec 2026) is V5's story in the Shoppers Stop case study's styling and colours; **V5** (`share-policy/v5/`) puts entry points and personalised messages at the centre; **V4** (`share-policy/v4/`) is the same visual language with the older story order; **V3** (`share-policy/v3/`) is the compact, motion-led telling; **V2** (`share-policy/v2/`)
 follows V14's structure and house rules; **V1** (`share-policy/v1/`) is the first, simpler telling. Both are
 self-contained HTML plus WebP screens in `img/`.
+
+**The whole context is in [`share-policy/context/`](share-policy/context/)** (30 Dec 2026): his first brief and every
+note he gave, word for word, the decisions and open questions, what the work taught for the next case study, his
+feedback screenshots and the working notes on look, motion and assets. Rule from Dhanesh the same day: when he says
+push, that folder is updated with the page; when he says pull, it is read before work starts.
 
 **Facts settled by Dhanesh:**
 - Goal: more shares reach new users (the family's report refreshes every 3 months); user value: family can use a

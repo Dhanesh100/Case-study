@@ -20,6 +20,11 @@ time. Do not ask him for details that are already in it.
 
 `./sync.sh` does the pull and prints the brief plus what is open.
 
+Before writing or designing **any case study**, also read
+[`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md): how every case study must read, look and move.
+When Dhanesh sets a new general rule, add it there in the same turn; `CONTEXT.md` keeps the
+facts of each project.
+
 ## After every change — push, without being asked
 
 > *"push every update without any prompt, every prompt result push to github"*
@@ -31,6 +36,21 @@ sensitive.
 Then **verify against the live URL**, not the GitHub Pages API — the API reports `built`
 from the *previous* deployment. Poll `https://dhanesh100.github.io/Case-study/` and grep for
 the new content.
+
+## "Push" and "pull" include the whole context
+
+> *"push this everytime whenever i told to push and pull because its help to create great design"* (Dhanesh, 30 Dec 2026)
+
+Each case study keeps a `context/` folder beside its pages: his brief, every note he gave in his
+own words, decisions, learnings, references and working notes. The first one is
+[`share-policy/context/`](share-policy/context/); its README says how to update it.
+
+- **When Dhanesh says push:** update that case study's `context/` folder (new notes, decisions,
+  open questions) in the same push as the page.
+- **When Dhanesh says pull:** pull, then read `CONTEXT.md`, `CASE-STUDY-RULES.md` and that
+  `context/` folder before doing any work.
+- This repository is public. Absolute internal numbers, other companies' material and private
+  critiques stay out unless he says otherwise.
 
 ## Keep CONTEXT.md fed
 
