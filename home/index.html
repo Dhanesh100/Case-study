@@ -340,6 +340,98 @@ html.cf .card:focus-visible .cta,html.cf a.nx:focus-visible .cta{opacity:1;scale
 </style>
 <noscript><style>#ldr{display:none}[data-bg]::before{display:none}</style></noscript>
 <!-- ux:end -->
+<!-- share-policy-card:start --><style id="sp-card-css">
+/* Share Policy bento card: live tiles in the shape of the other project cards (1180 x 840).
+   Every size is in card units, --u = card width / 1180, so it scales like the image cards beside it.
+   Colours are the case study's tokens, set once on the card. */
+.card.spw{--sp-blue:#2456d6;--sp-pale:#dfe9fb;--sp-tint:#eef3fc;--sp-lime:#a2faa3;--sp-ink:#151515;--sp-ink2:#404040;--sp-white:#fff;--sp-deep:#0e1a3c;
+  --sp-ease:cubic-bezier(.16,1,.3,1);--sp-acc:cubic-bezier(.3,0,1,1);--sp-pop:cubic-bezier(.3,1.35,.5,1);
+  container-type:inline-size}
+.card.spw img{filter:none!important;transition:none!important;will-change:auto!important}
+.spa{display:block;color:inherit;text-decoration:none;outline:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spa:focus-visible{outline:3px solid var(--sp-ink);outline-offset:5px;border-radius:calc(100cqw*28/1180)}
+html.cf .spw .spa:focus-visible .cta{opacity:1;scale:1;translate:none!important;left:auto;top:auto;right:20px;bottom:20px}
+.spg{position:relative;display:block;aspect-ratio:1180/840;--u:calc(100cqw/1180);--f:1;font-family:var(--pangram);color:var(--sp-ink);text-align:left}
+@supports not (width:1cqw){.spg{--u:calc(min(100vw - 40px,1180px)/1180)}}
+.spg .t{position:absolute;box-sizing:border-box;display:block;overflow:hidden;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));border-radius:calc(24*var(--u));transition:box-shadow .6s cubic-bezier(.2,.75,.2,1)}
+.spg b,.spg i{font-style:normal;font-weight:inherit}
+@media (hover:hover) and (pointer:fine){.card.spw:hover .t{box-shadow:0 calc(34*var(--u)) calc(34*var(--u)) color-mix(in srgb,var(--sp-ink) 11%,transparent),0 calc(8*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sp-ink) 5%,transparent)}}
+
+/* 1 · what it is, the idea, my part */
+.spg .t1{--x:0;--y:0;--w:372;--h:548;background:var(--sp-blue);color:var(--sp-white);padding:calc(30*var(--u));display:flex;flex-direction:column}
+.t1 .wm{font:600 calc(22*var(--f)*var(--u))/1.2 var(--pangram);letter-spacing:-.01em}
+.t1 .wm i{font-weight:500;color:color-mix(in srgb,var(--sp-white) 86%,var(--sp-blue))}
+.t1 .hd{margin-top:calc(34*var(--u));font:600 calc(47*var(--f)*var(--u))/1.06 var(--pangram);letter-spacing:-.035em}
+.t1 .hd b{display:block}
+.t1 .ds{margin-top:auto;font:500 calc(18*var(--f)*var(--u))/1.45 var(--pangram);color:color-mix(in srgb,var(--sp-white) 90%,var(--sp-blue))}
+
+/* 3 · the result, with its period and base */
+.spg .t3{--x:0;--y:560;--w:372;--h:280;background:var(--sp-lime);padding:calc(24*var(--u)) calc(30*var(--u))}
+.t3 .n{display:block;font:500 calc(124*var(--u))/.92 var(--pangram);letter-spacing:-.05em}
+.t3 .l{display:block;margin-top:calc(10*var(--u));font:600 calc(20*var(--f)*var(--u))/1.25 var(--pangram);letter-spacing:-.01em}
+.t3 .s{display:block;margin-top:calc(4*var(--u));font:500 calc(15*var(--f)*var(--u))/1.35 var(--pangram);color:var(--sp-ink2)}
+
+/* 2 · the entry points, one real screen at a time */
+.spg .t2{--x:384;--y:0;--w:456;--h:840;background:var(--sp-pale)}
+.t2 .st{position:absolute;inset:0;display:block;--pw:calc(316*var(--u))}
+.t2 .sc{position:absolute;display:block;left:50%;top:calc(76*var(--u));width:var(--pw);margin-left:calc(var(--pw)/-2);aspect-ratio:412/910;opacity:0;visibility:hidden;transform:translateY(14%) scale(.94);transition:opacity .2s,transform .26s var(--sp-acc),visibility 0s .26s}
+.t2 .sc.was{transform:translateY(-10%) scale(.96)}
+.t2 .sc.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .9s var(--sp-ease)}
+.t2 .vw{position:absolute;inset:0;display:block;overflow:hidden;border-radius:calc(var(--pw)*.085);background:var(--sp-white);box-shadow:0 calc(var(--pw)*.14) calc(var(--pw)*.26) calc(var(--pw)*-.1) color-mix(in srgb,var(--sp-deep) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--sp-deep) 8%,transparent)}
+.t2 .vw img{display:block;width:100%;height:auto}
+.t2 .el{position:absolute;display:block;left:calc(var(--ex)*1%);top:calc(var(--ey)*1%);width:calc(var(--ew)*1%);opacity:0;transform:translate(calc(var(--fx)*1%),calc(var(--fy)*1%)) scale(var(--fs));transition:transform .2s var(--sp-acc),opacity .1s .1s;filter:drop-shadow(0 calc(var(--pw)*.05) calc(var(--pw)*.06) color-mix(in srgb,var(--sp-deep) 40%,transparent)) drop-shadow(0 1px 2px color-mix(in srgb,var(--sp-deep) 18%,transparent))}
+.t2 .sc.on .el{opacity:1;transform:scale(calc(1.06 + var(--z)*.5));transition:transform 1.05s var(--sp-pop),opacity .12s;transition-delay:calc(var(--k)*90ms + .38s)}
+.t2 .el img{display:block;width:100%;height:auto}
+
+/* the tap that hands over from the screen to the sheet */
+.spg .tp{position:absolute;left:calc(var(--tx)*1%);top:calc(var(--ty)*1%);width:calc(46*var(--u));height:calc(46*var(--u));margin:calc(-23*var(--u)) 0 0 calc(-23*var(--u));border-radius:50%;background:color-mix(in srgb,var(--sp-ink) 26%,transparent);box-shadow:0 0 0 calc(2.5*var(--u)) color-mix(in srgb,var(--sp-white) 92%,transparent);opacity:0;pointer-events:none}
+.spg .tp.go{animation:sptap .8s var(--sp-ease) both}
+@keyframes sptap{0%{opacity:0;transform:scale(1.5)}30%{opacity:1;transform:scale(1)}48%{opacity:1;transform:scale(.76)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+
+/* 4 · what the tap opens */
+.spg .t4{--x:852;--y:0;--w:328;--h:500;background:var(--sp-tint)}
+.t4 .h{position:absolute;left:calc(24*var(--u));right:calc(20*var(--u));top:calc(24*var(--u));font:600 calc(19*var(--f)*var(--u))/1.25 var(--pangram);letter-spacing:-.01em;text-wrap:balance}
+.t4 .sh{position:absolute;display:block;left:calc(14*var(--u));right:calc(14*var(--u));bottom:0;border-radius:calc(22*var(--u)) calc(22*var(--u)) 0 0;overflow:hidden;background:var(--sp-white);box-shadow:0 0 0 1px color-mix(in srgb,var(--sp-deep) 8%,transparent),0 calc(-12*var(--u)) calc(30*var(--u)) calc(-16*var(--u)) color-mix(in srgb,var(--sp-deep) 40%,transparent);transform:translateY(106%);transition:transform .24s var(--sp-acc),opacity .2s}
+.t4 .sh img{display:block;width:100%;height:auto}
+.t4[data-s="1"] .sh1,.t4[data-s="2"] .sh2,.t4[data-s="3"] .sh2{transform:none;transition:transform .5s var(--sp-ease)}
+.t4[data-s="2"] .sh1{transform:translateY(6%) scale(.96);opacity:0;transition:transform .25s var(--sp-acc),opacity .2s}
+
+/* 5 · the seven places, named; the marker follows the screen on stage */
+.spg .t5{--x:852;--y:512;--w:328;--h:328;background:var(--sp-blue);color:var(--sp-white);padding:calc(28*var(--u))}
+.t5 .h{display:block;font:600 calc(26*var(--f)*var(--u))/1.15 var(--pangram);letter-spacing:-.02em}
+.t5 .s{display:block;margin-top:calc(4*var(--u));font:500 calc(16*var(--f)*var(--u))/1.3 var(--pangram);color:color-mix(in srgb,var(--sp-white) 90%,var(--sp-blue))}
+.t5 .ls{position:relative;display:block;margin-top:calc(16*var(--u));padding-left:calc(16*var(--u));box-shadow:inset calc(2*var(--u)) 0 0 color-mix(in srgb,var(--sp-white) 30%,transparent)}
+.t5 .ls i{display:block;padding:calc(6*var(--u)) 0;font:500 calc(21*var(--f)*var(--u))/1.3 var(--pangram);color:color-mix(in srgb,var(--sp-white) 86%,var(--sp-blue));transition:color .3s}
+.t5 .ls i.on{color:var(--sp-white);font-weight:600}
+.t5 .ls b{position:absolute;left:0;top:25%;width:calc(3*var(--u));height:25%;background:var(--sp-lime);border-radius:calc(2*var(--u));transition:top .6s var(--sp-ease),height .6s var(--sp-ease)}
+
+/* pause and play: on the stage it controls, outside the link */
+.sppp{position:absolute;z-index:4;top:12px;right:calc(100cqw*340/1180 + 12px);width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--sp-white);color:var(--sp-ink);cursor:pointer;box-shadow:0 6px 18px -8px color-mix(in srgb,var(--sp-deep) 55%,transparent);transition:transform .16s var(--sp-ease),opacity .4s}
+.sppp svg{width:18px;height:18px}
+.sppp:active{transform:scale(.94)}
+.sppp:focus-visible{outline:3px solid var(--sp-ink);outline-offset:3px}
+.sppp[hidden]{display:none}
+
+/* narrow cards: the same tiles restacked at a readable size */
+@container (max-width:760px){
+ .spg{aspect-ratio:590/1684;--u:calc(100cqw/590);--f:1.3}
+ .spg .t1{--w:590;--h:500}
+ .t1 .hd{font-size:calc(56*var(--u))}
+ .spg .t2{--x:0;--y:512;--w:590;--h:780}
+ .t2 .st{--pw:calc(316*var(--u))}
+ .t2 .sc{top:calc(26*var(--u))}
+ .spg .t3{--x:0;--y:1304;--w:289;--h:380}
+ .spg .t5{--x:301;--y:1304;--w:289;--h:380}
+ .spg .t4{display:none}
+ .t3 .n{font-size:calc(112*var(--u))}
+ .sppp{top:calc(100cqw*512/590 + 12px);right:12px}
+ @media (hover:none){.spa{padding-bottom:60px}}
+}
+@media (prefers-reduced-motion:reduce){
+ .spg *,.spg .t{transition:none!important;animation:none!important}
+ .sppp{display:none}
+}
+</style><!-- share-policy-card:end -->
 </head>
 <body>
 <!-- ux:start --><div id="ldr" role="progressbar" aria-label="Loading Dhanesh Shetye" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ldr-in"><div class="ldr-k">Portfolio</div><div class="ldr-n">Dhanesh Shetye</div><div class="ldr-bar"><i></i></div></div></div><!-- ux:end -->
@@ -390,6 +482,7 @@ html.cf .card:focus-visible .cta,html.cf a.nx:focus-visible .cta{opacity:1;scale
   <section class="work" id="work" aria-labelledby="work-h">
     <h2 class="sec-h" id="work-h">See How I Turn Challenges into Solutions</h2>
     <div class="projects">
+      <!-- share-policy-card:start --><div class="card pre spw" id="sp-card"><a class="spa" href="../share-policy/v7/" aria-label="CoverSure Share Policy: right place, right moment, right reason to share. 3.2x more people started sharing in the first week after launch. View case study"><span class="spg"><span class="t t1"><span class="wm">CoverSure <i>Share Policy</i></span><span class="hd"><b>Right place.</b><b>Right moment.</b><b>Right reason</b><b>to share.</b></span><span class="ds">Share Policy lets people send their insurance to family. I designed where it shows up, what it says and the share flow.</span></span><span class="t t2"><span class="st"><span class="sc"><span class="vw"><img src="../share-policy/img/home_term.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:51.98;--ey:46.62;--ew:65.93;--z:0.34;--k:0;--fx:-15.5;--fy:-4.3;--fs:0.704"><img src="../share-policy/img/el_homecard.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="--tx:24;--ty:90.5"></i></span></span><span class="sc on"><span class="vw"><img src="../share-policy/img/detail_nominee.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:-7.84;--ey:34.04;--ew:107.91;--z:0.26;--k:0;--fx:3.6;--fy:-2.0;--fs:0.855"><img src="../share-policy/img/el_nominee.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:69.54;--ey:40.86;--ew:35.68;--z:0.44;--k:1;--fx:-10.2;--fy:-4.0;--fs:0.476"><img src="../share-policy/img/el_sharebtn.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="--tx:50;--ty:50"></i></span></span><span class="sc"><span class="vw"><img src="../share-policy/img/success_group.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:-6.06;--ey:55.06;--ew:105.32;--z:0.24;--k:0;--fx:3.2;--fy:-4.3;--fs:0.885"><img src="../share-policy/img/el_question.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:-4.47;--ey:59.96;--ew:26.41;--z:0.42;--k:1;--fx:34.9;--fy:4.6;--fs:0.735"><img src="../share-policy/img/el_ramesh.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="--tx:50;--ty:46"></i></span><span class="el" style="--ex:22.48;--ey:59.96;--ew:26.41;--z:0.43;--k:2;--fx:17.5;--fy:4.6;--fs:0.735"><img src="../share-policy/img/el_rohan.webp" alt="" loading="lazy" decoding="async"></span></span><span class="sc"><span class="vw"><img src="../share-policy/img/empty_state.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:0.83;--ey:29.02;--ew:95.42;--z:0.22;--k:0;--fx:1.5;--fy:-1.4;--fs:0.926"><img src="../share-policy/img/el_risk.webp" alt="" loading="lazy" decoding="async"></span><span class="el" style="--ex:38.83;--ey:93.52;--ew:64.08;--z:0.46;--k:1;--fx:-1.5;--fy:-24.4;--fs:0.758"><img src="../share-policy/img/el_sharenow.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="--tx:50;--ty:50"></i></span></span></span></span><span class="t t3"><b class="n">3.2x</b><span class="l">more people started sharing</span><span class="s">in the first week after launch, against the weekly average before</span></span><span class="t t4" data-s="3"><span class="h">Then a short flow, already filled in.</span><span class="sh sh1"><img src="../share-policy/img/share_single.webp" alt="" loading="lazy" decoding="async"><i class="tp" style="--tx:50;--ty:84"></i></span><span class="sh sh2"><img src="../share-policy/img/share_success.webp" alt="" loading="lazy" decoding="async"></span></span><span class="t t5"><span class="h">7 entry points</span><span class="s">4 moments, 3 always there</span><span class="ls"><i>Home card</i><i class="on">Beside the nominee</i><i>After purchase</i><i>First visit</i><b></b></span></span></span><span class="cta" aria-hidden="true"><span class="cta-t">View case study</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button class="sppp" type="button" aria-label="Pause the Share Policy card motion"></button></div><!-- share-policy-card:end -->
       <a class="card pre" href="work/kotak/" aria-label="Kotak Bank — view case study"><img src="img/work-kotak.webp" alt="Kotak Bank: creating a scalable design language to power digital banking for 32.7 million users; 25% reduction in banking task time." loading="lazy" width="1180" height="840"><span class="cta" aria-hidden="true"><span class="cta-t">View case study</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="card pre" href="work/shoppers-stop/" aria-label="Shoppers Stop — view case study"><img src="img/work-shoppers.webp" alt="Shoppers Stop e-commerce app design." loading="lazy" width="1180" height="840"><span class="cta" aria-hidden="true"><span class="cta-t">View case study</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <a class="card pre" href="work/invesco/" aria-label="Invesco Mutual Fund — view case study"><img src="img/work-invesco.webp" alt="Invesco Mutual Fund: 2x boosted distributor efficiency, driving sales like never before; 40,000 distributors empowered." loading="lazy" width="1180" height="840"><span class="cta" aria-hidden="true"><span class="cta-t">View case study</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -702,5 +795,54 @@ html.cf .card:focus-visible .cta,html.cf a.nx:focus-visible .cta{opacity:1;scale
 </script>
 <script src="pop.js" defer></script>
 <!-- ux:end -->
+<!-- share-policy-card:start --><script id="sp-card-js">
+/* Share Policy card: one timeline for both moving tiles. A real screen arrives, a tap lands on its share
+   control, the share sheet rises over the last one in the next tile, then the next entry point. Starts in view, stops out of view,
+   and the reader's pause sticks. Reduced motion: the still card, no timeline. */
+(function(){
+  var card=document.getElementById('sp-card'); if(!card) return;
+  var q=function(s){ return card.querySelector(s); }, qa=function(s){ return [].slice.call(card.querySelectorAll(s)); };
+  var scs=qa('.t2 .sc'), list=q('.t5 .ls'), items=qa('.t5 .ls i'), mark=q('.t5 .ls b'), t4=q('.t4'), btn=q('.sppp'), shtp=q('.sh1 .tp');
+  if(!scs.length||!btn) return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>',
+      PAUSE='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5h2.6v11H6zM11.4 4.5H14v11h-2.6z" fill="currentColor"/></svg>';
+  var D=3900, cur=1, timers=[], running=false, held=false, seen=false;
+  function at(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function clear(){ timers.forEach(clearTimeout); timers=[]; }
+  function tap(el){ if(!el) return; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
+  function show(i){
+    if(i!==cur){ var old=scs[cur]; old.classList.remove('on'); old.classList.add('was'); setTimeout(function(){ old.classList.remove('was'); },320); }
+    cur=i; scs[i].classList.add('on');
+    items.forEach(function(it,k){ it.classList.toggle('on',k===i); }); place();
+  }
+  /* the marker sits beside the current name, whatever height that name wraps to */
+  function place(){ var it=items[cur], h=list.offsetHeight; if(!it||!h) return;
+    mark.style.top=(100*it.offsetTop/h)+'%'; mark.style.height=(100*it.offsetHeight/h)+'%'; }
+  function scene(i){
+    show(i);
+    at(1350,function(){ tap(scs[i].querySelector('.tp')); });
+    at(1750,function(){ t4.setAttribute('data-s','1'); });
+    at(2650,function(){ tap(shtp); });
+    at(2950,function(){ t4.setAttribute('data-s','2'); });
+    at(3450,function(){ t4.setAttribute('data-s','3'); });   /* the first sheet parks below, ready to rise again */
+    at(D,function(){ scene((i+1)%scs.length); });
+  }
+  function paint(){ btn.innerHTML=running?PAUSE:PLAY; btn.setAttribute('aria-label',(running?'Pause':'Play')+' the Share Policy card motion'); }
+  function play(){ if(running||still) return; running=true; paint(); scene(cur); }
+  function stop(){ running=false; clear(); paint(); }
+  place(); addEventListener('resize',place);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
+  if(still){ btn.hidden=true; return; }
+  btn.addEventListener('click',function(){ if(running){ held=true; stop(); } else { held=false; play(); } });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ var e=es[es.length-1];
+      if(e.intersectionRatio>=.3){ seen=true; if(!held&&!document.hidden) play(); }
+      else if(!e.isIntersecting){ seen=false; stop(); } },{threshold:[0,.3]}).observe(card);
+  } else { seen=true; play(); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else if(seen&&!held) play(); });
+  paint();
+}());
+</script><!-- share-policy-card:end -->
 </body>
 </html>
