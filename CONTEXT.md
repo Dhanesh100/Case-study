@@ -1525,6 +1525,9 @@ screen, to keep each case study short; a fast read is what sends founders on to 
     CoverSure rarely, why banners and push were left out, who he worked with, a later result. Nothing was invented.
   - A card asks whether the first screen should carry one line on what Share Policy is and what he did (his 29 Dec
     comments removed both).
+  - Type and shape scale, measured on the visible page: 7 text sizes (display 76, numeral 66, heading 40, statement
+    27, lead 22, body 17, small 14 at 1440 wide), 2 typefaces, corners 32, 16 and pill (plus circles and thin bars).
+    It was 24 sizes and 15 radii in the audit. Headings stay in Title Case, as in his other case studies.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
