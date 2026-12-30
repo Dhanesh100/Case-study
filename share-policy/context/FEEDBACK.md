@@ -411,4 +411,4 @@ _1 file attached._
 - 2026-12-30: "Add one line on what Share Policy is and what you did to the first screen?" Chosen: add one line. It reads: "Share Policy lets people send their insurance to family. I designed where it shows up, what it says and the share flow." No job title on the first screen. This partly reverses his 29 Dec comments that removed the role and the intro line.
 - Open since 2026-12-29: where the person photo for the first screen comes from.
 - 2026-12-30, 12:27: he approved one Figma Weave photo. Figma refused the run because the account needs a paid Weave plan, so nothing was spent. A new card asks for another photo source.
-- Open since 2026-12-30: which direction, A or B, or which parts of each.
+- Open since 2026-12-30, 12:56: pick direction A, direction B, A's first screen with B's deck, or neither yet. A is recommended.

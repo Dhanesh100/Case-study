@@ -32,3 +32,4 @@ Drawn from seven versions and about fifty notes from Dhanesh between 13 and 30 D
 20. **Judge motion by watching it play,** as frame sequences, not from single stills.
 21. **Pieces arrive a beat after their screen** so they read as following it (his 29 Dec note), and the reader's own scroll or drag should drive the main sequence so it feels interactive.
 22. **No design may depend on a generated photograph.** Figma AI and Figma Weave cannot give one on his current plans.
+23. **Open every Know more in the final check.** A class name reused for two things on one page leaked a text colour meant for the blue results chapter into a white panel, and only looking at each opened panel caught it.

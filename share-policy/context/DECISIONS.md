@@ -70,7 +70,7 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 
 ## Open with Dhanesh
 
-0. **Which direction for the first screen and entry points:** A (scroll film, `share-policy/v7-direction-a/`) or B (hands-on deck, `share-policy/v7-direction-b/`), or parts of each. Asked 30 Dec. The rest of the page follows his pick.
+0. **Which direction for the first screen and entry points:** a card (30 Dec, 12:56 UTC) asks him to pick A (scroll film, `share-policy/v7-direction-a/`), B (hands-on deck, `share-policy/v7-direction-b/`), A's first screen with B's deck, or neither yet. A is recommended. Meanwhile A was carried through the whole page at its own address: a short row above the key decision, the Right reason diagram that builds, a self-playing share flow prototype, results, next steps and the ending. Three deep Know more panels (how each entry point was chosen, the clickable prototype from any entry point, the family report and access screen) wait for his pick. The review link is unchanged.
 
 1. **The goal number:** which number was this meant to move?
 2. **How he knew** people open CoverSure rarely.
