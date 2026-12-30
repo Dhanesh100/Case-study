@@ -20,10 +20,10 @@ time. Do not ask him for details that are already in it.
 
 `./sync.sh` does the pull and prints the brief plus what is open.
 
-Before writing or designing **any case study**, also read
-[`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md): how every case study must read, look and move.
-When Dhanesh sets a new general rule, add it there in the same turn; `CONTEXT.md` keeps the
-facts of each project.
+Then **read [`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md).** It is Dhanesh's own rule page for every case study and
+every reply (30 Dec 2026): the reader, the scan test, one main idea, three layers, copy, visuals, motion, honesty and
+how to work with him. If two rules conflict, honesty wins first, then the scan test. His newest message beats the page.
+When he sets a new general rule, add it to that file's dated section at the end, in the same turn.
 
 ## After every change — push, without being asked
 

@@ -41,6 +41,15 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 | 30 Dec | Present him as a product thinker, not only a designer: goal, how he knew, what he chose and left out, next step, all at reading size | His positioning for a senior product designer role |
 | 30 Dec | First screen gets one line on what Share Policy is and what he did | Chosen on a card; reverses part of 29 Dec |
 | 30 Dec | Push and pull include this context folder | Standing rule |
+| 30 Dec | A new version built from the combined audit, at the same review link. The earlier page is kept at `share-policy/v7-before-audit/` | "create new version and apply these feedback that make case study impactfull" |
+
+**In that version (30 Dec), awaiting his review:**
+- First screen line: "Share Policy lets people send their insurance to family. I designed where it shows up, what it says and the share flow." No job title there.
+- The short version is four open columns.
+- The problem is two equal statements, For the family and For CoverSure. The 3D figures are removed.
+- The entry-point screen lands flat, not tilted.
+- A new closing chapter, "Next steps, proposed": Find, Compare, Test. The wording is Claude's, for his check.
+- Headings in sentence case. The title and the shared portfolio header and footer are unchanged.
 
 ## Tried and dropped (do not bring back)
 
@@ -52,7 +61,9 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 - **Navy gradient, then flat charcoal** backgrounds.
 - **Four phones side by side** for the entry points.
 - **Black device frames, a dark veil over the screen, glowing rings.**
-- **3D clay figures over UI.**
+- **3D clay figures,** over UI and in the problem tiles.
+- **A tilted entry-point screen:** it made the proof look soft.
+- **Title Case headings.**
 - **A white card around every section:** read as a template.
 - **"What This Shows" section** and footer links to V1 to V6.
 - **Fixing the look one comment at a time.** After three "still not good" notes in one day, one art direction for the whole page worked.
@@ -71,4 +82,5 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 10. **Which blue:** pale, bright or steel. Bright is applied.
 11. **The six questions beside the flow steps** and the new nudge lines are Claude's wording, awaiting his check.
 12. **A full Portfolio screen** for the "portfolio card" entry point. Only a small crop exists.
-13. Were all seven entry points live from 30 July? What counts as one completed share?
+13. **The wording of "Next steps, proposed"** (Find, Compare, Test) is Claude's, awaiting his check.
+14. Were all seven entry points live from 30 July? What counts as one completed share?

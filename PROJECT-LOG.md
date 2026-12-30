@@ -1391,8 +1391,8 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Dhanesh asked for everything behind the case study to be pushed, so it helps the next case studies: design, code,
   resources, references, discussions, decisions, and the notes and observations he shared. Then: do this every time he
   says push, and read it every time he says pull.
-- New folder `share-policy/context/`: `BRIEF.md` (his first brief, verbatim), `FEEDBACK.md` (52 dated notes in his
-  words, each with what it changed), `DECISIONS.md` (settled, dropped, 13 open questions), `LEARNINGS.md`, `notes/`
+- New folder `share-policy/context/`: `BRIEF.md` (his first brief, verbatim), `FEEDBACK.md` (53 dated notes in his
+  words, each with what it changed), `DECISIONS.md` (settled, dropped, 14 open questions), `LEARNINGS.md`, `notes/`
   (look, motion, assets) and `references/` (17 of his feedback screenshots, the 17 Dec review report, 17 pictures of
   the page's states).
 - `CASE-STUDY-RULES.md` updated to the latest text (rules added 29 and 30 Dec). `CLAUDE.md` now carries the push and
@@ -1406,3 +1406,24 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   family. I designed where it shows up, what it says and the share flow."
 - The short version heading no longer repeats the definition: "Share Policy Existed, but Wasn't Discovered."
 - Checked at 1440 and 390: no overflow, no script errors, axe clean.
+
+## 30 Dec 2026 — Rule page saved; full portfolio design audit
+
+- Dhanesh sent his rule page for all case-study work. Saved as he wrote it in `CASE-STUDY-RULES.md`; `CLAUDE.md` and
+  CONTEXT.md §0 now point to it.
+- Dhanesh: the case studies still do not look like 10+ years of experience or modern UI; asked for a full audit of
+  every case study, the home page and every other page, as an expert designer, a product lead and a founder.
+- Audited 9 main pages and 5 side pages at 1440 and 390. Report written as a private Claude Doc (*Portfolio design
+  audit*). Verdict, scores, the errors found and the recommendations waiting on him are in CONTEXT.md §26.
+- No page was changed.
+
+## 30 Dec 2026 — Share policy V7: new version from the combined audit
+
+- Dhanesh, on the combined audit: "create new version and apply these feedback that make case study impactfull".
+- Kept the page as it stood at `share-policy/v7-before-audit/`. The new version is at the fixed link `share-policy/v7/`.
+- Short version as four open columns. Problem as two equal statements (family, CoverSure), 3D figures removed.
+  Entry-point screen lands flat. New closing chapter "Next steps, proposed". Headings in sentence case.
+- Figma AI tried for the person photo after the credit reset: both models return illustrations of people, so no
+  photo was used. Two calls used his personal team's credits.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean; stage autoplay, reduced motion, flow prototype
+  and all six Know more panels work.

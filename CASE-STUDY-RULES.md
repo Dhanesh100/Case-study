@@ -1,12 +1,13 @@
 # Context for all my case study work
 
+*Dhanesh's standing rules, given 30 December 2026. Saved as he wrote them. They apply to every case study in this
+repo (Policy Portfolio, Share Policy, the `home/` portfolio and its `work/` pages) and to every reply about them.*
+
 Apply this to every case study, every section and every reply, without my repeating it.
 If two rules conflict, honesty (section 13) wins first, then the scan test (section 3). If my newest message conflicts with this page, my message wins.
 
 ## 1. Purpose
 I am Dhanesh, a senior product designer. My case studies are my portfolio. Each one must make a busy reader understand the problem, the solution and my skill in strategy, UX and UI as fast as possible, so they open the next case study. My thinking and skill come first. Decoration never does.
-
-Positioning (30 Dec 2026): each case study presents me as a senior product designer who thinks like a product person. I understand the problem, the product and the business, decide what to solve, then solve it through flows, UX and design. The reader must see the thinker, not only the designer: the goal, how I knew, what I chose and rejected, and what I would do next stay visible at reading size, never only in captions or "Know more".
 
 ## 2. The reader
 Founders, product leads and hiring managers outside my company. They scan first: headings, bold words, numbers, visuals. They read more only if the scan impresses them. If the scan is hard to follow, they leave.
@@ -38,7 +39,6 @@ The problem, the solution, my role, the result and my sharpest thinking never si
 
 ## 6. The first screen
 What it is, the main idea, the result and my role, visible before any scrolling, with real product UI beside them.
-One short line for each of these. No paragraph on the first screen. (Added 29 Dec 2026.)
 
 ## 7. Section pattern
 1. A plain label ("The problem") and a literal heading that states the point ("Why people didn't share"). The reader knows what the section is about before they start reading.
@@ -66,37 +66,28 @@ One idea per section. Do not repeat a point another section already made.
 - Use real product UI. Show a component by itself, at its own size, on a clean surface. Show a full screen only when the point is about the full screen. No half-empty cards around small components.
 - Images and icons must do a job. Use real assets. Never use generated screens as evidence.
 - Bars and charts only for real data. Never draw an illustration that looks like data.
-- Screens only where the point is about the UI. For why-it-matters or context points, use people or object images instead. (Added 29 Dec 2026.)
-- A lifted or cropped UI piece keeps its own shape and corner radius, with no text cut off and no added blob or pill around it. Export it sharp from the design file. (Added 29 Dec 2026.)
 
 ## 10. Motion, interaction and prototypes
 - Use motion to replace text or a stack of screens. If it removes neither, remove the motion.
 - Show several states in one compact stage instead of screen after screen.
-- When several items compete for attention (entry points, screens, features), show them one after another in one stage, with every item's name always visible. Let lists and visuals unfold one piece at a time as the reader reaches them, so the screen stays uncluttered. (Added 29 Dec 2026.)
 - Tell every change in three steps: Action (what the user did) → Reaction (what the system decided) → Response (what the user sees).
 - The still frame must make the point by itself, for people who scroll past.
 - Key sentences stay static. No blinking, looping or swapping words.
 - Controls look clickable and sit on the visual they change.
 - It starts when in view, lands in a few seconds, and can be paused or replayed. Autoplay stops once the reader takes control. Respect reduced motion.
 - Hover effects may add to desktop but never hide content. Sound is off by default, short and dry, never playful.
-- Show a flow as an autoplay prototype: a visible tap on the real control, then the next screen arrives the way it does in the app. Not a fade between screens. (Added 29 Dec 2026.)
 
 ## 11. Look and feel
 - All my case studies should feel like one family. My Shoppers Stop and Kotak case studies set the quality bar, and Shoppers Stop is the style reference: its type, colours and card layouts. It does not need to be an exact copy.
 - Polished and finished. No generic AI or template look.
 - No dull colours and no gaudy ones. Keep the background quieter than the UI on it: soft tints behind components, no heavy gradients.
-- Few colours: a neutral page, white sections, one brand colour family for the main idea and one pale tint behind UI. Not a different pastel for each section. (Added 29 Dec 2026.)
-- One grid: every section starts on the same left edge, with its label, heading and "Know more" in the same place. (Added 29 Dec 2026.)
 - Clean spacing and clear hierarchy.
-- Modern and seamless. No dark overlays or veils over UI, no device frames, glows or thick outlines. Show a screen as a clean card, with several of its own real pieces lifted around it at different depths. (Added 29 Dec 2026.)
 
 ## 12. My skill, shown in the work
 Every section proves at least one, through a decision and its reason:
 - **Strategy:** why this problem, why this moment and place, what it does for the business
 - **UX:** the user's real situation, the choice I made, the trade-off I accepted
 - **UI:** hierarchy, clarity, states, detail
-
-Present me as a senior product designer who thinks as product: I understand the problem, the business and the product, and I work through the solution, the flows, the UX and the design. Not only a designer. So the thinking (what I saw, what it meant, what I chose, what I left out, the goal, the next step) sits upfront at reading size, never only in small captions or behind "Know more". (Added 30 Dec 2026.)
 
 ## 13. Honesty
 - Real over impressive. Never invent numbers, quotes, research or outcomes. If something is missing, ask me.
@@ -140,3 +131,30 @@ Close with a short, inviting path to my other case studies and a way to contact 
 - Real numbers, with base and period:
 - What must not be claimed or shown:
 - Links (design file, live page, review link):
+
+---
+
+## Also in the earlier, shorter version of these rules
+
+The same message carried an older draft of this page. Everything in it is covered above except these lines:
+- Never stack screen after screen. Use one compact stage where motion, a prototype or an interaction walks through the states. This saves space so more work can be shown.
+- Every animation must explain something: cause and effect, before and after, a flow, or how the content changes for different users.
+- It must be obvious what is clickable.
+- Works on mobile and desktop.
+- Cut any line that does not explain the problem, the solution or my skill.
+
+---
+
+## Added from the Share policy work, 29 and 30 December 2026
+
+Rules Dhanesh set in feedback on the Share policy case study after the page above was written. His exact words for each are in [`share-policy/context/FEEDBACK.md`](share-policy/context/FEEDBACK.md). Add new rules here, dated.
+
+- **Positioning (30 Dec).** Present me as a senior product designer who thinks as product: I understand the problem, the business and the product, and I work through the solution, the flows, the UX and the design. Not only a designer. So the thinking (what I saw, what it meant, what I chose, what I left out, the goal, the next step) sits upfront at reading size, never only in small captions or behind "Know more".
+- **First screen (29 Dec).** One short line for each point. No paragraph on the first screen.
+- **Screens only where the point is about the UI (29 Dec).** For why-it-matters or context points, use people or object images instead.
+- **A lifted or cropped UI piece keeps its own shape (29 Dec)** and corner radius, with no text cut off and no added blob or pill around it. Export it sharp from the design file.
+- **One at a time (29 Dec).** When several items compete for attention (entry points, screens, features), show them one after another in one stage, with every item's name always visible. Let lists and visuals unfold one piece at a time as the reader reaches them.
+- **A flow is an autoplay prototype (29 Dec):** a visible tap on the real control, then the next screen arrives the way it does in the app. Not a fade between screens.
+- **Few colours (29 Dec):** a neutral page, white sections, one brand colour family for the main idea and one pale tint behind UI. Not a different pastel for each section.
+- **One grid (29 Dec):** every section starts on the same left edge, with its label, heading and "Know more" in the same place.
+- **Modern and seamless (29 Dec).** No dark overlays or veils over UI, no device frames, glows or thick outlines. Show a screen as a clean card, with several of its own real pieces lifted around it at different depths.

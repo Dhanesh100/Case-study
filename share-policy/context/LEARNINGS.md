@@ -27,3 +27,4 @@ Drawn from seven versions and about fifty notes from Dhanesh between 13 and 30 D
 15. **His later note wins over the rules, but say when it conflicts.** He removed the role and intro line from the first screen (29 Dec), the audit showed new readers miss them, and he added one line back (30 Dec).
 16. **Never invent.** Numbers, sources and reasons that only he knows stay as open questions, listed in `DECISIONS.md`.
 17. **Ask before using a paid or outside tool** (Magnific), and before publishing anything sensitive. The repository is public.
+18. **Figma AI image generation gives illustrations of people, even when asked for a photograph** (two models tried, 30 Dec). A real photo needs licensed stock, which needs his yes, or his own files.

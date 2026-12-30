@@ -393,8 +393,14 @@ _1 file attached._
 
 → Standing rule, written into CLAUDE.md: "push" also updates this folder, "pull" means read it before work.
 
+**07:10** (in the audit conversation, on the combined audit)
+
+> create new version and apply these feedback that make case study impactfull
+
+→ A new version at `share-policy/v7/` (the review link). The page as it stood is kept at `share-policy/v7-before-audit/`. What changed is listed in `DECISIONS.md` under 30 Dec.
+
 ## Decisions he made on cards
 
 - 2026-12-29: colour for the first screen and entry points. Chosen: flat CoverSure blue (then three blues were shown; bright is applied, his pick is open).
-- 2026-12-30: "Add one line on what Share Policy is and what you did to the first screen?" Chosen: add one line. This partly reverses his 29 Dec comments that removed the role and the intro line.
+- 2026-12-30: "Add one line on what Share Policy is and what you did to the first screen?" Chosen: add one line. It reads: "Share Policy lets people send their insurance to family. I designed where it shows up, what it says and the share flow." No job title on the first screen. This partly reverses his 29 Dec comments that removed the role and the intro line.
 - Open since 2026-12-29: where the person photo for the first screen comes from.

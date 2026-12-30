@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 23 December 2026 (30-day funnels, §6) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 30 December 2026 (rule page saved, portfolio audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -20,6 +20,10 @@ So that the project never has to be re-explained:
 
 [`CLAUDE.md`](CLAUDE.md) carries the same protocol and is loaded automatically at the start
 of every session in this directory, so it applies whether or not anyone remembers to say so.
+
+**The rule page.** [`CASE-STUDY-RULES.md`](CASE-STUDY-RULES.md) holds Dhanesh's own rules for every case study and
+every reply, saved as he wrote them on 30 Dec 2026. Read it with this file. Where it and this file disagree, the rule
+page is newer; honesty wins first, then the scan test.
 
 **What this does not cover.** A session started outside this directory will not auto-load
 `CLAUDE.md`. If that happens, pointing at `CONTEXT.md` is the whole handoff.
@@ -1539,6 +1543,29 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   - Type and shape scale, measured on the visible page: 7 text sizes (display 76, numeral 66, heading 40, statement
     27, lead 22, body 17, small 14 at 1440 wide), 2 typefaces, corners 32, 16 and pill (plus circles and thin bars).
     It was 24 sizes and 15 radii in the audit. Headings stay in Title Case, as in his other case studies.
+- **New version from the combined audit (Dhanesh, 30 Dec 2026, 07:10 UTC):** "create new version and apply these
+  feedback that make case study impactfull", said on the combined audit (Claude Doc, 18 findings, 12 ranked fixes).
+  It is served at the fixed review link `share-policy/v7/`. The page as it stood before is kept at
+  `share-policy/v7-before-audit/` for comparison. What changed:
+  - Short version: four open columns read left to right (The problem, The goal, What I did, My role), one line each.
+  - Problem: the 3D figures are gone. Two statements at the same size, For the family and For CoverSure, so the
+    business reason is no longer a small third tile. Type only until he picks a photo source.
+  - Entry-point stage: the screen still turns in, then lands flat, so the product UI is sharp at rest. Pieces lift
+    straight towards the reader.
+  - New closing chapter "Next steps, proposed" (`#next`, nav item Next): "Before changing the flow, find where it
+    loses people." Three numbered steps: Find (where starters drop), Compare (views, taps and shares for each entry
+    point), Test (which reason wins for each policy type). The three were already in Know more under Results; the
+    question "is it who the new entry points bring in, or the flow itself?" is Claude's wording, for his check.
+    Results now end on "More people came in. A smaller share of them finished." The older line "The next problem is
+    inside the flow" claimed a cause and was removed.
+  - Headings are sentence case (audit finding 15). The title keeps its capitals, and the shared portfolio chrome
+    (Back, Resume, Get In Touch, Next Project) is unchanged so it matches his other case studies.
+  - Person photo: Figma AI on his personal team was tried again after the credits reset (two calls, credits used).
+    Both models draw people as illustrations, not photographs, so nothing was used. The photo still waits on his
+    pick: licensed stock through Magnific (needs his yes) or his own photos.
+  - Audit fixes still waiting on his words: the goal number, how he knew people open rarely, the before screen, why
+    banners and push were left out, collaborators, a later result, whether "loose 80L" is live. Phone pass comes
+    after he approves desktop.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
@@ -1577,3 +1604,75 @@ results headed "3.2x More People Started Sharing in the First Week". Know more i
 impressions or clicks per entry point; whether all seven entry points were live from 30 July; what one completed share
 counts (a send, a policy or a person); who he worked with; his check of the "New in this set" lines.
 
+---
+
+## 26 · Portfolio design audit · 30 December 2026
+
+Dhanesh: *"Do full case study design audit as expert designer and product lead and as founder. Still overall look and
+feel of case study not looking good for 10 plus years of design experience designer. And also not looking modern ui"*
+and *"create design audit report for each case study and homepage landing page, audit every page as well so its help
+to make better portfolio"*. He sent his rule page with it (`CASE-STUDY-RULES.md`).
+
+**The report** is a private Claude Doc, *Portfolio design audit*: https://claude.ai/artifact/VtLazLHiehCJXe3kvZ6YdS.
+It covers 9 main pages (home, the six `home/work/` pages, Policy Portfolio V15, Share Policy V7) and 5 side pages, at
+1440 wide with a phone check at 390. **No page was changed by the audit.**
+
+**The verdict.** The pages a visitor reaches show screens and slogans; the two pages that show product thinking are
+not linked from home.
+- **The best work is hidden.** `home/` links only to the six `work/` pages. Policy Portfolio and Share Policy are not
+  on it, and neither links to the other. `share-policy/` still serves V6.
+- **The six older pages show what was made, not why:** "we" voice, numbers with no base or period, no year (screens
+  show 2017 to 2021), no result section, no decision.
+- **Three visual languages:** the Figma-built older pages (stock-photo backdrops, emoji, a colour per section), the
+  two CoverSure pages, and the serif and mono side pages.
+- **Share Policy V7 is the strongest page and the model for the rest.** Policy Portfolio V15 has the best headings
+  and the most honest numbers but looks like documentation (22 text sizes, most copy 13 to 16px grey, about 85 pills).
+
+**Scores, 1 to 5** (first screen · scan · product thinking · craft · modern · honest numbers): Share Policy V7
+5·4·5·4·4·4 · Policy Portfolio V15 3·4·5·3·3·5 · Shoppers Stop 2·3·3·4·3·2 · Invesco 2·2·3·3·2·2 · Kotak 2·2·2·3·2·2 ·
+ICICI 2·2·2·2·1·3 · Shapoorji 3·2·1·2·2·2 · Kingdom 2·1·1·3·3·1 · Home 2·2·1·3·2·2.
+
+**Errors found on the live pages** (facts, not yet corrected):
+- Kotak: Project Overview headed *About Invesco Mutual Fund*; 32 million on the page, 32.7 million in its title and
+  on the home card.
+- Kingdom: the copy says *MeWatch* 14 times (written for another client); no context, role, year or status.
+- Invesco: *Unlock the Invesco Mutul Fund Insights*; an uncredited quote, *"I'm in Control of Every Step, No
+  Guesswork!"*.
+- Shoppers Stop: *About Shoppers Shop*; *That Evolve With user's every interaction*; *Base on seasonal trends*;
+  "The Impact" lists claim conversions, revenue and retention with no number.
+- ICICI: *cafeteaia*; hidden leftover layer text (*Unlock the Altin Insights*, *iPhone 12 Pro*, *Graphite*); the
+  home card's *30K+ saved per vendor* is not on the page.
+- Shapoorji: *Managed one UI designers*, *comprises of*.
+- Home: *a design veteran Bombay*; grammar inside three card images; the *View case study* label is invisible until
+  hover.
+- Share Policy V7: the product screens it shows read *will loose 80L* (twice) and *share policy with other insurer?*.
+- `notes/` (the fact register) is an internal file on a public address and scrolls sideways on a phone.
+
+**The buried decision on each older page** (Claude's reading, for Dhanesh to confirm): Shoppers Stop, 65% of users
+scroll only 5 to 6 times, so 16 sections were built and 8 to 10 shown per user · Invesco, the distributor starts the
+transaction so the investor only pays · Kotak, 26 services on 26 websites became one dashboard · ICICI, the cafeteria
+was the real product, designed across phone, vendor desktop and cafeteria TV · Shapoorji and Kingdom, none found.
+
+**Recommended, waiting on Dhanesh** (nothing here is decided):
+1. Correct the trust errors above.
+2. Add both CoverSure case studies to home, first; link them to each other; promote V7 to `share-policy/`.
+3. Take the version bar off the public Policy Portfolio page. **This would reverse "All version tabs stay visible"
+   (§1, 13 Dec).** Until he says so, the tabs stay.
+4. Sentence case for headings. **This would reverse "Headings stay in Title Case" (§25).** Until he says so, Title
+   Case stays.
+5. Four full case studies (Share Policy, Policy Portfolio, Shoppers Stop, Invesco), Kotak if it can show the design
+   system, and ICICI, Shapoorji and Kingdom in an "Earlier work" row.
+6. V7's system (one type scale, real UI on flat tints, no photos, frames, emoji or per-section colours) on every page.
+7. **A conflict with his rule page, raised with him:** rule 11 names Shoppers Stop and Kotak as the quality bar. The
+   audit scores both below Share Policy V7, and finds stock photos, emoji and unsupported "Impact" claims on them.
+   Proposed: V7 becomes the bar; Shoppers Stop keeps its role for type, colour and card layout only.
+
+**Needed from him before the older pages can be rebuilt:** for each, the year, his title, the team and whether it
+shipped; the base, period and source of every number (64M+, 22.8M, 19+, 70%, 40%, 2x, 45%, 680%, 5x, 60%, 30K+, 25%);
+whether the Invesco quote is real; what Kingdom was; any Shoppers Stop result; any Share Policy result after August
+2025; a photo and his roles by year for an About band.
+
+**How the audit was run,** so it can be repeated: Playwright with the installed Chrome, 1440 x 900, each page scrolled
+once to trigger reveals and lazy images, then captured in 2000px slices; a 390 x 844 phone first screen; text sizes,
+typefaces, radii and the heading outline read from the live DOM. Text sizes on the Figma-built pages include the UI
+mock-ups' own text, so only body sizes and headings are compared across pages.
