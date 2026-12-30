@@ -1607,6 +1607,27 @@ screen, to keep each case study short; a fast read is what sends founders on to 
     carried over yet: how each entry point was chosen on the real screen, the clickable prototype from any entry
     point, the full family report and access screen. They come once he picks.
   - Direction B is still the first screen, key decision and deck only.
+- **Direction A is the case study (Dhanesh, 30 Dec 2026, 15:34 UTC).** His words, in answer to the card "Pick the
+  direction that feels impactful enough for the whole case study": "Go with a".
+  - The fixed review link `share-policy/v7/` now shows direction A as the whole case study. The page as it stood
+    before (the version built from the combined audit) is kept at `share-policy/v7-before-direction-a/`.
+    `share-policy/v7-direction-a/` forwards to the review link. `share-policy/v7-direction-b/` stays as a record of
+    the direction he did not pick; its closing note says so and links to the case study.
+  - The three Know more panels that waited for his pick are now in: "how each entry point was chosen, on the real
+    screen" (under the entry points; four columns, widest reach / strongest reason / people already known /
+    explains first, each with user context, opportunity, message, intervention, intended behaviour and the data it
+    is built from, plus the rotating home card); "try the clickable prototype from any entry point" and "the full
+    family report and the access screen" (both under the share flow). Nothing a scanning reader needs sits only in
+    them.
+  - Header matches his other case studies again: Back, section links, Resume, Get In Touch. Resume hides on phones.
+  - The page title and description no longer say "preview"; the description states the result without claiming
+    cause ("3.2x more people started sharing in the first week after launch").
+  - Checked at 1440 and 390 with every Know more open: no sideways scroll, no script errors, axe clean (two contrast
+    misses found and fixed: the text inside the Results Know more, and the film heading's second line on phones).
+    Prototype: every hotspot, Back, Restart, the four entry points, the six steps, the tap hints and the keyboard
+    work; under reduced motion the sheets and the hint pulse stay still.
+  - Still open with him: the photo source for a person image (not needed by this direction); his check of the six
+    flow questions, the Next steps wording and the "Proposed" lines; whether "loose 80L" is live.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
