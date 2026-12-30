@@ -50,7 +50,8 @@ own words, decisions, learnings, references and working notes. The first one is
 - **When Dhanesh says pull:** pull, then read `CONTEXT.md`, `CASE-STUDY-RULES.md` and that
   `context/` folder before doing any work.
 - This repository is public. Absolute internal numbers, other companies' material and private
-  critiques stay out unless he says otherwise.
+  critiques go in the private repository `Dhanesh100/case-study-private-context` instead, one
+  folder per case study. Update and read it in the same pass.
 
 ## Keep CONTEXT.md fed
 

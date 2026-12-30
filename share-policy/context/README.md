@@ -43,9 +43,11 @@ Everything behind the Share policy case study that is not the page itself: Dhane
 
 ## What is deliberately not here
 
-This repository is public. These stay out until Dhanesh says otherwise:
+This repository is public. Three things are kept in the private repository `Dhanesh100/case-study-private-context` (Dhanesh's choice, 30 Dec 2026), under `share-policy/`. Update it in the same pass as this folder, and read it on pull:
 - **The two launch-numbers slides.** They show absolute user counts. The pages and these notes use ratios only.
-- **Other companies' reference material:** the sixteen reference images and the two screen recordings of other products' sites.
+- **Other companies' reference material:** the eighteen reference images and the two screen recordings of other products' sites.
 - **The design audit report.** It is a private working critique.
+
+Nothing from there is copied here or onto a page without his say.
 
 For a new case study, copy this folder's structure into that case study's folder and start with `BRIEF.md`.

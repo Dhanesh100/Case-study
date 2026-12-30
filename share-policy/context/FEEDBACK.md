@@ -215,7 +215,7 @@ _1 file attached._
 
 _16 files attached._
 
-→ Sixteen reference images: people with a few floating UI pieces, overlapping cropped cards on a flat tint. They are other companies' work and are not in this repo.
+→ Eighteen reference images (sixteen attached, two more sent the same minute): people with a few floating UI pieces, overlapping cropped cards on a flat tint. They are other companies' work and are not in this repo.
 
 **04:55**
 
