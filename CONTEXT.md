@@ -1594,6 +1594,19 @@ screen, to keep each case study short; a fast read is what sends founders on to 
     Experience mode, one style source (the brief's type and CoverSure colours), motion decided with the motion
     design principles skill.
   - Open with him: which direction (or which parts of each); then the rest of the page follows.
+  - Direction A carried through the whole page (same day, while he chooses; a card asks him to pick, A is the
+    recommendation). `share-policy/v7-direction-a/` is now a full case study: first screen; a short row (the
+    problem, for the family, for CoverSure, my role) above the key decision; the scroll-driven entry points;
+    Right reason on pale blue (five facts the app holds land one by one on the real home card, Replay, hover a fact
+    to find it on the card; one reason for each policy type); the share flow as a prototype that plays itself
+    (a tap, then the next real screen; six questions; tap a step to jump; Pause, Play, Replay); results on blue
+    (3.2x and 2x count up, bars for flow starts and completion rate, the 17 point fall stated beside them); next
+    steps, proposed; contact and the next three case studies. Main idea (key decision, entry points, reason) is
+    about 58% of the desktop page.
+  - Know more panels carried over: the brief, the message for each policy type, how the numbers were read. Not
+    carried over yet: how each entry point was chosen on the real screen, the clickable prototype from any entry
+    point, the full family report and access screen. They come once he picks.
+  - Direction B is still the first screen, key decision and deck only.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;
