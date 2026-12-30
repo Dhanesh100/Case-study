@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* ?case : the case study alone, as the portfolio (home/v2/) links to it. No version bar, no sound button,
+     and Back returns to the portfolio. The plain address keeps every version tab (Dhanesh, 13 Dec 2026). */
+  if (/(^|&)case(=|&|$)/.test(location.search.slice(1))) { document.documentElement.classList.add('case'); }
+</script>
 <title>CoverSure Portfolio — Product Design Case Study</title>
 <meta name="description" content="Making CoverSure's Policy Portfolio respond to the user — a product design case study in two versions, compact and full.">
 <meta name="color-scheme" content="light dark">
@@ -4413,6 +4418,13 @@
               color: color-mix(in srgb, var(--pf-card) 62%, transparent); }
   .v15-h1 { margin: 0 0 44px; font: 900 56px/72.8px var(--pf-eiko); letter-spacing: -0.004em; color: var(--pf-card); text-wrap: balance; }
   .v15-h1 span { color: color-mix(in srgb, var(--pf-card) 56%, transparent); }
+  html.case .versions, html.case .v15-snd { display: none; }
+  .v15-hero-what { margin: -16px 0 0; font: 500 20px/1.5 var(--pf-pangram); color: color-mix(in srgb, var(--pf-card) 76%, transparent); text-wrap: pretty; }
+  .v15-hero-what b { color: var(--pf-card); font-weight: 600; }
+  .v15-hero-res { display: flex; align-items: center; gap: 18px; margin: 32px 0 0; }
+  .v15-hero-res b { flex: none; font: 500 60px/1 var(--pf-pangram); letter-spacing: -1.5px; color: var(--cs-mint); }
+  .v15-hero-res span { font: 500 17px/1.45 var(--pf-montreal); color: color-mix(in srgb, var(--pf-card) 86%, transparent); }
+  .v15-hero-res small { display: block; margin-top: 4px; font-size: 14px; color: color-mix(in srgb, var(--pf-card) 58%, transparent); }
   .v15-unlock { display: inline-flex; align-items: center; gap: 12px; font: 600 23.2px/1.3 var(--pf-pangram); color: var(--pf-card); text-decoration: none; }
   .v15-unlock-i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pf-card); color: var(--pf-ink);
                   transition: transform .25s var(--v15-ease); }
@@ -8443,7 +8455,8 @@
         <div class="v15-hero-t">
           <p class="v15-kick">Product design &#183; CoverSure &#183; Shipped</p>
           <h1 class="v15-h1">The right next step for every user, <span>from data CoverSure already had.</span></h1>
-          <a class="v15-unlock" href="#v15-s0">Unlock the Policy Portfolio insights<span class="v15-unlock-i"><svg class="v15-ic" aria-hidden="true"><use href="#v15-i-chev"/></svg></span></a>
+          <p class="v15-hero-what">CoverSure is an insurance app in India. <b>Policy Portfolio is where people keep their policies; I designed the layer that picks each user's next step.</b></p>
+          <p class="v15-hero-res"><b>1 in 3</b><span>Portfolio visitors went on to start buying insurance. Portfolio had no path to buying before.<small>Last 30 days, December 2026.</small></span></p>
         </div>
       </div>
       <figure class="v15-hero-r" data-v15-tilt>
@@ -13877,6 +13890,10 @@
       return p ? p.id.replace('panel-', '') : DEFAULT_VIEW;
     }
 
+    if (document.documentElement.classList.contains('case')) {
+      var v15Back = document.querySelector('.v15-back');
+      if (v15Back) { v15Back.setAttribute('href', 'home/v2/#work'); }
+    }
     showView(fromHash(), false);
     window.addEventListener('hashchange', function () { showView(fromHash(), false); });
   })();
