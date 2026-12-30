@@ -70,6 +70,8 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 
 ## Open with Dhanesh
 
+0. **Which direction for the first screen and entry points:** A (scroll film, `share-policy/v7-direction-a/`) or B (hands-on deck, `share-policy/v7-direction-b/`), or parts of each. Asked 30 Dec. The rest of the page follows his pick.
+
 1. **The goal number:** which number was this meant to move?
 2. **How he knew** people open CoverSure rarely.
 3. **Why banners and push were left out,** in his words for the page.
@@ -78,7 +80,7 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 6. **Where Share Policy lived before** the redesign (asked 17, 21 and 29 Dec).
 7. **"loose 80L"** on the home card in the design: is that the live copy? Not retouched.
 8. **Which nominee warning shipped.** Figma now reads "₹14 lakhs of future protection becomes useless if nominees can't access the policy."
-9. **The person photo for the first screen:** source not chosen. His Pinterest board needs a sign-in; three or four pins as screenshots would do.
+9. **The person photo for the first screen:** source not chosen. Figma AI gives illustrations, and Figma Weave needs a paid plan (tried 30 Dec with his approval, nothing spent). His Pinterest board needs a sign-in; three or four pins as screenshots would do.
 10. **Which blue:** pale, bright or steel. Bright is applied.
 11. **The six questions beside the flow steps** and the new nudge lines are Claude's wording, awaiting his check.
 12. **A full Portfolio screen** for the "portfolio card" entry point. Only a small crop exists.

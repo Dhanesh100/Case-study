@@ -28,3 +28,7 @@ Drawn from seven versions and about fifty notes from Dhanesh between 13 and 30 D
 16. **Never invent.** Numbers, sources and reasons that only he knows stay as open questions, listed in `DECISIONS.md`.
 17. **Ask before using a paid or outside tool** (Magnific), and before publishing anything sensitive. The repository is public.
 18. **Figma AI image generation gives illustrations of people, even when asked for a photograph** (two models tried, 30 Dec). A real photo needs licensed stock, which needs his yes, or his own files.
+19. **When the same "not impactful" note comes back several times, stop refining.** Show two clearly different live options he can try, with the interaction working (30 Dec, directions A and B).
+20. **Judge motion by watching it play,** as frame sequences, not from single stills.
+21. **Pieces arrive a beat after their screen** so they read as following it (his 29 Dec note), and the reader's own scroll or drag should drive the main sequence so it feels interactive.
+22. **No design may depend on a generated photograph.** Figma AI and Figma Weave cannot give one on his current plans.
