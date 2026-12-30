@@ -1535,6 +1535,29 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   - Type and shape scale, measured on the visible page: 7 text sizes (display 76, numeral 66, heading 40, statement
     27, lead 22, body 17, small 14 at 1440 wide), 2 typefaces, corners 32, 16 and pill (plus circles and thin bars).
     It was 24 sizes and 15 radii in the audit. Headings stay in Title Case, as in his other case studies.
+- **New version from the combined audit (Dhanesh, 30 Dec 2026, 07:10 UTC):** "create new version and apply these
+  feedback that make case study impactfull", said on the combined audit (Claude Doc, 18 findings, 12 ranked fixes).
+  It is served at the fixed review link `share-policy/v7/`. The page as it stood before is kept at
+  `share-policy/v7-before-audit/` for comparison. What changed:
+  - Short version: four open columns read left to right (The problem, The goal, What I did, My role), one line each.
+  - Problem: the 3D figures are gone. Two statements at the same size, For the family and For CoverSure, so the
+    business reason is no longer a small third tile. Type only until he picks a photo source.
+  - Entry-point stage: the screen still turns in, then lands flat, so the product UI is sharp at rest. Pieces lift
+    straight towards the reader.
+  - New closing chapter "Next steps, proposed" (`#next`, nav item Next): "Before changing the flow, find where it
+    loses people." Three numbered steps: Find (where starters drop), Compare (views, taps and shares for each entry
+    point), Test (which reason wins for each policy type). The three were already in Know more under Results; the
+    question "is it who the new entry points bring in, or the flow itself?" is Claude's wording, for his check.
+    Results now end on "More people came in. A smaller share of them finished." The older line "The next problem is
+    inside the flow" claimed a cause and was removed.
+  - Headings are sentence case (audit finding 15). The title keeps its capitals, and the shared portfolio chrome
+    (Back, Resume, Get In Touch, Next Project) is unchanged so it matches his other case studies.
+  - Person photo: Figma AI on his personal team was tried again after the credits reset (two calls, credits used).
+    Both models draw people as illustrations, not photographs, so nothing was used. The photo still waits on his
+    pick: licensed stock through Magnific (needs his yes) or his own photos.
+  - Audit fixes still waiting on his words: the goal number, how he knew people open rarely, the before screen, why
+    banners and push were left out, collaborators, a later result, whether "loose 80L" is live. Phone pass comes
+    after he approves desktop.
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;

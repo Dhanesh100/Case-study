@@ -1395,3 +1395,14 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Audited 9 main pages and 5 side pages at 1440 and 390. Report written as a private Claude Doc (*Portfolio design
   audit*). Verdict, scores, the errors found and the recommendations waiting on him are in CONTEXT.md §26.
 - No page was changed.
+
+## 30 Dec 2026 — Share policy V7: new version from the combined audit
+
+- Dhanesh, on the combined audit: "create new version and apply these feedback that make case study impactfull".
+- Kept the page as it stood at `share-policy/v7-before-audit/`. The new version is at the fixed link `share-policy/v7/`.
+- Short version as four open columns. Problem as two equal statements (family, CoverSure), 3D figures removed.
+  Entry-point screen lands flat. New closing chapter "Next steps, proposed". Headings in sentence case.
+- Figma AI tried for the person photo after the credit reset: both models return illustrations of people, so no
+  photo was used. Two calls used his personal team's credits.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean; stage autoplay, reduced motion, flow prototype
+  and all six Know more panels work.

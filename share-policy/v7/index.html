@@ -1125,6 +1125,46 @@ button{font:inherit;color:inherit;cursor:pointer}
  .v8 .tldr>div{grid-template-columns:1fr;gap:4px}
  .v8 .epx,.v8 #messages{border-radius:24px}
 }
+/* ---- 30 Dec: the version built from the combined audit. The short version reads left to right in four open columns, the problem sets the family and CoverSure side by side with no figures, the entry-point screen lands flat, and a closing chapter holds the next steps. Every rule sits under .v8. ---- */
+.v8{--ft:clamp(19px,1.85vw,27px);--hair:color-mix(in srgb,var(--ink) 12%,transparent)}
+
+/* the short version: four open columns */
+.v8 #summary{display:block}
+.v8 #summary h2{max-width:26ch}
+.v8 .tldr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.6vw,40px);margin-top:clamp(28px,3vw,44px)}
+.v8 .tldr>div,.v8 .tldr>div:last-child{display:block;padding:18px 0 0;border-top:1px solid var(--hair);border-bottom:0}
+.v8 .tldr .k{display:block;margin-bottom:12px}
+.v8 .tldr p{font:500 var(--fm)/1.35 var(--head);text-wrap:pretty}
+.v8 #summary .fn{margin-top:clamp(28px,3vw,40px);max-width:none}
+
+/* the problem: two stakes at the same size */
+.v8 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,40px)}
+.v8 .stk{margin:0;padding-top:18px;border-top:1px solid var(--hair);font:700 var(--ft)/1.2 var(--head);letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.v8 .stk .k{display:block;margin-bottom:12px;font:600 var(--fs)/1.2 var(--head);letter-spacing:0;color:var(--blue)}
+
+/* the entry-point screen turns in and lands flat, so the product UI is sharp at rest */
+.v8 .es3.on .p3{transform:rotateY(0deg) rotateX(0deg) rotateZ(0deg)}
+.v8 .es3.on .el{transform:translate3d(0,calc(var(--pw)*var(--z,.2)*var(--cy,0)),calc(var(--pw)*var(--z,.2))) scale(1)}
+
+/* next steps: the closing chapter, in the same shape as the key decision */
+.v8 .nxt{padding:0 var(--px);margin-top:clamp(56px,6vw,96px)}
+.v8 .nxt h2{max-width:24ch}
+.v8 .nx3{list-style:none;margin:clamp(28px,3.4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:n}
+.v8 .nx3 li{counter-increment:n;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,64px);padding:clamp(18px,1.8vw,26px);border-radius:var(--r2);background:var(--tint)}
+.v8 .nx3 b{display:flex;align-items:center;gap:10px;font:600 var(--fs)/1.2 var(--head);color:var(--blue)}
+.v8 .nx3 b::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--head);background:var(--blue);color:var(--card)}
+.v8 .nx3 span{font:700 var(--ft)/1.2 var(--head);letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.v8 .nxt .fn{margin-top:20px;max-width:none}
+
+@media(max-width:1100px){
+ .v8 .tldr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+}
+@media(max-width:820px){
+ .v8 .tldr{grid-template-columns:1fr;row-gap:20px}
+ .v8 .why{grid-template-columns:1fr;row-gap:24px}
+ .v8 .nx3{grid-template-columns:1fr}
+ .v8 .nx3 li{gap:14px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -1134,7 +1174,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <a class="pill back" href="../../home/#work" aria-label="Back to all work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg>Back</a>
   <span class="ttl">CoverSure · Share Policy</span>
   <nav class="nav" aria-label="Sections">
-   <a href="#summary">Summary</a><a href="#why">Problem</a><a href="#entry">Place and Moment</a><a href="#messages">Reason</a><a href="#flow">Flow</a><a href="#results">Results</a>
+   <a href="#summary">Summary</a><a href="#why">Problem</a><a href="#entry">Place and moment</a><a href="#messages">Reason</a><a href="#flow">Flow</a><a href="#results">Results</a><a href="#next">Next</a>
   </nav>
   <div class="end">
    <a class="pill res" href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
@@ -1162,11 +1202,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="brand card blk rv" id="summary" aria-labelledby="tr">
   <p class="kk">The short version</p>
-  <h2 id="tr">Share Policy Existed, but Wasn't Discovered.</h2>
+  <h2 id="tr">Share Policy existed, but wasn't discovered.</h2>
   <div class="tldr ub">
-   <div><span class="k">The problem</span><p><b>Not discovered, and no reason given.</b> "Share your policy" never said why.</p></div>
-   <div><span class="k">The goal</span><p><b>More shares, each reaching someone new.</b> The family gets a report every 3 months.</p></div>
-   <div><span class="k">What I did</span><p><b>Put it inside 7 moments people already have</b>, each with a message built from their own policy.</p></div>
+   <div><span class="k">The problem</span><p><b>Not discovered, and no reason given.</b></p></div>
+   <div><span class="k">The goal</span><p><b>More shares, each reaching someone new.</b></p></div>
+   <div><span class="k">What I did</span><p><b>Put it inside 7 moments people already have</b>, each with a message from their own policy.</p></div>
    <div><span class="k">My role</span><p><b>Senior product designer.</b> Entry-point strategy, messages, share flow, report and access control.</p></div>
   </div>
   <p class="fn">First 6 days after launch, against the weekly average before. Completion fell from 46% to 29%: the next problem. <a href="#results">What that means</a></p>
@@ -1181,16 +1221,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="card sec whx" id="why" aria-labelledby="why-h">
   <div><p class="kk">The problem</p>
-  <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2></div>
+  <h2 class="sh2 wh" id="why-h">One person holds the policies. The family needs them.</h2></div>
   <div class="why ub">
-   <article class="sc s2 rv"><p class="one"><span class="k">For the family</span>One person holds every family policy.</p><div class="wi"><img src="../img/why_one.webp" alt="One family member holding a locked folder of policies" loading="lazy"></div></article>
-   <article class="sc rv"><p class="one"><span class="k">For the family</span>At a hospital, the family needs the details.</p><div class="wi"><img src="../img/why_hospital.webp" alt="A medical report clipboard marked no" loading="lazy"></div></article>
-   <article class="sc rv"><p class="one"><span class="k">For CoverSure</span>Each share reaches someone new, with a report every 3 months.</p><div class="wi"><img src="../img/why_family.webp" alt="A family of four under one umbrella" loading="lazy"></div></article>
+   <p class="stk rv"><span class="k">For the family</span>At a hospital, the family needs the details.</p>
+   <p class="stk rv"><span class="k">For CoverSure</span>Each share reaches someone new, with a report every 3 months.</p>
   </div>
  </section>
 
  <section class="pb card sec rv" id="problem" aria-labelledby="pbh">
-  <h2 id="pbh">Why People Didn't Share</h2>
+  <h2 id="pbh">Why people didn't share</h2>
   <div class="pfx rv">
    <div class="pfh" aria-hidden="true"><span>What stopped them</span><span></span><span>What I changed</span></div>
    <ol class="pfl" aria-label="What stopped people, and what I changed">
@@ -1206,7 +1245,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <div class="ehd rv">
     <div>
      <p class="kick">The key decision</p>
-     <h2 id="eh">People Weren't Coming to Share Policy. So It Went to Them.</h2>
+     <h2 id="eh">People weren't coming to Share Policy. So it went to them.</h2>
     </div>
    </div>
    <ol class="why3 rv ub" aria-label="Why entry points came first">
@@ -1215,7 +1254,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <li><b>What I chose</b><span>Entry points before the flow: 7, inside screens people already open.</span></li>
     <li><b>What I left out</b><span>Banners and push pop-ups.</span></li>
    </ol>
-   <h3 class="ph rv">Right Place, Right Moment. <span>Share Policy shows up where they already are.</span></h3>
+   <h3 class="ph rv">Right place, right moment. <span>Share Policy shows up where they already are.</span></h3>
    <div class="jr rv" id="jr">
     <div class="es" id="es">
     <div class="esh"><p class="jl"><b>4 moments</b> it now meets them</p>
@@ -1309,7 +1348,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="pair" id="stage" role="tabpanel" aria-labelledby="t-home">
    <div class="txt" id="stx">
-    <h3 class="mx" id="sh"><span id="sw">Widest reach:</span> <b id="st">A Home Card About Their Own Policy</b></h3>
+    <h3 class="mx" id="sh"><span id="sw">Widest reach:</span> <b id="st">A home card about their own policy</b></h3>
     <ul class="lab" id="sl">
      <li><span class="e">📍</span><b>User context</b><p>Opening the app. <strong>Home cards compete for a glance.</strong></p></li>
      <li><span class="e">🧠</span><b>Opportunity</b><p>Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.</p></li>
@@ -1331,7 +1370,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  </section>
 
  <section class="card sec msx" id="messages" aria-labelledby="mh2">
-  <div class="mhd rv"><p class="kk">The key decision, continued</p><h2 class="ph" id="mh2">Right Reason. <span>A message written from their own policy.</span></h2>
+  <div class="mhd rv"><p class="kk">The key decision, continued</p><h2 class="ph" id="mh2">Right reason. <span>A message written from their own policy.</span></h2>
    <p class="tk"><b>People notice their own insurer and amount</b>, so the app writes the reason from data it already holds.</p></div>
   <div class="dm rv" id="dm">
    <div class="hd"><div><h3>How one home card is built</h3></div><button class="rp" id="rp">Replay</button></div>
@@ -1385,7 +1424,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="flw rv" id="flw">
    <div class="fwl">
     <p class="kk">The share flow</p>
-    <h2 class="sh2" id="fh">Once They Decide, Get Out of the Way</h2>
+    <h2 class="sh2" id="fh">Once they decide, get out of the way</h2>
     <p class="tk"><b>Each step answers a question</b> before it stops them.</p>
     <ol class="fsl" id="fsl" aria-label="Six steps from sending to the family's report, tap one to see it">
      <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies</b><q>What should I share?</q><em><span>All selected, a hint on each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
@@ -1440,7 +1479,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
  <section class="nm card sec rv" id="results" aria-labelledby="nmh">
   <p class="kk">Results</p>
-  <h2 id="nmh">3.2x More People Started Sharing in the First Week</h2>
+  <h2 id="nmh">3.2x more people started sharing in the first week</h2>
   <p class="tk">First 6 days after launch, 30 July to 4 August 2025, against an estimated weekly average before. <b>A direction, not proof of cause.</b></p>
   <div class="fun fun2" id="fun">
    <div class="lv"><h4>Did they come in?</h4><dl><dt data-n="3.2" data-s="x">3.2x</dt><dd>people entering the share flow</dd></dl>
@@ -1450,17 +1489,27 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="bl">Completion rate</p><div class="br"><span>Before</span><s><u style="--v:46%"></u></s><em>46%</em></div><div class="br dp"><span>After</span><s><u style="--v:29%"></u></s><em>29%</em></div>
     <p class="dip"><b>Completion rate fell 17 points</b>, from 46% to 29% of starters.</p></div>
   </div>
-  <p class="lrn">More people came in, but fewer of them finished. The next problem is inside the flow.</p>
-  <p class="nx"><b>First test, proposed:</b> find where starters drop: picking policies, picking people or sending.</p>
-  <details class="km"><summary>Know more: <span>how the numbers were read, and what I'd measure next</span></summary><div class="kmb">
+  <p class="lrn">More people came in. A smaller share of them finished.</p>
+  <details class="km"><summary>Know more: <span>how the numbers were read, and what is still to confirm</span></summary><div class="kmb">
   <div class="kmg">
    <div><h4>How the numbers were read</h4><p>Ratios only: six days against an estimated weekly baseline.</p></div>
    <div><h4>Still to confirm</h4><p>Were all seven entry points live from day one, did "starter" mean the same in both periods, and is a completed share one send, one policy or one person?</p></div>
-   <div><h4>What I'd measure next</h4><p>Per entry point: impressions, click-through and completed shares, not measured in this review. Which message wins for each policy type. Where starters drop: policies, people or send.</p></div>
   </div>
 </div></details>
  </section>
 
+
+ <section class="nxt sec rv" id="next" aria-labelledby="nxh">
+  <p class="kk">Next steps, proposed</p>
+  <h2 class="sh2" id="nxh">Before changing the flow, find where it loses people.</h2>
+  <p class="tk">Starters grew 3.2x and completed shares 2x. <b>Is it who the new entry points bring in, or the flow itself?</b></p>
+  <ol class="nx3 ub">
+   <li><b>Find</b><span>Where starters drop: policies, people or send.</span></li>
+   <li><b>Compare</b><span>Views, taps and shares for each entry point.</span></li>
+   <li><b>Test</b><span>Which reason wins for each policy type.</span></li>
+  </ol>
+  <p class="fn">Not built or measured yet. Numbers for each entry point were not part of this review.</p>
+ </section>
 
  <section class="cta card rv"><p>Want to explore this further? I'd love to discuss.</p><a class="pill git" href="../../home/#contact">Get In Touch</a></section>
 </main>
@@ -1578,16 +1627,16 @@ function tabs(list,sel){const t=[...list.querySelectorAll('[role=tab]')];
 
 /* entry points: journey map + five layers + phone with annotations */
 const EP={
- home:{w:"Widest reach:",t:"A Home Card About Their Own Policy",c:"Their own policy, logo and amount on Home",img:"home_term",alt:"Homepage with the HDFC Click 2 Protect card: your family will lose 80L",ring:[52,44,43,22.5],bg:"--tint",k:"--ink",a:[56,63],side:"r",v:1,
+ home:{w:"Widest reach:",t:"A home card about their own policy",c:"Their own policy, logo and amount on Home",img:"home_term",alt:"Homepage with the HDFC Click 2 Protect card: your family will lose 80L",ring:[52,44,43,22.5],bg:"--tint",k:"--ink",a:[56,63],side:"r",v:1,
   L:["Opening the app. <strong>Home cards compete for a glance.</strong>","Every visit passes Home. A term policy holder who hasn't shared is <strong>one card away</strong> from a reason to.","\"Your family will lose 80L future security if you are not shared.\"","Their own policy card, insurer logo and amount, with <strong>Share policy</strong>.","They recognise their own policy and tap Share policy."],
   d:["Insurer","Plan","Sum assured","Shared or not"]},
- detail:{w:"Strongest reason:",t:"Right Beside the Nominee",c:"Share sits on the nominee's own row",img:"detail_nominee",alt:"Policy detail page, nominee row with Share and a red warning",ring:[73,40.5,21,5.5],bg:"--tint",k:"--ink",a:[51.5,43.2],
+ detail:{w:"Strongest reason:",t:"Right beside the nominee",c:"Share sits on the nominee's own row",img:"detail_nominee",alt:"Policy detail page, nominee row with Share and a red warning",ring:[73,40.5,21,5.5],bg:"--tint",k:"--ink",a:[51.5,43.2],
   L:["Reading a life policy: cover, premium, <strong>the nominee.</strong>","The nominee's name is on screen. <strong>The person to share with is already on their mind.</strong>","\"₹14 lakhs of future protection becomes useless if nominees can't access the policy.\"","<strong>Share on the nominee's own row</strong>, plus a share card further down the page.","They share with the nominee in one tap, already chosen."],
   d:["Nominee","Relationship","Share of cover","Sum assured"]},
- buy:{w:"People already known:",t:"The Next Step After Buying",c:"Insured members, ready to tap",img:"success_group",alt:"Payment successful, share policy with insured members Ramesh and Rohan",ring:[3,55.5,94,27],bg:"--tint",k:"--ink",a:[79,66],
+ buy:{w:"People already known:",t:"The next step after buying",c:"Insured members, ready to tap",img:"success_group",alt:"Payment successful, share policy with insured members Ramesh and Rohan",ring:[3,55.5,94,27],bg:"--tint",k:"--ink",a:[79,66],
   L:["Just bought a group policy, after entering <strong>every member's details.</strong>","The task feels done and <strong>the people are already known.</strong> One more small step is easy.","\"If no policy access? Family may pay ₹50K–₹5L hospital bills upfront.\"","The insured members' faces on the success screen, <strong>one tap each.</strong>","They share with each insured member before leaving the screen."],
   d:["Insured members","Policy just bought"]},
- empty:{w:"Explains first:",t:"A First Visit That Explains",c:"Why it matters, before Share Now",img:"empty_state",alt:"What if your family can't find policy in time? Three risks, Demo shared PDF, Share Now",ring:[3,91,94,8.5],bg:"--tint",k:"--ink",a:[75.5,95],
+ empty:{w:"Explains first:",t:"A first visit that explains",c:"Why it matters, before Share Now",img:"empty_state",alt:"What if your family can't find policy in time? Three risks, Demo shared PDF, Share Now",ring:[3,91,94,8.5],bg:"--tint",k:"--ink",a:[75.5,95],
   L:["Opening Share Policy for the first time. <strong>Nothing shared yet.</strong>","They came looking, but <strong>a blank list gives them no reason to act.</strong>","\"What if your family can't find policy in time?\" Three risks, then \"10 seconds now to share, saves hours in emergencies.\"","<strong>Explain before asking:</strong> the risks, how it works, a demo of the report, then Share Now.","They open the demo report, or tap Share Now."],
   d:[]}};
 const ORDER=["home","detail","buy","empty"],DUR=9000;
