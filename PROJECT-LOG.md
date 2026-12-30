@@ -1453,3 +1453,7 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   needs a photo.
 - Checked at 1440 and 390: no sideways scroll, no script errors, axe clean; drag, flick, tap, keys, rail, autoplay
   and reduced motion behave. Details: CONTEXT.md §25.
+- Later the same day: direction A carried through the whole page at `share-policy/v7-direction-a/` (short row above
+  the key decision, Right reason diagram that builds, self-playing share flow prototype, results, next steps,
+  ending). Three deep Know more panels wait for his pick. Checked at 1440 and 390: no sideways scroll, no script
+  errors, axe clean, reduced motion gives still chapters with instant steps.
