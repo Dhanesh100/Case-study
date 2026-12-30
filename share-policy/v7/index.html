@@ -977,6 +977,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .v8 .why{gap:12px}
 .v8 .whx .sc{background:var(--tint);border-radius:var(--r2);padding:20px 20px 0;gap:12px;min-height:0}
 .v8 .whx .sc .one{font:600 var(--fb)/1.35 var(--head);color:var(--ink)}
+.v8 .whx .sc .k{display:block;margin-bottom:6px;font:600 var(--fs)/1.2 var(--head);color:var(--blue)}
 .v8 .whx .wi{height:clamp(104px,9vw,136px)}
 .v8 #problem{margin-top:clamp(40px,4.4vw,64px)}
 .v8 .pb h2{font:700 var(--fm)/1.2 var(--head);letter-spacing:-.01em;max-width:none}
@@ -995,15 +996,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .v8 .epx{background:var(--blue);border-radius:var(--r);padding:clamp(48px,6.4vw,104px) var(--px) clamp(40px,5vw,80px);box-shadow:none}
 .v8 .epx .kick{color:color-mix(in srgb,var(--card) 88%,transparent);margin-bottom:20px}
 .v8 .epx h2{font:900 var(--fx)/1 var(--disp);letter-spacing:-.012em;max-width:17ch;color:var(--card)}
-.v8 .why3{margin-top:clamp(32px,4vw,56px);grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
-.v8 .why3 li,.v8 .why3 li:last-child{padding:18px 0 0;border-top:1px solid color-mix(in srgb,var(--card) 34%,transparent)}
-.v8 .why3 b,.v8 .why3 li:last-child b{font:600 var(--fs)/1.2 var(--head);letter-spacing:0;color:color-mix(in srgb,var(--card) 88%,transparent);margin-bottom:10px}
-.v8 .why3 span,.v8 .why3 li:last-child span{font:600 var(--fm)/1.35 var(--head);color:var(--card);text-wrap:balance}
+.v8 .why3{margin-top:clamp(32px,4vw,56px);grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:w}
+.v8 .why3 li,.v8 .why3 li:last-child{counter-increment:w;display:flex;flex-direction:column;gap:clamp(28px,4vw,64px);justify-content:space-between;border:0;border-radius:var(--r2);padding:clamp(18px,1.8vw,26px);background:color-mix(in srgb,var(--card) 13%,transparent)}
+.v8 .why3 b,.v8 .why3 li:last-child b{display:flex;align-items:center;gap:10px;margin:0;font:600 15px/1.2 var(--head);letter-spacing:0;color:var(--card)}
+.v8 .why3 b::before{content:counter(w);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--head);background:color-mix(in srgb,var(--card) 18%,transparent)}
+.v8 .why3 span,.v8 .why3 li:last-child span{font:700 clamp(19px,1.85vw,27px)/1.2 var(--head);letter-spacing:-.015em;color:var(--card);text-wrap:balance}
+.v8 .why3 li:nth-child(3){background:var(--card)}
+.v8 .why3 li:nth-child(3) b{color:var(--blue)}
+.v8 .why3 li:nth-child(3) b::before{background:var(--blue);color:var(--card)}
+.v8 .why3 li:nth-child(3) span{color:var(--ink)}
+.v8 .why3 li:last-child{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--card) 46%,transparent)}
 .v8 .ph{margin:clamp(48px,6vw,88px) 0 0;font:700 var(--fl)/1.1 var(--head);letter-spacing:-.028em;color:var(--card);max-width:24ch;text-wrap:balance}
 .v8 .ph span{color:color-mix(in srgb,var(--card) 74%,transparent)}
 .v8 .jr{margin-top:clamp(24px,3vw,40px)}
-.v8 .es{--pw:clamp(230px,23vw,330px);--th:calc(var(--pw)*2.209 + 120px);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4.4vw,72px);margin-top:0}
+.v8 .es{--pw:clamp(230px,23vw,330px);--th:calc(var(--pw)*2.209 + 196px);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4.4vw,72px);margin-top:0}
 .v8 .esv{background:var(--pale);border-radius:var(--r2)}
+.v8 .es3{inset:84px 0 28px}
+.v8 .ewhy{position:absolute;z-index:3;left:20px;right:20px;top:24px;margin:0;text-align:center;font:600 18px/1.3 var(--head);color:var(--ink);text-wrap:balance}
+.v8 .ewhy b{font-weight:600;color:var(--blue);margin-right:6px}
+.v8 .esl .y{font-style:normal;font-weight:700;color:var(--lime);white-space:nowrap}
+.v8 .esl button[aria-pressed=true] .y{color:var(--blue)}
 .v8 .es3.on .p3{transform:rotateY(-12deg) rotateX(5deg) rotateZ(1deg)}
 .v8 .es3.on .el{transform:translate3d(calc(var(--pw)*var(--z,.2)*.21),calc(var(--pw)*var(--z,.2)*var(--cy,0)),calc(var(--pw)*var(--z,.2))) scale(1)}
 .v8 .es3.on.out .el{opacity:0;transform:translate3d(calc(var(--fx,0)*1%),calc(var(--fy,0)*1%),0) scale(var(--fs,.4))}
@@ -1053,13 +1065,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* flow and results: supporting, smaller */
 .v8 .fwr{background:var(--pale);border-radius:var(--r)}
-.v8 .fsl button{border-radius:var(--r2)}
+.v8 .fsl button{border-radius:var(--r2);font:500 var(--fb)/1.35 var(--head)}
+.v8 .fsl q{quotes:none;display:block;font-weight:500;color:var(--ink3)}
+.v8 .fsl q::before,.v8 .fsl q::after{content:none}
+.v8 .fsl button[aria-pressed=true] q{color:var(--ink2)}
 .v8 .nm h2{max-width:20ch}
 .v8 .lv{background:var(--tint);border-radius:var(--r2);padding:clamp(22px,2.4vw,32px)}
 .v8 .lv h4{font:600 15px/1.2 var(--head);letter-spacing:0;text-transform:none;color:var(--ink3)}
 .v8 .lv dt{font:500 var(--fn)/1 var(--head);letter-spacing:-.03em;color:var(--blue)}
 .v8 .bl{font:600 var(--fs)/1.2 var(--head);letter-spacing:0;text-transform:none;color:var(--ink3)}
 .v8 .lrn{font:700 var(--fm)/1.35 var(--head);max-width:44ch}
+.v8 .nx{margin-top:12px;font:500 var(--fb)/1.45 var(--head);color:var(--ink2);max-width:60ch}
+.v8 .nx b{color:var(--ink);font-weight:700}
 .v8 .cta{padding:0 var(--px);justify-content:flex-start;text-align:left;gap:20px 32px}
 .v8 .cta p{font:900 var(--fl)/1.1 var(--disp)}
 .v8 .more{background:var(--blue);margin-top:var(--gap)}
@@ -1087,8 +1104,12 @@ button{font:inherit;color:inherit;cursor:pointer}
  .v8 .hero .r{min-height:0;aspect-ratio:1/1.02}
  .v8 .hres,.v8 .hero .hres{gap:14px}
  .v8 .why3{grid-template-columns:1fr}
+ .v8 .why3 li,.v8 .why3 li:last-child{gap:14px}
+ .v8 .esl .y{display:none}
+ .v8 .es3{inset:60px 0 28px}
+ .v8 .ewhy{font-size:15px;top:18px}
  .v8 .d3{grid-template-columns:1fr}
- .v8 .es{grid-template-columns:1fr;gap:12px;--pw:min(224px,56vw);--th:calc(var(--pw)*2.209 + 104px)}
+ .v8 .es{grid-template-columns:1fr;gap:12px;--pw:min(224px,56vw);--th:calc(var(--pw)*2.209 + 150px)}
  .v8 .esl button{font-size:15px;padding:10px 10px 12px;border-radius:12px;align-items:flex-start}
  .v8 .pfl li{grid-template-columns:1fr}
  .v8 .pbp{padding:16px 0 4px}.v8 .pbf{padding:4px 0 16px}
@@ -1135,6 +1156,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h2 id="tr">Share Policy Sends Your Insurance to Family. It Existed, but Wasn't Discovered.</h2>
   <div class="tldr ub">
    <div><span class="k">The problem</span><p><b>Not discovered, and no reason given.</b> "Share your policy" never said why.</p></div>
+   <div><span class="k">The goal</span><p><b>More shares, each reaching someone new.</b> The family gets a report every 3 months.</p></div>
    <div><span class="k">What I did</span><p><b>Put it inside 7 moments people already have</b>, each with a message built from their own policy.</p></div>
    <div><span class="k">My role</span><p><b>Senior product designer.</b> Entry-point strategy, messages, share flow, report and access control.</p></div>
   </div>
@@ -1152,9 +1174,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div><p class="kk">The problem</p>
   <h2 class="sh2 wh" id="why-h">One Person Holds the Policies. The Family Needs Them.</h2></div>
   <div class="why ub">
-   <article class="sc s2 rv"><p class="one">One person holds every family policy.</p><div class="wi"><img src="../img/why_one.webp" alt="One family member holding a locked folder of policies" loading="lazy"></div></article>
-   <article class="sc rv"><p class="one">At a hospital, the family needs the details.</p><div class="wi"><img src="../img/why_hospital.webp" alt="A medical report clipboard marked no" loading="lazy"></div></article>
-   <article class="sc rv"><p class="one">Each share reaches someone new, with a report every 3 months.</p><div class="wi"><img src="../img/why_family.webp" alt="A family of four under one umbrella" loading="lazy"></div></article>
+   <article class="sc s2 rv"><p class="one"><span class="k">For the family</span>One person holds every family policy.</p><div class="wi"><img src="../img/why_one.webp" alt="One family member holding a locked folder of policies" loading="lazy"></div></article>
+   <article class="sc rv"><p class="one"><span class="k">For the family</span>At a hospital, the family needs the details.</p><div class="wi"><img src="../img/why_hospital.webp" alt="A medical report clipboard marked no" loading="lazy"></div></article>
+   <article class="sc rv"><p class="one"><span class="k">For CoverSure</span>Each share reaches someone new, with a report every 3 months.</p><div class="wi"><img src="../img/why_family.webp" alt="A family of four under one umbrella" loading="lazy"></div></article>
   </div>
  </section>
 
@@ -1189,16 +1211,16 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="es" id="es">
     <div class="esh"><p class="jl"><b>4 moments</b> it now meets them</p>
     <ol class="esl" id="esl" aria-label="Four entry points built for a moment, tap one to see it on its real screen">
-     <li><button type="button" aria-pressed="true"><i>1</i><span><b>Home card</b><span class="x">, when they open the app.</span></span><u><s></s></u></button></li>
-     <li><button type="button" aria-pressed="false"><i>2</i><span><b>Beside the nominee</b><span class="x">, when they check a life policy.</span></span><u><s></s></u></button></li>
-     <li><button type="button" aria-pressed="false"><i>3</i><span><b>After purchase</b><span class="x">, when they have just bought.</span></span><u><s></s></u></button></li>
-     <li><button type="button" aria-pressed="false"><i>4</i><span><b>First visit</b><span class="x">, when they open Share Policy.</span></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="true" data-why="Every visit passes Home."><i>1</i><span><b>Home card</b><span class="x">, when they open the app.</span> <em class="y">Widest reach.</em></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="false" data-why="The person to share with is already on their mind."><i>2</i><span><b>Beside the nominee</b><span class="x">, when they check a life policy.</span> <em class="y">Strongest reason.</em></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="false" data-why="The task feels done and the people are already known."><i>3</i><span><b>After purchase</b><span class="x">, when they have just bought.</span> <em class="y">People already known.</em></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="false" data-why="A blank list gives no reason to act, so it explains first."><i>4</i><span><b>First visit</b><span class="x">, when they open Share Policy.</span> <em class="y">Explains first.</em></span><u><s></s></u></button></li>
     </ol>
     <p class="jl jl2" id="always"><b>3 more</b>, always there</p>
     <ol class="esl esl2" start="5" aria-label="Three entry points that are always there, tap one to see it on its real screen">
-     <li><button type="button" aria-pressed="false"><i>5</i><span><b>Explore</b><span class="x">, under family cover.</span></span><u><s></s></u></button></li>
-     <li><button type="button" aria-pressed="false"><i>6</i><span><b>Every policy page</b><span class="x">, at the top right.</span></span><u><s></s></u></button></li>
-     <li><button type="button" aria-pressed="false"><i>7</i><span><b>Portfolio cards</b><span class="x">, on each card.</span></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="false" data-why="Always there, for people who come looking."><i>5</i><span><b>Explore</b><span class="x">, under family cover.</span></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="false" data-why="Always there, for people who come looking."><i>6</i><span><b>Every policy page</b><span class="x">, at the top right.</span></span><u><s></s></u></button></li>
+     <li><button type="button" aria-pressed="false" data-why="Always there, for people who come looking."><i>7</i><span><b>Portfolio cards</b><span class="x">, on each card.</span></span><u><s></s></u></button></li>
     </ol></div>
     <div class="esw">
     <div class="esv" id="esv" role="group" aria-label="The selected entry point, lifted off its real screen">
@@ -1257,6 +1279,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
      </div>
     </div>
+    <p class="ewhy"><b>Why here</b> <span id="ewhy">Every visit passes Home.</span></p>
     <button type="button" class="epp" id="epp">Pause</button>
     <p class="ecap" id="ecap"><b>Home card</b>, seen on every app open.</p>
     </div>
@@ -1356,12 +1379,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h2 class="sh2" id="fh">Once They Decide, Get Out of the Way</h2>
     <p class="tk"><b>Each step answers a question</b> before it stops them.</p>
     <ol class="fsl" id="fsl" aria-label="Six steps from sending to the family's report, tap one to see it">
-     <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies</b><em><span>All selected, a hint on each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><span><b>Pick people</b><em><span>Family pre-tagged from the policy.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><span><b>Add details</b><em><span>WhatsApp, optional email, one sheet.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><span><b>Shared</b><em><span>Offers the rest of the family, one tap each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access</b><em><span>A tick per policy; untick to take it back.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
-     <li><button type="button" data-i="5" aria-pressed="false"><i>6</i><span><b>The family's report</b><em><span>Opens with three emergency steps.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><span><b>Pick policies</b><q>What should I share?</q><em><span>All selected, a hint on each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><span><b>Pick people</b><q>Whom do I send it to?</q><em><span>Family pre-tagged from the policy.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><span><b>Add details</b><q>How will they get it?</q><em><span>WhatsApp, optional email, one sheet.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><span><b>Shared</b><q>Who else should have it?</q><em><span>Offers the rest of the family, one tap each.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="4" aria-pressed="false"><i>5</i><span><b>Manage access</b><q>Can I undo it?</q><em><span>A tick per policy; untick to take it back.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
+     <li><button type="button" data-i="5" aria-pressed="false"><i>6</i><span><b>The family's report</b><q>What will they see?</q><em><span>Opens with three emergency steps.</span></em></span><u aria-hidden="true"><s></s></u></button></li>
     </ol>
    </div>
    <div class="fwr"><div class="fsc" id="fsc" data-s="0">
@@ -1419,6 +1442,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="dip"><b>Completion rate fell 17 points</b>, from 46% to 29% of starters.</p></div>
   </div>
   <p class="lrn">More people came in, but fewer of them finished. The next problem is inside the flow.</p>
+  <p class="nx"><b>First test, proposed:</b> find where starters drop: picking policies, picking people or sending.</p>
   <details class="km"><summary>Know more: <span>how the numbers were read, and what I'd measure next</span></summary><div class="kmb">
   <div class="kmg">
    <div><h4>How the numbers were read</h4><p>Ratios only: six days against an estimated weekly baseline.</p></div>
@@ -1530,7 +1554,7 @@ function tabs(list,sel){const t=[...list.querySelectorAll('[role=tab]')];
  const arm=()=>{const bar=bs[i].querySelector('u s');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
   clearTimeout(t);if(vis&&!paused)t=setTimeout(()=>show((i+1)%bs.length),D)};
  const mark=n=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));cap.replaceChildren(bs[n].querySelector('b').cloneNode(true),bs[n].querySelector('.x').textContent);
-  sc.forEach((s,k)=>{if(k===n)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true')})};
+  $('ewhy').textContent=bs[n].dataset.why||'';sc.forEach((s,k)=>{if(k===n)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true')})};
  const show=n=>{clearTimeout(t2);const p=i;i=n;mark(n);
   if(RM||p===n){sc.forEach((s,k)=>{s.classList.remove('out');s.classList.toggle('on',k===n)});arm();return}
   sc.forEach((s,k)=>{if(k!==p)s.classList.remove('on','out')});

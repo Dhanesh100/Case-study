@@ -1505,6 +1505,26 @@ screen, to keep each case study short; a fast read is what sends founders on to 
     Pinterest photography board (he sent the link on 29 Dec; it opens only when signed in, so it was not
     seen). "Don't use magnific directly without confirmation." His personal Figma team had no AI credits on 29 Dec. A
     card asks him where the photo comes from; until then the first screen shows the two product pieces.
+- **Positioning (Dhanesh, 30 Dec 2026), for every case study:** "this case study for present my senior product
+  designer role, who think as product, understand problem and work on solution and also design, user experince and
+  understand business and product. this is not just as designer, this is thinker and understand problem and solve and
+  work on flows and UX with designs." So the thinking sits upfront at reading size, never only in captions or behind
+  Know more. Applied to V7 the same day, with the second audit pass:
+  - Key decision: What I saw, What it meant, What I chose, What I left out are four numbered panels under the
+    heading, before any screen; the chosen one is white, the left-out one outlined.
+  - Each of the four moments carries its reason in the list (Widest reach, Strongest reason, People already known,
+    Explains first), and the stage shows "Why here" with one sentence for the selected entry point. The sentences
+    are the ones already in Know more.
+  - The short version has a goal row in his settled words: more shares, each reaching someone new; the family gets a
+    report every 3 months. The three why-it-matters facts are labelled For the family, For the family, For CoverSure.
+  - Flow: each step shows the question it answers (What should I share? Whom do I send it to? How will they get it?
+    Who else should have it? Can I undo it? What will they see?). The six questions are Claude's wording, for his
+    check.
+  - Results end with "First test, proposed: find where starters drop: picking policies, picking people or sending."
+  - Still needs his words (asked in the audit thread): the number this was meant to move, how he knew people open
+    CoverSure rarely, why banners and push were left out, who he worked with, a later result. Nothing was invented.
+  - A card asks whether the first screen should carry one line on what Share Policy is and what he did (his 29 Dec
+    comments removed both).
 - Stage motion, measured against his first recording at 30 frames a second: the reference turns the old card to its
   edge in about 0.27s, the next arrives already tilted about 0.25s later, its pieces grow out roughly 70 to 200 ms
   behind it, then everything settles slowly. Ours now does the same in one continuous turn: out 0.24s accelerating;

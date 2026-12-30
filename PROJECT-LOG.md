@@ -1368,3 +1368,14 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean; stage, flow prototype, reduced motion and all six
   Know more panels work.
 
+## 30 Dec 2026 — Share policy V7: the product thinking, upfront
+
+- Dhanesh: the case study presents a senior product designer who thinks as product and understands the problem, the
+  business and the solution, not only a designer. A second audit pass found the thinking small or behind Know more.
+- Key decision reasoning is now four numbered panels before any screen. Each moment carries its reason, and the stage
+  says why the selected entry point is there. The short version has the goal in his settled words. Each flow step
+  shows the question it answers. Results end with the first test, marked proposed.
+- Nothing invented: the goal number, the source for "people open CoverSure rarely" and the reason for leaving out
+  banners and push wait on him.
+- Checked at 1440 and 390: no overflow, no script errors, axe clean; stage, flow prototype and reduced motion work.
+
