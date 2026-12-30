@@ -1555,6 +1555,13 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   - Person photo: Figma AI on his personal team was tried again after the credits reset (two calls, credits used).
     Both models draw people as illustrations, not photographs, so nothing was used. The photo still waits on his
     pick: licensed stock through Magnific (needs his yes) or his own photos.
+  - Photo source (Dhanesh, 30 Dec 07:25 UTC, on the card): "Figma AI on the CoverSure plan". Tried there in a scratch
+    file ("Case study photo scratch (Claude)", CoverSure team drafts): two more calls, a third model. Result is the
+    same: Figma AI's image tool draws people as flat illustrations, never photographs, with or without a face in
+    frame. Figma Weave has a photographic model (Flux Pro 1.1 Ultra, quoted at 7 Weave credits a run), but Weave
+    credits are a separate workspace pool and every run needs his explicit approval; a card asks. Layout for the
+    first screen with a person image is ready: image fills the right panel with the person on the left, the two real
+    UI pieces sit over the right side (question card 40% wide at the top, nominee row 60% wide at the bottom).
   - Audit fixes still waiting on his words: the goal number, how he knew people open rarely, the before screen, why
     banners and push were left out, collaborators, a later result, whether "loose 80L" is live. Phone pass comes
     after he approves desktop.
