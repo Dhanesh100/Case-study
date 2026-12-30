@@ -28,8 +28,11 @@ Drawn from seven versions and about fifty notes from Dhanesh between 13 and 30 D
 16. **Never invent.** Numbers, sources and reasons that only he knows stay as open questions, listed in `DECISIONS.md`.
 17. **Ask before using a paid or outside tool** (Magnific), and before publishing anything sensitive. The repository is public.
 18. **Figma AI image generation gives illustrations of people, even when asked for a photograph** (two models tried, 30 Dec). A real photo needs licensed stock, which needs his yes, or his own files.
-19. **When the same "not impactful" note comes back several times, stop refining.** Show two clearly different live options he can try, with the interaction working (30 Dec, directions A and B).
+19. **When the same "not impactful" note comes back several times, stop refining.** Show two clearly different live options he can try, with the interaction working (30 Dec, directions A and B). It settled in one message: "Go with a".
 20. **Judge motion by watching it play,** as frame sequences, not from single stills.
 21. **Pieces arrive a beat after their screen** so they read as following it (his 29 Dec note), and the reader's own scroll or drag should drive the main sequence so it feels interactive.
 22. **No design may depend on a generated photograph.** Figma AI and Figma Weave cannot give one on his current plans.
 23. **Open every Know more in the final check.** A class name reused for two things on one page leaked a text colour meant for the blue results chapter into a white panel, and only looking at each opened panel caught it.
+24. **A homepage card built as live HTML in the exact shape of the image cards** keeps the family look and lets real screens move.
+25. **Real screens carry their own typos** ("loose 80L", "Wahtsapp number"). Pick screens around them and ask him. Never retouch.
+26. **Run the accessibility check with every Know more open.** Two contrast misses only showed up that way.

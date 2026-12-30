@@ -43,6 +43,9 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 | 30 Dec | Push and pull include this context folder | Standing rule |
 | 30 Dec | A new version built from the combined audit, at the same review link. The earlier page is kept at `share-policy/v7-before-audit/` | "create new version and apply these feedback that make case study impactfull" |
 
+| 30 Dec | Direction A, the scroll film, for the whole case study | "Go with a", after two working directions were shown side by side |
+| 30 Dec | A homepage card for Share Policy, in the same shape as the other bento cards, with motion in one or two relevant screens | His ask |
+
 **In that version (30 Dec), awaiting his review:**
 - First screen line: "Share Policy lets people send their insurance to family. I designed where it shows up, what it says and the share flow." No job title there.
 - The short version is four open columns.
@@ -50,6 +53,11 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 - The entry-point screen lands flat, not tilted.
 - A new closing chapter, "Next steps, proposed": Find, Compare, Test. The wording is Claude's, for his check.
 - Headings in sentence case. The title and the shared portfolio header and footer are unchanged.
+
+**Direction A and the homepage card (30 Dec), awaiting his review:**
+- Direction A: a bold blue first screen, then the reader's own scroll plays through each entry point. It has all six Know more panels and the shared header (Back, section links, Resume, Get In Touch).
+- Homepage card: two tiles move on one timeline, never both at once. Names never swap, only a marker moves. Pause sits on the stage, outside the link. Reduced motion shows the still card.
+- The card's sheet is labelled "Then a short flow, already filled in", not "one tap", because only two of the four entry points open that sheet in one tap.
 
 ## Tried and dropped (do not bring back)
 
@@ -66,11 +74,11 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 - **Title Case headings.**
 - **A white card around every section:** read as a template.
 - **"What This Shows" section** and footer links to V1 to V6.
+- **Direction B, the hands-on deck** of seven draggable cards: kept at `share-policy/v7-direction-b/` as a record only.
 - **Fixing the look one comment at a time.** After three "still not good" notes in one day, one art direction for the whole page worked.
 
 ## Open with Dhanesh
 
-0. **Which direction for the first screen and entry points:** a card (30 Dec, 12:56 UTC) asks him to pick A (scroll film, `share-policy/v7-direction-a/`), B (hands-on deck, `share-policy/v7-direction-b/`), A's first screen with B's deck, or neither yet. A is recommended. Meanwhile A was carried through the whole page at its own address: a short row above the key decision, the Right reason diagram that builds, a self-playing share flow prototype, results, next steps and the ending. Three deep Know more panels (how each entry point was chosen, the clickable prototype from any entry point, the family report and access screen) wait for his pick. The review link is unchanged.
 
 1. **The goal number:** which number was this meant to move?
 2. **How he knew** people open CoverSure rarely.

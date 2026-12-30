@@ -393,6 +393,12 @@ _1 file attached._
 
 → Standing rule, written into CLAUDE.md: "push" also updates this folder, "pull" means read it before work.
 
+**07:07**
+
+> share latest updated audit report
+
+→ The combined audit was shared again. It is a private document.
+
 **07:10** (in the audit conversation, on the combined audit)
 
 > create new version and apply these feedback that make case study impactfull
@@ -405,10 +411,32 @@ _1 file attached._
 
 → No further pass on the same layout. Two different working directions for the first screen and the entry points were built at their own addresses: `share-policy/v7-direction-a/` (scroll film) and `share-policy/v7-direction-b/` (hands-on deck). The review link `share-policy/v7/` stays as it is until he picks.
 
+**15:32**
+
+> For direction selection
+> Give me sample to understand
+
+→ One picture of each direction with its look, interaction and trade-off, plus the two live links.
+
+**15:34**
+
+> Go with a
+
+→ Direction A (scroll film) is now the whole case study at the review link `share-policy/v7/`. The earlier page is kept at `share-policy/v7-before-direction-a/`. `v7-direction-a/` forwards to the review link and `v7-direction-b/` stays as a record.
+
+**15:35**
+
+> And when create homepage entry point of this
+> Create like other bento cards entry point card. But do one thing
+> Do animation motion in one or 2 screens those are relevant and make that entry card impactful and stunning
+
+→ A live Share Policy card, first in the work grid of the portfolio homepage (`home/`), in the same shape as the other cards, with two real screens moving. Source in `tools/share-policy-card/`.
+
 ## Decisions he made on cards
 
 - 2026-12-29: colour for the first screen and entry points. Chosen: flat CoverSure blue (then three blues were shown; bright is applied, his pick is open).
 - 2026-12-30: "Add one line on what Share Policy is and what you did to the first screen?" Chosen: add one line. It reads: "Share Policy lets people send their insurance to family. I designed where it shows up, what it says and the share flow." No job title on the first screen. This partly reverses his 29 Dec comments that removed the role and the intro line.
 - Open since 2026-12-29: where the person photo for the first screen comes from.
 - 2026-12-30, 12:27: he approved one Figma Weave photo. Figma refused the run because the account needs a paid Weave plan, so nothing was spent. A new card asks for another photo source.
-- Open since 2026-12-30, 12:56: pick direction A, direction B, A's first screen with B's deck, or neither yet. A is recommended.
+- 2026-12-30, 15:34: direction for the whole case study. Chosen: Direction A, scroll film.
+- Open since 2026-12-30, 12:28: another source for the person photo (licensed stock, his own photos, the Figma illustration, or no person image).
