@@ -1379,3 +1379,9 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   banners and push wait on him.
 - Checked at 1440 and 390: no overflow, no script errors, axe clean; stage, flow prototype and reduced motion work.
 
+## 30 Dec 2026 — Share policy V7: the first screen says what it is and what he did
+
+- Dhanesh picked "Add one line" on the card. Under the title: "Share Policy lets people send their insurance to
+  family. I designed where it shows up, what it says and the share flow."
+- The short version heading no longer repeats the definition: "Share Policy Existed, but Wasn't Discovered."
+- Checked at 1440 and 390: no overflow, no script errors, axe clean.
