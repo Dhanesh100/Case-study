@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 30 December 2026 (portfolio V2 preview from the audit, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 31 December 2026 (Share Policy step 5 "Always there" rebuilt, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1674,6 +1674,21 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   overlapping cropped cards with small labels on a flat tint. Used: the first screen's three overlapping real crops
   with labels. Not used: a person or lifestyle photo, because there is no real one for Share Policy yet (the only
   real people asset found is the 3D family illustration in CoverSure-design-system, home-insurance landing).
+- Step 5 of the entry film, the three always-on entry points (Dhanesh, 31 Dec, on a screenshot of it): "can do this
+  bit better, because now its hard to understand, what exactly happening and what exactly this section is about".
+  What made it hard: the labels were white pills that looked like UI (two "Explore" pills, one a label, one the
+  lifted nav pill); extra pieces lifted that are not the entry point (the Explore nav pill, the insurer logo); the
+  three screens were staggered with the portfolio card crop floating under them; the caption did not say how these
+  differ from moments 1 to 4. Now: three screens of one height in one row, each with a plain-text name above
+  (Explore tab, Every policy page, Every portfolio card) and one line under it saying where Share sits (Under Build
+  your & family cover; Top right, beside Emergency; On each card, beside View details). Only the Share control lifts,
+  from its own spot. Screens arrive left to right, then the three Share controls lift in the same order. Caption:
+  "3 more entry points" / **Always there** / "For people who go looking. **Same place, every visit.** The 4 moments
+  come to people; these 3 wait for them." On phones the lines under the screens are hidden.
+- The Portfolio screen in step 5 is now a full screen: the top of `assets/web/member-portfolio.jpg` (the Policy
+  Portfolio case study's own export, 620 px wide) saved as `share-policy/img/portfolio_top.webp`, with `el_pbtn`
+  lifted on its Share Policy button. This replaces the 1x `crop_pcard` there. **Open:** confirm this is the
+  Portfolio screen that shipped with Share Policy.
 
 **How the audience reads (Dhanesh, 21 Dec 2026).** Founders and product leads scan first: headings, bold, numbers,
 visuals. They read further only if the scan impresses them; if the scan is hard to follow they skip the case study.
@@ -1843,3 +1858,14 @@ before. Last 30 days, December 2026."), in place of "Unlock the Policy Portfolio
 - `notes/` (internal notes on a public address) and the older Share Policy versions: his call.
 - Tablet, phone and dark mode: after he approves desktop. V2 already has no sideways scroll at 390.
 
+**Dhanesh on V2 (31 Dec 2026):** *"share the version 1 of homepage landing page of portfolio, because latest one is
+not that good so thats why i wanted to review and add some components from previous homepage"*. So V2 is not
+approved as it stands. V1 stays at `home/` (https://dhanesh100.github.io/Case-study/home/), live and unchanged apart
+from the "from Bombay" fix and the Share Policy bento card the other project added first in its work grid (§25).
+V1's parts, top to bottom: the "Crafting User-Driven Solutions" hero with the floating Research / Strategy / Design /
+System tags and the avatar photos; the yellow "Notable numbers" band (19+, 64M+, 22.8M, 10+, 4) with the stammer fun
+fact; "See How I Turn Challenges into Solutions" with seven bento cards (Share Policy live card, Kotak, Shoppers Stop,
+Invesco, Kingdom, Shapoorji, ICICI) and the hover "View case study"; "My core values as designer" colour blocks with
+app-store review cards; the "Hey! Let's Work Together" footer. **Open:** which of these he wants carried into V2.
+Numbers without a base (Notable numbers, card figures) still need a base, period and source before they go back on
+(§13 of the rule page).

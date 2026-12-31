@@ -1458,3 +1458,17 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Pause on the stage; stops out of view; reduced motion shows the still card. Source in `tools/share-policy-card/`.
 - Checked at six widths: matches the sibling cards' width, no overflow, no script errors, axe clean.
   Details: CONTEXT.md §25.
+
+## 31 Dec 2026 — Share policy: step 5 of the entry film made readable; V1 home shared for review
+
+- Dhanesh, on a screenshot of the "3 more, always there" step: "can do this bit better, because now its hard to
+  understand, what exactly happening and what exactly this section is about".
+- `share-policy/v7/`: the three always-on entry points are now three screens of one height in one row, a plain name
+  above each, one line under each saying where Share sits, and only the Share control lifting from its own spot, in
+  order. The extra lifted pieces (Explore nav pill, insurer logo) and the pill labels are gone. Caption: "Always
+  there. The 4 moments come to people; these 3 wait for them." Portfolio is now a full screen
+  (`share-policy/img/portfolio_top.webp`, from `assets/web/member-portfolio.jpg`) in place of the 1x card crop.
+- Checked at 1440, 1280 and 390: no sideways scroll, no script errors, motion runs left to right, the lifted button
+  sits on its real spot; tags, ids, colour tokens and classes clean.
+- Dhanesh: V2 home is "not that good"; he wants to review V1 and add some of its components to V2. V1 link shared,
+  its parts listed in CONTEXT.md §27. Waiting on his picks.
