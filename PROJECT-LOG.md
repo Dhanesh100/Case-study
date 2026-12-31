@@ -1472,3 +1472,14 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   sits on its real spot; tags, ids, colour tokens and classes clean.
 - Dhanesh: V2 home is "not that good"; he wants to review V1 and add some of its components to V2. V1 link shared,
   its parts listed in CONTEXT.md §27. Waiting on his picks.
+
+## 31 Dec 2026 — Share policy: first screen rebuilt, calmer
+
+- Dhanesh, on a screenshot of the first screen: "title is too much bigger and that components mockup also not looking
+  good overall looks clutter".
+- `share-policy/v7/`: title down from four lines at up to 124 px to three at up to 60 px; 3.2x now carries its period
+  and base. The stacked mockup (full screen, enlarged nominee card, giant Share button, the after-purchase card, three
+  black pills) is now one pale tile with the real nominee card and three plain notes on thin lines: Place, Moment,
+  Reason. Pointer and scroll parallax removed.
+- Checked at 1920, 1440, 1280, 390, 360 and 320: no sideways scroll, no script errors, notes stay inside the tile;
+  tags, ids, colour tokens, classes and in-page links clean.

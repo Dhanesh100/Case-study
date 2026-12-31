@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 31 December 2026 (Share Policy step 5 "Always there" rebuilt, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 31 December 2026 (Share Policy first screen rebuilt calmer and step 5 "Always there" rebuilt, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1689,6 +1689,19 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   Portfolio case study's own export, 620 px wide) saved as `share-policy/img/portfolio_top.webp`, with `el_pbtn`
   lifted on its Share Policy button. This replaces the 1x `crop_pcard` there. **Open:** confirm this is the
   Portfolio screen that shipped with Share Policy.
+- First screen rebuilt (Dhanesh, 31 Dec, on a screenshot of it): "from title to components screens, everything is not
+  up to the mark, need to improve a lot. title is too much bigger and that components mockup also not looking good
+  overall looks clutter". What was wrong: the title ran to four lines at up to 124 px; the visual stacked a full
+  policy screen, the nominee card blown up past its own size, a giant Share button and the after-purchase question
+  card from a different entry point, with three black pill labels crowding them; the 3.2x sat below the fold without
+  its base. Now: the title is three lines at up to 60 px ("Right Place." / "Right Moment." / "Right Reason to
+  Share."); 3.2x carries its period and base ("30 Jul to 4 Aug 2025, against the estimated weekly average before").
+  The right half is one pale tile with one real component at about its own size, the nominee card with its Share
+  button and the ₹14 lakhs warning, and three plain notes with thin lines to the exact spot: Place "Beside the
+  nominee" (the Share button), Moment "Checking their life policy" (the Nominee section), Reason "Their own ₹14
+  lakhs" (the warning). No pills, no second card, no pointer or scroll parallax. Motion: title lines rise, the card
+  settles, then the notes draw in the headline's order (Place, Moment, Reason), done in about 2.3 s.
+  Rule taken from this: one component per hero visual, notes as plain text with leader lines, never pill labels.
 
 **How the audience reads (Dhanesh, 21 Dec 2026).** Founders and product leads scan first: headings, bold, numbers,
 visuals. They read further only if the scan impresses them; if the scan is hard to follow they skip the case study.
