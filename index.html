@@ -4697,11 +4697,18 @@
              letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--pf-card) 50%, transparent); }
   .v15-more :focus-visible { outline-color: var(--pf-card); }
 
-  /* ── each block rises in once, the first time it is on screen (only when motion is allowed) ── */
-  #panel-v15[data-v15-rv="1"] .v15-rv { transition: opacity .8s var(--v15-ease), transform .8s var(--v15-ease); }
-  #panel-v15[data-v15-rv="1"] .v15-rv:not(.in) { opacity: 0; transform: translateY(28px); }
-  .v15-role > .v15-rv:nth-child(2) { transition-delay: .07s; }
-  .v15-role > .v15-rv:nth-child(3) { transition-delay: .14s; }
+  /* ── scroll: each part arrives once, as it comes into view, in reading order: the label and heading, then each
+     line, 60 ms apart (--v15-d, set by script). It starts as the part enters and is done in half a second, so a fast
+     reader never waits. Only when motion is allowed. ── */
+  #panel-v15[data-v15-rv="1"] :is(.v15-rv, .v15-q):not(.v15-done) { transition: opacity .5s var(--v15-ease) var(--v15-d, 0s), transform .5s var(--v15-ease) var(--v15-d, 0s); }
+  #panel-v15[data-v15-rv="1"] :is(.v15-rv, .v15-q):not(.in) { opacity: 0; transform: translateY(16px); }
+  /* the pastel stages open from their edges as you scroll to them, tied to the scroll, so they move at your pace */
+  @keyframes v15-open { from { clip-path: inset(6% 4% 0 4% round clamp(24px, 3vw, 36px)); } to { clip-path: inset(0 0 0 0 round clamp(24px, 3vw, 36px)); } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      html:not([data-motion="off"]) #panel-v15 .v15-stage { animation: v15-open linear backwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    }
+  }
 
   /* ── Get In Touch: the portfolio's popover ── */
   .v15-gp { position: fixed; inset: 0; z-index: 95; color: var(--pf-ink-2); }
@@ -4830,6 +4837,27 @@
   .v15-fh-t, .v15-ov-a, .v15-close-t { min-width: 0; }
   .v15-ov, .v15-chal { overflow: hidden; }
 </style>
+<!-- motion:start -->
+<style id="mt-css">
+@view-transition{navigation:auto}
+.v15-hdr{view-transition-name:mt-hdr}
+html.mt-seen #ldr{display:none}
+::view-transition-old(root){animation:mt-out .16s cubic-bezier(.3,0,1,1) both}
+::view-transition-new(root){animation:mt-rise .36s cubic-bezier(.16,1,.3,1) .05s both}
+::view-transition-group(mt-hdr){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes mt-out{to{opacity:0}}
+@keyframes mt-fade{from{opacity:0}}
+@keyframes mt-rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:auto}
+  .v15-hdr{view-transition-name:none}
+  ::view-transition-old(root){animation:mt-out .15s linear both}
+  ::view-transition-new(root){animation:mt-fade .15s linear both}
+}
+</style>
+<script>try{if(sessionStorage.getItem('mt-seen'))document.documentElement.classList.add('mt-seen');sessionStorage.setItem('mt-seen','1')}catch(e){}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<!-- motion:end -->
 </head>
 <body>
 <!-- ══════════════════ VERSION TABS ══════════════════ -->
@@ -15215,19 +15243,42 @@
       el.focus({ preventScroll: true });
     });
 
-    /* ── each block rises in once, the first time it is on screen ── */
+    /* ── scroll: each part arrives once, as it comes into view. A block with several parts keeps its card still
+       and brings its parts in reading order; parts that enter together follow each other 60 ms apart. ── */
     var rv = [].slice.call(panel.querySelectorAll('.v15-rv'));
-    var rio = null;
-    function revealAll() { panel.removeAttribute('data-v15-rv'); rv.forEach(function (el) { el.classList.add('in'); }); if (rio) { rio.disconnect(); } }
+    var SEQ = '.v15-tag, .v15-h2, .v15-bt, .v15-bs, .v15-facts > div, .v15-bxt, .v15-ov-a, .v15-ov-b > div, .v15-lede, .v15-prob-hd, .v15-prob > li, .v15-ll > li';
+    var rio = null, parts = [];
+    rv.forEach(function (el) {
+      var q = [].slice.call(el.querySelectorAll(SEQ));
+      if (q.length > 1) { el.classList.add('v15-sq', 'in', 'v15-done'); q.forEach(function (x) { x.classList.add('v15-q'); }); parts = parts.concat(q); }
+      else { parts.push(el); }
+    });
+    function arrive(el, k) {
+      el.style.setProperty('--v15-d', Math.min(k * 60, 300) + 'ms'); el.classList.add('in');
+      setTimeout(function () { el.classList.add('v15-done'); el.style.removeProperty('--v15-d'); }, 900);
+      /* a jump (a header link, End, a fast fling) can pass parts without their ever being on screen:
+         everything above this one shows at once, so nothing is left hidden behind the reader */
+      passed(parts.indexOf(el));
+    }
+    function passed(n) {
+      for (var i = n - 1; i >= 0; i--) {
+        if (!parts[i].classList.contains('in')) { if (rio) { rio.unobserve(parts[i]); } parts[i].classList.add('in', 'v15-done'); }
+      }
+    }
+    function revealAll() { panel.removeAttribute('data-v15-rv'); parts.forEach(function (el) { el.classList.add('in', 'v15-done'); }); if (rio) { rio.disconnect(); } }
     if (!still() && 'IntersectionObserver' in window) {
       panel.setAttribute('data-v15-rv', '1');
       rio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
-      rv.forEach(function (el) {
+        es.filter(function (e) { return e.isIntersecting; })
+          .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1; })
+          .forEach(function (e, k) { rio.unobserve(e.target); arrive(e.target, k); });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      var last = -1;
+      parts.forEach(function (el, i) {
         var r = el.getBoundingClientRect();
-        if (shown() && r.height && r.top < window.innerHeight && r.bottom > 0) { el.classList.add('in'); } else { rio.observe(el); }
+        if (shown() && r.height && r.top < window.innerHeight && r.bottom > 0) { el.classList.add('in', 'v15-done'); last = i; } else { rio.observe(el); }
       });
+      passed(last);   /* opened at a section further down: what is above it is already shown */
     } else { revealAll(); }
 
     /* ── the brand card's figures count up, once ── */

@@ -1505,3 +1505,12 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   home page. Added a small pictogram of him (yellow cap and backpack) at the bottom of `home/`. His place follows the
   scroll, each step follows the distance moved, and his tag counts up to 15 km at the footer. Built by
   `tools/walker/walker.py`. See CONTEXT §28.
+
+## 2 Jan 2027 — Page and scroll transitions, previewed on three pages
+
+- Home, Share Policy v7 and Policy Portfolio now share one page transition (`tools/motion/motion.py`): the old page
+  fades out, the new one rises 12px, and the header holds still. From home, the Share Policy card's blue tile grows
+  into the case study's hero; Back shrinks it into the card. The loader now shows on the first page of a visit only.
+- V15 scroll: parts arrive in reading order as they come into view, and the pastel stages open from their edges with
+  the scroll.
+- The six older case-study pages are unchanged until Dhanesh approves. See CONTEXT §28.

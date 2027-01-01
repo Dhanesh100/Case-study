@@ -302,7 +302,9 @@ def lazy_bgs(s):
 
 
 def apply(path):
-    s = strip(open(path).read())
+    # the head block is replaced where it stands, so a re-run never reorders the page's CSS
+    s = re.sub(re.escape(A) + r'(?=\s*<meta property="og:type").*?' + re.escape(B), '<!--ux-head-->', open(path).read(), count=1, flags=re.S)
+    s = strip(s)
     case = 'id="canvas"' in s
     bg = (255, 255, 255)
     m = re.search(r'\.canvas\{[^}]*background:(?:linear-gradient\()?rgba?\((\d+),(\d+),(\d+)', s)
@@ -327,7 +329,9 @@ def apply(path):
         if 'target=' in t or 'dhanesh100.github.io' in t: return t
         return t[:-1] + ' target="_blank" rel="noopener">'
     s = re.sub(r'<a\s[^>]*href="https?://[^"]*"[^>]*>', ext, s)
-    s = s.replace('</head>', '%s\n%s\n%s\n%s\n</head>' % (A, META % tok, CSS % tok, B), 1)
+    # a first run goes before tools/motion/motion.py's block if there is one, so motion's reduced-motion crossfade comes last
+    head = '<!--ux-head-->' if '<!--ux-head-->' in s else '<!-- motion:start -->' if '<!-- motion:start -->' in s else '</head>'
+    s = s.replace(head, '\n'.join([A, META % tok, CSS % tok, B] + ([] if head == '<!--ux-head-->' else [head])), 1)
     s = re.sub(r'<body([^>]*)>', lambda m: '<body%s>\n%s%s%s%s' % (m.group(1), A, OVERLAY % tok, AIDS if case else '', B), s, count=1)
     pop = os.path.relpath(os.path.join(ROOT, 'home', 'pop.js'), os.path.dirname(path))
     extra = '<script src="%s" defer></script>' % pop

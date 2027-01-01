@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 2 January 2027 (home walker, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 2 January 2027 (home walker, page and scroll transitions preview, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1938,3 +1938,23 @@ to make it personal.
 - The body has 112px of room under the footer (84px on phones), so at the end he never stands on the last line.
 - Reduced motion: he stands; only his place along the way changes. It isn't clickable, and screen readers skip it.
 - Only on `home/` (V1, live). Not on `home/v2/` or the case studies.
+
+**Page and scroll transitions, a preview on three pages** (he said "ok" to a preview before it goes to every page):
+- **Pages:** `tools/motion/motion.py` writes one marked block into `home/`, `share-policy/v7/` and the Policy
+  Portfolio page (`index.html`). Native cross-document view transitions, CSS only, no library.
+  - The old page fades out in 160 ms while the new one rises 12px into place (≤ 0.4 s). The header holds still and
+    only its contents cross-fade.
+  - Home ↔ Share Policy: the card's blue tile grows into the Share Policy hero, and Back shrinks the hero into the
+    tile again (0.46 s).
+  - The loader (add-ux.py) shows on the first page of a visit only.
+  - Same-site links are fetched on hover (speculation rules).
+  - Reduced motion: a 150 ms crossfade only. Firefox loads pages as before.
+  - The six `home/work/` pages keep the old crossfade and loader **until he approves**; then add them to `PAGES` in
+    `motion.py`. `add-ux.py` now replaces its head block in place, so re-running it keeps motion's block last.
+- **Scroll, on V15:** parts arrive as they come into view, in reading order (label and heading, then each line),
+  60 ms apart, each done in 0.5 s (was whole blocks, 0.8 s, 28px). The pastel stages open from their edges as you
+  scroll to them, tied to the scroll (CSS scroll-driven animation; browsers without it just show them). A jump (a
+  header link, End, a fast fling) shows everything above at once, so nothing stays hidden. Reduced motion and Pause
+  motion: no reveal, no opening. The header's section marker already slid between names, so it was not changed.
+- **Checked** in Chrome, at 1440 and 390, with and without reduced motion: the view transition runs both ways, the
+  loader shows only on the first page, the stages end unclipped, and nothing is hidden after walking the page.
