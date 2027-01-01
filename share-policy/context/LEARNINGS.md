@@ -36,3 +36,7 @@ Drawn from seven versions and about fifty notes from Dhanesh between 13 and 30 D
 24. **A homepage card built as live HTML in the exact shape of the image cards** keeps the family look and lets real screens move.
 25. **Real screens carry their own typos** ("loose 80L", "Wahtsapp number"). Pick screens around them and ask him. Never retouch.
 26. **Run the accessibility check with every Know more open.** Two contrast misses only showed up that way.
+27. **Agree the structure before the interface.** When versions pile up, re-read `BRIEF.md` first (1 Jan 2027: "after number of updates and versions we miss the initial ... understanding").
+28. **Check the brief before asking him.** His reason for rejecting banners and push was in the first brief all along, yet later notes listed it as an open question.
+29. **Anything a scanner needs must not sit only in a Know more.** The problem statement, what CoverSure is, the home card switching and the in-the-app or proposed labels had all drifted there.
+30. **A heading must not claim what the numbers deny.** The flow heading must not say "easy" when the completion rate fell.

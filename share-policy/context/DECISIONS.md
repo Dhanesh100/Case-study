@@ -1,6 +1,6 @@
 # Decisions: settled, dropped, open
 
-Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in [`FEEDBACK.md`](FEEDBACK.md).
+Last updated 1 Jan 2027. Dates are when Dhanesh said it. His exact words are in [`FEEDBACK.md`](FEEDBACK.md).
 
 ## The case study in one form
 
@@ -59,6 +59,22 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 - Homepage card: two tiles move on one timeline, never both at once. Names never swap, only a marker moves. Pause sits on the stage, outside the link. Reduced motion shows the still card.
 - The card's sheet is labelled "Then a short flow, already filled in", not "one tap", because only two of the four entry points open that sheet in one tap.
 
+## Proposed structure (1 Jan 2027), waiting for his agreement
+
+He asked to settle the structure before any interface work. The proposal is in [`../STRUCTURE.md`](../STRUCTURE.md). Nine sections:
+
+1. First screen
+2. Why it matters
+3. The problem: "Why people didn't share", as three pairs
+4. The key decision: chosen, rejected, why
+5. Right place and moment
+6. Right reason
+7. The share flow
+8. Results and what comes next, merged
+9. Role and ending
+
+Know more panels go from six to seven. Kept: no job title on the first screen (his 29 Dec comment).
+
 ## Tried and dropped (do not bring back)
 
 - **V1 to V3 structure** borrowed from the Portfolio case study's V-series: read as unpolished.
@@ -82,7 +98,7 @@ Last updated 30 Dec 2026. Dates are when Dhanesh said it. His exact words are in
 
 1. **The goal number:** which number was this meant to move?
 2. **How he knew** people open CoverSure rarely.
-3. **Why banners and push were left out,** in his words for the page.
+3. ~~Why banners and push were left out.~~ Answered in his first brief, 13 Dec: "dont want to force user to share policy with banners and push popover, i want that user explore or unfold this feature organicly and part of there other interaction journey. so its feel natural."
 4. **Who he worked with.**
 5. **Any result later than 4 Aug 2025,** and impressions or clicks per entry point.
 6. **Where Share Policy lived before** the redesign (asked 17, 21 and 29 Dec).

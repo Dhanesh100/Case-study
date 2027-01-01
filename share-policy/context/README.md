@@ -13,6 +13,7 @@ Everything behind the Share policy case study that is not the page itself: Dhane
 | [`BRIEF.md`](BRIEF.md) | His first brief, word for word: the product, why sharing matters, the reasoning for each entry point |
 | [`FEEDBACK.md`](FEEDBACK.md) | Every note he gave, dated, in his words, and what each one changed |
 | [`DECISIONS.md`](DECISIONS.md) | What is settled, what was tried and dropped, what is still open with him |
+| [`../STRUCTURE.md`](../STRUCTURE.md) | The proposed section-by-section structure (1 Jan 2027): what is upfront, what is inside each Know more |
 | [`LEARNINGS.md`](LEARNINGS.md) | What to do differently on the next case study |
 | [`notes/look.md`](notes/look.md) | The current look: colour, type, layout, first screen |
 | [`notes/motion.md`](notes/motion.md) | The entry point stage and page motion, with timings |

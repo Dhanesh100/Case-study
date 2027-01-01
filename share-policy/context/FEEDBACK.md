@@ -1,6 +1,6 @@
 # Dhanesh's notes and feedback, in his own words
 
-Every note Dhanesh gave on the Share policy case study, in date order, exactly as he wrote or dictated it (13 to 30 Dec 2026, times in UTC). Under each one: what it changed. Read this before starting any case study of his. The same notes, turned into rules, are in [`CASE-STUDY-RULES.md`](../../CASE-STUDY-RULES.md).
+Every note Dhanesh gave on the Share policy case study, in date order, exactly as he wrote or dictated it (from 13 Dec 2026, times in UTC). Under each one: what it changed. Read this before starting any case study of his. The same notes, turned into rules, are in [`CASE-STUDY-RULES.md`](../../CASE-STUDY-RULES.md).
 
 His first brief is long and has its own file: [`BRIEF.md`](BRIEF.md). Screenshots he attached are in [`references/feedback-screenshots/`](references/feedback-screenshots/), named by date and subject.
 
@@ -431,6 +431,14 @@ _1 file attached._
 > Do animation motion in one or 2 screens those are relevant and make that entry card impactful and stunning
 
 → A live Share Policy card, first in the work grid of the portfolio homepage (`home/`), in the same shape as the other cards, with two real screens moving. Source in `tools/share-policy-card/`.
+
+## 2027-01-01
+
+**16:03**
+
+> Now here in this share policy, case study, create a structure that define what things are there and what thing inside the no more the precise things the front according to each section. So analyze the whole case study and see what we can do better and best. So first we work on the each section and the structure first, and then we create a interface for each section because I think after number of updates and versions we miss the initial uh, understands standing. So that's why first we again go to the basics and board and see what are the best structure we can create, then we think and update what are the best thing
+
+→ Back to basics: agree the structure section by section (what is upfront, what is inside each Know more) before any interface work. A structure proposal was written: [`../STRUCTURE.md`](../STRUCTURE.md). The live page was not changed.
 
 ## Decisions he made on cards
 
