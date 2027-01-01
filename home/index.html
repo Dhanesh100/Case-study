@@ -432,8 +432,37 @@ html.cf .spw .spa:focus-visible .cta{opacity:1;scale:1;translate:none!important;
  .sppp{display:none}
 }
 </style><!-- share-policy-card:end -->
+<!-- walker:start --><style id="wk-css">
+/* The walker: Dhanesh on foot, at the bottom of the home page. Scrolling moves him along; each step is
+   tied to how far he moves, so his feet never slide. The tag counts the way to 15 km, the distance he walks
+   on an ordinary day of a solo trip. Nothing moves on its own: stop scrolling and he stands still. */
+#wk{--wk-ink:#151515;--wk-far:#5a5a5a;--wk-sun:#ffc721;--wk-h:60px;
+  position:fixed;left:0;bottom:14px;z-index:45;width:calc(var(--wk-h)*48/74);height:var(--wk-h);pointer-events:none;
+  transform:translate3d(24px,0,0);will-change:transform}
+#wk svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;transition:transform .18s cubic-bezier(.23,1,.32,1)}
+#wk.back svg{transform:scaleX(-1)}
+#wk .wk-far{stroke:var(--wk-far)}
+#wk .wk-ink{stroke:var(--wk-ink)}
+#wk .wk-body{fill:var(--wk-ink)}
+#wk .wk-pack{fill:var(--wk-sun);stroke:var(--wk-ink);stroke-width:2}
+#wk .wk-strap{stroke:var(--wk-sun)}
+#wk .wk-sh{fill:var(--wk-ink);opacity:.12}
+/* the tag: the home page's own cursor-tag language, in ink so it reads on every card */
+#wk-t{position:fixed;left:0;bottom:calc(14px + var(--wk-h, 60px) + 8px);z-index:45;pointer-events:none;white-space:nowrap;
+  padding:4px 8px;border-radius:6px;background:#151515;color:#fff;font:500 12px/16px var(--montreal);letter-spacing:.24px;
+  transform:translate3d(24px,0,0);will-change:transform;transition:opacity .2s ease}
+#wk-t b{font-weight:700}
+#wk-t:empty{opacity:0}
+@media (max-width:520px){#wk{--wk-h:44px;bottom:10px}#wk-t{bottom:calc(10px + 44px + 6px);font-size:11px;line-height:14px;padding:3px 7px}}
+@media (prefers-reduced-motion:reduce){#wk svg{transition:none}}
+@media print{#wk,#wk-t{display:none}}
+/* the end of the walk: room under the footer where he stops, so he never stands on the last line */
+body{padding-bottom:112px}
+@media (max-width:520px){body{padding-bottom:84px}}
+</style><!-- walker:end -->
 </head>
 <body>
+<!-- walker:start --><div id="wk" aria-hidden="true"><svg viewBox="0 0 48 74" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse id="wk-sh" class="wk-sh" cx="23" cy="71.6" rx="8" ry="1.6"/><polyline id="wk-fa" class="wk-far" stroke-width="5" points="25,23 25,34 26.7,43.8"/><polyline id="wk-fl" class="wk-far" stroke-width="6" points="23,40 23,54 23,68"/><g id="wk-up"><rect class="wk-pack" x="12.5" y="20.5" width="10" height="17" rx="3.5"/><line class="wk-ink" stroke-width="9" x1="23" y1="40" x2="25.5" y2="20.5"/><line class="wk-strap" stroke-width="2" x1="27.2" y1="21.5" x2="22.6" y2="33.5"/><circle class="wk-body" cx="27" cy="10.5" r="6"/><path class="wk-pack" d="M20.9 9.6a6.1 6.1 0 0 1 12.2 0z"/><line class="wk-ink" stroke-width="2.2" x1="31.5" y1="9.6" x2="36" y2="10.2"/></g><polyline id="wk-nl" class="wk-ink" stroke-width="6" points="23,40 23,54 23,68"/><polyline id="wk-na" class="wk-ink" stroke-width="5" points="25,23 25,34 26.7,43.8"/></svg></div><div id="wk-t" aria-hidden="true"></div><!-- walker:end -->
 <!-- ux:start --><div id="ldr" role="progressbar" aria-label="Loading Dhanesh Shetye" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ldr-in"><div class="ldr-k">Portfolio</div><div class="ldr-n">Dhanesh Shetye</div><div class="ldr-bar"><i></i></div></div></div><!-- ux:end -->
 
 <header class="hdr">
@@ -844,5 +873,63 @@ html.cf .spw .spa:focus-visible .cta{opacity:1;scale:1;translate:none!important;
   paint();
 }());
 </script><!-- share-policy-card:end -->
+<!-- walker:start --><script id="wk-js">
+/* The walker: scroll position → where he is on the way; distance moved → his steps. Runs only while he is
+   moving or settling, then stops. Reduced motion: he stands, and only his place on the way changes. */
+(function(){
+  var wk=document.getElementById('wk'), tag=document.getElementById('wk-t'); if(!wk||!tag) return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){ return document.getElementById(id); }
+  var nl=$('wk-nl'), fl=$('wk-fl'), na=$('wk-na'), fa=$('wk-fa'), up=$('wk-up'), sh=$('wk-sh');
+  var R=Math.PI/180, TH=14, SH=14, UA=11, FA=10, GROUND=68, CYCLE=52;   /* viewBox units; one cycle = two steps */
+  var x=null, tx=0, ph=0, amp=0, face=1, run=false, txt='', tw=0;
+  function pt(p,l,a){ return [p[0]+l*Math.sin(a), p[1]+l*Math.cos(a)]; }
+  function f(p){ return p[0].toFixed(2)+','+p[1].toFixed(2); }
+  function limb(p,a1,l1,a2,l2){ var k=pt(p,l1,a1); return f(p)+' '+f(k)+' '+f(pt(k,l2,a2)); }
+  function leg(o){ var h=28*R*amp*Math.sin(ph+o), k=(38*Math.max(0,Math.cos(ph+o))+6)*R*amp; return [h,h-k]; }
+  function pose(){
+    var s=Math.sin(ph), L1=leg(0), L2=leg(Math.PI);
+    function reach(L){ return TH*Math.cos(L[0])+SH*Math.cos(L[1]); }
+    var hy=GROUND-Math.max(reach(L1),reach(L2)), dy=hy-40, hip=[23,hy], sho=[25,23+dy], lean=3*amp;
+    nl.setAttribute('points',limb(hip,L1[0],TH,L1[1],SH));
+    fl.setAttribute('points',limb(hip,L2[0],TH,L2[1],SH));
+    var an=-30*R*amp*s, af=30*R*amp*s;
+    na.setAttribute('points',limb(sho,an,UA,an+(10+24*Math.max(0,-s)*amp)*R,FA));
+    fa.setAttribute('points',limb(sho,af,UA,af+(10+24*Math.max(0,s)*amp)*R,FA));
+    up.setAttribute('transform','translate(0 '+dy.toFixed(2)+') rotate('+lean.toFixed(2)+' 23 40)');
+    sh.setAttribute('rx',(8+5*amp*Math.abs(s)).toFixed(2));
+  }
+  function progress(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    return h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+  }
+  function label(p){
+    var t=p<.012?'I walk <b>15 km</b> a day on solo trips':p>.988?'<b>15 km</b>, an easy day on my trips':'<b>'+(p*15).toFixed(1)+'</b> of 15 km';
+    if(t!==txt){ txt=t; tag.innerHTML=t; tw=tag.offsetWidth; }
+  }
+  function frame(){
+    var p=progress(), w=wk.offsetWidth, m=innerWidth<=520?10:24;
+    tx=m+p*(innerWidth-2*m-w); label(p);
+    var nx=(still||x===null)?tx:x+(tx-x)*.2, dx=x===null?0:nx-x; x=nx;
+    if(Math.abs(dx)>.4){ var nf=dx>0?1:-1; if(nf!==face){ face=nf; wk.classList.toggle('back',face<0); } }
+    if(!still){
+      var moving=Math.abs(dx)>.05, k=wk.offsetHeight/74;
+      ph+=Math.min(.55,Math.abs(dx)/(CYCLE*k)*2*Math.PI);
+      amp+=((moving?1:0)-amp)*(moving?.25:.12);
+      if(!moving&&amp<.01) amp=0;
+      pose();
+    }
+    wk.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+    var l=Math.max(10,Math.min(innerWidth-10-tw,x+w/2-tw/2));
+    tag.style.transform='translate3d('+l.toFixed(1)+'px,0,0)';
+    if(Math.abs(tx-x)>.1||amp>0) requestAnimationFrame(frame); else run=false;
+  }
+  function kick(){ if(!run){ run=true; requestAnimationFrame(frame); } }
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',function(){ txt=''; kick(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ txt=''; kick(); });
+  pose(); kick();
+}());
+</script><!-- walker:end -->
 </body>
 </html>

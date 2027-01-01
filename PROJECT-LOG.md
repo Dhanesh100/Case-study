@@ -1498,3 +1498,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - A second thread had drafted most of the same document; its draft was corrected against the brief and the live page
   and finished, so there is one structure document.
 - `share-policy/v7/` was not changed. Interface work starts only after he agrees the structure.
+
+## 2 Jan 2027 — Home: a walker that walks with every scroll
+
+- Dhanesh walks about 15 km a day on his solo trips and asked for a character that walks with every scroll on the
+  home page. Added a small pictogram of him (yellow cap and backpack) at the bottom of `home/`. His place follows the
+  scroll, each step follows the distance moved, and his tag counts up to 15 km at the footer. Built by
+  `tools/walker/walker.py`. See CONTEXT §28.

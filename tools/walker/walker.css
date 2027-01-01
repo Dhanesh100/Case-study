@@ -1,0 +1,26 @@
+/* The walker: Dhanesh on foot, at the bottom of the home page. Scrolling moves him along; each step is
+   tied to how far he moves, so his feet never slide. The tag counts the way to 15 km, the distance he walks
+   on an ordinary day of a solo trip. Nothing moves on its own: stop scrolling and he stands still. */
+#wk{--wk-ink:#151515;--wk-far:#5a5a5a;--wk-sun:#ffc721;--wk-h:60px;
+  position:fixed;left:0;bottom:14px;z-index:45;width:calc(var(--wk-h)*48/74);height:var(--wk-h);pointer-events:none;
+  transform:translate3d(24px,0,0);will-change:transform}
+#wk svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;transition:transform .18s cubic-bezier(.23,1,.32,1)}
+#wk.back svg{transform:scaleX(-1)}
+#wk .wk-far{stroke:var(--wk-far)}
+#wk .wk-ink{stroke:var(--wk-ink)}
+#wk .wk-body{fill:var(--wk-ink)}
+#wk .wk-pack{fill:var(--wk-sun);stroke:var(--wk-ink);stroke-width:2}
+#wk .wk-strap{stroke:var(--wk-sun)}
+#wk .wk-sh{fill:var(--wk-ink);opacity:.12}
+/* the tag: the home page's own cursor-tag language, in ink so it reads on every card */
+#wk-t{position:fixed;left:0;bottom:calc(14px + var(--wk-h, 60px) + 8px);z-index:45;pointer-events:none;white-space:nowrap;
+  padding:4px 8px;border-radius:6px;background:#151515;color:#fff;font:500 12px/16px var(--montreal);letter-spacing:.24px;
+  transform:translate3d(24px,0,0);will-change:transform;transition:opacity .2s ease}
+#wk-t b{font-weight:700}
+#wk-t:empty{opacity:0}
+@media (max-width:520px){#wk{--wk-h:44px;bottom:10px}#wk-t{bottom:calc(10px + 44px + 6px);font-size:11px;line-height:14px;padding:3px 7px}}
+@media (prefers-reduced-motion:reduce){#wk svg{transition:none}}
+@media print{#wk,#wk-t{display:none}}
+/* the end of the walk: room under the footer where he stops, so he never stands on the last line */
+body{padding-bottom:112px}
+@media (max-width:520px){body{padding-bottom:84px}}

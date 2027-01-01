@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 1 January 2027 (Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 2 January 2027 (home walker, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1918,3 +1918,23 @@ Invesco, Kingdom, Shapoorji, ICICI) and the hover "View case study"; "My core va
 app-store review cards; the "Hey! Let's Work Together" footer. **Open:** which of these he wants carried into V2.
 Numbers without a base (Notable numbers, card figures) still need a base, period and source before they go back on
 (§13 of the rule page).
+
+---
+
+## 28 · Home: the walker, and page and scroll transitions · 2 January 2027
+
+**About Dhanesh (durable):** *"i like to walk a lot, i do solo trip so can walk anywhere and everywhere in my trip. i
+can walk 15km easily everyday on my trip."* He asked for a character that walks with every scroll on the home page,
+to make it personal.
+
+**The walker** (`tools/walker/`: `walker.css`, `walker.js`, `walker.py` writes three marked blocks into
+`home/index.html`; run it again after any rebuild of the home page):
+- A pictogram of him, with a yellow cap and backpack (the home page's `--sun`), at the bottom of the screen. Inline
+  SVG, no image.
+- Where he stands = how far down the page you are. His steps come from how far he moves, so his feet don't slide.
+  Stop scrolling and he stands still; scroll up and he turns round.
+- His tag, in the same style as the hero's cursor tags, in ink: at the top *"I walk 15 km a day on solo trips"*, then
+  *"4.2 of 15 km"*, and at the footer *"15 km, an easy day on my trips"*.
+- The body has 112px of room under the footer (84px on phones), so at the end he never stands on the last line.
+- Reduced motion: he stands; only his place along the way changes. It isn't clickable, and screen readers skip it.
+- Only on `home/` (V1, live). Not on `home/v2/` or the case studies.
