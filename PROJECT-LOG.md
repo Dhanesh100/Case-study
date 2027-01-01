@@ -1479,3 +1479,43 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Pause on the stage; stops out of view; reduced motion shows the still card. Source in `tools/share-policy-card/`.
 - Checked at six widths: matches the sibling cards' width, no overflow, no script errors, axe clean.
   Details: CONTEXT.md §25.
+
+## 31 Dec 2026 — Share policy: step 5 of the entry film made readable; V1 home shared for review
+
+- Dhanesh, on a screenshot of the "3 more, always there" step: "can do this bit better, because now its hard to
+  understand, what exactly happening and what exactly this section is about".
+- `share-policy/v7/`: the three always-on entry points are now three screens of one height in one row, a plain name
+  above each, one line under each saying where Share sits, and only the Share control lifting from its own spot, in
+  order. The extra lifted pieces (Explore nav pill, insurer logo) and the pill labels are gone. Caption: "Always
+  there. The 4 moments come to people; these 3 wait for them." Portfolio is now a full screen
+  (`share-policy/img/portfolio_top.webp`, from `assets/web/member-portfolio.jpg`) in place of the 1x card crop.
+- Checked at 1440, 1280 and 390: no sideways scroll, no script errors, motion runs left to right, the lifted button
+  sits on its real spot; tags, ids, colour tokens and classes clean.
+- Dhanesh: V2 home is "not that good"; he wants to review V1 and add some of its components to V2. V1 link shared,
+  its parts listed in CONTEXT.md §27. Waiting on his picks.
+
+## 31 Dec 2026 — Share policy: first screen rebuilt, calmer
+
+- Dhanesh, on a screenshot of the first screen: "title is too much bigger and that components mockup also not looking
+  good overall looks clutter".
+- `share-policy/v7/`: title down from four lines at up to 124 px to three at up to 60 px; 3.2x now carries its period
+  and base. The stacked mockup (full screen, enlarged nominee card, giant Share button, the after-purchase card, three
+  black pills) is now one pale tile with the real nominee card and three plain notes on thin lines: Place, Moment,
+  Reason. Pointer and scroll parallax removed.
+- Checked at 1920, 1440, 1280, 390, 360 and 320: no sideways scroll, no script errors, notes stay inside the tile;
+  tags, ids, colour tokens, classes and in-page links clean.
+
+## 1 Jan 2027 — Share policy: structure before interface (proposal, page unchanged)
+
+- Dhanesh: "first we work on the each section and the structure first, and then we create a interface for each
+  section because I think after number of updates and versions we miss the initial ... understanding. So that's why
+  first we again go to the basics".
+- Read his first brief (13 Dec), his notes of 17, 22 and 30 Dec and the rule page again; mapped the live page
+  section by section from its code (what is upfront, what is inside each of the six Know more panels) and measured
+  each part's share at 1440 px.
+- Wrote the proposal as one Claude Doc, copied to `share-policy/STRUCTURE.md`: the basics in his words, the page
+  today, twelve things that got lost or blurred, nine proposed sections with what is upfront and what goes in each
+  named Know more, the headings read in order, and six facts only he can give.
+- A second thread had drafted most of the same document; its draft was corrected against the brief and the live page
+  and finished, so there is one structure document.
+- `share-policy/v7/` was not changed. Interface work starts only after he agrees the structure.

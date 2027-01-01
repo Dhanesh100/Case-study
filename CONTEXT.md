@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 30 December 2026 (portfolio V2 preview from the audit, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 1 January 2027 (Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1682,6 +1682,70 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   overlapping cropped cards with small labels on a flat tint. Used: the first screen's three overlapping real crops
   with labels. Not used: a person or lifestyle photo, because there is no real one for Share Policy yet (the only
   real people asset found is the 3D family illustration in CoverSure-design-system, home-insurance landing).
+- Step 5 of the entry film, the three always-on entry points (Dhanesh, 31 Dec, on a screenshot of it): "can do this
+  bit better, because now its hard to understand, what exactly happening and what exactly this section is about".
+  What made it hard: the labels were white pills that looked like UI (two "Explore" pills, one a label, one the
+  lifted nav pill); extra pieces lifted that are not the entry point (the Explore nav pill, the insurer logo); the
+  three screens were staggered with the portfolio card crop floating under them; the caption did not say how these
+  differ from moments 1 to 4. Now: three screens of one height in one row, each with a plain-text name above
+  (Explore tab, Every policy page, Every portfolio card) and one line under it saying where Share sits (Under Build
+  your & family cover; Top right, beside Emergency; On each card, beside View details). Only the Share control lifts,
+  from its own spot. Screens arrive left to right, then the three Share controls lift in the same order. Caption:
+  "3 more entry points" / **Always there** / "For people who go looking. **Same place, every visit.** The 4 moments
+  come to people; these 3 wait for them." On phones the lines under the screens are hidden.
+- The Portfolio screen in step 5 is now a full screen: the top of `assets/web/member-portfolio.jpg` (the Policy
+  Portfolio case study's own export, 620 px wide) saved as `share-policy/img/portfolio_top.webp`, with `el_pbtn`
+  lifted on its Share Policy button. This replaces the 1x `crop_pcard` there. **Open:** confirm this is the
+  Portfolio screen that shipped with Share Policy.
+- First screen rebuilt (Dhanesh, 31 Dec, on a screenshot of it): "from title to components screens, everything is not
+  up to the mark, need to improve a lot. title is too much bigger and that components mockup also not looking good
+  overall looks clutter". What was wrong: the title ran to four lines at up to 124 px; the visual stacked a full
+  policy screen, the nominee card blown up past its own size, a giant Share button and the after-purchase question
+  card from a different entry point, with three black pill labels crowding them; the 3.2x sat below the fold without
+  its base. Now: the title is three lines at up to 60 px ("Right Place." / "Right Moment." / "Right Reason to
+  Share."); 3.2x carries its period and base ("30 Jul to 4 Aug 2025, against the estimated weekly average before").
+  The right half is one pale tile with one real component at about its own size, the nominee card with its Share
+  button and the ₹14 lakhs warning, and three plain notes with thin lines to the exact spot: Place "Beside the
+  nominee" (the Share button), Moment "Checking their life policy" (the Nominee section), Reason "Their own ₹14
+  lakhs" (the warning). No pills, no second card, no pointer or scroll parallax. Motion: title lines rise, the card
+  settles, then the notes draw in the headline's order (Place, Moment, Reason), done in about 2.3 s.
+  Rule taken from this: one component per hero visual, notes as plain text with leader lines, never pill labels.
+
+**Structure before interface (Dhanesh, 1 Jan 2027).** His words: *"create a structure that define what things are
+there and what thing inside the [know] more the precise things the front according to each section. So analyze the
+whole case study and see what we can do better and best. So first we work on the each section and the structure
+first, and then we create a interface for each section because I think after number of updates and versions we miss
+the initial ... understanding. So that's why first we again go to the basics"*. Rule taken from this: **agree the
+structure of a case study (each section's job, what is upfront, what is inside each named Know more) before
+designing any section's interface, and go back to the first brief when versions pile up.**
+- The proposal is in [`share-policy/STRUCTURE.md`](share-policy/STRUCTURE.md) (copy of the Claude Doc
+  https://claude.ai/artifact/C6kKQXLxczmcbHt1mqTNJc). **Status: proposed, waiting for his agreement. The live page
+  `share-policy/v7/` is unchanged.** Do not redesign a section before he agrees the structure.
+- The page as measured on 1 Jan 2027 at 1440 px: first screen 8%, four cards with the brief 4%, key decision 6%,
+  Right place and moment 33%, Right reason 14%, share flow 11%, results 10%, next steps 7%, ending 8%. The main idea
+  (place, moment, reason) is 47%. The problem, why it matters, the business reason and the role share one row of
+  four cards.
+- What drifted from his first brief (13 Dec, kept word for word in the context folder's `BRIEF.md`, PR 2): the design
+  problem has no section and part of it sits only in a Know more; the business chain and the goal (more shares) are
+  one card; "dont want to force user to share policy with banners and push popover" shrank to four words with no
+  reason, although the brief gives the reason (he wanted it to come up organically inside what people were already
+  doing); the method ("first understand user and that screen and overall context") is never named; the home card
+  switching after a few visits, the pre-tagged people and the sample report before sharing are only in a Know more or
+  a caption; policy-type reasons show upfront without "in the app" or "proposed"; what CoverSure is sits only in a
+  Know more; his long-term aim (a family that knows its insurance learns more about insurance) is nowhere.
+- Proposed nine sections: 1 First screen · 2 Why it matters (family, CoverSure, the goal) · 3 The problem ("Why
+  people didn't share", three pairs: what stopped them, matched to what I changed) · 4 The key decision (chosen,
+  rejected, why; the flow second, not first) · 5 Right place, right moment · 6 Right reason · 7 The share flow
+  (heading says what was designed, not "easy", because the completion rate fell) · 8 Results and what comes next
+  (one section) · 9 My role and the ending. Target: main idea about 46% of the page. Know more panels go from six to
+  seven (eight if he can say where Share Policy lived before); the home cards get their own panel; the first panel
+  becomes "the brief, the platform and the long-term aim".
+- Corrections to earlier notes: the reason for leaving out banners and push **is** recorded (first brief), so it is
+  no longer an open question. No job title on the first screen stays as he asked on 29 Dec; "I designed" carries the
+  role there.
+- Facts asked of him in the doc: how he knew people open the app rarely; where Share Policy was reachable before;
+  who he worked with; which entry points and policy-type messages are live today; whether all 7 were live from
+  30 July and what one completed share counts; whether the one line on CoverSure is right.
 
 **How the audience reads (Dhanesh, 21 Dec 2026).** Founders and product leads scan first: headings, bold, numbers,
 visuals. They read further only if the scan impresses them; if the scan is hard to follow they skip the case study.
@@ -1851,3 +1915,14 @@ before. Last 30 days, December 2026."), in place of "Unlock the Policy Portfolio
 - `notes/` (internal notes on a public address) and the older Share Policy versions: his call.
 - Tablet, phone and dark mode: after he approves desktop. V2 already has no sideways scroll at 390.
 
+**Dhanesh on V2 (31 Dec 2026):** *"share the version 1 of homepage landing page of portfolio, because latest one is
+not that good so thats why i wanted to review and add some components from previous homepage"*. So V2 is not
+approved as it stands. V1 stays at `home/` (https://dhanesh100.github.io/Case-study/home/), live and unchanged apart
+from the "from Bombay" fix and the Share Policy bento card the other project added first in its work grid (§25).
+V1's parts, top to bottom: the "Crafting User-Driven Solutions" hero with the floating Research / Strategy / Design /
+System tags and the avatar photos; the yellow "Notable numbers" band (19+, 64M+, 22.8M, 10+, 4) with the stammer fun
+fact; "See How I Turn Challenges into Solutions" with seven bento cards (Share Policy live card, Kotak, Shoppers Stop,
+Invesco, Kingdom, Shapoorji, ICICI) and the hover "View case study"; "My core values as designer" colour blocks with
+app-store review cards; the "Hey! Let's Work Together" footer. **Open:** which of these he wants carried into V2.
+Numbers without a base (Notable numbers, card figures) still need a base, period and source before they go back on
+(§13 of the rule page).
