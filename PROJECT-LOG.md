@@ -1514,3 +1514,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - V15 scroll: parts arrive in reading order as they come into view, and the pastel stages open from their edges with
   the scroll.
 - The six older case-study pages are unchanged until Dhanesh approves. See CONTEXT §28.
+
+## 2 Jan 2027 — Home V3: the walk
+
+- New preview at `home/v3/`: the home page as one 15 km walk, scrolled sideways. The walker hops stepping stones,
+  crosses a bridge (birds lift off), walks through each case study's card, climbs a hill of three habits and sits on
+  a bench at 15 km as the sun sets. A route card on the first screen lists all nine stops with their distance.
+  V1 and V2 unchanged. See CONTEXT §29.

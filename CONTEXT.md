@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 2 January 2027 (home walker, page and scroll transitions preview, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 2 January 2027 (home V3, the walk, §29; home walker, page and scroll transitions preview, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1958,3 +1958,52 @@ to make it personal.
   motion: no reveal, no opening. The header's section marker already slid between names, so it was not changed.
 - **Checked** in Chrome, at 1440 and 390, with and without reduced motion: the view transition runs both ways, the
   loader shows only on the first page, the stages end unclipped, and nothing is hidden after walking the page.
+
+---
+
+## 29 · Home V3, the walk · 2 January 2027
+
+Dhanesh: *"version of a home page where we can use a horizontal scroll for each section … It will go with that
+walking thing … add few stones and that person jump on that, or a station or a bridge … or that person can walk
+inside those bentos … person and the design be a part of the one group … a story as well as a project presentation
+… If you have a better solution, so please go for it … impactful and stunning landing page."*
+
+**Where:** `home/v3/` (https://dhanesh100.github.io/Case-study/home/v3/), a preview, `noindex`. `home/` (V1) and
+`home/v2/` are unchanged.
+
+**The idea: one day's walk of 15 km, past every case study.** Vertical scrolling walks you sideways (a sticky view
+and a transform, so the scrollbar, keys and trackpad stay native; a sideways swipe and ← → also move). The camera
+follows the walker. In order:
+1. **Start:** V1's "Crafting User-Driven Solutions" with its cursor tags, one line on who he is, and *"On my solo
+   trips I walk 15 km a day. This page is one of those walks: scroll, and we'll pass my work on the way."* The
+   walker stands at the Start post.
+2. **Today's route:** a trail-map card listing all nine stops with their distance; each row jumps there. The two
+   CoverSure rows carry their results. This is what a 60-second scanner reads instead of the whole walk.
+3. **Stepping stones** over a stream: he hops stone to stone, and each stone dips and ripples as he lands.
+4. **CoverSure:** a trail sign with the distance, then Share Policy (blue, 3.2x) and Policy Portfolio (1 in 3) as
+   big cards. **The path runs through each card's floor, so he walks inside the bento**; the card he is in lifts.
+5. **A bridge** into earlier work; three birds on its rail fly off as he comes near.
+6. **Earlier work:** Shoppers Stop, Invesco, Kotak as cards; ICICI, Shapoorji, Kingdom and Tiimo on a noticeboard on
+   two posts, above the path.
+7. **How I work, up a hill:** the three habits from V2 as trail signs on posts, 01 at the foot, 02 at the top.
+8. **About:** V2's text, plus "15 km a day" and the stammer fun fact.
+9. **Contact at 15 km:** V1's "Hey! Let's Work Together" and links. The light warms, the sun sets to the right of
+   the words, and he sits on the bench by the 15 km flag.
+- Throughout: km marks on the ground every kilometre, far hills moving at a quarter speed, a header with the six
+  chapters (the current one marked) and a progress line.
+- His tag counts "4.2 of 15 km"; at the bench it reads "15 km. An easy day on my trips."
+
+**Honesty.** No figure without a base (V1's Notable numbers and the figures baked into V1's card images are left
+off, §27). Card visuals are V2's real UI crops; card headings are V2's (the audit's reading of each page, §26, still
+for him to confirm). "15 km a day" and the solo trips are his own words.
+
+**Motion rules kept.** Nothing moves on its own; stop scrolling and he stops. Reduced motion: no smoothing, steps,
+hops, birds or parallax, and everything is shown; he still stands where you are. Share Policy's card grows into the
+Share Policy hero (`tools/motion/motion.py`, V3 added to `PAGES`).
+
+**Checked** in Chrome at 1440×900, 1280×760 and 390×844, with and without reduced motion: no script errors, no
+duplicate ids, every in-page link resolves, the route links land, keyboard focus brings an off-screen link into view,
+and the private work email is not in the page.
+
+**Open for him:** whether V3 becomes `home/`; the card headings (the audit's readings); phone polish after desktop is
+final.

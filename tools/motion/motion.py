@@ -3,7 +3,7 @@
 
     python3 tools/motion/motion.py
 
-Preview (2 Jan 2027): home/, share-policy/v7/ and the Policy Portfolio page (index.html). The six home/work/
+Preview (2 Jan 2027): home/, home/v3/ (the walk), share-policy/v7/ and the Policy Portfolio page (index.html). The six home/work/
 pages keep add-ux.py's plain crossfade and loader until Dhanesh approves; then add them to PAGES.
 
 What it writes into each page, between <!-- motion:start --> and <!-- motion:end -->, just before </head>
@@ -27,6 +27,7 @@ PAGES = {
     'home/index.html':            ('.hdr',     '#sp-card .t1', 'card'),
     'share-policy/v7/index.html': ('.hdr',     '.hero',        'page'),
     'index.html':                 ('.v15-hdr', None,           None),
+    'home/v3/index.html':         ('.hdr',     '.spc .box',    'card'),
 }
 
 BASE = '''@view-transition{navigation:auto}

@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhanesh Shetye — a walk through my work</title>
+<meta name="description" content="Senior product designer from Bombay. On my solo trips I walk 15 km a day; this page is one of those walks, past the products I've designed.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/PPEiko-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/PPPangramSans-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"PP Eiko";src:url("../fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../fonts/PPNeueMontreal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* ════════ tokens ════════ */
+:root{
+  --eiko:"PP Eiko",Didot,"Bodoni 72",Georgia,serif;
+  --pangram:"PP Pangram Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --montreal:"PP Neue Montreal",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --ink:#151515;--ink2:#404040;--ink3:#737373;--ink4:#9a9a96;--rule:#e6e5e0;
+  --white:#ffffff;--paper:#f4f3ef;--land:#f3f1ea;--stone:#dcd7cc;--leaf:#dfe8d3;--water:#dbe8f7;--waterline:#8fb0da;
+  --sun:#ffc721;--warm:#fff4de;--sp:#2456d6;--sp-pale:#eef3fc;--lime:#a2faa3;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --hdr:72px;--G:118px;--top:calc(var(--hdr) + max(28px,4.5vh));--H:72px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--white);color:var(--ink);font:400 16px/1.5 var(--montreal);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--white);font-weight:500}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* ════════ header: the route, where you are on it, and how far you've come ════════ */
+.hdr{position:fixed;left:0;right:0;top:0;z-index:50;height:var(--hdr);background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+.hdr-in{height:100%;max-width:1600px;margin:0 auto;padding:0 32px 0 44px;display:flex;align-items:center;gap:24px}
+.logo{display:block;width:55px;height:24px;color:var(--ink)}
+.route{display:flex;align-items:center;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:rgba(0,0,0,.04)}
+.route a{padding:8px 14px;border-radius:999px;font:500 14px/18px var(--montreal);color:var(--ink3);transition:color .2s ease,background-color .25s ease}
+.route a[aria-current="true"]{color:var(--ink);background:var(--white);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font:500 15px/1 var(--montreal);letter-spacing:.3px;white-space:nowrap;transition:background-color .2s ease,transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-soft{background:#ececea}
+.btn-dark{background:var(--ink);color:var(--white)}
+.hdr-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(0,0,0,.05)}
+.hdr-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+@media (hover:hover) and (pointer:fine){
+  .route a:hover{color:var(--ink)}
+  .btn-soft:hover{background:#e2e2df}.btn-dark:hover{background:#2c2c2c}
+}
+
+/* ════════ the trip: vertical scrolling walks you sideways ════════ */
+#trip{position:relative;height:100vh}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:color-mix(in srgb,var(--warm) calc(var(--w,0) * 100%),var(--white))}
+.sky{position:absolute;inset:0;pointer-events:none}
+#sun{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--sun);
+  box-shadow:0 0 0 14px color-mix(in srgb,var(--sun) 16%,transparent),0 0 0 30px color-mix(in srgb,var(--sun) 7%,transparent)}
+#far{position:absolute;left:0;top:0;height:100%}
+#far path{fill:#eeede6}
+#world{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
+.land{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#land-back{z-index:0}#land-front{z-index:5}
+.st{position:relative;flex:none;height:100%;z-index:1}
+
+/* land drawing */
+.g-fill{fill:var(--land)}
+.g-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-thin{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.g-water{fill:var(--water)}
+.g-wave{fill:none;stroke:var(--waterline);stroke-width:1.5;stroke-linecap:round}
+.g-stone{fill:var(--stone);stroke:var(--ink);stroke-width:1.5}
+.g-leaf{fill:var(--leaf);stroke:var(--ink);stroke-width:1.5}
+.g-tick{stroke:#bdbcb6;stroke-width:1.5}
+.g-km{font:500 11px/1 var(--montreal);fill:var(--ink4);letter-spacing:.3px}
+.g-flag{fill:var(--sun);stroke:var(--ink);stroke-width:1.5}
+.g-flagt{font:700 12px/1 var(--montreal);fill:var(--ink)}
+.stone{transition:transform .14s var(--ease)}
+.stone.dip{transform:translateY(2px);transition:transform .06s ease-out}
+.rip{fill:none;stroke:var(--waterline);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:rip .7s ease-out forwards}
+@keyframes rip{from{transform:scale(.5);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.bird{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;
+  transition:transform 1.3s cubic-bezier(.3,0,.2,1),opacity 1.3s ease}
+#birds.off .bird{opacity:0}
+#birds.off .b1{transform:translate(-60px,-150px) scale(1.3);transition-delay:.0s}
+#birds.off .b2{transform:translate(30px,-190px) scale(1.2);transition-delay:.08s}
+#birds.off .b3{transform:translate(110px,-140px) scale(1.25);transition-delay:.16s}
+#birds.home .bird{transition:none}
+
+/* ════════ arrival: each part comes in as it reaches the screen, in reading order ════════ */
+.rv{transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 60ms)}
+.js .st:not(.in) .rv{opacity:0;transform:translateX(28px)}
+
+/* ════════ 0 · start ════════ */
+.start{width:60vw}
+.start-in{position:absolute;left:10vw;right:2vw;top:calc(var(--top) + 2vh)}
+.h1{margin:0;font:900 clamp(56px,6.3vw,98px)/.98 var(--eiko);letter-spacing:-.02em;text-transform:uppercase}
+.h1 span{display:block}
+.lede{margin:28px 0 0;max-width:560px;font:400 18px/1.55 var(--montreal);color:var(--ink2)}
+.walkline{margin:14px 0 0;max-width:560px;font:500 18px/1.5 var(--montreal);color:var(--ink)}
+.walkline b{font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 70%,transparent) 62%)}
+.tags{position:absolute;inset:0;pointer-events:none}
+.ctag{position:absolute;display:flex;align-items:flex-start;gap:2px;font:500 12px/1 var(--montreal)}
+.ctag svg{width:13px;height:13px;margin-top:-6px}
+.ctag span{padding:4px 7px;border-radius:4px;color:var(--white)}
+.post{position:absolute;bottom:var(--G);width:2px;background:var(--ink)}
+.plate{position:absolute;white-space:nowrap;padding:6px 10px;border-radius:6px;background:var(--sun);color:var(--ink);border:1.5px solid var(--ink);font:700 12px/1 var(--montreal);letter-spacing:.3px}
+#hint{position:absolute;left:calc(10vw + 52px);bottom:calc(var(--G) + 18px);display:flex;align-items:center;gap:10px;font:500 14px/1 var(--montreal);color:var(--ink2);transition:opacity .3s ease;pointer-events:none}
+#hint svg{width:22px;height:22px}
+#hint.gone{opacity:0}
+
+
+/* today's route: the whole walk at a glance, a line with a stop for each case study */
+.routes{width:36vw}
+.rcard{position:absolute;left:0;right:5vw;bottom:calc(var(--G) + var(--H) + 34px);
+  padding:24px 26px 18px;border-radius:24px;background:var(--white);border:1.5px solid var(--ink)}
+.rcard::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:calc(var(--H) + 34px);background:var(--ink)}
+.rcard .eb{margin-bottom:8px}
+.h4{margin:0 0 14px;font:600 clamp(20px,1.7vw,26px)/1.15 var(--pangram);letter-spacing:-.02em}
+.stops{position:relative;list-style:none;margin:0;padding:0}
+.stops::before{content:"";position:absolute;left:61px;top:10px;bottom:12px;border-left:2px dotted #c9c7c0}
+.stops a{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 32px;align-items:center;padding:clamp(5px,.75vh,8px) 0}
+.stops a::before{content:"";position:absolute;left:57px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--white);border:2px solid var(--ink)}
+.stops li:first-child a::before,.stops li:nth-child(2) a::before{background:var(--sun)}
+.stops .k{font:500 12px/1 var(--montreal);color:var(--ink3);text-align:right;white-space:nowrap}
+.stops .nm{font:600 clamp(14px,1.15vw,16.5px)/1.25 var(--pangram);letter-spacing:-.01em}
+.stops em{display:block;margin-top:2px;font:400 13px/1.3 var(--montreal);font-style:normal;color:var(--ink3)}
+@media (hover:hover) and (pointer:fine){.stops a:hover .nm{text-decoration:underline;text-underline-offset:3px}}
+@media (max-height:760px){.stops em{display:none}}
+
+/* ════════ gaps: the stream, the bridge ════════ */
+.stream{width:32vw}.bridge{width:40vw}
+
+/* ════════ chapter intros: a trail sign with the distance, then the heading ════════ */
+.intro{width:34vw}
+.intro-in{position:absolute;left:96px;right:32px;bottom:calc(var(--G) + 120px)}
+.intro .post{left:40px;height:150px}
+.intro .plate{left:22px;bottom:calc(var(--G) + 150px)}
+.eb{margin:0 0 14px;font:500 14px/1 var(--montreal);letter-spacing:.4px;color:var(--ink3);text-transform:uppercase}
+.h2{margin:0;font:600 clamp(32px,3vw,46px)/1.08 var(--pangram);letter-spacing:-.025em}
+.intro p.sub{margin:16px 0 0;font:400 17px/1.5 var(--montreal);color:var(--ink2);max-width:420px}
+
+/* ════════ stops: every case study is a place on the path; the path runs through its floor ════════ */
+.stop{margin-right:28px}
+.box{position:absolute;left:0;right:0;top:var(--top);bottom:calc(var(--G) - 18px);border-radius:32px;overflow:hidden;
+  padding:40px 40px calc(var(--H) + 46px);display:grid;gap:36px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.stop.here .box{transform:translateY(-4px);box-shadow:0 30px 60px -28px rgba(20,25,40,.28)}
+.meta{margin:0;font:500 14px/1.3 var(--montreal);letter-spacing:.3px}
+.h3{margin:14px 0 0;font:600 clamp(28px,2.45vw,38px)/1.1 var(--pangram);letter-spacing:-.025em}
+.body{margin:16px 0 0;font:400 16px/1.5 var(--montreal)}
+.res{display:flex;align-items:flex-start;gap:16px;margin:26px 0 0}
+.res .n{flex:none;font:500 clamp(54px,5vw,76px)/.86 var(--pangram);letter-spacing:-.05em}
+.res .l{font:600 17px/1.3 var(--pangram);letter-spacing:-.01em}
+.res small{display:block;margin-top:6px;font:400 13px/1.45 var(--montreal)}
+.cta{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:26px;height:46px;padding:0 20px;border-radius:999px;
+  font:500 15px/1 var(--montreal);letter-spacing:.3px;background:var(--ink);color:var(--white);transition:background-color .25s ease,color .25s ease,transform .16s var(--ease)}
+.cta svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.cta::after{content:"";position:absolute;inset:-2000px;z-index:0}
+.box:has(.cta){cursor:pointer}
+.cta:active{transform:scale(.97)}
+.stop.here .cta svg{transform:translate(2px,-2px)}
+.vis{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
+.par{will-change:transform}
+@media (hover:hover) and (pointer:fine){.box:hover .cta svg{transform:translate(2px,-2px)}}
+
+/* Share Policy */
+.spc{width:max(880px,88vw)}
+.spc .box{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);background:var(--sp);color:var(--white)}
+.spc .meta,.spc .body,.spc .res small{color:color-mix(in srgb,var(--white) 82%,var(--sp))}
+.spc .res .n{color:var(--lime)}
+.spc .cta{background:var(--white);color:var(--sp)}
+.spc .stop-t{display:flex;flex-direction:column;justify-content:center}
+.nom{position:relative;width:min(100%,560px);padding:56px 26px 64px;border-radius:26px;background:var(--sp-pale);color:var(--ink)}
+.nom img{width:100%;height:auto;border-radius:14px;box-shadow:0 24px 40px -22px rgba(14,26,60,.5)}
+.an{position:absolute;margin:0;font:500 13px/1.3 var(--montreal);color:var(--ink)}
+.an b{display:block;font:600 11px/1.2 var(--montreal);letter-spacing:.3px;color:var(--sp)}
+.an::before{content:"";position:absolute;width:1.5px;background:var(--ink)}
+.an.a1{left:26px;top:14px}.an.a1::before{left:2px;top:32px;height:26px}
+.an.a2{right:26px;top:14px;text-align:right}.an.a2::before{right:40px;top:32px;height:38px}
+.an.a3{left:90px;bottom:16px}.an.a3::before{left:6px;bottom:32px;height:30px}
+
+/* Policy Portfolio */
+.ppc{width:max(880px,88vw)}
+.ppc .box{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);background:var(--sp-pale)}
+.ppc .meta{color:var(--ink3)}.ppc .body,.ppc .res small{color:var(--ink2)}
+.ppc .res .n{color:var(--sp)}
+.ppc .stop-t{display:flex;flex-direction:column;justify-content:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;width:100%;max-width:640px}
+.three figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.three img{width:100%;height:auto;border-radius:14px;background:var(--white);box-shadow:0 18px 34px -20px rgba(14,26,60,.38)}
+.three figcaption{display:flex;gap:8px;font:500 13px/1.35 var(--montreal);color:var(--ink2)}
+.three figcaption i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--white);font:700 11px/1 var(--montreal);font-style:normal}
+
+/* earlier work */
+.ewc{width:max(640px,60vw)}
+.ewc .box{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--paper)}
+.ewc .meta{color:var(--ink3)}
+.ewc .h3{font-size:clamp(22px,1.8vw,27px);line-height:1.2}
+.ewc .body{color:var(--ink2);font-size:15px}
+.ewc .stop-t{display:flex;flex-direction:column;justify-content:center}
+.frame{width:100%;height:100%;max-height:100%;display:flex;align-items:center;justify-content:center;padding:18px;border-radius:22px;background:var(--white)}
+.frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+
+/* also: a noticeboard on two posts, above the path */
+.also{width:max(760px,78vw);margin-right:28px}
+.board{position:absolute;left:0;right:0;top:var(--top);bottom:calc(var(--G) + var(--H) + 34px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:14px}
+.board .eb{grid-column:1/-1;margin:0 0 2px}
+.board::before,.board::after{content:"";position:absolute;top:100%;height:calc(var(--H) + 34px);width:2px;background:var(--ink)}
+.board::before{left:22%}.board::after{right:22%}
+.mini{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:18px;align-items:center;padding:22px;border-radius:24px;background:var(--paper);min-height:0;overflow:hidden}
+.mini .meta{color:var(--ink3);font-size:13px}
+.mini p.t{margin:8px 0 0;font:500 15px/1.4 var(--montreal);color:var(--ink)}
+.mini .more{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:500 14px/1 var(--montreal);text-decoration:underline;text-underline-offset:3px}
+.mini .more::after{content:"";position:absolute;inset:-2000px}
+.mini img{width:100%;height:100%;max-height:100%;object-fit:cover;border-radius:12px}
+@media (hover:hover) and (pointer:fine){.mini{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.mini:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(20,25,40,.3)}}
+
+/* how I work: three habits, up the hill */
+.hill{width:max(1100px,112vw)}
+.hill-h{position:absolute;left:64px;top:var(--top);max-width:520px}
+.habit{position:absolute;width:min(340px,26vw);padding:22px 24px;border-radius:22px;background:var(--white);border:1.5px solid var(--ink)}
+.habit::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:var(--pole,80px);background:var(--ink)}
+.habit .no{font:900 34px/1 var(--eiko)}
+.habit h3{margin:10px 0 0;font:600 20px/1.2 var(--pangram);letter-spacing:-.015em}
+.habit p{margin:8px 0 0;font:400 14.5px/1.45 var(--montreal);color:var(--ink2)}
+.habit a{display:inline-block;margin-top:10px;font:500 14px/1 var(--montreal);text-decoration:underline;text-underline-offset:3px}
+
+/* about */
+.about{width:max(760px,66vw)}
+.about-in{position:absolute;left:64px;right:48px;top:var(--top);bottom:calc(var(--G) + var(--H) + 40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-content:center}
+.about .h2{font-size:clamp(30px,2.6vw,40px)}
+.about p.sub{margin:16px 0 0;font:400 17px/1.5 var(--montreal);color:var(--ink2)}
+.facts{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.fact{padding:20px 22px;border-radius:20px;background:var(--paper);font:400 15.5px/1.45 var(--montreal);color:var(--ink2)}
+.fact b{display:block;margin-bottom:4px;font:600 17px/1.3 var(--pangram);color:var(--ink)}
+.fact.walk{background:color-mix(in srgb,var(--sun) 22%,var(--white))}
+
+/* contact: the last stop, at sunset */
+.contact{width:96vw}
+.contact-in{position:absolute;left:64px;right:30vw;top:var(--top);bottom:calc(var(--G) + 40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hey{margin:0;font:900 clamp(56px,6vw,96px)/.98 var(--eiko);letter-spacing:-.02em;color:#262626}
+.hey .y{color:var(--sun)}
+.hey img{display:inline-block;width:.9em;height:auto;vertical-align:-.08em}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.links li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline}
+.links span{font:500 14px/1.3 var(--montreal);color:var(--ink3)}
+.links a{font:600 clamp(24px,2.2vw,34px)/1 var(--pangram);letter-spacing:-.02em;text-transform:uppercase;color:#262626;transition:opacity .2s ease}
+.links a small{display:block;margin-top:6px;font:400 15px/1.2 var(--montreal);text-transform:none;letter-spacing:0;color:var(--ink2)}
+.copy{position:absolute;left:64px;bottom:22px;font:400 13px/1 var(--montreal);color:var(--ink3)}
+#finish{position:absolute;right:9vw;bottom:var(--G);width:2px;height:2px}
+@media (hover:hover) and (pointer:fine){.links a:hover{opacity:.6}}
+
+/* ════════ the walker ════════ */
+#wk{position:absolute;left:0;top:0;z-index:20;width:calc(var(--H)*48/74);height:var(--H);pointer-events:none;will-change:transform}
+#wk svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .18s var(--ease)}
+#wk.back svg{transform:scaleX(-1)}
+.wk-far{stroke:#5a5a5a}.wk-ink{stroke:var(--ink)}.wk-body{fill:var(--ink)}
+.wk-pack{fill:var(--sun);stroke:var(--ink);stroke-width:2}.wk-strap{stroke:var(--sun)}.wk-sh{fill:var(--ink);opacity:.12}
+#wk-t{position:absolute;left:0;top:0;z-index:20;white-space:nowrap;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--white);
+  font:500 12px/16px var(--montreal);letter-spacing:.24px;pointer-events:none;transition:opacity .25s ease;will-change:transform}
+#wk-t b{font-weight:700}
+#wk-t.gone{opacity:0}
+
+/* ════════ phones: the same walk, one stop per screen ════════ */
+@media (max-width:760px){
+  :root{--G:92px;--H:48px;--top:calc(var(--hdr) + 16px);--hdr:64px}
+  .hdr-in{padding:0 14px 0 18px;gap:10px}
+  .route,.btn-soft{display:none}
+  .hdr-r{margin-left:auto}
+  .btn{height:40px;padding:0 16px;font-size:14px}
+  .start{width:100vw}
+  .routes{width:88vw;margin-right:6vw}.rcard{right:0}
+  .start-in{left:22px;right:22px;top:calc(var(--top) + 18px)}
+  .h1{font-size:clamp(40px,11.5vw,56px)}
+  .lede{font-size:16px;margin-top:20px}.walkline{font-size:16px}
+  .tags{display:none}
+  #hint{left:76px;bottom:calc(var(--G) + 12px);font-size:13px}
+  .stream{width:56vw}.bridge{width:76vw}
+  .intro{width:86vw}.intro-in{left:64px;right:16px;bottom:calc(var(--G) + 104px)}
+  .intro .post{left:26px;height:130px}.intro .plate{left:10px;bottom:calc(var(--G) + 130px)}
+  .stop{margin-right:16px}
+  .box{border-radius:24px;padding:22px 20px calc(var(--H) + 34px);display:flex;flex-direction:column;gap:16px}
+  .spc,.ppc,.ewc{width:88vw}
+  .h3{font-size:24px;margin-top:10px}.ewc .h3{font-size:19px}
+  .body{font-size:14.5px;margin-top:10px}
+  .res{margin-top:14px;gap:12px}.res .n{font-size:46px}.res .l{font-size:15px}.res small{font-size:12px}
+  .cta{margin-top:16px;height:42px;font-size:14px}
+  .vis{flex:1 1 auto}
+  .nom{padding:40px 14px 46px}.an{font-size:11.5px}.an b{font-size:10px}
+  .an.a3{left:50px}
+  .three{gap:8px}.three figcaption{font-size:11px}
+  .frame{padding:10px}
+  .spc .res small,.ppc .res small{display:none}
+  .also{width:auto;margin-right:16px}
+  .board{position:absolute;left:0;right:auto;width:calc(4 * 76vw + 3 * 12px);grid-template-columns:repeat(4,76vw);grid-template-rows:auto 1fr;column-gap:12px}
+  .also{width:calc(4 * 76vw + 3 * 12px)}
+  .board .eb{grid-column:1/-1}
+  .board::before{left:10%}.board::after{right:10%}
+  .mini{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:18px}
+  .hill{width:340vw}.hill-h{left:22px;right:22px}
+  .habit{width:74vw}
+  #sun{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .about{width:100vw}
+  .about-in{left:22px;right:22px;grid-template-columns:1fr;gap:18px;align-content:start}
+  .about .h2{font-size:26px}.about p.sub{font-size:15px}.fact{padding:14px 16px;font-size:14px}.fact b{font-size:15px}
+  .contact{width:100vw}
+  .contact-in{left:22px;right:22px;grid-template-columns:1fr;gap:26px;align-content:start}
+  .hey{font-size:44px}
+  .links{gap:14px}.links li{grid-template-columns:96px 1fr}.links a{font-size:20px}.links a small{font-size:13px}
+  .copy{left:22px}
+  #finish{right:16vw}
+}
+@media (max-width:760px) and (max-height:700px){.box .body{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .rv,.box,.stone,#wk svg,.route a{transition:none}
+  .js .st:not(.in) .rv{opacity:1;transform:none}
+}
+</style>
+<noscript><style>#trip{height:auto}.view{position:relative;overflow-x:auto}#world{position:relative}#wk,#wk-t,#hint{display:none}</style></noscript>
+<!-- motion:start -->
+<style id="mt-css">
+@view-transition{navigation:auto}
+.hdr{view-transition-name:mt-hdr}
+html.mt-seen #ldr{display:none}
+::view-transition-old(root){animation:mt-out .16s cubic-bezier(.3,0,1,1) both}
+::view-transition-new(root){animation:mt-rise .36s cubic-bezier(.16,1,.3,1) .05s both}
+::view-transition-group(mt-hdr){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes mt-out{to{opacity:0}}
+@keyframes mt-fade{from{opacity:0}}
+@keyframes mt-rise{from{opacity:0;transform:translateY(12px)}}
+.spc .box{view-transition-name:mt-sp}
+::view-transition-group(mt-sp){animation-duration:.46s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-image-pair(mt-sp){background:#2456d6;overflow:clip;animation:mt-r .46s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(mt-sp),::view-transition-new(mt-sp){width:100%;height:100%;object-fit:none;object-position:0 0}
+::view-transition-old(mt-sp){animation:mt-out .14s linear both}
+::view-transition-new(mt-sp){animation:mt-fade .26s ease-out .2s both}
+@keyframes mt-r{from{border-radius:0}to{border-radius:20px}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:auto}
+  .hdr,.spc .box{view-transition-name:none}
+  ::view-transition-old(root){animation:mt-out .15s linear both}
+  ::view-transition-new(root){animation:mt-fade .15s linear both}
+}
+</style>
+<script>try{if(sessionStorage.getItem('mt-seen'))document.documentElement.classList.add('mt-seen');sessionStorage.setItem('mt-seen','1')}catch(e){}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<!-- motion:end -->
+</head>
+<body>
+<a class="skip" href="#s-cs" data-go>Skip to the work</a>
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#s-start" data-go aria-label="Dhanesh Shetye — back to the start"><svg class="logo" viewBox="0 0 55.15 24" width="55" height="24" role="img" aria-label="Dhanesh Shetye" fill="currentColor"><path transform="matrix(1 0 0 1 31.43 0.726)" fill-rule="nonzero" d="M8.70947 0C5.37715 0.908814 4.54407 4.92274 4.54407 6.8161C4.54407 4.1654 2.27203 0.757345 0 0L8.70947 0Z"/><path transform="matrix(-1 -0 0 -1 29.536 23.825)" fill-rule="nonzero" d="M9.84548 0.378672C5.68009 1.51469 4.54407 5.68009 4.54407 7.95212C4.54407 4.77127 2.65071 1.13602 0 0L9.84548 0.378672Z"/><path transform="matrix(1 0 0 1 18.934 1.105)" fill-rule="nonzero" d="M18.1763 13.2535L7.57345 0L0 0L18.9336 21.5843L18.1763 13.2535Z"/><path transform="matrix(1 0 0 1 0 0)" fill-rule="evenodd" d="M54.5287 8.67786C53.2665 5.39603 47.7123 -1.16749 43.9255 1.48322C38.8375 5.04482 45.819 8.67814 49.606 9.81401C52.635 10.7225 56.1189 13.1463 54.9071 18.9021C54.5284 20.2906 52.635 23.219 48.0909 23.8249C43.5469 24.4307 40.3913 23.32 39.3815 22.6889L38.6241 15.1154C39.7601 17.6399 42.4109 22.3102 45.4402 22.6889C48.4696 23.0675 52.635 22.3102 50.363 17.0088C50.1105 16.5039 49.2274 15.4941 46.1978 14.7368C43.236 13.9964 37.0113 11.1975 39.0028 4.89125C41.2748 -2.30348 53.2409 0.347025 53.3923 1.10453C53.6084 2.18519 53.8246 3.7593 54.0408 5.33396L54.0408 5.33403L54.0408 5.33411C54.2034 6.51825 54.366 7.7027 54.5287 8.67786ZM0 0.725912L1.51469 2.2406C1.64091 2.2406 1.89336 2.39207 1.89336 2.99795L1.89336 21.1742C1.89336 21.3004 1.81763 21.6286 1.51469 21.9316L0 23.4463L11.7388 23.4463C15.2731 22.9414 22.4931 20.1897 23.099 13.2221C23.7049 6.25453 18.555 1.10458 11.7388 0.725912L0 0.725912ZM7.57345 1.48344L7.57345 22.3104C12.4519 23.8425 17.4189 18.145 17.4189 12.4649C17.4189 6.78485 16.3586 0.877561 7.57345 1.48344Z"/></svg></a>
+    <nav class="route" aria-label="Stops on the walk">
+      <a href="#s-start" data-go aria-current="true">Start</a>
+      <a href="#s-cs" data-go>CoverSure</a>
+      <a href="#s-ew" data-go>Earlier work</a>
+      <a href="#s-how" data-go>How I work</a>
+      <a href="#s-about" data-go>About</a>
+      <a href="#contact" data-go>Contact</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="btn btn-soft" href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+      <a class="btn btn-dark" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hdr-bar" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="trip">
+ <div class="view" id="view">
+  <div class="sky" aria-hidden="true"><svg id="far"></svg><i id="sun"></i></div>
+  <div id="world">
+   <svg id="land-back" class="land" aria-hidden="true"></svg>
+
+   <!-- 0 · start -->
+   <section class="st start" id="s-start" aria-labelledby="h-start">
+    <div class="start-in">
+     <h1 class="h1 rv" id="h-start"><span>Crafting</span><span>User-Driven</span><span>Solutions</span></h1>
+     <p class="lede rv">Hey! I&rsquo;m Dhanesh, a senior product designer from Bombay. For 10+ years I&rsquo;ve designed products in insurance, banking, mutual funds, retail, real estate and streaming.</p>
+     <p class="walkline rv">On my solo trips I walk <b>15 km a day</b>. This page is one of those walks: scroll, and we&rsquo;ll pass my work on the way.</p>
+    </div>
+    <div class="tags" aria-hidden="true">
+     <span class="ctag" style="left:5vw;top:calc(var(--top) + 1vh)"><svg viewBox="0 0 13 13"><path d="M1 1l11 4.5-4.6 1.6L5.8 12z" fill="#e8b400"/></svg><span style="background:#ffc721;color:#151515">Research</span></span>
+     <span class="ctag" style="left:47vw;top:calc(var(--top) + 4vh)"><svg viewBox="0 0 13 13"><path d="M1 1l11 4.5-4.6 1.6L5.8 12z" fill="#e5391f"/></svg><span style="background:#ff4a2c">Strategy</span></span>
+     <span class="ctag" style="left:49vw;top:calc(var(--top) + 27vh)"><svg viewBox="0 0 13 13"><path d="M1 1l11 4.5-4.6 1.6L5.8 12z" fill="#1d9bf0"/></svg><span style="background:#1f9cf0">System</span></span>
+     <span class="ctag" style="left:4vw;top:calc(var(--top) + 38vh)"><svg viewBox="0 0 13 13"><path d="M1 1l11 4.5-4.6 1.6L5.8 12z" fill="#13a150"/></svg><span style="background:#16a34a">Design</span></span>
+    </div>
+    <div id="hint" aria-hidden="true"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2.5" width="10" height="16" rx="5"/><path d="M11 6.5v3"/></svg>Scroll to walk</div>
+   </section>
+
+   <!-- today's route: every stop, with its distance -->
+   <section class="st routes" aria-labelledby="h-route">
+    <nav class="rcard rv" aria-labelledby="h-route">
+     <p class="eb">Today&rsquo;s route</p>
+     <h2 class="h4" id="h-route">15 km, nine stops</h2>
+     <ol class="stops">
+      <li><a href="#c-sp" data-go><span class="k" data-km-of="c-sp"></span><span class="nm">Share Policy<em>CoverSure &middot; 3.2x more people started sharing</em></span></a></li>
+      <li><a href="#c-pp" data-go><span class="k" data-km-of="c-pp"></span><span class="nm">Policy Portfolio<em>CoverSure &middot; 1 in 3 visitors started buying</em></span></a></li>
+      <li><a href="#c-ss" data-go><span class="k" data-km-of="c-ss"></span><span class="nm">Shoppers Stop</span></a></li>
+      <li><a href="#c-inv" data-go><span class="k" data-km-of="c-inv"></span><span class="nm">Invesco Mutual Fund</span></a></li>
+      <li><a href="#c-ko" data-go><span class="k" data-km-of="c-ko"></span><span class="nm">Kotak Mahindra Bank</span></a></li>
+      <li><a href="#s-also" data-go><span class="k" data-km-of="s-also"></span><span class="nm">ICICI, Shapoorji, Kingdom, Tiimo</span></a></li>
+      <li><a href="#s-how" data-go><span class="k" data-km-of="s-how"></span><span class="nm">How I work</span></a></li>
+      <li><a href="#s-about" data-go><span class="k" data-km-of="s-about"></span><span class="nm">About me</span></a></li>
+      <li><a href="#contact" data-go><span class="k">15 km</span><span class="nm">Let&rsquo;s work together</span></a></li>
+     </ol>
+    </nav>
+   </section>
+
+   <!-- the stream: stepping stones -->
+   <div class="st stream" id="f-stream" aria-hidden="true"></div>
+
+   <!-- 1 · CoverSure -->
+   <section class="st intro" id="s-cs" aria-labelledby="h-cs">
+    <span class="post" aria-hidden="true"></span><span class="plate" data-km aria-hidden="true"></span>
+    <div class="intro-in">
+     <p class="eb rv">Now · CoverSure</p>
+     <h2 class="h2 rv" id="h-cs">Two features I designed at CoverSure</h2>
+     <p class="sub rv">CoverSure is an insurance app that helps people in India see the cover they hold and what they still need.</p>
+    </div>
+   </section>
+
+   <article class="st stop spc" id="c-sp" data-stop aria-labelledby="h-sp">
+    <div class="box">
+     <div class="stop-t">
+      <p class="meta rv">Share Policy · launched July 2025</p>
+      <h3 class="h3 rv" id="h-sp">Right place. Right moment. Right reason to share.</h3>
+      <p class="body rv">Share Policy lets people send their insurance to family. It existed, but people didn&rsquo;t find it. I designed where it shows up, what it says and the share flow.</p>
+      <div class="res rv"><b class="n">3.2x</b><span><span class="l">more people started sharing in the first week</span><small>30 Jul to 4 Aug 2025, against the estimated weekly average before. Completion fell from 46% to 29%, the next problem to solve.</small></span></div>
+      <div class="rv"><a class="cta" href="../../share-policy/v7/">View case study <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+     </div>
+     <div class="vis rv">
+      <figure class="nom par" style="margin:0">
+       <img src="../../share-policy/img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy: Krishnanand Kumar, spouse, with a Share button, above a warning that ₹14 lakhs of future protection becomes useless if nominees can't access the policy." decoding="async">
+       <p class="an a1"><b>Moment</b>Checking their life policy</p>
+       <p class="an a2"><b>Place</b>Beside the nominee</p>
+       <p class="an a3"><b>Reason</b>Their own ₹14 lakhs</p>
+      </figure>
+     </div>
+    </div>
+   </article>
+
+   <article class="st stop ppc" id="c-pp" data-stop aria-labelledby="h-pp">
+    <div class="box">
+     <div class="stop-t">
+      <p class="meta rv">Policy Portfolio · shipped 2026</p>
+      <h3 class="h3 rv" id="h-pp">The right next step for every user, from data CoverSure already had.</h3>
+      <p class="body rv">Portfolio is where people keep their policies. I added a set of rules that reads what each user told us and saved, and decides what Portfolio shows them next.</p>
+      <div class="res rv"><b class="n">1 in 3</b><span><span class="l">Portfolio visitors went on to start buying insurance</span><small>Last 30 days, December 2026. Portfolio had no path to buying before. Where each purchase started isn&rsquo;t recorded yet.</small></span></div>
+      <div class="rv"><a class="cta" href="../../?case">View case study <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+     </div>
+     <div class="vis rv">
+      <div class="three par" role="group" aria-label="The same Portfolio slot for three users">
+       <figure><img src="../v2/img/pp-add.webp" width="720" height="788" alt="Add your policy card" decoding="async"><figcaption><i>1</i>Said they have cover, saved none</figcaption></figure>
+       <figure><img src="../v2/img/pp-risk.webp" width="708" height="922" alt="CoverRisk check card" decoding="async"><figcaption><i>2</i>No cover and no risk report yet</figcaption></figure>
+       <figure><img src="../v2/img/pp-life.webp" width="744" height="236" alt="₹1 Cr life cover offer" decoding="async"><figcaption><i>3</i>No cover, report done: its amount goes into the offer</figcaption></figure>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- the bridge -->
+   <div class="st bridge" id="f-bridge" aria-hidden="true"></div>
+
+   <!-- 2 · earlier work -->
+   <section class="st intro" id="s-ew" aria-labelledby="h-ew">
+    <span class="post" aria-hidden="true"></span><span class="plate" data-km aria-hidden="true"></span>
+    <div class="intro-in">
+     <p class="eb rv">Before CoverSure</p>
+     <h2 class="h2 rv" id="h-ew">Retail, mutual funds and banking</h2>
+    </div>
+   </section>
+
+   <article class="st stop ewc" id="c-ss" data-stop aria-labelledby="h-ss">
+    <div class="box">
+     <div class="stop-t">
+      <p class="meta rv">Shoppers Stop · retail app and website</p>
+      <h3 class="h3 rv" id="h-ss">65% of users scroll only 5 to 6 times, so the home page shows 8 to 10 of 16 sections, picked for each person.</h3>
+      <p class="body rv">My role: end-to-end design of six areas, in 3 months.</p>
+      <div class="rv"><a class="cta" href="../work/shoppers-stop/">Read the case study <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+     </div>
+     <div class="vis rv"><div class="frame par"><img src="../v2/img/ss-home.webp" width="1080" height="1464" alt="Shoppers Stop app home, sections picked for the person" decoding="async"></div></div>
+    </div>
+   </article>
+
+   <article class="st stop ewc" id="c-inv" data-stop aria-labelledby="h-inv">
+    <div class="box">
+     <div class="stop-t">
+      <p class="meta rv">Invesco Mutual Fund · app for distributors</p>
+      <h3 class="h3 rv" id="h-inv">Distributors start the investment for their clients, so the investor only has to pay.</h3>
+      <p class="body rv">My role: led the design from concept to delivery, managing two senior UI designers.</p>
+      <div class="rv"><a class="cta" href="../work/invesco/">Read the case study <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+     </div>
+     <div class="vis rv"><div class="frame par"><img src="../v2/img/inv-flow.webp" width="2157" height="1371" alt="Invesco distributor flow: the distributor sets up the investment, the investor pays" decoding="async"></div></div>
+    </div>
+   </article>
+
+   <article class="st stop ewc" id="c-ko" data-stop aria-labelledby="h-ko">
+    <div class="box">
+     <div class="stop-t">
+      <p class="meta rv">Kotak Mahindra Bank · web banking</p>
+      <h3 class="h3 rv" id="h-ko">26 services lived on 26 separate websites. I brought them into one dashboard.</h3>
+      <p class="body rv">My role: design lead, with TCS&rsquo;s development team, in 3 months.</p>
+      <div class="rv"><a class="cta" href="../work/kotak/">Read the case study <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 L14 6 M7.5 6 H14 V12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+     </div>
+     <div class="vis rv"><div class="frame par"><img src="../v2/img/kotak-deposits.webp" width="783" height="863" alt="Kotak web banking: deposits in the one dashboard" decoding="async"></div></div>
+    </div>
+   </article>
+
+   <section class="st also" id="s-also" aria-label="Also">
+    <div class="board">
+     <p class="eb rv">Also on the way</p>
+     <article class="mini rv"><div><p class="meta">ICICI Bank · Ozone campus app</p><p class="t">The cafeteria was the most used service, so ordering runs across the phone, the vendor&rsquo;s desktop and the cafeteria TV.</p><a class="more" href="../work/icici/">View</a></div><img src="../v2/img/ozone.webp" width="1600" height="1024" alt="" decoding="async"></article>
+     <article class="mini rv"><div><p class="meta">Shapoorji Pallonji · real estate website</p><p class="t">Led the website design with one UI designer and two engineers.</p><a class="more" href="../work/shapoorji/">View</a></div><img src="../v2/img/spre.webp" width="2237" height="1255" alt="" decoding="async"></article>
+     <article class="mini rv"><div><p class="meta">Kingdom OTT · streaming, TV and mobile</p><p class="t">A family streaming app for U.S. viewers: TV and phone UI, and feature ideas.</p><a class="more" href="../work/kingdom/">View</a></div><img src="../v2/img/kingdom.webp" width="1341" height="731" alt="" decoding="async"></article>
+     <article class="mini rv"><div><p class="meta">Product teardown · Tiimo</p><p class="t">A visual day planner, taken apart: ten findings, each answered with an interaction pattern.</p><a class="more" href="../../tiimo-teardown/">Read</a></div><img src="../v2/img/tiimo.jpg" width="1440" height="900" alt="" decoding="async"></article>
+    </div>
+   </section>
+
+   <!-- 3 · how I work: up the hill -->
+   <section class="st hill" id="s-how" aria-labelledby="h-how">
+    <div class="hill-h">
+     <p class="eb rv">How I work</p>
+     <h2 class="h2 rv" id="h-how">Three habits you can check in the case studies</h2>
+    </div>
+    <article class="habit rv" data-t=".2"><div class="no">01</div><h3>I start from what we already know.</h3><p>Policy Portfolio asks no new questions. It reads what people told us at sign-up and what they saved, then picks their next step.</p><a href="../../?case">In Policy Portfolio</a></article>
+    <article class="habit rv" data-t=".5"><div class="no">02</div><h3>I write the words, not only the screens.</h3><p>In Share Policy, the reason to share comes from the user&rsquo;s own policy, such as their own ₹14 lakhs of cover, not a generic warning.</p><a href="../../share-policy/v7/">In Share Policy</a></article>
+    <article class="habit rv" data-t=".8"><div class="no">03</div><h3>I say what the numbers can&rsquo;t prove yet.</h3><p>Both CoverSure case studies name what isn&rsquo;t measured: where a purchase started, and where people stop sharing.</p><a href="../../share-policy/v7/#results">In the results</a></article>
+   </section>
+
+   <!-- 4 · about -->
+   <section class="st about" id="s-about" aria-labelledby="h-about">
+    <div class="about-in">
+     <div>
+      <p class="eb rv">About</p>
+      <h2 class="h2 rv" id="h-about">I&rsquo;m Dhanesh, a senior product designer in Bombay.</h2>
+      <p class="sub rv">I&rsquo;ve designed digital products for 10+ years, now in insurance at CoverSure, and before that in banking, mutual funds, retail, real estate and streaming.</p>
+      <div class="rv" style="margin-top:22px"><a class="btn btn-dark" href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">Resume</a></div>
+     </div>
+     <div class="facts">
+      <p class="fact walk rv"><b>15 km a day</b>That&rsquo;s an easy day on my solo trips. I walk anywhere and everywhere.</p>
+      <p class="fact rv"><b>Fun fact</b>I have a hereditary stammer. It makes my storytelling unique, and I&rsquo;ve learned every other way to get an idea across.</p>
+     </div>
+    </div>
+   </section>
+
+   <!-- 5 · contact: 15 km -->
+   <section class="st contact" id="contact" aria-labelledby="h-hey">
+    <div class="contact-in">
+     <h2 class="hey rv" id="h-hey">Hey! <img src="../img/wave.webp" width="176" height="174" alt=""><br>Let&rsquo;s <span class="y">Work Together</span></h2>
+     <ul class="links">
+      <li class="rv"><span>For project inquiries</span><a href="mailto:dhanesh.ns19@gmail.com">Email<small>dhanesh.ns19@gmail.com</small></a></li>
+      <li class="rv"><span>For my work experience</span><a href="https://www.linkedin.com/in/dhanesh-n-shetye-10/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li class="rv"><span>For more work shots</span><a href="https://dribbble.com/Dhanesh10" target="_blank" rel="noopener">Dribbble</a></li>
+      <li class="rv"><span>For updated work</span><a href="https://www.figma.com/design/3juSNaBmkrk7Iz2D4rqSq0/Portfolio-Work-1?node-id=221-29228&amp;t=uAKpDcfVVhRdSt7N-1" target="_blank" rel="noopener">Figma</a></li>
+     </ul>
+    </div>
+    <p class="copy">© 2027 Dhanesh N Shetye</p>
+    <i id="finish" aria-hidden="true"></i>
+   </section>
+
+   <svg id="land-front" class="land" aria-hidden="true"></svg>
+  </div>
+
+  <div id="wk" aria-hidden="true"><svg viewBox="0 0 48 74" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <ellipse id="wk-sh" class="wk-sh" cx="23" cy="71.6" rx="8" ry="1.6"/>
+   <polyline id="wk-fa" class="wk-far" stroke-width="5" points="25,23 25,34 26.7,43.8"/>
+   <polyline id="wk-fl" class="wk-far" stroke-width="6" points="23,40 23,54 23,68"/>
+   <g id="wk-up">
+    <rect class="wk-pack" x="12.5" y="20.5" width="10" height="17" rx="3.5"/>
+    <line class="wk-ink" stroke-width="9" x1="23" y1="40" x2="25.5" y2="20.5"/>
+    <line class="wk-strap" stroke-width="2" x1="27.2" y1="21.5" x2="22.6" y2="33.5"/>
+    <circle class="wk-body" cx="27" cy="10.5" r="6"/>
+    <path class="wk-pack" d="M20.9 9.6a6.1 6.1 0 0 1 12.2 0z"/>
+    <line class="wk-ink" stroke-width="2.2" x1="31.5" y1="9.6" x2="36" y2="10.2"/>
+   </g>
+   <polyline id="wk-nl" class="wk-ink" stroke-width="6" points="23,40 23,54 23,68"/>
+   <polyline id="wk-na" class="wk-ink" stroke-width="5" points="25,23 25,34 26.7,43.8"/>
+  </svg></div>
+  <div id="wk-t" class="gone" aria-hidden="true"></div>
+ </div>
+</main>
+
+<script>
+/* The walk. Vertical scrolling moves the walker along one path through the whole portfolio; the camera follows
+   him. Where he stands is how far down the page you are; his steps come from how far he moves, so his feet never
+   slide. The path carries him: he hops the stepping stones, climbs the bridge and the hill, walks through each
+   case study's floor, and sits on the bench at 15 km. Nothing moves on its own: stop scrolling and he stops.
+   Reduced motion: no smoothing, no steps, no hops, no birds, no parallax; he still stands where you are. */
+(function(){
+  'use strict';
+  var d=document, R=Math.PI/180, NS='http://www.w3.org/2000/svg';
+  d.documentElement.classList.add('js');
+  function $(id){ return d.getElementById(id); }
+  var trip=$('trip'), view=$('view'), world=$('world'), back=$('land-back'), front=$('land-front'), far=$('far'), sun=$('sun');
+  var wk=$('wk'), tag=$('wk-t'), hint=$('hint'), bar=d.querySelector('.hdr-bar i');
+  var nl=$('wk-nl'), fl=$('wk-fl'), na=$('wk-na'), fa=$('wk-fa'), up=$('wk-up'), sh=$('wk-sh');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var routeLinks=[].slice.call(d.querySelectorAll('.route a'));
+  var L={}, sy=0, run=false, ph=0, amp=0, air=0, sit=0, face=1, lastX=null, lastSeg=-1, txt='', tw=0;
+  var stations=[], stops=[], pars=[], stones=[], birds=null, birdX=0;
+
+  function off(el){ var x=0; while(el&&el!==world){ x+=el.offsetLeft; el=el.offsetParent; } return x; }
+  function span(el){ var x=off(el); return [x,x+el.offsetWidth]; }
+  function clamp(v,a,b){ return v<a?a:v>b?b:v; }
+  function mix(a,b,t){ return a+(b-a)*t; }
+
+  /* ── the ground ── */
+  function baseY(x){
+    var h=L.hl, b=L.br, t;
+    if(x>=h[0]&&x<=h[1]){ t=(x-h[0])/(h[1]-h[0]); return L.G-L.hA*(.5-.5*Math.cos(2*Math.PI*t)); }
+    if(x>=b[0]&&x<=b[1]){ t=(x-b[0])/(b[1]-b[0]); return L.G-L.bA*Math.sin(Math.PI*t); }
+    return L.G;
+  }
+  /* where his feet are: on the stepping stones he hops from one to the next */
+  function foot(x){
+    var p=L.land, n=p.length;
+    if(x>p[0]&&x<p[n-1]){
+      var j=0; while(j<n-2&&x>p[j+1]) j++;
+      var t=(x-p[j])/(p[j+1]-p[j]), a=j===0?L.G:L.G-L.sT, b=j+1===n-1?L.G:L.G-L.sT, arc=4*t*(1-t);
+      return {y:mix(a,b,t)-L.hop*arc, air:arc, seg:j};
+    }
+    return {y:baseY(x), air:0, seg:-1};
+  }
+
+  /* ── layout: measure the stations, draw the land ── */
+  function layout(){
+    var vw=view.clientWidth, vh=view.clientHeight, small=vw<=760, cs=getComputedStyle(d.documentElement);
+    L.vw=vw; L.vh=vh; L.small=small;
+    L.G=vh-parseFloat(cs.getPropertyValue('--G')); L.H=parseFloat(cs.getPropertyValue('--H')); L.hdrH=parseFloat(cs.getPropertyValue('--hdr'));
+    L.tw=world.scrollWidth;
+    L.W0=small?vw*.09:vw*.1; L.anchor=small?vw*.24:vw*.3;
+    var fin=$('finish'); L.W1=off(fin);
+    L.S=Math.max(1,L.W1-L.W0);
+    trip.style.height=(L.S+vh)+'px';
+    L.pDusk=clamp((L.tw-vw+L.anchor-L.W0)/L.S,0,.98);
+    var st=span($('f-stream')), br=span($('f-bridge')), hl=span($('s-how'));
+    L.st=st; L.br=[br[0]+(small?24:40),br[1]-(small?24:40)]; L.hl=[hl[0]+(hl[1]-hl[0])*.06,hl[1]-(hl[1]-hl[0])*.04];
+    L.bA=small?34:54; L.hA=small?70:118; L.hop=small?18:26; L.sT=small?4:5;
+    var a=st[0]+(small?22:34), b=st[1]-(small?22:34); L.land=[a];
+    for(var i=1;i<=4;i++) L.land.push(a+(b-a)*i/5);
+    L.land.push(b);
+    stations=[].slice.call(world.querySelectorAll('.st')).map(function(el){ var s=span(el);
+      [].slice.call(el.querySelectorAll('.rv')).forEach(function(r,k){ r.style.setProperty('--i',Math.min(k,6)); });
+      return {el:el,a:s[0],b:s[1]}; });
+    stops=[].slice.call(world.querySelectorAll('[data-stop]')).map(function(el){ var s=span(el); return {el:el,a:s[0],b:s[1]}; });
+    pars=[].slice.call(world.querySelectorAll('.par')).map(function(el){ var s=span(el.closest('.st')); return {el:el,c:(s[0]+s[1])/2}; });
+    placeHill(); draw(); kms();
+  }
+
+  function placeHill(){
+    var hill=$('s-how'), x0=off(hill);
+    [].slice.call(hill.querySelectorAll('.habit')).forEach(function(h){
+      var t=+h.getAttribute('data-t'), x=L.hl[0]+(L.hl[1]-L.hl[0])*t, gy=baseY(x), lift=L.H+(L.small?26:40);
+      h.style.left=(x-x0-h.offsetWidth/2)+'px';
+      h.style.top=(gy-lift-h.offsetHeight)+'px';
+      h.style.setProperty('--pole',lift+'px');
+    });
+  }
+
+  function kms(){
+    [].slice.call(world.querySelectorAll('[data-km]')).forEach(function(el){
+      var km=clamp((off(el)+20-L.W0)/L.S*15,0,15); el.textContent=km.toFixed(1)+' km';
+    });
+    [].slice.call(world.querySelectorAll('[data-km-of]')).forEach(function(el){
+      var t=$(el.getAttribute('data-km-of')), km=clamp((off(t)+(L.small?30:60)-L.W0)/L.S*15,0,15); el.textContent=km.toFixed(1)+' km';
+    });
+  }
+
+  function pathAlong(a,b,f,step){ var s='M'+a.toFixed(1)+' '+f(a).toFixed(1); for(var x=a+step;x<b;x+=step) s+=' L'+x.toFixed(1)+' '+f(x).toFixed(1); return s+' L'+b.toFixed(1)+' '+f(b).toFixed(1); }
+  function wave(a,b,y,amp){ var s='M'+a.toFixed(1)+' '+y, k=0; for(var x=a;x<b-14;x+=14){ s+=' q7 '+(k++%2?amp:-amp)+' 14 0'; } return s; }
+  function tree(x,gy,r){ return '<path class="g-thin" d="M'+x+' '+gy+' V'+(gy-r*1.9)+'"/><circle class="g-leaf" cx="'+x+'" cy="'+(gy-r*2.3)+'" r="'+r+'"/>'; }
+  function tuft(x,gy){ return '<path class="g-thin" d="M'+(x-5)+' '+gy+' l-2 -7 M'+x+' '+gy+' v-9 M'+(x+5)+' '+gy+' l2 -7"/>'; }
+
+  function draw(){
+    var G=L.G, vh=L.vh, tw=L.tw, st=L.st, br=L.br, s=L.small, sc=s?.72:1;
+    var chA=st[0]+10, chB=st[1]-10;
+    function gapY(x){ return (x>chA&&x<chB)||(x>br[0]&&x<br[1])?G+(s?22:30):baseY(x); }
+    /* back: the land, with a channel for the stream and the river under the bridge */
+    var fill=pathAlong(0,tw,gapY,6)+' L'+tw+' '+vh+' L0 '+vh+' Z';
+    var b='<path class="g-fill" d="'+fill+'"/>';
+    [[chA,chB],[br[0],br[1]]].forEach(function(g){
+      b+='<rect class="g-water" x="'+g[0]+'" y="'+(G+(s?6:8))+'" width="'+(g[1]-g[0])+'" height="'+(s?16:22)+'"/>';
+      b+='<path class="g-wave" d="'+wave(g[0]+14,g[1]-6,G+(s?13:17),3)+'"/>';
+    });
+    back.innerHTML=b;
+    /* far hills, behind everything, moving at a quarter of the speed */
+    var fw=L.vw+tw*.25, fh='M0 '+(G-40);
+    for(var x=0;x<=fw;x+=40){ fh+=' L'+x+' '+(G-46-(s?30:60)*(.55+.45*Math.sin(x/260)*Math.sin(x/97+1))).toFixed(1); }
+    fh+=' L'+fw+' '+vh+' L0 '+vh+' Z';
+    far.setAttribute('width',fw); far.setAttribute('height',vh); far.setAttribute('viewBox','0 0 '+fw+' '+vh);
+    far.innerHTML='<path d="'+fh+'"/>';
+    /* front: the path itself, the stones, the bridge, trees, the km marks, the start and the finish */
+    var f='';
+    f+='<path class="g-line" d="'+pathAlong(0,chA,baseY,8)+' q6 0 10 '+(s?16:20)+'"/>';
+    f+='<path class="g-line" d="M'+(chB-10)+' '+(G+(s?16:20))+' q4 -'+(s?16:20)+' 10 -'+(s?16:20)+' '+pathAlong(chB,br[0],baseY,8).replace(/^M/,'L')+' q6 0 10 '+(s?16:20)+'"/>';
+    f+='<path class="g-line" d="M'+(br[1]-10)+' '+(G+(s?16:20))+' q4 -'+(s?16:20)+' 10 -'+(s?16:20)+' '+pathAlong(br[1],tw,baseY,8).replace(/^M/,'L')+'"/>';
+    /* stones */
+    stones=[];
+    for(var i=1;i<=4;i++){ var sx=L.land[i];
+      f+='<g class="stone" data-i="'+(i-1)+'"><ellipse class="g-stone" cx="'+sx.toFixed(1)+'" cy="'+(G+3*sc).toFixed(1)+'" rx="'+(24*sc)+'" ry="'+(8*sc)+'"/></g>'; }
+    /* the bridge: deck, rail, posts, and the arch under it */
+    var deck=function(x){ return baseY(x); };
+    f+='<path class="g-line" style="stroke-width:2.5" d="'+pathAlong(br[0],br[1],deck,6)+'"/>';
+    f+='<path class="g-thin" d="'+pathAlong(br[0]+8,br[1]-8,function(x){ return deck(x)-26*sc; },6)+'"/>';
+    for(var px=br[0]+8;px<=br[1]-8;px+=32*sc){ f+='<path class="g-thin" d="M'+px.toFixed(1)+' '+deck(px).toFixed(1)+' V'+(deck(px)-26*sc).toFixed(1)+'"/>'; }
+    f+='<path class="g-thin" d="'+pathAlong(br[0]+14,br[1]-14,function(x){ var t=(x-br[0]-14)/(br[1]-br[0]-28); return G+24*sc-(L.bA+10*sc)*Math.sin(Math.PI*t); },6)+'"/>';
+    /* birds resting on the rail, a little past the middle */
+    birdX=br[0]+(br[1]-br[0])*.62;
+    var by=deck(birdX)-26*sc-3, bp=function(x,y,c){ return '<path class="bird '+c+'" d="M'+(x-5)+' '+y+' q2.5 -4 5 0 q2.5 -4 5 0"/>'; };
+    f+='<g id="birds">'+bp(birdX-18,by+1,'b1')+bp(birdX,deck(birdX+5)-26*sc-3,'b2')+bp(birdX+22,deck(birdX+27)-26*sc-3,'b3')+'</g>';
+    /* trees and grass along the way */
+    var tr=[st[0]-(s?10:30),st[1]+(s?6:18),br[0]-(s?14:60),br[1]+(s?30:70),L.hl[0]+(L.hl[1]-L.hl[0])*.34,L.hl[0]+(L.hl[1]-L.hl[0])*.67,L.hl[1]+(s?40:90)];
+    tr.forEach(function(x,k){ f+=tree(x.toFixed(1),baseY(x).toFixed(1),(k%2?15:19)*sc); });
+    [st[0]-70,st[1]+60,br[1]+140,L.hl[0]+40,L.hl[1]-30,L.W1-160].forEach(function(x){ f+=tuft(x,baseY(x)); });
+    /* km marks, one every kilometre of the 15 */
+    for(var k=0;k<=15;k++){ var kx=L.W0+L.S*k/15, ky=gapY(kx);
+      f+='<path class="g-tick" d="M'+kx.toFixed(1)+' '+(ky+6)+' V'+(ky+14)+'"/><text class="g-km" x="'+kx.toFixed(1)+'" y="'+(ky+30)+'" text-anchor="middle">'+k+' km</text>'; }
+    /* the start post, and the finish: a flag and the bench he sits on */
+    var sx0=L.W0-(s?28:44), fx=L.W1+(s?34:56);
+    f+='<path class="g-line" d="M'+sx0+' '+G+' V'+(G-86*sc)+'"/><rect class="g-flag" x="'+(sx0-24*sc)+'" y="'+(G-104*sc)+'" width="'+(48*sc)+'" height="'+(22*sc)+'" rx="4"/><text class="g-flagt" x="'+sx0+'" y="'+(G-89*sc)+'" text-anchor="middle">Start</text>';
+    f+='<path class="g-line" d="M'+fx+' '+G+' V'+(G-118*sc)+'"/><path class="g-flag" d="M'+fx+' '+(G-118*sc)+' h'+(58*sc)+' l-10 '+(13*sc)+' l10 '+(13*sc)+' h-'+(58*sc)+' z"/><text class="g-flagt" x="'+(fx+6)+'" y="'+(G-101*sc)+'">15 km</text>';
+    var k2=L.H/66, bx=L.W1, seat=G-12*k2;
+    f+='<path class="g-line" style="stroke-width:3" d="M'+(bx-19*k2)+' '+seat+' H'+(bx+17*k2)+'"/><path class="g-thin" style="stroke-width:2" d="M'+(bx-15*k2)+' '+seat+' V'+G+' M'+(bx+13*k2)+' '+seat+' V'+G+' M'+(bx-19*k2)+' '+seat+' L'+(bx-24*k2)+' '+(seat-26*k2)+'"/>';
+    front.innerHTML=f;
+    [back,front].forEach(function(svg){ svg.setAttribute('width',tw); svg.setAttribute('height',vh); svg.setAttribute('viewBox','0 0 '+tw+' '+vh); });
+    stones=[].slice.call(front.querySelectorAll('.stone'));
+    birds=$('birds');
+  }
+
+  function ripple(i){
+    var g=stones[i]; if(!g) return;
+    g.classList.add('dip'); setTimeout(function(){ g.classList.remove('dip'); },140);
+    var e=g.querySelector('ellipse'), r=d.createElementNS(NS,'ellipse');
+    r.setAttribute('class','rip'); r.setAttribute('cx',e.getAttribute('cx')); r.setAttribute('cy',+e.getAttribute('cy')+2);
+    r.setAttribute('rx',+e.getAttribute('rx')+6); r.setAttribute('ry',+e.getAttribute('ry')+3);
+    front.appendChild(r); setTimeout(function(){ r.remove(); },760);
+  }
+
+  /* ── the walker's body ── */
+  var TH=14, SH=14, UA=11, FA=10, GR=68, CYC=52;
+  function P(p,l,a){ return [p[0]+l*Math.sin(a),p[1]+l*Math.cos(a)]; }
+  function F(p){ return p[0].toFixed(2)+','+p[1].toFixed(2); }
+  function limb(p,a1,l1,a2,l2){ var k=P(p,l1,a1); return F(p)+' '+F(k)+' '+F(P(k,l2,a2)); }
+  function leg(o,near){
+    var h=28*R*amp*Math.sin(ph+o), k=(38*Math.max(0,Math.cos(ph+o))+6)*R*amp;
+    h=mix(h,(near?24:6)*R,air); k=mix(k,(near?66:38)*R,air);
+    h=mix(h,84*R,sit); k=mix(k,84*R,sit);
+    return [h,h-k];
+  }
+  function pose(lean){
+    var s=Math.sin(ph), L1=leg(0,1), L2=leg(Math.PI,0);
+    function reach(g){ return TH*Math.cos(g[0])+SH*Math.cos(g[1]); }
+    var hy=GR-Math.max(reach(L1),reach(L2)), dy=hy-40, hip=[23,hy], sho=[25,23+dy];
+    nl.setAttribute('points',limb(hip,L1[0],TH,L1[1],SH));
+    fl.setAttribute('points',limb(hip,L2[0],TH,L2[1],SH));
+    var an=-30*R*amp*s, af=30*R*amp*s, en=(10+24*Math.max(0,-s)*amp)*R, ef=(10+24*Math.max(0,s)*amp)*R;
+    an=mix(an,-34*R,air); af=mix(af,40*R,air); en=mix(en,70*R,air); ef=mix(ef,50*R,air);
+    an=mix(an,40*R,sit); af=mix(af,32*R,sit); en=mix(en,78*R,sit); ef=mix(ef,80*R,sit);
+    na.setAttribute('points',limb(sho,an,UA,an+en,FA));
+    fa.setAttribute('points',limb(sho,af,UA,af+ef,FA));
+    up.setAttribute('transform','translate(0 '+dy.toFixed(2)+') rotate('+(lean*(1-sit)).toFixed(2)+' 23 40)');
+    sh.setAttribute('rx',(8+5*amp*Math.abs(s)*(1-air)).toFixed(2));
+    sh.setAttribute('opacity',(1-air*.6).toFixed(2));
+  }
+
+  /* ── every frame while something is moving ── */
+  function frame(){
+    run=false;
+    var target=clamp(scrollY,0,L.S);
+    sy=still?target:sy+(target-sy)*.3; if(Math.abs(target-sy)<.4) sy=target;
+    var wx=L.W0+sy, cam=clamp(wx-L.anchor,0,L.tw-L.vw), p=sy/L.S;
+    world.style.transform='translate3d('+(-cam).toFixed(1)+'px,0,0)';
+    far.style.transform='translate3d('+(still?0:-cam*.25).toFixed(1)+'px,0,0)';
+    /* the day passes: the sun climbs down toward the horizon, and the light warms at the end */
+    /* it stays high (on a phone, glowing through the header's glass) and sets once the last stop has stopped moving,
+       in the open space right of the words */
+    var dusk=clamp((p-L.pDusk)/(1-L.pDusk),0,1), sx=L.vw*(L.small?.84:.86)-dusk*L.vw*(L.small?.04:.12),
+        top=L.small?30:L.hdrH+42, syy=top+(1-Math.pow(1-dusk,2))*(L.G-(L.small?60:96)-top);
+    sun.style.transform='translate3d('+sx.toFixed(1)+'px,'+syy.toFixed(1)+'px,0)';
+    view.style.setProperty('--w',clamp((p-.78)/.22,0,1).toFixed(3));
+    /* him */
+    var f=foot(wx), dx=lastX===null?0:wx-lastX; lastX=wx;
+    var moving=Math.abs(dx)>.05, end=p>.998;
+    if(Math.abs(dx)>.4){ var nf=dx>0?1:-1; if(nf!==face){ face=nf; wk.classList.toggle('back',face<0); } }
+    if(!still){
+      ph+=Math.min(.6,Math.abs(dx)/(CYC*L.H/74)*2*Math.PI);
+      amp+=((moving?1:0)-amp)*(moving?.25:.12); if(!moving&&amp<.01) amp=0;
+      air=f.air;
+      var ts=end&&!moving?1:0; sit+=(ts-sit)*.14; if(Math.abs(ts-sit)<.004) sit=ts;
+      if(f.seg!==lastSeg){ if(lastSeg>=0&&f.seg>=0){ var k=f.seg>lastSeg?f.seg:f.seg+1; if(k>=1&&k<=4) ripple(k-1); } }
+    } else { sit=end?1:0; }
+    lastSeg=f.seg;
+    var slope=(foot(wx+4).y-foot(wx-4).y)/8, lean=3*amp+clamp(-slope*face*26,-8,10);
+    pose(lean);
+    var wpx=wx-cam, H=L.H, w=H*48/74;
+    wk.style.transform='translate3d('+(wpx-w/2).toFixed(1)+'px,'+(f.y-H*71/74).toFixed(1)+'px,0)';
+    /* his tag: how far you've walked */
+    var t=p<.004?'':end?'<b>15 km</b>. An easy day on my trips.':'<b>'+(p*15).toFixed(1)+'</b> of 15 km';
+    if(t!==txt){ txt=t; if(t){ tag.innerHTML=t; tw=tag.offsetWidth; } tag.classList.toggle('gone',!t); }
+    var tx=end?wpx-w/2-tw-10:wpx-tw/2, tyy=end?f.y-H*.78:f.y-H-30;   /* on the bench, the tag sits beside him, clear of the flag */
+    tag.style.transform='translate3d('+clamp(tx,10,L.vw-10-tw).toFixed(1)+'px,'+tyy.toFixed(1)+'px,0)';
+    hint.classList.toggle('gone',p>.004);
+    bar.style.transform='scaleX('+p.toFixed(4)+')';
+    /* the places: each arrives as it reaches the screen; the stop he stands in is the one you're at */
+    for(var i=0;i<stations.length;i++){ var S=stations[i]; if(!S.in&&S.a<cam+L.vw*.92){ S.in=true; S.el.classList.add('in'); } }
+    for(i=0;i<stops.length;i++){ var o=stops[i], here=wx>o.a+30&&wx<o.b-30; if(here!==o.here){ o.here=here; o.el.classList.toggle('here',here); } }
+    if(!still) for(i=0;i<pars.length;i++){ var q=pars[i], c=q.c-cam-L.vw/2; if(Math.abs(c)<L.vw*1.4) q.el.style.transform='translate3d('+(-c*.035).toFixed(1)+'px,0,0)'; }
+    var cur=0; for(i=0;i<chaps.length;i++) if(chaps[i].x<=wx+L.vw*.2) cur=i;
+    if(cur!==curChap){ curChap=cur; routeLinks.forEach(function(a,k){ a.setAttribute('aria-current',k===cur?'true':'false'); }); }
+    /* the birds on the bridge rail lift off as he comes near, and are back once he's far away */
+    if(birds&&!still){ var bd=Math.abs(wx-birdX);
+      if(bd<(L.small?110:170)&&!birds.classList.contains('off')){ birds.classList.remove('home'); birds.classList.add('off'); }
+      else if(bd>L.vw*1.1&&birds.classList.contains('off')){ birds.classList.add('home'); birds.classList.remove('off'); } }
+    if(Math.abs(clamp(scrollY,0,L.S)-sy)>.4||amp>0||(sit>0&&sit<1)) kick();
+  }
+  function kick(){ if(!run){ run=true; requestAnimationFrame(frame); } }
+
+  /* ── getting around: the route, the keyboard, focus, a sideways swipe ── */
+  var chaps=[], curChap=-1;
+  function chapTargets(){ chaps=routeLinks.map(function(a){ var el=$(a.getAttribute('href').slice(1)); return {x:off(el)}; }); }
+  function go(id,smooth){
+    var el=$(id); if(!el) return;
+    var y=id==='contact'?L.S:id==='s-start'?0:clamp(off(el)+(L.small?30:60)-L.W0,0,L.S);
+    scrollTo({top:y,behavior:smooth&&!still?'smooth':'auto'});
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-go]'); if(!a) return;
+    e.preventDefault(); var id=a.getAttribute('href').slice(1); go(id,true);
+    try{ history.replaceState(null,'','#'+id); }catch(err){}
+  });
+  d.addEventListener('keydown',function(e){
+    if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||/input|textarea|select/i.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); scrollBy({top:(e.key==='ArrowRight'?1:-1)*L.vw*.5,behavior:still?'auto':'smooth'}); }
+  });
+  d.addEventListener('focusin',function(e){
+    if(!world.contains(e.target)) return;
+    var x=off(e.target)+e.target.offsetWidth/2, cam=clamp(L.W0+clamp(scrollY,0,L.S)-L.anchor,0,L.tw-L.vw);
+    if(x<cam+60||x>cam+L.vw-60) scrollTo({top:clamp(x-L.vw/2+L.anchor-L.W0,0,L.S),behavior:'auto'});
+  });
+  addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>1){ e.preventDefault(); scrollBy(0,e.deltaX); }
+  },{passive:false});
+
+  addEventListener('scroll',kick,{passive:true});
+  var rt=0;
+  addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){
+    var p=L.S?clamp(scrollY,0,L.S)/L.S:0; layout(); chapTargets(); scrollTo(0,p*L.S); sy=p*L.S; lastX=null; txt='-'; kick(); },120); });
+  function init(){
+    layout(); chapTargets();
+    var h=location.hash.slice(1); if(h&&$(h)) go(h,false);
+    sy=clamp(scrollY,0,L.S); lastX=null; kick();
+  }
+  init();
+  if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){ layout(); chapTargets(); lastX=null; txt='-'; kick(); });
+  addEventListener('load',function(){ layout(); chapTargets(); lastX=null; txt='-'; kick(); });
+}());
+</script>
+<script src="../pop.js" defer></script>
+</body>
+</html>
