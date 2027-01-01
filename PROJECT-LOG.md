@@ -1483,3 +1483,18 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   Reason. Pointer and scroll parallax removed.
 - Checked at 1920, 1440, 1280, 390, 360 and 320: no sideways scroll, no script errors, notes stay inside the tile;
   tags, ids, colour tokens, classes and in-page links clean.
+
+## 1 Jan 2027 — Share policy: structure before interface (proposal, page unchanged)
+
+- Dhanesh: "first we work on the each section and the structure first, and then we create a interface for each
+  section because I think after number of updates and versions we miss the initial ... understanding. So that's why
+  first we again go to the basics".
+- Read his first brief (13 Dec), his notes of 17, 22 and 30 Dec and the rule page again; mapped the live page
+  section by section from its code (what is upfront, what is inside each of the six Know more panels) and measured
+  each part's share at 1440 px.
+- Wrote the proposal as one Claude Doc, copied to `share-policy/STRUCTURE.md`: the basics in his words, the page
+  today, twelve things that got lost or blurred, nine proposed sections with what is upfront and what goes in each
+  named Know more, the headings read in order, and six facts only he can give.
+- A second thread had drafted most of the same document; its draft was corrected against the brief and the live page
+  and finished, so there is one structure document.
+- `share-policy/v7/` was not changed. Interface work starts only after he agrees the structure.

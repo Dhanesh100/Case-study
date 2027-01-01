@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 31 December 2026 (Share Policy first screen rebuilt calmer and step 5 "Always there" rebuilt, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 1 January 2027 (Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -1702,6 +1702,42 @@ screen, to keep each case study short; a fast read is what sends founders on to 
   lakhs" (the warning). No pills, no second card, no pointer or scroll parallax. Motion: title lines rise, the card
   settles, then the notes draw in the headline's order (Place, Moment, Reason), done in about 2.3 s.
   Rule taken from this: one component per hero visual, notes as plain text with leader lines, never pill labels.
+
+**Structure before interface (Dhanesh, 1 Jan 2027).** His words: *"create a structure that define what things are
+there and what thing inside the [know] more the precise things the front according to each section. So analyze the
+whole case study and see what we can do better and best. So first we work on the each section and the structure
+first, and then we create a interface for each section because I think after number of updates and versions we miss
+the initial ... understanding. So that's why first we again go to the basics"*. Rule taken from this: **agree the
+structure of a case study (each section's job, what is upfront, what is inside each named Know more) before
+designing any section's interface, and go back to the first brief when versions pile up.**
+- The proposal is in [`share-policy/STRUCTURE.md`](share-policy/STRUCTURE.md) (copy of the Claude Doc
+  https://claude.ai/artifact/C6kKQXLxczmcbHt1mqTNJc). **Status: proposed, waiting for his agreement. The live page
+  `share-policy/v7/` is unchanged.** Do not redesign a section before he agrees the structure.
+- The page as measured on 1 Jan 2027 at 1440 px: first screen 8%, four cards with the brief 4%, key decision 6%,
+  Right place and moment 33%, Right reason 14%, share flow 11%, results 10%, next steps 7%, ending 8%. The main idea
+  (place, moment, reason) is 47%. The problem, why it matters, the business reason and the role share one row of
+  four cards.
+- What drifted from his first brief (13 Dec, kept word for word in the context folder's `BRIEF.md`, PR 2): the design
+  problem has no section and part of it sits only in a Know more; the business chain and the goal (more shares) are
+  one card; "dont want to force user to share policy with banners and push popover" shrank to four words with no
+  reason, although the brief gives the reason (he wanted it to come up organically inside what people were already
+  doing); the method ("first understand user and that screen and overall context") is never named; the home card
+  switching after a few visits, the pre-tagged people and the sample report before sharing are only in a Know more or
+  a caption; policy-type reasons show upfront without "in the app" or "proposed"; what CoverSure is sits only in a
+  Know more; his long-term aim (a family that knows its insurance learns more about insurance) is nowhere.
+- Proposed nine sections: 1 First screen · 2 Why it matters (family, CoverSure, the goal) · 3 The problem ("Why
+  people didn't share", three pairs: what stopped them, matched to what I changed) · 4 The key decision (chosen,
+  rejected, why; the flow second, not first) · 5 Right place, right moment · 6 Right reason · 7 The share flow
+  (heading says what was designed, not "easy", because the completion rate fell) · 8 Results and what comes next
+  (one section) · 9 My role and the ending. Target: main idea about 46% of the page. Know more panels go from six to
+  seven (eight if he can say where Share Policy lived before); the home cards get their own panel; the first panel
+  becomes "the brief, the platform and the long-term aim".
+- Corrections to earlier notes: the reason for leaving out banners and push **is** recorded (first brief), so it is
+  no longer an open question. No job title on the first screen stays as he asked on 29 Dec; "I designed" carries the
+  role there.
+- Facts asked of him in the doc: how he knew people open the app rarely; where Share Policy was reachable before;
+  who he worked with; which entry points and policy-type messages are live today; whether all 7 were live from
+  30 July and what one completed share counts; whether the one line on CoverSure is right.
 
 **How the audience reads (Dhanesh, 21 Dec 2026).** Founders and product leads scan first: headings, bold, numbers,
 visuals. They read further only if the scan impresses them; if the scan is hard to follow they skip the case study.
