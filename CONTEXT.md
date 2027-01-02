@@ -2153,3 +2153,4 @@ faces.
   board, drinks or checks his watch. Backgrounds are flat tones with no outline, quieter than the boards.
 - The live home page, V2, V3 and the line, painted and test versions are unchanged. Not chosen as the home page yet.
 - Desktop first. On phones it works, with the board above him.
+- **He wants the painted backgrounds (§33) behind this character** (2 Jan 2027). That version is private and its sources stay out of this repo.

@@ -307,6 +307,15 @@ and moves with the scroll: he walks, runs when the scroll is fast, turns back, a
 study in front of him, drinks water or looks at his watch. Tap him and he waves. All eight case studies stand on the way as boards, in six
 places drawn in flat tones without outlines. No Magnific and no AI image tool was used. The earlier versions are unchanged.
 
+## 25. The painted backgrounds behind his new character
+
+**20:22**, with two screenshots of the painted page: the station and the snow trek
+
+> this illustration background. You can use these backgrounds as well. Just create animation of this a character. So you can use the background of this previous one with the new ca- character that we develop.
+
+**Made:** a private test with the new character walking through the station and the snow. It is not in this public repo, because the
+paintings must stay private. The other four places wait for the original paintings.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them
