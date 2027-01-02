@@ -1585,3 +1585,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   See discussion 23 and CONTEXT §32.
 - Checked: the dancing stays within about 0.06 of a beat of the song, no jumps between frames in any song, 60 fps with 11 people dancing,
   phone width, keyboard, reduced motion (still poses that change every four beats), all links. Not checked by ear.
+- Dhanesh drew his own walking man and asked for a landing page version around him. Built `home/v4/` from `tools/ink-walk/`.
+  Checked: 60 fps while scrolling, walk, run, turn and stops, 1440 and 390 wide, reduced motion, keyboard, every case study link.

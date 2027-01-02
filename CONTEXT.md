@@ -2142,3 +2142,14 @@ faces.
   Policy Portfolio in Mumbai, ICICI in the tea hills, Invesco and Kotak at Pamban, Shoppers Stop in Jaipur, Kingdom in the snow,
   Shapoorji at Marine Drive. Policy Portfolio's bento card is new, made from words and screens already on `home/v3`; he has not
   approved it yet. The live home page is unchanged.
+
+---
+
+## 34 · Home V4, his own character · 2 January 2027
+
+- New page at `home/v4/`, `noindex`, for review. **Its main character is the man Dhanesh drew himself** (`tools/ink-walk/character.png`): black hair,
+  white shirt, blue trousers, yellow backpack, watch. Keep his look exactly as drawn. Sources: `tools/ink-walk/`.
+- Scroll walks him past all eight case studies in six places. Fast scroll runs, scrolling up turns him back; when it stops he photographs the
+  board, drinks or checks his watch. Backgrounds are flat tones with no outline, quieter than the boards.
+- The live home page, V2, V3 and the line, painted and test versions are unchanged. Not chosen as the home page yet.
+- Desktop first. On phones it works, with the board above him.

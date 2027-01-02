@@ -296,6 +296,17 @@ frame, and open sky behind each banner.
 - **On the beat:** the tempo of each track was measured, and the dancing follows the song's own clock. Dhaka has no steady beat, so it
   gets the slow sway.
 
+## 24. His own character, and a new landing page around it
+
+**20:13**, with his drawing of a man walking: black hair, white shirt with rolled sleeves, blue trousers with white cuffs, yellow backpack, a watch
+
+> Now create a person animation character based on this new character that I created. So this is a third or fourth version of a character. So now we are creating one more version of landing page, and in that version we are using this character as a main character. So can you create a animation around this ca- character on scroll?
+
+**Made:** a new version at `home/v4/` ([picture](screens/27-new-character-walk.webp)). His drawing is taken apart into a head, body, bag, arms and legs
+and moves with the scroll: he walks, runs when the scroll is fast, turns back, and stands when it stops. Then he photographs the case
+study in front of him, drinks water or looks at his watch. Tap him and he waves. All eight case studies stand on the way as boards, in six
+places drawn in flat tones without outlines. No Magnific and no AI image tool was used. The earlier versions are unchanged.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them
