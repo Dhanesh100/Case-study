@@ -2095,7 +2095,9 @@ on him, and he does more the longer the scroll stops. Spoken lines are drafts. S
 visible gouache strokes, one warm sun with rim light, coloured shadows, three depth planes, dense detail only where the eye
 goes. Order: the character from all angles first, then scenes and backgrounds. **No Magnific for this work**: *"magnific use
 too much of credit and it's a pretty expensive membership"*. Our paint code cannot reach that look; he was asked to choose
-Figma AI (and which plan), code only, or painting it himself.
+Figma AI (and which plan), code only, or painting it himself. **He chose (2 Jan): he generates the character himself in
+another AI tool from our prompts (`walking-man/character/PROMPTS.md`) and sends it back to be enhanced.** The film frames he
+uses as style references stay out of this public repo.
 
 **Needed from him:** his picks; which tea hills; where the boat rides were; the trek's and the waterfall's names; the
 dishes he likes; a full-length photo or sketch for the walker; one or two wide photos per place, without other people's

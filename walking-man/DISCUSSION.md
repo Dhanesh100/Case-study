@@ -191,6 +191,16 @@ its card.
 **Asked him:** how to paint the character, because our paint code cannot reach that light and brushwork: Figma AI (which
 plan), code only, or his own hand.
 
+## 18. He will generate the character himself
+
+**11:55**
+
+> So creating that character and style. So give me one prompt as well as give me those s- screenshots as well. So I will create from a different AI tool and share with you, and you enhance that. Is it okay to do?
+
+**Answered:** yes. **Made:** [`character/PROMPTS.md`](character/PROMPTS.md), three prompts (all angles, clothes, actions), and
+a private folder of reference pictures for him: five frames of the film for the look, and our current figure for who he is.
+**Next:** he sends the generated character; Claude cleans it up, cuts it out and builds the angles and poses from it.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them
