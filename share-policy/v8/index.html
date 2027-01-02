@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 1 first screen */
 .hero{position:relative;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(28px,5vw,80px);padding:110px var(--px) 72px;background:var(--blue);color:var(--card)}
 .hero h1{font:400 clamp(46px,6.8vw,110px)/.98 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.hero h1 span{display:block}
 .hero .sub{margin-top:28px;font:500 clamp(18px,1.6vw,23px)/1.4 var(--head);max-width:30ch}
 .hero .num{margin-top:40px;display:flex;align-items:center;gap:18px}
 .hero .num b{font:700 clamp(52px,5.6vw,88px)/1 var(--head);letter-spacing:-.03em}
@@ -55,8 +56,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sec.tinted{background:var(--tint)}
 .lab{font:600 14px/1.2 var(--head);color:var(--blue)}
 .lab span{color:var(--ink3)}
-.sec h2{letter-spacing:-.015em;margin-top:14px;font:400 clamp(32px,4vw,60px)/1.04 var(--disp);max-width:20ch;text-wrap:balance}
-.sec.main h2{font-size:clamp(38px,5vw,76px)}
+.sec h2{letter-spacing:-.015em;margin-top:14px;font:400 clamp(34px,4.5vw,68px)/1.04 var(--disp);max-width:20ch;text-wrap:balance}
+.sec.main h2{font-size:clamp(40px,5.6vw,86px)}
 .lead{margin-top:18px;font:500 clamp(17px,1.4vw,20px)/1.45 var(--head);max-width:46ch;color:var(--ink2)}
 .lead b{font-weight:700;color:var(--ink)}
 .fact{margin-top:28px;font:500 16px/1.45 var(--head);color:var(--ink2)}
@@ -224,7 +225,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <main>
 <section class="hero" id="top">
   <div>
-    <h1>Right Place. Right Moment. Right Reason to Share.</h1>
+    <h1><span>Right Place.</span> <span>Right Moment.</span> <span>Right Reason to Share.</span></h1>
     <p class="sub">Share Policy lets people send their insurance policies to family.</p>
     <p class="num"><b>3.2x</b><span>more people started sharing<small>First 6 days after launch</small></span></p>
   </div>
