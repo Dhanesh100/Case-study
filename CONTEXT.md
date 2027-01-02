@@ -2119,3 +2119,16 @@ faces.
   (BigSoundBank), never musical cues. Music is five CC BY 4.0 tracks by
   Kevin MacLeod; the credit on the page must stay. Never add a film song without a licence. See `tools/line-walk/SOUNDS.md`.
 - He wants Hindi, Bollywood, Marathi and English music. Marathi is still missing.
+
+---
+
+## 33 · Painted walk: the page · 2 January 2027
+
+- A full painted version of the walking home page now lives in this project, moved here because Dhanesh wants **everything about
+  his portfolio in this one project**. Six places (Mumbai, tea hills, Pamban Bridge, Jaipur, snow trek, Marine Drive), clothes
+  that change with the place, obstacles he jumps, sounds and music.
+- **It is on Dhanesh's Mac only, not published.** Page: `home/v3/walk/`. Paintings and tools: `tools/painted-man/`. Discussion,
+  prompts and references: `walking-man/painted/`. All three are in `.git/info/exclude`. **Never force-add them.** Publish the page
+  only after he says yes, and never publish `walking-man/painted/`.
+- Read `tools/painted-man/README.md` before changing it. Dhanesh supplies every picture; Claude writes the prompts, checks and builds.
+- It is not connected to the case studies yet, and the live home page is unchanged.
