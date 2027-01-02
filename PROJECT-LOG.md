@@ -1544,6 +1544,13 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - New folder `walking-man/`: a start page with the status and open choices, the whole discussion with Dhanesh's exact words,
   every idea with how far it has got, and 14 pictures. New discussions about the walker are added there.
 
+## 2 Jan 2027 — Walking man: the node board
+
+- Dhanesh asked for one board of everything he had shared about the walker, plus new gestures, lines, situations and
+  referenced ideas to lift the experience. New from him: a selfie, and the walker speaks.
+- Made `walking-man/node-board/` (one self-contained page built by `build.py` from the painted walk's own figure and
+  paintings). His ideas are yellow, Claude's white; cards can be kept and copied as a list. Nothing in `home/` changed.
+- Checked in Chrome at 1440 and on a phone: no script errors, no duplicate ids, no sideways overflow.
 ## 2 Jan 2027 — Interactive walk: a test
 
 - New test page at `home/v3/play/`, `noindex`: scroll moves the walking man, tapping him asks where to go, and tapping the

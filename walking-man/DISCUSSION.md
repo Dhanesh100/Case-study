@@ -159,6 +159,47 @@ its card.
 
 **Made:** this folder.
 
+## 15a. One board of everything he does, and what would lift it
+
+**11:44**
+
+> Now I wanted to work on painted walk option wood. Uh, so here on this, first you pull off everything I shared in information related to that information observation notes related to that walking thing on landing page homepage, so that different kind of things when he walk, what he will do, he changes dresses, if he stop then he, if someone stops scrolling, in that case he will eat something, drink water, or take a selfie, or take a photo of that project, something like that. So those kind of things he will do while doing. So like that, you create a different kind of gesture or things he can do while walking, while stop, or say something, or what kind of scenarios uh, he will he will go through, means what kind of situation, because I told a different situation and trips that I went till now. Apart from that, you can add you can go through everything and create one uh, node board. And apart from that, if you can add something that make that whole experience an elevate, so then do that as well. So take some references or think on that, and let me know like that what we can do to to elevate this experience more and more impactful, more stunning.
+
+**Read as:** "painted walk option wood" is the painted walk options board; "node board" is a connected map that also carries pictures.
+**New from him here:** he takes a selfie, and he says something.
+
+**Made:** [`node-board/`](node-board/), one board you can drag and zoom. [Picture](screens/26-node-board.webp)
+- Yellow cards are his ideas and white cards are Claude's. Every card has a number and a Keep button, and the kept list can be copied.
+- What he does with the scroll; five steps for when the scroll stops (looks, acts, speaks, sits and sketches, naps); 16 gestures;
+  11 places, each with clothes, what happens, what he does and a draft line; ideas for 8 more places he named; 12 situations.
+- Ten ways to lift it, each with a real reference. **My three picks:** the ending is the visitor's own sketchbook; the trip
+  leaves marks on him; he has his own mind when you stop.
+- No trips, dishes or stories were invented. The spoken lines are drafts for him to rewrite.
+
+**Asked him:** which cards to keep, and eight things only he knows (listed at the end of the board).
+
+## 15b. The character first, in a hand-painted look, then the scenes
+
+**11:53**
+
+> Now work on a character thing. So first we develop all angles of that character. Then afterward create scenes and backgrounds as well. I shared one video inside that how the illustrations done, the strokes used, so it's look like a hand painted or hand created, and also the detailing and everything uh, the created inside that video, lighting, depth, detailing of background, observations he do, so those kind of things I required. So first we created a different kind of character. Afterward, create a different kind of background scenes. So here don't use uh, magnific, because magnific use too much of credit and it's a pretty expensive membership or a package, so that's why don't use magnific here.
+
+*He attached a screen recording of a short painted film. It isn't saved here, because it is someone else's artwork.*
+
+**Made:** [`STYLE.md`](STYLE.md), what makes that film look hand-painted and how each quality applies to the walking man.
+**Rule:** no Magnific for this work.
+**Asked him:** how to paint the character, because our paint code cannot reach that light and brushwork: Figma AI (which
+plan), code only, or his own hand.
+
+## 15c. He will generate the character himself
+
+**11:55**
+
+> So creating that character and style. So give me one prompt as well as give me those s- screenshots as well. So I will create from a different AI tool and share with you, and you enhance that. Is it okay to do?
+
+**Answered:** yes. **Made:** [`character/PROMPTS.md`](character/PROMPTS.md), three prompts (all angles, clothes, actions), and
+a private folder of reference pictures for him: five frames of the film for the look, and our current figure for who he is.
+**Next:** he sends the generated character; Claude cleans it up, cuts it out and builds the angles and poses from it.
 ## 16. Everything depends on what the visitor does
 
 **About 12:50**
