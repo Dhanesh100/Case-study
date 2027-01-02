@@ -24,7 +24,7 @@ built yet.
 | **2. Home V3**, the whole page as one sideways walk. A preview | [Open](https://dhanesh100.github.io/Case-study/home/v3/) · [picture](screens/02-v3-walk.webp) | [`home/v3/index.html`](../home/v3/index.html) |
 | **3. The options board**, with the painted walk and every choice | [Open](https://dhanesh100.github.io/Case-study/home/v3/ideas/) · [picture](screens/03-painted-walk.webp) | [`home/v3/ideas/`](../home/v3/ideas/), made from [`tools/painted-walk/`](../tools/painted-walk/) |
 | **4. The interactive test**: scroll, stop, turn back, tap him, go inside. A test, not the home page | [Open](https://dhanesh100.github.io/Case-study/home/v3/play/) | [`tools/interactive-walk/`](../tools/interactive-walk/) |
-| **5. The line version**: the same walk in an illustrated ink-line style, for review | [Open](https://dhanesh100.github.io/Case-study/home/v3/line/) · [picture](screens/15-line-walk.webp) · [character](screens/16-line-character.webp) · [lifts and people](screens/17-line-walk-lifts-and-people.webp) | [`home/v3/line/`](../home/v3/line/), made from [`tools/line-walk/`](../tools/line-walk/) |
+| **5. The line version**: the same walk in an illustrated ink-line style, for review | [Open](https://dhanesh100.github.io/Case-study/home/v3/line/) · [picture](screens/18-line-walk-redrawn.webp) · [character](screens/19-line-character-redrawn.webp) · [map](screens/20-line-map.webp) | [`home/v3/line/`](../home/v3/line/), made from [`tools/line-walk/`](../tools/line-walk/) |
 
 Open the board on a laptop. On a phone the walk is cropped, and the phone version comes after the choices.
 
@@ -51,7 +51,7 @@ Claude's picks are below. To answer, send this line back and change any letter:
 | [Map](screens/07-map.webp) | A painted trail map · B maps app · C train line · D map in his hand | A, used three times |
 | [Inside a case study](screens/08-inside-shoppers-stop.webp) | A the story stops at the door · B he walks beside the content · C the whole page is the place | B |
 | [Trip photos](screens/14-trip-photos.webp) | A he takes the photo and the print drops in · B pinned to the map · C the painting turns into the photo | A |
-| [Painting style](screens/09-painting-styles.webp) | A watercolour · B brush strokes · C ink and wash · D cut paper · E [the line version](screens/15-line-walk.webp) | E, changed from A after the line version was built |
+| [Painting style](screens/09-painting-styles.webp) | A watercolour · B brush strokes · C ink and wash · D cut paper · E [the line version](screens/18-line-walk-redrawn.webp) | E, changed from A after the line version was built |
 | Route | A one Bombay day · B six places · C everywhere | B |
 | Ending | A Marine Drive · B a shikara on Dal Lake | A |
 

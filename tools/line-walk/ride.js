@@ -1,17 +1,17 @@
 /* ── who gives him a lift ──
    Each vehicle faces right, in scene units, with the road at y 0 and his seat at x 0. `back` goes behind him, `front` over him. */
-function kit(){ var h='',s='',K_={
- part:function(p,c,o){ o=o||{}; var d=o.c?curve(p,true):poly(p); if(o.halo!==false) h+=d; s+=P0(p,{c:o.c})+(c?C(p,c,{c:o.c,off:o.off==null?2:o.off}):''); if(o.ink!==0) s+=L(p.concat([p[0]]),{c:o.c,w:o.w||3.6,g:o.g||190,wob:.5}); return K_; },
- line:function(p,w,o){ o=o||{}; s+=L(p,{c:o.c,w:w||3,k:o.g?0:1,g:o.g,wob:.35,s:o.s}); return K_; },
- tube:function(p,w,c,curved){ var d=curved?curve(p):'M'+p.map(function(q){ return q[0]+' '+q[1]; }).join('L'); s+='<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+(w+6)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'; return K_; },
- dot:function(x,y,r,c,w){ s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+INK+'" stroke-width="'+(w||3.2)+'"/>'; return K_; },
- wheel:function(x,y,r,o){ o=o||{}; h+='M'+(x-r)+' '+y+'a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0-'+2*r+' 0Z'; var g='',t=o.t||8,i,a,q=r-t-1; for(i=0;i<(o.n||10);i++){ a=i/(o.n||10)*Math.PI*2; g+='M'+n(5*Math.cos(a+.5))+' '+n(5*Math.sin(a+.5))+'L'+n(q*Math.cos(a))+' '+n(q*Math.sin(a)); }
-  s+='<g transform="translate('+x+' '+y+')"><g class="wh" data-r="'+r+'"><circle r="'+r+'" fill="#46414e" stroke="'+INK+'" stroke-width="3.6"/><circle r="'+q+'" fill="'+(o.c||'#fffdf8')+'" stroke="'+INK+'" stroke-width="2.6"/><path d="'+g+'" stroke="'+INK+'" stroke-width="'+(o.sw||1.8)+'" stroke-linecap="round"/><circle r="6" fill="#d9d4de" stroke="'+INK+'" stroke-width="2.6"/></g></g>'; return K_; },
+function kit(){ var s='',K_={
+ part:function(p,c,o){ o=o||{}; s+=fl(p,c,{c:o.c,w:o.w||3.6,wob:.3}); return K_; },
+ line:function(p,w,o){ o=o||{}; s+=L(p,{c:o.c,w:w||3,wob:.2,s:o.s}); return K_; },
+ tube:function(p,w,c,curved){ var d=curved?curve(p):dd(p); s+='<path d="'+d+'" class="l" stroke-width="'+(w+6)+'"/><path d="'+d+'" class="l" style="stroke:'+c+'" stroke-width="'+w+'"/>'; return K_; },
+ dot:function(x,y,r,c,w){ s+=dot(x,y,r,c,w||3.2); return K_; },
+ wheel:function(x,y,r,o){ o=o||{}; var g='',t=o.t||8,i,a,q=r-t-1; for(i=0;i<(o.n||10);i++){ a=i/(o.n||10)*Math.PI*2; g+='M'+n(5*Math.cos(a+.5))+' '+n(5*Math.sin(a+.5))+'L'+n(q*Math.cos(a))+' '+n(q*Math.sin(a)); }
+  s+='<g transform="translate('+x+' '+y+')"><g class="wh" data-r="'+r+'"><circle r="'+r+'" fill="#3a3540" stroke="'+INK+'" stroke-width="3.8"/><circle r="'+q+'" fill="'+(o.c||'#fffdf8')+'" stroke="'+INK+'" stroke-width="2.6"/><path d="'+g+'" stroke="'+INK+'" stroke-width="'+(o.sw||1.8)+'" stroke-linecap="round"/><circle r="6" fill="#d9d4de" stroke="'+INK+'" stroke-width="2.6"/></g></g>'; return K_; },
  raw:function(x){ s+=x; return K_; },
- out:function(){ return '<path d="'+h+'" fill="#fffdf8" stroke="#fffdf8" stroke-width="12" stroke-linejoin="round"/>'+s; } }; return K_; }
+ out:function(){ return s; } }; return K_; }
 function rp(hy,foot,hand,o){ /* a seated pose from where the foot and the hand must be, both from the hip line on the road */ o=o||{}; var ln=o.lean||0,sx=1+46.8*Math.sin(ln*R),sy=hy+46.8*Math.cos(ln*R),h=reach([hand[0]-sx,sy-hand[1]]); return pose({hy:hy,nx:foot[0],ny:foot[1]+7,np:o.np||0,fx:foot[0]+4,fy:foot[1]+8,fp:0,lean:ln,a:h[0],b:h[1],c:h[0]+5,d:h[1]+3,head:o.head||0}); }
 var U=1.25; /* scene units in one body unit */
-function drv(fit,x,p,o){ o=o||{}; return man({fit:fit,pose:p,x:x,y:0,h:250,pack:false,far:false,halo:true,tote:o.tote,prop:o.prop}); }
+function drv(fit,x,p,o){ o=o||{}; return man({fit:fit,pose:p,x:x,y:0,h:250,pack:false,far:false,tote:o.tote,prop:o.prop}); }
 function waver(p){ var q=p.slice(); q[9]=132; q[10]=172; q[13]=-6; return q; }
 
 var VEH={};
@@ -48,7 +48,7 @@ VEH.cycle=(function(){ var k=kit(),B='#2b2733';
  .line([[116,-122],[112,-136],[92,-134]],4.6,{c:1}).line([[98,-135],[86,-133]],8)
  .part([[124,-132],[168,-131],[162,-98],[130,-98]],'#d9a55c',{g:110}).line([[127,-121],[166,-120]],2).line([[129,-110],[164,-109]],2).line([[138,-131],[140,-99]],2).line([[153,-131],[152,-99]],2)
  .part([[122,-134],[130,-146],[142,-142],[152,-149],[164,-142],[170,-133]],'#ff9d2e',{c:1,g:90}).dot(70,-96,5,'#ffe08a',2.4);
- function ped(a,hi){ var c=[13,31],x=c[0]+11*Math.cos(a),y=c[1]+11*Math.sin(a),p=rp(100,[x-4,y-6],[38,108],{lean:13,np:8*Math.cos(a)}); p[3]=c[0]-11*Math.cos(a)-4; p[4]=c[1]-11*Math.sin(a)+1; return man({fit:'kaka',pose:hi?waver(p):p,x:40,y:0,h:250,pack:false,halo:true,back:function(q){ var s='M'+n(c[0])+' '+n(-c[1])+'L'; q.stroke(s+n(x)+' '+n(-y),q.line*1.3); q.stroke(s+n(2*c[0]-x)+' '+n(y-2*c[1]),q.line*1.3); }}); }
+ function ped(a,hi){ var c=[13,31],x=c[0]+11*Math.cos(a),y=c[1]+11*Math.sin(a),p=rp(100,[x-4,y-6],[38,108],{lean:13,np:8*Math.cos(a)}); p[3]=c[0]-11*Math.cos(a)-4; p[4]=c[1]-11*Math.sin(a)+1; return man({fit:'kaka',pose:hi?waver(p):p,x:40,y:0,h:250,pack:false,back:function(q){ var s='M'+n(c[0])+' '+n(-c[1])+'L'; q.stroke(s+n(x)+' '+n(-y),q.line*1.3); q.stroke(s+n(2*c[0]-x)+' '+n(y-2*c[1]),q.line*1.3); }}); }
  return {n:'cycle',back:k.out()+'<circle cx="56" cy="-39" r="10" fill="#fffdf8" stroke="'+INK+'" stroke-width="3"/>',live:ped,pass:rp(84,[13,16],[24,92],{lean:2}),top:-262,tail:-66,nose:200}; })();
 VEH.auto=(function(){ var Y='#ffc52e',D='#3a3540',k=kit(),f=kit(),p=rp(70,[24,34],[43,86],{lean:6});
  k.part([[-84,-44],[-84,-196],[-66,-226],[150,-228],[204,-112],[206,-40]],'#f3e6cf',{g:400}).line([[-60,-208],[138,-210]],2.4)
@@ -63,6 +63,6 @@ VEH.auto=(function(){ var Y='#ffc52e',D='#3a3540',k=kit(),f=kit(),p=rp(70,[24,34
  .part([[178,-38],[186,-54],[206,-58],[228,-46],[234,-30],[222,-36],[204,-46],[190,-34]],D,{c:1,g:100}).dot(-92,-66,6,'#e5493f',2.8);
  var fr=f.out(),bk=k.out(); return {n:'auto',back:bk+drv('autod',112,p),front:fr,hi:fr,split:1,pass:rp(72,[32,34],[28,84],{lean:-2}),top:-262,tail:-96,nose:236}; })();
 /* which one comes, and where there is a road for it */
-var ROAD=[[1130,6330],[8600,9320]];
+var ROAD=[[1130,5110],[5790,6330],[8600,9320]];
 function onRoad(x){ return ROAD.some(function(q){ return x>q[0]&&x<q[1]; }); }
 function kindAt(x){ return x<3760?'bike':x<5080?'auto':x<6400?'scooty':'cycle'; }

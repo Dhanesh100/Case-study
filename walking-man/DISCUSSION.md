@@ -231,6 +231,28 @@ the track changes.
 free to use with credit: three Indian-style, one slow sarod, one acoustic guitar. There is no Marathi track yet, because no licensed
 one was found. The live sounds were measured, not checked by ear.
 
+## 21. Redrawn: closer to the references, with the story and real sound
+
+**About 17:40**
+
+> sound is not playing, as well as other things also not applying, such as the whole story like before is not there, as well as backgrounds are still old, not apply background as per I refer images, as per other people also not draw properly. And we can improve the character a bit more, like I shared reference in that styling we can improve a character, as well as I don't want a cap every time, it's not look that good. The black hair is fine.
+
+**Made:** the line version is drawn again ([the walk](screens/18-line-walk-redrawn.webp), [him, his stops and the lifts](screens/19-line-character-redrawn.webp), [the map](screens/20-line-map.webp)).
+
+- **Him:** one bold unbroken line, thick black hair, no cap. Only the snow has a beanie.
+- **Backgrounds:** full streets in flat colour: a general store and saloon with balconies and washing, a tea shop, fishermen's
+  houses and a tiffin shop, Hawa Mahal, a chai hut, an Irani cafe.
+- **People:** everyone is redrawn in the same style as him, with faces. Shopkeepers stand behind their counters.
+- **The story from the painted version:** a pencil drawing ahead of him fills with colour as he walks; the day goes from sunrise to
+  night; he uses the cards; he walks through the Shoppers Stop shop and comes out in a new shirt; a Map button shows the whole walk.
+- **Sound:** real recordings replace the sounds made in code, which were too quiet. One clear button starts sound and music.
+
+**Found while testing:** at 18:20 this Mac's own sound output was stuck. macOS's player could not play a file either, so no website
+could. The page now says "Your computer isn't playing sound" when that happens. Whether it was already stuck when he tested isn't known.
+
+**To confirm:** three short lines on the page were drafted from his messages: the lungi in the south, the printed shirt and lassi in
+Jaipur, and thermals on winter treks.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

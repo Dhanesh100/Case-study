@@ -1559,3 +1559,12 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Added to `walking-man/` as discussion 17 and style option E. See CONTEXT §32.
 - Later the same day: lifts on a fast scroll, about 25 people, two shade trees, four cats, eight things to jump, live sounds and a
   music player with five licensed tracks. He also leans forward when he runs now; the lean was reversed before. See discussions 18 to 20.
+
+## 2 Jan 2027 — Line walk redrawn
+
+- Dhanesh said the sound did not play, the story was missing, the backgrounds were old, the people were poorly drawn, and no cap.
+- Redrawn: the walker, all the people, all six places. The pencil-to-colour story, the changing sky, the walk through the store and a
+  map are in. Real recordings replace the sounds made in code. See discussion 21 and CONTEXT §32.
+- Checked: 60 fps in all six places with one short hitch at the start, no script errors, links, keyboard, phone width, reduced motion,
+  and sound levels at every place. Not checked by ear. This Mac's sound output was stuck during testing, so levels were read with
+  the browser's output bypassed.

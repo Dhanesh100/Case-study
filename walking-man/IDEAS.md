@@ -60,7 +60,7 @@
 | He plays with small cats | Dhanesh | **Works** in the line version: four cats |
 | He jumps what is in his way | Dhanesh | **Works** in the line version: eight things |
 | He changes the music | Dhanesh | **Works** in the line version, with headphones |
-| Sounds of steps, rain, snow, wind, vehicles and people | Dhanesh | **Works**, made live. Real recordings would be better |
+| Sounds of steps, rain, snow, wind, vehicles and people | Dhanesh | **Works** with real recordings, one set for each place |
 | A music player with Hindi, Bollywood, Marathi and English | Dhanesh | **Partly**: five licensed tracks in that feel. Marathi is missing, and real songs need a licence |
 | The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
 
@@ -73,7 +73,7 @@
 | A lungi in the south | Dhanesh | **Works**; he folds it up for the rain |
 | Thermals in the snow | Dhanesh | **Works** |
 | New clothes from Shoppers Stop | Dhanesh | **Works**: he changes behind a tile of the card |
-| The yellow cap and bag stay, so you always know it is him | Claude | **Works**; a beanie replaces the cap in the snow |
+| The yellow cap and bag stay, so you always know it is him | Claude | **Changed by Dhanesh:** no cap, black hair. The yellow bag stays. Beanie only in the snow |
 
 ## He uses the cards ([picture](screens/04-uses-the-cards.webp))
 
@@ -135,7 +135,7 @@ Stop.
 | Watercolour · brush strokes | Dhanesh | **Works** |
 | Cut paper, from the poster he sent | Dhanesh | **Works** |
 | Ink and wash | Claude | **Works** |
-| Illustrated line: a broken ink line, flat colour off the line, soft washes ([picture](screens/15-line-walk.webp)) | Dhanesh, from eleven references | **Works** as its own version, `home/v3/line/` |
+| Illustrated line: one bold ink line, flat colour, full streets ([picture](screens/18-line-walk-redrawn.webp); [first try](screens/15-line-walk.webp)) | Dhanesh, from eleven references | **Works** as its own version, `home/v3/line/` |
 | His key poses drawn or corrected by Dhanesh | Claude | His choice |
 | Dhanesh paints the places by hand, and they are scanned in | Claude | His choice |
 
