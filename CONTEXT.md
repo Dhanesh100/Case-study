@@ -1776,9 +1776,17 @@ counts (a send, a policy or a person); who he worked with; his check of the "New
   was tracked; results after 4 Aug 2025; why completion fell; what he learned; team; duration.
 - Open design calls: chalk drawings are placeholder line art on a deep blue board (his illustrator or a light surface
   are the alternatives); the title.
-- Title font (Dhanesh, 2 Jan 2027): PP Eiko Black is "not that readable and it's not looking good". He supplied PP Editorial New,
-  PP Migra and PP Neue Montreal to choose from. Draft 8 now sets the title and headings in PP Editorial New Regular
-  (my pick, his to confirm); body stays PP Pangram Sans. Only the weight in use is in `home/fonts/`. V7 still uses Eiko.
+- Title font (Dhanesh, 2 Jan 2027): PP Eiko Black is "not that readable and it's not looking good". Shown four options
+  from the fonts he supplied (PP Editorial New, PP Migra, PP Neue Montreal), he chose PP Neue Montreal Medium "for now"
+  and is open to a better option. Draft 8 sets title and headings in it; body stays PP Pangram Sans. V7 still uses Eiko.
+- Share prototype (Dhanesh, 2 Jan 2027): show "how the exactly share prototype work from a entry point to a user can
+  control thing", autoplay first, reader can take over. Built inside the share flow section of draft 8: seven steps on
+  real screens (Home card tap, pick policies, pick people, add details, shared, manage access, the family's report),
+  Pause and Replay, tap a step to take over. It replaced the three-component row.
+- Motion over clutter (Dhanesh, 2 Jan 2027, applies to every case study): "whenever possible, use the motion for
+  showing a screens or any component, because it will save a space and give a minimal content on the page ... not the
+  showcase each and everything upfront ... I want a clean view". In draft 8, lists and rows arrive one piece at a time
+  as they come into view; headings and the point of each section stay static and visible.
 - Motion rule used: nothing pins or takes over the scroll; drawn frames stay drawn; the entry-point stage steps by
   itself and stops when the reader clicks; reduced motion shows everything finished.
 

@@ -1529,3 +1529,4 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   points, one message with a policy-type switch, three flow components, a results scorecard, credit and next.
 - Facts not yet supplied show as a dash. V7 and the review link are unchanged. See CONTEXT §25, "design draft 8".
 - Later: title and headings in draft 8 moved from PP Eiko Black to PP Editorial New Regular, after Dhanesh found Eiko hard to read.
+- Later the same day: headings moved to PP Neue Montreal Medium (his pick); a self-playing share prototype added to the flow section; lists arrive one piece at a time on scroll. The unused PP Editorial New file was removed from `home/fonts/`.

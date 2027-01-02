@@ -8,14 +8,14 @@
 <meta name="description" content="Share Policy lets people send their insurance policies to family. Design draft built from the agreed structure; facts still to come are shown as a dash.">
 <link rel="icon" href="data:,">
 <style>
-@font-face{font-family:"PP Editorial New";src:url("../../home/fonts/PPEditorialNew-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../home/fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;
 --ink:#151515;--ink2:#404040;--ink3:#636363;--card:#fff;--blue:#2456d6;--deep:#0e1a3c;--tint:#eef3fc;--pale:#dfe9fb;--lime:#a2faa3;
 --line:color-mix(in srgb,var(--deep) 12%,transparent);
---disp:"PP Editorial New",Georgia,serif;--head:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;
+--disp:"PP Neue Montreal","Helvetica Neue",Arial,sans-serif;--head:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;
 --ease:cubic-bezier(.16,1,.3,1);
 --px:clamp(20px,5.6vw,88px);--r:32px;--r2:16px}
 *,*::before,*::after{box-sizing:border-box}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* 1 first screen */
 .hero{position:relative;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(28px,5vw,80px);padding:110px var(--px) 72px;background:var(--blue);color:var(--card)}
-.hero h1{font:400 clamp(46px,6.8vw,110px)/.98 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.hero h1{font:500 clamp(42px,6vw,96px)/1 var(--disp);letter-spacing:-.035em;text-wrap:balance}
 .hero h1 span{display:block}
 .hero .sub{margin-top:28px;font:500 clamp(18px,1.6vw,23px)/1.4 var(--head);max-width:30ch}
 .hero .num{margin-top:40px;display:flex;align-items:center;gap:18px}
@@ -56,8 +56,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sec.tinted{background:var(--tint)}
 .lab{font:600 14px/1.2 var(--head);color:var(--blue)}
 .lab span{color:var(--ink3)}
-.sec h2{letter-spacing:-.015em;margin-top:14px;font:400 clamp(34px,4.5vw,68px)/1.04 var(--disp);max-width:20ch;text-wrap:balance}
-.sec.main h2{font-size:clamp(40px,5.6vw,86px)}
+.sec h2{letter-spacing:-.03em;margin-top:14px;font:500 clamp(30px,3.9vw,58px)/1.06 var(--disp);max-width:20ch;text-wrap:balance}
+.sec.main h2{font-size:clamp(36px,4.8vw,74px)}
 .lead{margin-top:18px;font:500 clamp(17px,1.4vw,20px)/1.45 var(--head);max-width:46ch;color:var(--ink2)}
 .lead b{font-weight:700;color:var(--ink)}
 .fact{margin-top:28px;font:500 16px/1.45 var(--head);color:var(--ink2)}
@@ -143,7 +143,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .arr{font:500 30px/1 var(--head);color:var(--blue)}
 .out{padding:clamp(22px,2.6vw,40px);border-radius:var(--r);background:var(--card);display:grid;gap:22px}
 .sw4{display:flex;flex-wrap:wrap;gap:6px}
-.sw4 button{min-height:44px;padding:0 16px;border-radius:999px;font:600 14px/1 var(--head);background:var(--tint);transition:background-color .2s,color .2s}
+.sw4 button{min-height:44px;padding:0 14px;border-radius:999px;font:600 14px/1 var(--head);background:var(--tint);transition:background-color .2s,color .2s}
 .sw4 button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 .outm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;min-height:230px}
 .outm img{width:170px;border-radius:14px}
@@ -151,15 +151,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .outm q{display:block;quotes:none;font:700 clamp(21px,2vw,30px)/1.25 var(--head);letter-spacing:-.01em;text-wrap:pretty}
 .outm small{display:block;margin-top:12px;font:600 14px/1.3 var(--head);color:var(--ink3)}
 
-/* 6 flow */
-.flow3{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.flow3 li{display:grid;grid-template-rows:230px auto;border-radius:var(--r2);overflow:hidden;background:var(--tint)}
-.flow3 .v{display:grid;place-items:center;padding:24px;background:var(--pale);overflow:hidden}
-.flow3 .v img{max-height:182px;width:auto;border-radius:10px;box-shadow:0 18px 34px -22px var(--deep)}
-.flow3 .v img.top{max-height:none;width:min(100%,300px);align-self:start;object-fit:cover;object-position:top;height:182px}
-.flow3 p{padding:18px 20px;font:600 17px/1.3 var(--head)}
-.flow3 li:first-child p{font-weight:700;color:var(--blue)}
 
+/* 6 the self-playing prototype */
+.proto{margin-top:44px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:var(--r);overflow:hidden;background:var(--tint)}
+.pst{position:relative;display:grid;place-items:center;padding:44px 24px;background:var(--pale)}
+.pvp{position:relative;width:min(100%,280px);aspect-ratio:412/844;overflow:hidden;border-radius:28px;background:var(--card);box-shadow:0 30px 56px -30px var(--deep),0 0 0 1px var(--line)}
+.pvp img{position:absolute;left:0;top:0;width:100%;max-width:none;opacity:0;transition:opacity .35s var(--ease)}
+.pvp img.on{opacity:1}
+.tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:color-mix(in srgb,var(--blue) 26%,transparent);border:2px solid var(--blue);opacity:0;pointer-events:none}
+.tap.go{animation:tap 1s var(--ease) forwards}
+@keyframes tap{0%{opacity:0;transform:scale(1.5)}35%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.1)}}
+.pctl{position:absolute;right:16px;top:10px;display:flex;gap:4px}
+.pctl button{min-height:44px;padding:0 10px;font:600 14px/1 var(--head);color:var(--blue)}
+.pls{padding:clamp(20px,2.6vw,40px);display:flex;flex-direction:column;justify-content:center}
+.pls p{font:600 13px/1.2 var(--head);color:var(--ink3);margin-bottom:10px}
+.pls button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:baseline;gap:2px 10px;padding:13px 0;border-top:1px solid var(--line);text-align:left;font:600 17px/1.3 var(--head);color:var(--ink3);transition:color .2s}
+.pls button i{font:600 13px/1 var(--head);font-style:normal}
+.pls button span{grid-column:2;display:none;font:500 16px/1.4 var(--head);color:var(--ink2)}
+.pls button span b{font-weight:700;color:var(--ink)}
+.pls button:hover{color:var(--ink)}
+.pls button[aria-pressed="true"]{color:var(--blue);font-weight:700}
+.pls button[aria-pressed="true"] span{display:block}
 /* 7 results */
 .score{margin-top:44px;width:100%;border-collapse:collapse;text-align:left}
 .score th{padding:0 18px 12px 0;font:600 13px/1.2 var(--head);color:var(--ink3);border-bottom:1px solid var(--line)}
@@ -179,7 +191,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .who div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font:500 16px/1.3 var(--head);color:var(--ink3)}
 .who b{font-weight:700;color:var(--ink);text-align:right}
 .end{padding:clamp(64px,8vw,120px) var(--px);background:var(--blue);color:var(--card)}
-.end h2{font:400 clamp(32px,4.4vw,68px)/1.04 var(--disp);max-width:18ch;text-wrap:balance}
+.end h2{letter-spacing:-.03em;font:500 clamp(32px,4.4vw,68px)/1.04 var(--disp);max-width:18ch;text-wrap:balance}
 .end .go{margin-top:28px;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--card);color:var(--ink);font:700 16px/1 var(--head)}
 .nextw{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .nextw a{display:grid;gap:12px}
@@ -189,10 +201,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nextw span{display:block;font:500 15px/1.35 var(--head);opacity:.86}
 .foot{padding:22px var(--px);font:500 14px/1.4 var(--head);color:var(--ink3)}
 
+/* content arrives one piece at a time; only when script runs and motion is allowed */
+.mo .rv > *{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*110ms)}
+.mo .rv.in > *{opacity:1;transform:none}
+
 @media (max-width:900px){
 .hero{grid-template-columns:1fr;padding-top:96px}
 .board{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dec,.stage,.msg,.flow3,.credit,.after,.nextw{grid-template-columns:1fr}
+.dec,.stage,.proto,.msg,.credit,.after,.nextw{grid-template-columns:1fr}
 .arr{transform:rotate(90deg);justify-self:center}
 .dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 .all7{grid-template-columns:1fr}
@@ -231,7 +247,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
   <figure>
     <img src="../img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy page, with a Share button and the line: 14 lakhs of future protection becomes useless if nominees can't access the policy.">
-    <dl class="pmr">
+    <dl class="pmr rv">
       <div><dt>Place</dt><dd>Beside the nominee</dd></div>
       <div><dt>Moment</dt><dd>Checking their life policy</dd></div>
       <div><dt>Reason</dt><dd>Their own cover amount</dd></div>
@@ -297,7 +313,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="sec tinted" id="decision">
   <p class="lab">The key decision <span>· Strategy</span></p>
   <h2>People weren't coming to Share Policy. So it went to them.</h2>
-  <ul class="dec">
+  <ul class="dec rv">
     <li><b>Chosen</b><span>Entry points first, inside what people already do.</span></li>
     <li class="alt"><b>Rejected</b><span>Banners and push: forced, easy to skip.</span></li>
     <li class="alt"><b>Second, not first</b><span>The flow: no use if nobody arrives.</span></li>
@@ -330,7 +346,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div><p>4 come to people <span>· at a moment</span></p><ul></ul></div>
     <div><p>3 wait for them <span>· same place, every visit</span></p><ul></ul></div>
   </div>
-  <dl class="dl">
+  <dl class="dl rv">
     <div><dt>Chose</dt><dd>A home card that changes after a few visits</dd></div>
     <div><dt>Over</dt><dd>One fixed card</dd></div>
     <div><dt>Because</dt><dd>A card seen again and again gets skipped</dd></div>
@@ -381,7 +397,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </div>
   <p class="fact"><b>Live in the app:</b> <span class="tbd" aria-label="to be added">—</span></p>
-  <dl class="dl">
+  <dl class="dl rv">
     <div><dt>Chose</dt><dd>Their own insurer and amount</dd></div>
     <div><dt>Over</dt><dd>A generic "share your policy" line</dd></div>
     <div><dt>Because</dt><dd>People connect with their own policy</dd></div>
@@ -403,18 +419,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="sec" id="flow">
   <p class="lab">The share flow <span>· UI</span></p>
   <h2>The flow starts filled in, and sharing can be undone.</h2>
-  <ol class="flow3">
-    <li><div class="v"><img src="../img/st_family.webp" alt="Family members already picked, one marked Shared"></div><p>People already picked</p></li>
-    <li><div class="v"><img class="top" src="../img/st_pdf.webp" alt="The report the family receives"></div><p>Report shown before sending</p></li>
-    <li><div class="v"><img class="top" src="../img/access_control.webp" alt="Access per policy, with a tick to take it back" loading="lazy"></div><p>Access taken back any time</p></li>
-  </ol>
-  <dl class="dl">
+  <div class="proto" id="proto">
+    <div class="pst">
+      <div class="pctl"><button type="button" id="ppp">Pause</button><button type="button" id="prp">Replay</button></div>
+      <div class="pvp" id="pvp"><span class="tap" id="tap"></span></div>
+    </div>
+    <div class="pls" id="pls"><p>From one tap on Home to taking access back. It plays by itself; tap a step to take over.</p></div>
+  </div>
+  <dl class="dl rv">
     <div><dt>Chose</dt><dd>People tagged from the policy</dd></div>
     <div><dt>Over</dt><dd class="tbd" aria-label="to be added">—</dd></div>
     <div><dt>Because</dt><dd>The user knows exactly whom to share with</dd></div>
     <div><dt>Cost</dt><dd class="tbd" aria-label="to be added">—</dd></div>
   </dl>
-  <details class="km"><summary>Know more: <b>the full flow, and the old one beside it</b></summary>
+  <details class="km"><summary>Know more: <b>every flow screen side by side, and the old flow</b></summary>
     <div class="kmb">
       <div class="kmg">
         <figure><img src="../img/share_selected.webp" alt="" loading="lazy"><figcaption>Pick people. Family pre-tagged.</figcaption></figure>
@@ -433,14 +451,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <h2>3.2x more people started sharing. A smaller share of them finished.</h2>
   <table class="score">
     <thead><tr><th>Goal</th><th>Measured by</th><th>Result</th><th>Status</th></tr></thead>
-    <tbody>
+    <tbody class="rv">
       <tr><td>More people start sharing</td><td data-l="Measured by">People entering the share flow</td><td data-l="Result">3.2x</td><td data-l="Status">Moved</td></tr>
       <tr><td>More people finish</td><td data-l="Measured by">Completed shares, and completion rate</td><td data-l="Result">2x · 46% to 29%</td><td data-l="Status">Mixed</td></tr>
       <tr><td>Each share reaches a new person</td><td data-l="Measured by"><span class="tbd" aria-label="to be added">—</span></td><td data-l="Result"><span class="tbd" aria-label="to be added">—</span></td><td data-l="Status">Not measured in this review</td></tr>
     </tbody>
   </table>
   <p class="fact">First 6 days, 30 Jul to 4 Aug 2025, against an estimated weekly average. <b>A direction, not proof of cause.</b></p>
-  <ul class="after">
+  <ul class="after rv">
     <li><b>Since then</b><span class="tbd" aria-label="to be added">—</span></li>
     <li><b>The cost of going wide</b>More people came in, and a smaller share finished. Why: <span class="tbd" aria-label="to be added">—</span></li>
     <li><b>What I learned</b><span class="tbd" aria-label="to be added">—</span></li>
@@ -461,7 +479,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <p class="lab">My part</p>
       <h2>I designed the entry-point strategy, the messages, the share flow, the report and access control.</h2>
     </div>
-    <dl class="who">
+    <dl class="who rv">
       <div><dt>Role</dt><dd><b>Senior product designer</b></dd></div>
       <div><dt>Team</dt><dd><b class="tbd" aria-label="to be added">—</b></dd></div>
       <div><dt>Time</dt><dd><b class="tbd" aria-label="to be added">—</b></dd></div>
@@ -474,7 +492,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <section class="end" id="next">
   <h2>Want to explore this further? I'd love to discuss.</h2>
   <a class="go" href="../../home/#contact">Get In Touch</a>
-  <div class="nextw">
+  <div class="nextw rv">
     <a href="../../home/work/kotak/"><img src="../img/work-kotak.webp" alt="" loading="lazy"><span><b>Kotak Bank</b><span>A scalable design language for digital banking</span></span></a>
     <a href="../../home/work/shoppers-stop/"><img src="../img/work-shoppers.webp" alt="" loading="lazy"><span><b>Shoppers Stop</b><span>A shopping experience that learns from every interaction</span></span></a>
     <a href="../../home/work/invesco/"><img src="../img/work-invesco.webp" alt="" loading="lazy"><span><b>Invesco Mutual Fund</b><span>Investing made simpler</span></span></a>
@@ -487,6 +505,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 (function(){
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function $(i){return document.getElementById(i)}
+if(!rm&&'IntersectionObserver' in window){document.documentElement.classList.add('mo');
+  var ro=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.25});
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){[].forEach.call(el.children,function(c,i){c.style.setProperty('--i',i)});ro.observe(el)});}
 
 /* 2: chalk drawings draw with the scroll, in order, and stay drawn. Nothing is pinned. */
 var board=$('board'),frames=[].slice.call(board.children),best=frames.map(function(){return 0});
@@ -542,6 +563,47 @@ if(rm){$('pp').textContent='Play'}
 else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){
   if(x.isIntersecting){if(auto&&!timer)play()}else{clearInterval(timer);timer=null}
 })},{threshold:.5}).observe($('stage'))}
+
+/* 6: the share flow, played from an entry point to access control. The reader can take over. */
+var P=[
+ {n:'Entry point',img:'home_term',q:'Home card.',a:'One tap opens the flow with this policy selected.',t:[55,67]},
+ {n:'Pick policies',img:'share_landing',q:'What should I share?',a:'All selected, a hint on each.',t:[50,95.5],sc:1},
+ {n:'Pick people',img:'share_selected',q:'Whom do I send it to?',a:'Family pre-tagged from the policy.',t:[11,23]},
+ {n:'Add details',img:'share_single',q:'How will they get it?',a:'WhatsApp, optional email, one sheet.',t:[50,50.5]},
+ {n:'Shared',img:'share_success',q:'Who else should have it?',a:'Offers the rest of the family, one tap each.'},
+ {n:'Manage access',img:'access_control',q:'Can I undo it?',a:'A tick per policy; untick to take it back.',t:[84,21.3]},
+ {n:'The family\u2019s report',img:'pdf_page1',q:'What will they see?',a:'Opens with three emergency steps.'}
+];
+var pvp=$('pvp'),tap=$('tap'),pb=[],pi=[],pc=-1,pauto=!rm,pt=[],pvis=false;
+P.forEach(function(x,i){
+  var im=document.createElement('img');im.src='../img/'+x.img+'.webp';im.alt=i?'':'The share flow, screen by screen';im.loading='lazy';pvp.insertBefore(im,tap);pi.push(im);
+  var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<i>'+(i+1)+'</i>'+x.n+'<span><b>'+x.q+'</b> '+x.a+'</span>';
+  b.addEventListener('click',function(){pstop();pshow(i)});$('pls').appendChild(b);pb.push(b);
+});
+function pclear(){pt.forEach(clearTimeout);pt=[];tap.classList.remove('go')}
+function pshow(i){
+  pclear();pc=i;var x=P[i];
+  pi.forEach(function(im,k){im.classList.toggle('on',k===i);im.style.transition='opacity .35s';im.style.transform='none'});
+  pb.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+  var wait=900;
+  if(x.sc&&!rm){wait=2300;pt.push(setTimeout(function(){var im=pi[i];im.style.transition='opacity .35s, transform 1.3s cubic-bezier(.45,0,.2,1)';im.style.transform='translateY('+(-(im.offsetHeight-pvp.clientHeight))+'px)'},700))}
+  else if(x.sc){pi[i].style.transform='translateY('+(-(pi[i].offsetHeight-pvp.clientHeight))+'px)'}
+  if(!pauto)return;
+  if(x.t){pt.push(setTimeout(function(){tap.style.left=x.t[0]+'%';tap.style.top=x.t[1]+'%';tap.classList.remove('go');void tap.offsetWidth;tap.classList.add('go')},wait));wait+=1000}
+  else wait+=1700;
+  pt.push(setTimeout(function(){if(i<P.length-1)pshow(i+1);else{pauto=false;$('ppp').textContent='Play'}},wait));
+}
+function pstop(){pauto=false;pclear();$('ppp').textContent='Play'}
+$('ppp').addEventListener('click',function(){if(pauto)pstop();else{pauto=true;$('ppp').textContent='Pause';pshow(pc>=P.length-1?0:Math.max(pc,0))}});
+$('prp').addEventListener('click',function(){pauto=!rm;$('ppp').textContent=pauto?'Pause':'Play';pshow(0)});
+if(rm){$('ppp').textContent='Play';pshow(0)}
+else if('IntersectionObserver' in window){pi[0].classList.add('on');pb[0].setAttribute('aria-pressed','true');pc=0;
+  new IntersectionObserver(function(en){en.forEach(function(e){
+    if(e.isIntersecting&&!pvis){pvis=true;if(pauto)pshow(pc)}
+    else if(!e.isIntersecting&&pvis){pvis=false;pclear()}
+  })},{threshold:.45}).observe($('proto'))}
+else pshow(0);
 
 /* 5: one message, four policy types */
 var M=[
