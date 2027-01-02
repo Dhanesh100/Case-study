@@ -26,6 +26,7 @@ built yet.
 | **4. The interactive test**: scroll, stop, turn back, tap him, go inside. A test, not the home page | [Open](https://dhanesh100.github.io/Case-study/home/v3/play/) | [`tools/interactive-walk/`](../tools/interactive-walk/) |
 | **5. The line version**: the same walk in an illustrated ink-line style, for review | [Open](https://dhanesh100.github.io/Case-study/home/v3/line/) · [all eight banners](screens/21-line-eight-banners.webp) · [banners opening](screens/22-line-banner-twists.webp) · [visitor choices](screens/23-line-visitor-options.webp) · [dancing](screens/24-line-dancing.webp) · [dance moves](screens/25-line-dance-moves.webp) · [character](screens/19-line-character-redrawn.webp) · [map](screens/20-line-map.webp) | [`home/v3/line/`](../home/v3/line/), made from [`tools/line-walk/`](../tools/line-walk/) |
 | **6. The painted page**: six places in full paintings. Not published yet | On Dhanesh's Mac only | `home/v3/walk/`, `tools/painted-man/`, `walking-man/painted/` |
+| **7. The new character**: the landing page around the man Dhanesh drew. For review | `home/v4/` · [picture](screens/27-new-character-walk.webp) | [`tools/ink-walk/`](../tools/ink-walk/) |
 
 Open the board on a laptop. On a phone the walk is cropped, and the phone version comes after the choices.
 

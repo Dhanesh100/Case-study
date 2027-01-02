@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhanesh Shetye, product designer: the walk</title>
+<meta name="description" content="Dhanesh Shetye, senior product designer in Mumbai. Scroll to walk with him past eight case studies.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"PP Eiko";src:url("../fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../fonts/PPNeueMontreal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+/* his own four colours, taken from the drawing */
+:root{--ink:#0d0c0f;--white:#fff;--blue:#0752b0;--yellow:#e7bd58;--skin:#dda270;--hair:#282828;--ink2:#3d3a42;--lime:#a2faa3;--pale:#eef3fc;--spblue:#1d47b8;--shade:rgb(13 12 15/.13);
+ --eiko:"PP Eiko",Didot,Georgia,serif;--pangram:"PP Pangram Sans","Helvetica Neue",Arial,sans-serif;--montreal:"PP Neue Montreal","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{color:var(--ink);font:400 17px/1.5 var(--montreal);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ul{margin:0}img{display:block}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:8px}
+#walk{position:relative}.view{position:fixed;inset:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.sc{position:absolute;left:0;top:0;height:810px;transform-origin:0 0}
+#far,#track{position:absolute;left:0;top:0;height:810px;will-change:transform}#far svg{display:block;overflow:visible}#far svg svg{-webkit-mask:linear-gradient(90deg,transparent,#000 var(--l,0px),#000 calc(100% - var(--r,0px)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--l,0px),#000 calc(100% - var(--r,0px)),transparent)}
+#ground{position:absolute;left:0;right:0;top:716px;height:400px}
+#man{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;will-change:transform}
+#tap{position:absolute;left:0;top:0;border:0;padding:0;background:none;cursor:pointer;border-radius:40px;-webkit-tap-highlight-color:transparent}
+.l{stroke:var(--ink);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}.w{fill:var(--white)}.b{fill:var(--blue)}.y{fill:var(--yellow)}.s{fill:var(--skin)}.h{fill:var(--hair)}.i{fill:var(--ink)}.m{stroke-width:10.5}.t{stroke-width:9}.shade{fill:var(--shade)}
+.abs{position:absolute}.eik{font:900 92px/.98 var(--eiko);letter-spacing:-.035em}
+#hi{left:72px;top:150px;width:720px}#hi p{margin-top:26px;max-width:480px;font-size:20px;line-height:1.45}
+/* the boards */
+.k{position:absolute;top:92px;width:740px}.k::before,.k::after{content:"";position:absolute;top:100%;height:120px;width:7px;border-radius:4px;background:var(--ink)}.k::before{left:90px}.k::after{right:90px}
+.k .in{display:block;position:relative;height:527px;text-decoration:none;border-radius:20px;transform-origin:50% 118%}
+.k img.full{width:100%;height:100%}
+.k .go{display:flex;align-items:center;justify-content:center;gap:10px;height:46px;margin-top:10px;border-radius:23px;background:var(--ink);color:var(--white);font:500 17px/1 var(--montreal)}
+.k .go svg{width:14px;height:14px;transition:transform .2s ease}@media (hover:hover){.k a:hover .go svg{transform:translate(2px,-2px)}}
+.k a{display:block;text-decoration:none;transform-origin:50% 120%;transition:transform .75s cubic-bezier(.2,1.35,.4,1),opacity .2s ease}
+.k:not(.up) a{transform:translateY(90px) rotate(-7deg) scale(.86);opacity:0}.k:not(.up)::before,.k:not(.up)::after{transform:scaleY(.5);transform-origin:bottom}.k::before,.k::after{transition:transform .5s ease}
+.k:focus-within a{transform:none;opacity:1}
+.flash::after{content:"";position:absolute;inset:0;border-radius:20px;background:var(--white);animation:fl .5s ease-out both;pointer-events:none}@keyframes fl{from{opacity:.85}to{opacity:0}}
+.g{display:grid;gap:9px;height:527px;width:740px;transform-origin:0 0}.g>*{position:relative;border-radius:20px;padding:26px;overflow:hidden}
+.g h2{font:600 39px/1.08 var(--pangram);letter-spacing:-.03em}.g .n{display:block;font:600 84px/.9 var(--pangram);letter-spacing:-.05em}.g .q{margin-top:8px;font:600 20px/1.2 var(--pangram);letter-spacing:-.01em}.g small{display:block;margin-top:10px;font:400 13.5px/1.35 var(--montreal)}.g .lab{font:500 16px/1.3 var(--montreal);margin-bottom:12px}
+.g img{position:absolute;border-radius:12px}
+#sp .g{grid-template:1fr 238px/1.18fr 1fr}#sp .g>:nth-child(1){background:var(--spblue);color:var(--white)}#sp .g>:nth-child(2){background:var(--lime)}#sp .g>:nth-child(3){grid-column:1/3;background:var(--pale)}
+#pp .g{grid-template:270px 1fr/1.25fr 1fr}#pp .g>:nth-child(1){background:var(--pale)}#pp .g>:nth-child(2){grid-row:1/3;grid-column:2;background:var(--blue)}#pp .g>:nth-child(3){background:var(--yellow)}
+#ab{top:150px;width:640px}#ab h2{font:600 46px/1.08 var(--pangram);letter-spacing:-.035em}#ab p{margin-top:18px;font-size:19px;line-height:1.45;max-width:560px}#ab b{font-weight:500}
+#bye{top:130px;width:780px}#bye ul{list-style:none;padding:0;margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}#bye li a{display:flex;align-items:center;height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:var(--white);text-decoration:none;font-weight:500}#bye li:first-child a{background:var(--blue)}
+@media (hover:hover){#bye li a:hover{text-decoration:underline}}
+header{position:absolute;z-index:5;left:0;right:0;top:0;height:76px;padding:0 32px;display:flex;align-items:center;gap:28px;font-weight:500;font-size:16px}header .logo{height:26px;width:60px;display:block}header nav{margin-left:auto;display:flex;gap:6px}header nav a{display:flex;align-items:center;height:44px;padding:0 12px;text-decoration:none}@media (hover:hover){header nav a:hover{text-decoration:underline}}
+#pl{color:var(--ink2)}#hint{position:absolute;z-index:4;right:32px;bottom:24px;font-weight:500;transition:opacity .3s ease}#hint.off{opacity:0}
+/* phones: the board above, him below */
+.ph .eik{font-size:50px}.ph #hi{left:20px;top:84px;width:340px}.ph #hi p{margin-top:16px;font-size:16.5px;max-width:330px}
+.ph .k{top:104px;width:348px}.ph .k .in{height:248px;border-radius:12px}.ph .k .g{transform:scale(.4703)}.ph .k::before,.ph .k::after{height:330px;width:5px}.ph .k::before{left:30px}.ph .k::after{right:30px}
+.ph #ab{top:92px;width:336px}.ph #ab h2{font-size:29px}.ph #ab p{font-size:16px;margin-top:12px}.ph #bye{top:92px;width:340px}.ph #bye ul{margin-top:18px;gap:8px}.ph #bye li a{height:46px;padding:0 18px}
+.ph #hint{left:20px;right:auto;bottom:12px}
+@media (max-width:700px){header{padding:0 20px;height:64px;gap:12px;font-size:15px}header nav a{padding:0 7px}#pl{display:none}}
+@media (prefers-reduced-motion:reduce){.k a,.k::before,.k::after{transition:none}.k:not(.up) a{transform:none;opacity:1}.flash::after{display:none}}
+</style>
+</head>
+<body>
+<main id="walk"><div class="view" id="view">
+ <header><a href="#top" aria-label="Dhanesh Shetye, start" data-to="0"><!--LOGO--></a><span id="pl"></span><nav aria-label="Main"><a href="#sp" data-to="sp">Work</a><a href="#ab" data-to="ab">About</a><a href="#bye" data-to="bye">Contact</a></nav></header>
+ <div class="sc" id="sc">
+  <div id="far" aria-hidden="true"></div><div id="ground"></div>
+  <div id="track">
+   <div class="abs" id="hi"><h1 class="eik">Crafting<br>User-Driven<br>Solutions</h1><p>Hey! I&rsquo;m Dhanesh, a senior product designer from Bombay. On my solo trips I walk 15 km a day. This page is one of those walks: scroll, and we&rsquo;ll pass my work on the way.</p></div>
+
+   <article class="k" id="sp"><a href="../../share-policy/v7/"><div class="in"><div class="g">
+     <div><p class="lab">CoverSure Share Policy, launched July 2025</p><h2>Right place. Right moment. Right reason to share.</h2></div>
+     <div><span class="n">3.2x</span><p class="q">more people started sharing in the first week</p><small>30 Jul to 4 Aug 2025, against the estimated weekly average before. Completion fell from 46% to 29%, the next problem to solve.</small></div>
+     <div><p class="lab" style="width:170px">Sharing now sits beside the nominee, on the user&rsquo;s own policy</p><img src="../../share-policy/img/el_nominee.webp" alt="The nominee row on a life policy, with a Share button" style="left:230px;top:20px;width:448px"></div>
+   </div></div><span class="go">Share Policy<!--ARROW--></span></a></article>
+
+   <article class="k" id="pp"><a href="../../?case"><div class="in"><div class="g">
+     <div><p class="lab">CoverSure Policy Portfolio, shipped 2026</p><h2 style="font-size:33px">The right next step for every user, from data CoverSure already had.</h2></div>
+     <div><img src="../v2/img/pp-risk.webp" alt="CoverRisk check card" style="left:40px;top:28px;width:242px"><img src="../v2/img/pp-life.webp" alt="₹1 Cr life cover offer" style="left:18px;top:380px;width:288px;background:var(--white)"></div>
+     <div><span class="n">1 in 3</span><p class="q">Portfolio visitors went on to start buying insurance</p><small>Last 30 days, December 2026. Portfolio had no path to buying before. Where each purchase started isn&rsquo;t recorded yet.</small></div>
+   </div></div><span class="go">Policy Portfolio<!--ARROW--></span></a></article>
+
+   <!--BENTOS-->
+
+   <section class="abs" id="ab"><h2>I&rsquo;ve designed digital products for 10+ years</h2><p>Now in insurance at CoverSure, and before that in banking, mutual funds, retail, real estate and streaming.</p><p><b>Fun fact:</b> I have a hereditary stammer. It makes my storytelling unique, and I&rsquo;ve learned every other way to get an idea across.</p><p><a href="https://drive.google.com/file/d/1t6k4iGsR7Wti509n0RL9tXD6VJzWaM1Q/view?usp=sharing" target="_blank" rel="noopener">See my resume</a></p></section>
+   <section class="abs" id="bye"><h2 class="eik">Hey! Let&rsquo;s<br>Work Together</h2><ul><li><a href="mailto:dhanesh.ns19@gmail.com">Email me</a></li><li><a href="https://www.linkedin.com/in/dhanesh-n-shetye-10/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://dribbble.com/Dhanesh10" target="_blank" rel="noopener">Dribbble</a></li><li><a href="https://www.figma.com/design/3juSNaBmkrk7Iz2D4rqSq0/Portfolio-Work-1?node-id=221-29228" target="_blank" rel="noopener">Figma</a></li></ul></section>
+  </div>
+  <svg id="man" aria-hidden="true"></svg><button id="tap" aria-label="Wave at Dhanesh"></button>
+ </div>
+ <p id="hint">Scroll to walk with me</p>
+</div></main>
+<script>
+/*HEAD*/
+/*MAN*/
+/*WORLD*/
+/*APP*/
+</script>
+</body>
+</html>

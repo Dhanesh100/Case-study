@@ -296,6 +296,35 @@ frame, and open sky behind each banner.
 - **On the beat:** the tempo of each track was measured, and the dancing follows the song's own clock. Dhaka has no steady beat, so it
   gets the slow sway.
 
+## 24. His own character, and a new landing page around it
+
+**20:13**, with his drawing of a man walking: black hair, white shirt with rolled sleeves, blue trousers with white cuffs, yellow backpack, a watch
+
+> Now create a person animation character based on this new character that I created. So this is a third or fourth version of a character. So now we are creating one more version of landing page, and in that version we are using this character as a main character. So can you create a animation around this ca- character on scroll?
+
+**Made:** a new version at `home/v4/` ([picture](screens/27-new-character-walk.webp)). His drawing is taken apart into a head, body, bag, arms and legs
+and moves with the scroll: he walks, runs when the scroll is fast, turns back, and stands when it stops. Then he photographs the case
+study in front of him, drinks water or looks at his watch. Tap him and he waves. All eight case studies stand on the way as boards, in six
+places drawn in flat tones without outlines. No Magnific and no AI image tool was used. The earlier versions are unchanged.
+
+## 25. The painted backgrounds behind his new character
+
+**20:22**, with two screenshots of the painted page: the station and the snow trek
+
+> this illustration background. You can use these backgrounds as well. Just create animation of this a character. So you can use the background of this previous one with the new ca- character that we develop.
+
+**Made:** a private test with the new character walking through the station and the snow. It is not in this public repo, because the
+paintings must stay private. The other four places wait for the original paintings.
+
+## 26. All six painted places, and a smaller man
+**2 Jan 2027, evening**, with the original paintings of all six places
+
+> You can pull out this background from GitHub as well, because we use this background in one more version as well. And also we use a transactions as well, so you can pull out from there, and as well as create that person height 40% smaller, because it's look too big in size compared to background and all those things.
+
+**How it was read:** "transactions" as transitions, the brushed edge between places in the line version.
+**Made:** a private page with his character walking through all six places and past all eight case studies. He is 40% smaller than in
+`home/v4/`. Each place ends in the brushed edge. The paintings are not on GitHub, so his uploads were used. Still private.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

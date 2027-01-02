@@ -1,0 +1,27 @@
+/* The places behind him: flat tones, no outlines, so the drawing and the boards stay in front.
+   Each place returns shapes for a stretch w wide, standing on y = 720. Colours: [sky, ground, far tone, near tone, accent]. */
+const R_=(x,y,w,h,c,r=0)=>`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${r}" fill="${c}"/>`,P_=(d,c)=>`<path d="${d}" fill="${c}"/>`,C_=(x,y,r,c)=>`<circle cx="${r1(x)}" cy="${y}" r="${r}" fill="${c}"/>`;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const PLACES={
+  city:{n:'Ghatkopar, Bombay',c:['#ffe7d1','#f4bd8d','#ffd6b3','#fbc598','#ff9a62'],d(w,c){let s=C_(w*.235+330,250,104,c[4]),r=rnd(7);
+    for(let x=-60;x<w;){const b=90+r()*90,h=170+r()*260;s+=R_(x,720-h,b,h,c[2]);if(r()<.5)s+=R_(x+b*.3,720-h-34,40,28,c[2],5)+R_(x+b*.3+6,720-h-8,5,10,c[2])+R_(x+b*.3+28,720-h-8,5,10,c[2]);x+=b+r()*26}
+    for(let x=-20;x<w;){const b=120+r()*90,h=90+r()*130;s+=R_(x,720-h,b,h,c[3]);for(let i=18;i<b-26;i+=34)for(let j=20;j<h-50;j+=40)s+=R_(x+i,720-h+j,16,20,c[2],2);x+=b+30+r()*90}
+    for(let i=0;i<5;i++){const x=w*.42+i*214;s+=R_(x,604,208,92,'#f6efe9',8)+R_(x,664,208,12,'#9b86d8')+R_(x+4,696,200,8,c[1]);for(const k of[14,92,170])s+=R_(x+k-2,622,26,70,'#9b86d8',3);for(const k of[46,68,124,146])s+=R_(x+k,624,18,26,'#ffd6b3',3)}return s}},
+  tea:{n:'The tea hills',c:['#ddf1e3','#c98f62','#bfe2c6','#93cc9f','#7cba8a'],d(w,c){let s=C_(w*.45,200,64,'#fff3c2')+P_(`M-400 720C-100 470 100 420 330 430S${w*.5} 330 ${w*.62} 340S${w*.9} 470 ${w+420} 720Z`,c[2]);
+    const hill=(x,b,h)=>{s+=P_(`M${x-b} 722Q${x} ${720-h*2} ${x+b} 722Z`,c[3]);for(let i=1;i<7;i++){const k=i/7;s+=`<path d="M${r1(x-b*(1-k*.13))} ${r1(722-k*6)}Q${x} ${r1(720-h*2*(1-k*.82))} ${r1(x+b*(1-k*.13))} ${r1(722-k*6)}" fill="none" stroke="${c[4]}" stroke-width="7" stroke-dasharray="26 7" stroke-linecap="round"/>`}};
+    for(let x=60,i=0;x<w+200;x+=430,i++)hill(x,380,[120,165,135][i%3]);for(let x=240;x<w;x+=520)s+=R_(x,470,9,140,'#7a9b6e')+C_(x+4,460,42,c[4])+C_(x-22,486,28,c[4])+C_(x+32,484,30,c[4]);return s}},
+  sea:{n:'Pamban Bridge, Rameshwaram',c:['#d7e8fa','#c3cad6','#a9cdef','#7faedb','#6b93c4'],d(w,c){let s=R_(-300,520,w+600,210,c[2]);for(const[x,y]of[[200,170],[w*.5,130],[w*.85,190]])s+=C_(x,y,44,'#fff')+C_(x+52,y-16,56,'#fff')+C_(x+112,y+4,40,'#fff')+R_(x-4,y+4,120,40,'#fff',20);
+    s+=R_(-300,470,w+600,16,c[4]);for(let x=-280;x<w+280;x+=96)s+=R_(x,486,26,90,c[4],3);
+    const m=w*.5;for(const k of[-1,1])s+=`<path d="M${m+k*8} 470L${m+k*190} 470L${m+k*150} 380L${m+k*40} 350L${m+k*8} 470M${m+k*40} 350L${m+k*70} 470L${m+k*95} 365L${m+k*130} 470L${m+k*150} 380" fill="none" stroke="${c[4]}" stroke-width="9" stroke-linejoin="round"/>`;
+    for(const x of[w*.14,w*.36,w*.72,w*.94])s+=P_(`M${x-70} 622Q${x} 634 ${x+78} 614Q${x+50} 658 ${x} 658Q${x-48} 656 ${x-70} 622Z`,'#fff')+P_(`M${x} 612L${x} 520Q${x+52} 560 ${x+54} 606Z`,'#ff9a62');for(let i=0;i<26;i++)s+=R_((i*317)%w,548+(i*53)%150,46,5,'#c4def6',3);return s}},
+  pink:{n:'Jaipur',c:['#ffeacb','#e9b06f','#fbc7a8','#f2a083','#fde3cf'],d(w,c){let s=C_(w*.24,210,78,'#ffc65a');s+=R_(-300,560,w+600,170,c[2]);for(let x=-290;x<w+300;x+=44)s+=R_(x,540,26,30,c[2],9);
+    const hm=m=>{for(let t=0;t<5;t++){const b=520-t*96,y=640-t*86;s+=R_(m-b/2,y-10,b,t?100:100,c[3]);const n=Math.round(b/52);for(let i=0;i<n;i++){const x=m-b/2+(i+.5)*b/n;s+=P_(`M${x-14} ${y+66}L${x-14} ${y+28}A14 15 0 0 1 ${x+14} ${y+28}L${x+14} ${y+66}Z`,c[4])+P_(`M${x-20} ${y-8}Q${x} ${y-36} ${x+20} ${y-8}Z`,c[3])}}s+=P_(`M${m-34} 290Q${m} 226 ${m+34} 290Z`,c[3])+R_(m-2,222,5,40,c[3])};
+    hm(w*.56);for(const[x,y,k]of[[w*.1,300,'#3f7fd0'],[w*.36,200,'#f2684a'],[w*.84,240,'#2fa37c']])s+=P_(`M${x} ${y}l34 44l-34 52l-34-52Z`,k)+`<path d="M${x} ${y+96}q-20 60 10 110" fill="none" stroke="${k}" stroke-width="3"/>`;return s}},
+  snow:{n:'A snow trek',c:['#dfe7f8','#f8faff','#c5d2f0','#a7b9e4','#fff'],d(w,c){let s='';const mt=(x,b,h,k)=>{const y=720-h;s+=P_(`M${x-b} 722L${x} ${y}L${x+b} 722Z`,k)+P_(`M${x} ${y}L${r1(x+b*.3)} ${r1(y+h*.3)}L${r1(x+b*.14)} ${r1(y+h*.25)}L${x} ${r1(y+h*.36)}L${r1(x-b*.13)} ${r1(y+h*.24)}L${r1(x-b*.3)} ${r1(y+h*.3)}Z`,'#fff')};
+    for(let x=-100,i=0;x<w+300;x+=360,i++)mt(x,330,[430,540,470][i%3],c[2]);for(let x=80,i=0;x<w+200;x+=470,i++)mt(x,300,[260,310,230][i%3],c[3]);
+    for(let x=-60,i=0;x<w+60;x+=170,i++){const h=[130,170,110,150][i%4];for(let j=0;j<3;j++)s+=P_(`M${x-46+j*9} ${722-j*h*.28}L${x} ${722-h+ -j*18}L${x+46-j*9} ${722-j*h*.28}Z`,'#7f9ccf')}
+    s+=P_(`M${w*.5} 722l70-110l74 110Z`,'#ff9a62')+P_(`M${w*.5+56} 722l16-60l22 60Z`,'#c9663a');return s}},
+  drive:{n:'Marine Drive, Bombay',c:['#ffdcd3','#cdb3dc','#f3bfd0','#c6a4d8','#ff8d5c'],d(w,c){const m=w*.52;let r=rnd(11),s=C_(m,500,128,c[4]);for(let x=-200;x<w+200;){const b=46+r()*60,d=Math.abs(x+b/2-m),h=d<230?0:50+r()*120+Math.min(110,d*.08);if(h)s+=R_(x,560-h,b-4,h+20,c[2]);x+=b}
+    s+=R_(-300,556,w+600,180,c[3]);for(let i=0;i<5;i++)s+=R_(m-118+i*19,576+i*25,236-i*38,9,c[4],5);for(let x=-280;x<w+300;x+=64)s+=P_(`M${x} 722l16-44l34-6l22 50Z`,'#a987c4');
+    for(let x=150;x<w;x+=560)s+=`<path d="M${x} 722Q${x+22} 560 ${x+6} 430" fill="none" stroke="#8f6fb0" stroke-width="13" stroke-linecap="round"/>`+[[-90,-10],[-70,40],[-20,-60],[60,-46],[96,0],[70,46]].map(([a,b])=>`<path d="M${x+6} 430Q${x+6+a*.55} ${430+b-26} ${x+6+a} ${430+b+10}" fill="none" stroke="#8f6fb0" stroke-width="13" stroke-linecap="round"/>`).join('');return s}}
+};
