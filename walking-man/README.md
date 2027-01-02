@@ -14,7 +14,8 @@ built yet.
 |---|---|
 | [`DISCUSSION.md`](DISCUSSION.md) | The whole conversation in order: Dhanesh's exact words, and what was answered or made each time |
 | [`IDEAS.md`](IDEAS.md) | Every idea, whose it was, and how far it has got |
-| [`screens/`](screens/) | 14 pictures of everything made so far |
+| [`node-board/`](node-board/) | One board of everything he does: moving, stopping, speaking, clothes, places, situations, and ten ways to lift it. His ideas in yellow, Claude's in white. Rebuild with `python3 node-board/build.py` after editing `board.html` or `board.js` |
+| [`screens/`](screens/) | 15 pictures of everything made so far |
 
 ## What has been made
 
@@ -65,6 +66,7 @@ Also open from before: should V3 replace the live home page, and are its card he
 6. The local dishes he remembers, and where he ate them.
 7. For Kotak, 32 million (on the page) or 32.7 million (on the card)?
 8. Any more painting styles he wants to try.
+9. Which cards on the [node board](node-board/) to keep, and the eight questions at its end (his real trip stories, and how he talks).
 
 ## To carry on from another computer or a new chat
 

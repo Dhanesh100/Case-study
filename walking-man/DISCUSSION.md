@@ -159,6 +159,25 @@ its card.
 
 **Made:** this folder.
 
+## 16. One board of everything he does, and what would lift it
+
+**11:44**
+
+> Now I wanted to work on painted walk option wood. Uh, so here on this, first you pull off everything I shared in information related to that information observation notes related to that walking thing on landing page homepage, so that different kind of things when he walk, what he will do, he changes dresses, if he stop then he, if someone stops scrolling, in that case he will eat something, drink water, or take a selfie, or take a photo of that project, something like that. So those kind of things he will do while doing. So like that, you create a different kind of gesture or things he can do while walking, while stop, or say something, or what kind of scenarios uh, he will he will go through, means what kind of situation, because I told a different situation and trips that I went till now. Apart from that, you can add you can go through everything and create one uh, node board. And apart from that, if you can add something that make that whole experience an elevate, so then do that as well. So take some references or think on that, and let me know like that what we can do to to elevate this experience more and more impactful, more stunning.
+
+**Read as:** "painted walk option wood" is the painted walk options board; "node board" is a connected map that also carries pictures.
+**New from him here:** he takes a selfie, and he says something.
+
+**Made:** [`node-board/`](node-board/), one board you can drag and zoom. [Picture](screens/15-node-board.webp)
+- Yellow cards are his ideas and white cards are Claude's. Every card has a number and a Keep button, and the kept list can be copied.
+- What he does with the scroll; five steps for when the scroll stops (looks, acts, speaks, sits and sketches, naps); 16 gestures;
+  11 places, each with clothes, what happens, what he does and a draft line; ideas for 8 more places he named; 12 situations.
+- Ten ways to lift it, each with a real reference. **My three picks:** the ending is the visitor's own sketchbook; the trip
+  leaves marks on him; he has his own mind when you stop.
+- No trips, dishes or stories were invented. The spoken lines are drafts for him to rewrite.
+
+**Asked him:** which cards to keep, and eight things only he knows (listed at the end of the board).
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

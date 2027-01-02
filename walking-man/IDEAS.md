@@ -8,6 +8,8 @@
 | **Drawn** | There is a picture on the board, but it isn't in the walk |
 | **Not drawn** | Only written down |
 
+**The [node board](node-board/) (2 Jan 2027) maps all of this as one picture and adds new gestures, lines, situations and ten ways to lift the experience. Nothing on it is chosen yet.** New from Dhanesh there: he takes a selfie, and he says something. Both are drawn on the board, not in the walk.
+
 ## The walk
 
 | Idea | From | State |

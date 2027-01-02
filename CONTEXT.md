@@ -4,7 +4,7 @@
 touching this repo, so Dhanesh does not have to explain it again. `PROJECT-LOG.md` is the
 chronological record of what happened. **This file is the standing brief.**
 
-Last updated: 2 January 2027 (home V3, the walk, §29; home walker, page and scroll transitions preview, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
+Last updated: 2 January 2027 (walking man node board, §30; home V3, the walk, §29; home walker, page and scroll transitions preview, §28; Share Policy: structure before interface, proposed in `share-policy/STRUCTURE.md`, §25; first screen rebuilt calmer and step 5 "Always there" rebuilt, 31 Dec, §25; V2 home "not that good", review V1, §27; rule page saved, audit §26) · current version: **V15**, the default (§24: V14's case study in the style of Dhanesh's other portfolio case studies, with motion, hover and opt-in sound on desktop) · V14 seven sections, one tab to the right (§23) · V13 five stages (§22) · V12 five beats (§19); imagery pass §21
 
 ---
 
@@ -2080,6 +2080,12 @@ and the cards are one thing. *"I don't want that the whole theme disturb the por
 
 **Claude's picks, not decided:** door A, map A, inside B, photos A, style A (watercolour), route B, ending A.
 
+**Node board (2 Jan 2027, `walking-man/node-board/`).** He asked for everything he had shared about the walker on one "node
+board", with new gestures, things he says, situations, and referenced ideas to make it more stunning. New asks from him: the
+walker **takes a selfie** and **says something**. The board keeps his ideas (yellow) apart from Claude's (white); every card
+has a number he can keep. Claude's three picks to lift it: the ending is the visitor's own sketchbook, the trip leaves marks
+on him, and he does more the longer the scroll stops. Spoken lines are drafts. Still nothing is built into `home/v3/`.
+
 **Rules for this work:**
 - **Magnific is used only after he says yes, each time.** *"without asking me, don't use magnific MCP here."* Nothing
   on the board used it or any other AI image tool; our own code paints it.
@@ -2087,4 +2093,4 @@ and the cards are one thing. *"I don't want that the whole theme disturb the por
 
 **Needed from him:** his picks; which tea hills; where the boat rides were; the trek's and the waterfall's names; the
 dishes he likes; a full-length photo or sketch for the walker; one or two wide photos per place, without other people's
-faces.
+faces; which node-board cards to keep; one real story per trip; two or three things he often says, for the walker's lines.
