@@ -2136,4 +2136,7 @@ faces.
   prompts and references: `walking-man/painted/`. All three are in `.git/info/exclude`. **Never force-add them.** Publish the page
   only after he says yes, and never publish `walking-man/painted/`.
 - Read `tools/painted-man/README.md` before changing it. Dhanesh supplies every picture; Claude writes the prompts, checks and builds.
-- It is not connected to the case studies yet, and the live home page is unchanged.
+- **His bento cards stand along the walk (2 Jan 2027)** as painted boards, each a link to its case study. Order: Share Policy and
+  Policy Portfolio in Mumbai, ICICI in the tea hills, Invesco and Kotak at Pamban, Shoppers Stop in Jaipur, Kingdom in the snow,
+  Shapoorji at Marine Drive. Policy Portfolio's bento card is new, made from words and screens already on `home/v3`; he has not
+  approved it yet. The live home page is unchanged.
