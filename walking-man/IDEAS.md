@@ -53,6 +53,7 @@
 |---|---|---|
 | The visitor can click the walking man | Dhanesh | **Works** in the interactive test: he waves and asks where to go |
 | A click takes him inside | Dhanesh | **Works** in the interactive test, for Shoppers Stop |
+| Tap him and he waves | Claude | **Works** in the interactive test and the line version |
 | The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
 
 ## Clothes ([picture](screens/10-clothes.webp))
@@ -126,6 +127,8 @@ Stop.
 | Watercolour · brush strokes | Dhanesh | **Works** |
 | Cut paper, from the poster he sent | Dhanesh | **Works** |
 | Ink and wash | Claude | **Works** |
+| Illustrated line: a broken ink line, flat colour off the line, soft washes ([picture](screens/15-line-walk.webp)) | Dhanesh, from eleven references | **Works** as its own version, `home/v3/line/` |
+| His key poses drawn or corrected by Dhanesh | Claude | His choice |
 | Dhanesh paints the places by hand, and they are scanned in | Claude | His choice |
 
 ## Places he has been

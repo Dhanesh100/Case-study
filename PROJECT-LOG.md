@@ -1550,3 +1550,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   Shoppers Stop card takes him inside. Built in code, not video, because everything depends on what the visitor does.
 - V3, the options board and the live home page are unchanged. Dhanesh has not chosen the final options. Sources:
   `tools/interactive-walk/`.
+
+## 2 Jan 2027 — Line walk: one more version to review
+
+- New page at `home/v3/line/`, `noindex`: the same walk in an illustrated ink-line style, from eleven references Dhanesh sent.
+  The character, six outfits, five stopping actions and six places are drawn in code.
+- Checked: 60 fps on a laptop screen, no errors, phone width, reduced motion, keyboard, and every local link.
+- Added to `walking-man/` as discussion 17 and style option E. See CONTEXT §32.

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The line walk — one more version</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"PP Eiko";src:url("../../fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#17151a;--ink2:#45424b;--ink3:#6b6872;--paper:#fbf7ee;--sun:#ffc52e;--sp:#2456d6;--sp-soft:#dbe4fa;--pp:#eef3fc;--lime:#a2faa3;--white:#fffdf8;
+ --eiko:"PP Eiko",Didot,Georgia,serif;--pangram:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--montreal:"PP Neue Montreal",-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--montreal);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sp);outline-offset:3px;border-radius:8px}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.sc{position:absolute;left:0;top:0;height:810px;transform-origin:0 0}
+.w,.ly{position:absolute;left:0;top:0;height:810px;will-change:transform}
+.w{width:9920px}
+.ly{display:block;overflow:visible}
+.pl-c{position:absolute;inset:0}
+/* the pen: lines draw, then colour goes in */
+.l,.i{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.i{stroke-width:3;stroke-dasharray:1 1.1}
+.o .i{stroke-dashoffset:1.02;opacity:0;transition:stroke-dashoffset var(--d) cubic-bezier(.45,.1,.3,1),opacity .01s linear}
+.o.on .i{stroke-dashoffset:0;opacity:1}
+.o.done .i{stroke-dasharray:none}
+.cg{opacity:0;transition:opacity .45s ease calc(var(--d)*.55)}
+.o.on .cg{opacity:1}
+.b{clip-path:inset(-5% 105% -5% -5%);transition:clip-path var(--d) cubic-bezier(.3,.1,.2,1)}
+.b.on{clip-path:inset(-5% -5% -5% -5%)}
+.roll{transform:translateX(900px);transition:transform 1.9s cubic-bezier(.1,.7,.2,1)}
+.roll.on{transform:none}
+.me-p .me{opacity:0;transform-box:fill-box}
+.person{opacity:0;transition:opacity .35s ease .2s}.person.on{opacity:1}
+.km{font:700 14.5px var(--montreal);text-anchor:middle;fill:var(--ink)}
+.bd{font-family:var(--montreal),"Kohinoor Devanagari",sans-serif;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.o text{opacity:0;transition:opacity .3s ease calc(var(--d)*.7)}.o.on text{opacity:1}
+/* words and cards */
+.abs{position:absolute}
+.eik{font:900 82px/.98 var(--eiko);letter-spacing:-.02em;text-transform:uppercase}
+#hi{left:96px;top:96px;width:620px}#hi.sm{left:0;width:334px}#hi.sm .eik{font-size:47px}
+.eik.end{text-transform:none}.eik.end span{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%)}
+.go,.ph,#say a{text-decoration:none}.go::after{content:"";position:absolute;inset:0;z-index:2;border-radius:24px}.go:focus-visible{outline:0}.go:focus-visible::after{outline:4px solid var(--ink);outline-offset:-8px}
+@media (hover:hover){#say a:hover,.ph:hover p{text-decoration:underline;text-underline-offset:4px}}
+.meta{font:500 14px/1.3 var(--montreal)}
+.h3{margin-top:10px;font:600 29px/1.1 var(--pangram);letter-spacing:-.025em}
+.h4{margin-top:8px;font:600 44px/1.06 var(--pangram);letter-spacing:-.03em}
+.k{position:absolute;top:92px;height:414px;border-radius:24px}
+.k .in{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:var(--c);clip-path:inset(0 100% 0 0 round 24px);transition:clip-path .8s cubic-bezier(.35,.1,.2,1) .35s}
+.k.on .in{clip-path:inset(0 0 0 0 round 24px)}
+.k .fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.kt{padding:28px 0 0 30px;width:414px}
+.bdy{margin-top:11px;font:400 15px/1.45 var(--montreal)}
+.res{display:flex;gap:14px;margin-top:16px}
+.res .n{font:500 56px/.86 var(--pangram);letter-spacing:-.05em;white-space:nowrap}
+.res .lb{display:block;font:600 15.5px/1.3 var(--pangram)}
+.res small{display:block;margin-top:4px;font:400 12.5px/1.38 var(--montreal)}
+.spk{--c:var(--sp);color:var(--white)}.spk .meta,.spk .bdy,.spk small{color:var(--sp-soft)}.spk .n{color:var(--lime)}
+.ppk{--c:var(--pp)}.ppk .meta{color:var(--ink3)}.ppk .bdy,.ppk small,.cp{color:var(--ink2)}.ppk .n{color:var(--sp)}
+.why{position:absolute;left:470px;top:26px;width:430px;list-style:none;padding:0}
+.why li{display:grid;grid-template-columns:92px 1fr;padding:9px 0;font:600 18px/1.3 var(--pangram)}
+.why li+li{border-top:1px solid rgba(255,255,255,.28)}
+.why span{font:500 14px/23px var(--montreal);color:var(--sp-soft)}
+.ui{position:absolute;border-radius:12px;overflow:hidden;background:var(--white)}.ui img{width:100%;height:auto}
+.cp{position:absolute;font:500 13px/1.32 var(--montreal)}
+#gone{position:absolute;left:0;top:0;width:58px;height:100%;background:var(--white);opacity:0;transition:opacity .2s ease}#gone.on{opacity:1}
+.hab{position:absolute;width:318px;padding:18px 20px 19px;border-radius:18px;background:var(--white);opacity:0;transform:translateY(14px);transition:opacity .35s ease .3s,transform .5s cubic-bezier(.2,.9,.3,1.1) .3s}
+.hab.on{opacity:1;transform:none}
+.hab i{font:900 26px/1 var(--eiko);font-style:normal}.hab b{display:block;margin-top:6px;font:600 18.5px/1.2 var(--pangram);letter-spacing:-.015em}.hab p{margin-top:6px;font:400 14px/1.4 var(--montreal);color:var(--ink2)}
+.hab svg,.ph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ph{position:absolute;width:128px;padding:7px 7px 0;background:var(--white);transform-origin:50% -8px;opacity:0;transition:opacity .4s ease,rotate .8s cubic-bezier(.2,1.6,.4,1)}
+.ph.on{opacity:1;rotate:var(--r)}
+.ph span{display:block;height:80px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ph p{padding:6px 0 7px;font:500 12.5px/1.2 var(--montreal);text-align:center}
+.fall{position:absolute;overflow:hidden;top:72px;height:670px;opacity:0;transition:opacity .8s ease}.fall.on{opacity:1}
+.fall i{position:absolute;left:0;right:0;top:-742px;height:1484px;animation:fall .75s linear infinite}
+.fall.sn i{animation-duration:12s}
+.view:not(.live) .fall i{animation-play-state:paused}
+@keyframes fall{to{transform:translate3d(0,742px,0)}}
+#him{position:absolute;left:0;top:0;width:9920px;height:810px;overflow:visible;pointer-events:none}
+#him .c{opacity:var(--co,1)}
+#tap{position:absolute;left:0;top:0;width:96px;height:240px;border:0;padding:0;background:none;cursor:pointer;border-radius:30px;-webkit-tap-highlight-color:transparent}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.8;background:url("img/grain.webp") 0 0/320px 320px}
+.fh{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:22px;padding:0 32px 0 44px;z-index:9}
+.fh .logo{width:55px;height:24px}
+.fh span{margin-left:auto;font:500 15px/1 var(--montreal)}
+.fh a{font:500 15px/1 var(--montreal)}
+.hint{position:absolute;left:96px;top:480px;font:500 15px/1.4 var(--montreal);color:var(--ink2);transition:opacity .3s ease}.hint.off{opacity:0}
+/* the character, close up */
+main{max-width:1360px;margin:0 auto;padding:96px 40px 120px}
+.bh2{font:600 clamp(28px,2.7vw,40px)/1.1 var(--pangram);letter-spacing:-.03em}
+.sub{margin-top:10px;max-width:620px;color:var(--ink2)}
+.cast,.gs{display:grid;gap:36px 14px;margin:36px 0 104px}
+.cast{grid-template-columns:repeat(6,1fr)}.gs{grid-template-columns:repeat(5,1fr)}
+.cast svg,.gs svg{display:block;width:100%;height:auto;overflow:visible}
+.cast b,.gs b{display:block;margin-top:12px;font:600 17px/1.28 var(--pangram)}
+.cast span,.gs span{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--ink2)}
+@media (max-width:860px){main{padding:64px 20px 80px}.cast,.gs{grid-template-columns:repeat(2,1fr)}.fh{padding:0 16px;gap:14px}.fh span{display:none}.fh a{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.fall i{animation:none}.o .i,.cg,.b,.roll,.person,.o text,.k .in,.hab,.ph,.fall{transition:none}}
+</style>
+</head>
+<body>
+<div id="walk"><div class="view" id="view">
+ <div class="sc" id="sc">
+  <div id="world" aria-hidden="true"></div>
+  <div class="grain"></div>
+  <div class="w" id="wfx" aria-hidden="true"></div>
+  <div class="w" id="wcd">
+   <div class="abs" id="hi"><h1 class="eik">Crafting<br>User-Driven<br>Solutions</h1><p style="margin-top:16px;max-width:430px;font:500 16.5px/1.46 var(--montreal)">Hey! I&rsquo;m Dhanesh, a senior product designer from Bombay. On my solo trips I walk 15 km a day. This page is one of those walks: scroll, and we&rsquo;ll pass my work on the way.</p></div>
+
+   <article class="k spk" data-x="1500" style="left:1500px;width:930px"><div class="in"><div class="kt"><p class="meta">Share Policy · launched July 2025</p><h2 class="h3"><a class="go" href="../../../share-policy/v7/">Right place. Right moment. Right reason to share.</a></h2><p class="bdy">People can send their insurance to family, but they didn&rsquo;t find it. I designed where it shows up, what it says and the share flow.</p><div class="res"><b class="n">3.2x</b><span><span class="lb">more people started sharing in the first week</span><small>30 Jul to 4 Aug 2025, against the estimated weekly average before. Completion fell from 46% to 29%, the next problem to solve.</small></span></div></div>
+    <ul class="why"><li><span>Moment</span>Checking their life policy</li><li><span>Place</span>Beside the nominee</li><li><span>Reason</span>Their own ₹14 lakhs</li></ul>
+    <div class="ui" style="left:470px;top:192px;width:430px"><img src="../../../share-policy/img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy, with a Share button"></div></div></article>
+
+   <article class="k ppk" data-x="2740" style="left:2740px;width:970px"><div class="in"><div class="kt"><p class="meta">Policy Portfolio · shipped 2026</p><h2 class="h3" style="font-size:27px"><a class="go" href="../../../?case">The right next step for every user, from data CoverSure already had.</a></h2><p class="bdy">A set of rules reads what each user told us and saved, and decides what Portfolio shows them next.</p><div class="res"><b class="n">1 in 3</b><span><span class="lb">Portfolio visitors went on to start buying insurance</span><small>Last 30 days, December 2026. Portfolio had no path to buying before. Where each purchase started isn&rsquo;t recorded yet.</small></span></div></div>
+    <div class="ui" style="left:452px;top:26px;width:206px"><img src="../../v2/img/pp-add.webp" width="720" height="788" alt="Add your policy card"></div>
+    <div class="ui" style="left:678px;top:26px;width:174px"><img src="../../v2/img/pp-risk.webp" width="708" height="922" alt="CoverRisk check card"></div><p class="cp" style="left:866px;top:28px;width:92px">Three people, three different next steps</p>
+    <div class="ui" id="life" style="left:452px;top:276px;width:372px"><img src="../../v2/img/pp-life.webp" width="744" height="236" alt="₹1 Cr life cover offer, with an umbrella"><i id="gone"></i></div></div></article>
+
+   <div class="abs" style="left:4060px;top:200px"><p style="font:500 17px/1.3 var(--montreal)">Before CoverSure</p><h2 class="h4" style="width:520px">Retail, mutual funds and banking</h2></div>
+
+   <article class="k" data-x="5190" style="left:5190px;width:594px;height:418px;--c:transparent"><div class="in"><a class="go" href="../../work/shoppers-stop/"><img src="../ideas/img/b-ss.webp" width="594" height="418" alt="Shoppers Stop: a dynamic personalised system that evolves with every interaction. 800+ trusted brands, 40M+ users."></a></div></article>
+
+   <div class="abs" style="left:6530px;top:96px"><p style="font:500 17px/1.3 var(--montreal)">How I work</p><h2 class="h4" style="width:380px;font-size:34px">Three habits you can check in the case studies</h2></div>
+   <div id="habs"></div>
+
+   <div class="abs" style="left:8650px;top:84px"><h2 class="eik end" style="font-size:78px">Hey! Let&rsquo;s<br><span>Work Together</span></h2></div>
+   <div class="abs" style="left:9560px;width:230px;top:86px;font:600 23px/1.56 var(--pangram);text-align:right" id="say"><a href="mailto:dhanesh.ns19@gmail.com">Email</a><br><a href="https://www.linkedin.com/in/dhanesh-n-shetye-10/">LinkedIn</a><br><a href="https://dribbble.com/Dhanesh10">Dribbble</a><br><a href="https://www.figma.com/design/3juSNaBmkrk7Iz2D4rqSq0/Portfolio-Work-1?node-id=221-29228">Figma</a></div>
+   <div id="prints"></div>
+   <svg id="him" aria-hidden="true"></svg>
+   <button id="tap" aria-label="Wave at him"></button>
+  </div>
+ </div>
+ <p class="hint" id="hint">Scroll to walk, scroll fast to run. Stop and see what he does.</p>
+ <div class="fh"><!--LOGO--><span id="pl"></span><a href="../ideas/">The painted version</a></div>
+</div></div>
+
+<main>
+ <h2 class="bh2">What he wears</h2>
+ <p class="sub">Keep scrolling: they walk with you, so you can see how the line and the clothes move.</p>
+ <div class="cast" id="cast"></div>
+ <h2 class="bh2">What he does when you stop</h2>
+ <div class="gs" id="gs"></div>
+</main>
+<script>
+/*MAN*/
+/*WORLD*/
+/*APP*/
+</script>
+</body>
+</html>

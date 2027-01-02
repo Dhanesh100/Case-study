@@ -176,6 +176,26 @@ interrupt any of it. It follows Claude's picks for the card, the door and the st
 **Also tried:** a free image model on his own Mac (FLUX.2 klein). It painted a man with the cap and bag from the side, and a
 Ghatkopar street. Neither is in the page yet.
 
+## 17. One more version, in an illustrated line style
+
+**16:22**, with eleven style references and two screenshots of the board's snow scene
+
+> In this similar kind of version, create one more version and apply this kind of character and background styling. It will use as a one more version to review. So try this kind of styling for that walking person and backgrounds. I think we can create this in Claude as well. So let me know, can you create this kind of styling in Claude or not, because I want that kind of flow in the character that they create.
+
+**What the references share:** a thick ink line that breaks in places, a long natural body in loose clothes, flat colour that
+sits slightly off the line, big soft patches of colour, a long flat shadow, and a lot of empty paper. They include "No Coffee
+No Life" by zola, "Sunday" by mutedmen and "New Collection" by ELVEN_W. The pictures belong to those artists, so they are
+described here and not saved in this public folder.
+
+**Answered:** yes, Claude can make this style, drawn in code. The character is our own, not a copy of theirs. The limit: a
+figure drawn in code doesn't have one illustrator's personal hand. If Dhanesh sketches or corrects the key poses, they can
+replace the code-drawn ones.
+
+**Made:** the line version at `home/v3/line/` ([picture](screens/15-line-walk.webp), [the character](screens/16-line-character.webp)).
+It is the same walk, places and cards as the board. New in this one: his feet stay planted on the ground, the clothes change by
+fading to line and filling with the new colours, people stand at some of the places, footprints appear only behind him, and the
+cards open their case studies. Magnific was not used.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

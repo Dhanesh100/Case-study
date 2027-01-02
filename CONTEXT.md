@@ -2095,3 +2095,16 @@ faces.
   Shoppers Stop card takes him inside. Built in code, not video, because everything depends on what the visitor does.
 - V3, the options board and the live home page are unchanged. Dhanesh has not chosen the final options. Sources:
   `tools/interactive-walk/`.
+
+---
+
+## 32 · Line walk: one more version to review · 2 January 2027
+
+- New page at `home/v3/line/`, `noindex`. Same walk, places, cards and numbers as the painted board (§30), in an illustrated
+  ink-line style he asked for with eleven references. Sources: `tools/line-walk/`. V3, the board and the live home page are
+  unchanged.
+- What he wants from the references is **the flow of the character**: a broken thick line, a long natural body, loose clothes,
+  flat colour off the line, soft washes, lots of paper.
+- The references are other artists' work. Describe them, don't save them in this public repo, and don't copy their characters.
+- It is drawn in code. No Magnific, no AI images.
+- It adds option **E** to the style choice in `walking-man/README.md`. He has not chosen yet.
