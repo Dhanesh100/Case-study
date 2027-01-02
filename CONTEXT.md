@@ -2154,3 +2154,4 @@ faces.
 - The live home page, V2, V3 and the line, painted and test versions are unchanged. Not chosen as the home page yet.
 - Desktop first. On phones it works, with the board above him.
 - **He wants the painted backgrounds (§33) behind this character** (2 Jan 2027). That version is private and its sources stay out of this repo.
+  He wants the man 40% smaller there, because he looked too big against the paintings, and the brushed edge from the line version between places.

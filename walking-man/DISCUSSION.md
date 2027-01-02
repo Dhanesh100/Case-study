@@ -316,6 +316,15 @@ places drawn in flat tones without outlines. No Magnific and no AI image tool wa
 **Made:** a private test with the new character walking through the station and the snow. It is not in this public repo, because the
 paintings must stay private. The other four places wait for the original paintings.
 
+## 26. All six painted places, and a smaller man
+**2 Jan 2027, evening**, with the original paintings of all six places
+
+> You can pull out this background from GitHub as well, because we use this background in one more version as well. And also we use a transactions as well, so you can pull out from there, and as well as create that person height 40% smaller, because it's look too big in size compared to background and all those things.
+
+**How it was read:** "transactions" as transitions, the brushed edge between places in the line version.
+**Made:** a private page with his character walking through all six places and past all eight case studies. He is 40% smaller than in
+`home/v4/`. Each place ends in the brushed edge. The paintings are not on GitHub, so his uploads were used. Still private.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

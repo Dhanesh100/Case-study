@@ -1587,3 +1587,4 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   phone width, keyboard, reduced motion (still poses that change every four beats), all links. Not checked by ear.
 - Dhanesh drew his own walking man and asked for a landing page version around him. Built `home/v4/` from `tools/ink-walk/`.
   Checked: 60 fps while scrolling, walk, run, turn and stops, 1440 and 390 wide, reduced motion, keyboard, every case study link.
+- The painted version of that page now has all six places, a man 40% smaller and brushed edges between places. It is private, so no files are here.
