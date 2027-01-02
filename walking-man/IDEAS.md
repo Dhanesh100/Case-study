@@ -65,6 +65,9 @@
 | The visitor changes his clothes, and gives him an umbrella, chai or a bag ([picture](screens/23-line-visitor-options.webp)) | Dhanesh | **Works** in the line version |
 | The visitor asks for a lift at any time | Dhanesh | **Works** in the line version: it takes him to the next project |
 | A skateboard | Dhanesh | **Works** in the line version |
+| A switch to make him dance to any song, like ordinary people dance ([picture](screens/24-line-dancing.webp), [moves](screens/25-line-dance-moves.webp)) | Dhanesh | **Works** in the line version: nine moves, a different set for each song |
+| The people around him dance with him | Dhanesh | **Works** in the line version |
+| Every fourth round everybody does the same step together | Claude | **Works** in the line version |
 | The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
 
 ## Clothes ([picture](screens/10-clothes.webp))

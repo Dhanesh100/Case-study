@@ -277,6 +277,25 @@ Jaipur, and thermals on winter treks.
 **Does a banner merge with the city?** No, in the screens checked. Three things keep them apart: flat backgrounds, a dark
 frame, and open sky behind each banner.
 
+## 23. He dances, and the people around him join in
+
+**About 19:50**
+
+> In option we can give user he can dance as well, create any switch on any song and give option to dance, and also people around him also dance with him. If people around him, so they can also dance with him on that song. So those dance are like a normal people are like a dancing type. It will be a fun.
+
+**Made:** ([dancing in six places](screens/24-line-dancing.webp), [every move, beat by beat](screens/25-line-dance-moves.webp))
+
+- **A Dance switch** next to the music player. It works with every song, and starts the music if none is playing.
+- **He turns to face you and dances** whenever he stands still. Scroll and he walks on; stop and he dances again. Pausing the music
+  ends the dance.
+- **People join in, the nearest first:** people in the street, shopkeepers behind their counters, the woman in her window, tea
+  pickers, walkers. Older people dance more gently, children jump, people who sit move their shoulders and hands.
+- **Nine ordinary moves**, not a stage routine: side step, bhangra, the light bulb, street procession, garba clap, thumka, the twist,
+  how children jump, a slow sway. Each song has its own set. Everyone does their own thing, and every fourth round they all do the
+  same step together.
+- **On the beat:** the tempo of each track was measured, and the dancing follows the song's own clock. Dhaka has no steady beat, so it
+  gets the slow sway.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

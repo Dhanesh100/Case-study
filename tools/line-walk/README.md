@@ -10,6 +10,7 @@ Sources for the line version at `home/v3/line/`. That page is generated: change 
 | `world.js` | The drawing helpers, and the six places |
 | `ride.js` | The bike, auto, scooty and cycle, their drivers, and where there is a road |
 | `people.js` | Carts, trees, cats, things to jump, and everyone he passes |
+| `dance.js` | The dance moves, and which song uses which |
 | `sound.js` | Sounds of each place, steps and the music player. Licences are in `SOUNDS.md` |
 | `audio.py` | Cuts the sound files from the downloaded recordings |
 | `app.js` | The walk: scroll, stops, banners opening, the "Clothes and lifts" panel, clothes changes, the paper plane, the umbrella, the label, the map |
@@ -31,6 +32,10 @@ Don't add an ink stroke to a single arm or wheel.
 
 **Banners.** Each is a `.k` in `page.html`: `data-tw` is how it opens (`fold`, `louvre`, `slats`, `spin`), `data-x` is where he is when he
 faces it. `board()` draws its steel frame. To move one, change its `left`, its `data-x`, its `board()` and the lift stops in `STOPS`.
+
+**Dancing.** A move in `MOVES` is a function of the beat. `STYLE` gives each song four moves; the first is the one everybody does
+together. `b` in `TRACKS` is the measured tempo, and every track's first beat is at 0 s: measure both for a new track. Everyone drawn
+in the scenery is listed in `PEO` by `reg_()` in `man.js`, and `crowd()` in `app.js` redraws the ones on screen while they dance.
 
 **Visitor choices.** `ME` in `app.js` holds the clothes, what he carries, and the skateboard. `ask()` starts a lift by scrolling the page to
 the next stop, and `letGo()` ends it when the visitor scrolls.

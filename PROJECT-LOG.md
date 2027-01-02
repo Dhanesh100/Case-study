@@ -1577,3 +1577,11 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - All done in `home/v3/line/`. New images: Invesco, Shapoorji Pallonji and Kingdom OTT banners. See discussion 22 and CONTEXT §32.
 - Checked: all eight banner links, keyboard, phone width, reduced motion, sound levels in every place, no script errors, and 60 fps in all
   six places with one or two short hitches in the snow and at Marine Drive. Sound was measured, not checked by ear.
+
+## 2 Jan 2027 — Line walk: dancing
+
+- Dhanesh asked for a switch to make him dance to any song, with the people around him dancing too, the way ordinary people dance.
+- Added to `home/v3/line/`: a Dance switch beside the music player, nine moves, a set for each song, and everyone on screen joining in.
+  See discussion 23 and CONTEXT §32.
+- Checked: the dancing stays within about 0.06 of a beat of the song, no jumps between frames in any song, 60 fps with 11 people dancing,
+  phone width, keyboard, reduced motion (still poses that change every four beats), all links. Not checked by ear.

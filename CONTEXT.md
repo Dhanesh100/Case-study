@@ -2110,6 +2110,8 @@ faces.
 - **Every project has its bento banner on the walk**, eight in all, and each must be easy to tell from the city behind it. They fold,
   turn or spin open once as he gets near.
 - **The visitor can change him:** clothes, what he carries, a skateboard, and a lift on request. "Clothes and lifts", bottom right.
+- **A Dance switch works with every song.** He dances like an ordinary person, not a performer, and the people around him join in, on
+  the beat of the track.
 - **The story must stay:** a pencil sketch that fills with colour once at the start (then always full colour), sunrise to night, he uses the cards, he walks through
   Shoppers Stop, and a map of the whole walk.
 - Three lines on the page were drafted from his messages and are not confirmed: lungi in the south, printed shirt and lassi in

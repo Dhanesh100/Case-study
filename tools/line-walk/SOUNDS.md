@@ -11,7 +11,7 @@ Converted from MP3 to AAC, 80 kbps. The credit on the page must stay.
 | `dhaka.m4a` | Dhaka | Slow sarod |
 | `porch.m4a` | Porch Swing Days, slower | Acoustic guitars |
 
-To add a track: put a licensed file in that folder, add one line to `TRACKS` in `sound.js`, and add its credit here and on the page.
+To add a track: put a licensed file in that folder, add one line to `TRACKS` in `sound.js` with its measured tempo, give it four moves in `STYLE` in `dance.js`, and add its credit here and on the page.
 Film songs (Hindi, Marathi or English) need a licence from the label before they can be on a public site.
 
 **Places, steps and vehicles.** Recordings by Joseph Sardin, [BigSoundBank.com](https://bigsoundbank.com), public domain (CC0).

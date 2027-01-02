@@ -17,6 +17,7 @@ function ld(d,o){ o=o||{}; return '<path class="l" pathLength="1" d="'+d+'" stro
 function tx(x,y,s,z,c,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" class="bd"'+(o.k?' textLength="'+o.k+'" lengthAdjust="spacingAndGlyphs"':'')+' font-size="'+z+'" style="fill:'+(c||INK)+(o.f?';font-family:'+o.f:'')+'">'+s+'</text>'; }
 function dot(x,y,r,c,w){ return '<circle class="s" pathLength="1" cx="'+n(x)+'" cy="'+n(y)+'" r="'+r+'" fill="'+c+'" stroke-width="'+(w||2.4)+'"/>'; }
 
+var PEO=REG=[]; /* everyone in the scenery */
 var SC=[],now; /* places → layers → things */
 function place(name,x,w){ now={name:name,x:x,w:w,far:[],mid:[],near:[],dx:0}; SC.push(now); }
 /* the walk grew: where a point of the first version is now */
@@ -191,3 +192,5 @@ now.dx=2250; palm(150,742,330);
  var x=1236,w=260,g=520,s=fl(box(x,236,w,GY-236),'#4a4a95',{w:3.8})+fl([[x-8,240],[x-8,226],[x+40,226],[x+40,206],[x+w,206],[x+w,240]],'#5b5bab',{w:3.2})+cl(box(x+2,300,w,6),'#7a7ac9')+cl(box(x+2,404,w,6),'#7a7ac9')+cl(box(x+2,500,w,6),'#7a7ac9'); [[0,258],[0,324],[0,424]].forEach(function(q,r){ [18,86,154].forEach(function(d,i){ s+=(i+r)%3===2?win(x+d,q[1]+(r?4:-8),44,r?54:42,{f:'#7a7ac9',g:'#2b2b66',bar:1}):win(x+d,q[1]+(r?4:-8),44,r?54:42,{f:'#7a7ac9',g:'#ffd34a',bar:1}); }); });
  s+=fl(box(x+10,g+44,150,GY-g-44),'#ffdf7a',{w:3.4})+cl(box(x+14,g+120,142,5),'#c98a2a')+jars(x+20,g+120,6,22)+ld('M'+(x+46)+' '+(g+46)+'v18M'+(x+118)+' '+(g+46)+'v18',{w:2.4})+dot(x+46,g+70,7,'#fffdf8',2.4)+dot(x+118,g+70,7,'#fffdf8',2.4)+facing({fit:'irani',x:x+84,y:GY-58,h:192,cut:110,look:-1,l:[-15,40],r:[14,36]})+fl(box(x+6,GY-62,158,62),'#8a3f4f',{w:3.2})+fl(box(x+2,GY-70,166,10),'#fff3cf',{w:3})+fl(box(x+176,g+46,60,GY-g-46),'#ffdf7a',{w:3.2})+awn(x+4,g+40,w-10,28,'#e5493f','#fff3cf',9)+sign(x+6,g,w-14,38,'IRANI CAFE','#17151a','#ffd34a',25); put('mid',x-10,s,{d:1.3}); })();
 (function(){ /* a dog who was there first */ var x=930,y=676,b=[[x-44,y-1],[x-46,y-20],[x-26,y-33],[x+8,y-31],[x+30,y-24],[x+40,y-8],[x+32,y-1]],h=[[x+20,y-1],[x+20,y-19],[x+32,y-28],[x+46,y-22],[x+60,y-11],[x+58,y-3],[x+44,y-1]]; put('near',x-20,ld(curve([[x-42,y-5],[x-60,y-3],[x-68,y-14]]),{w:7})+fl(b,'#e9b06c',{c:1,w:3.2})+fl(h,'#e9b06c',{c:1,w:3.2})+fl([[x+27,y-27],[x+21,y-12],[x+31,y-8],[x+36,y-22]],'#a86a3a',{c:1,w:2.6})+ld('M'+(x+42)+' '+(y-15)+'l6 1',{w:2.4})+dot(x+59,y-10,2.4,INK,1)+ld('M'+(x+66)+' '+(y-38)+'h9l-9 11h9M'+(x+82)+' '+(y-58)+'h7l-7 9h7',{w:2.6,s:'#fff3cf'})); })();
+
+REG=null;

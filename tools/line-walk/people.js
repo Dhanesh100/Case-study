@@ -1,5 +1,6 @@
 /* ── what is in his way, the cats, and the people on the move ──
    The people who belong to a place are drawn with it in world.js. */
+REG=PEO;
 function cast_(i){ now=SC[i]; now.dx=0; }
 var OBS=[{x:X_(690),w:58,h:50,k:'case'},{x:X_(1790),w:84,h:36,k:'rock'},{x:X_(3400),w:104,h:34,k:'log'},{x:X_(4560),w:130,h:0,k:'puddle'},{x:X_(5140),w:66,h:42,k:'crate'},{x:X_(6960),w:84,h:34,k:'rock'},{x:X_(7700),w:104,h:34,k:'log'},{x:X_(8850),w:66,h:42,k:'crate'}];
 var JUMP=pose({nx:38,ny:34,np:16,fx:-34,fy:30,fp:-52,hy:104,lean:9,a:-58,b:-10,c:62,d:104,head:-4,sw:5,bp:-4});
@@ -40,6 +41,7 @@ put('mid',520,cart(560,{t:'भुट्टा',z:27,c:'#e5604a',r:'#ffc52e',r2:'
 folk(660,{fit:'pal',look:-1,l:[-8,4],r:[26,48],grin:1,hold:function(q){ return '<path d="M'+(q.l[0]-11)+' '+(q.l[1]-4)+'l20-9q5 5 0 9l-18 7Z" fill="#ffc52e" stroke="'+INK+'" stroke-width="2.4"/>'; }}); folk(730,{fit:'kid',h:150,look:-1});
 side(1176,{fit:'her',pose:seat_([12,30],[18,26],{head:-4}),y:GY-10,h:230}); now.dx=0;
 
+REG=null;
 /* the ones who walk: where they start, which way, how fast, how tall */
 var WALK_=[
  
