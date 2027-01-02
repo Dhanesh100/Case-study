@@ -2040,6 +2040,11 @@ final.
 
 ## 30 · Painted walk: options board · 2 January 2027
 
+**Everything about the walking man is kept in [`walking-man/`](walking-man/README.md)** (Dhanesh asked for a separate
+folder, 2 Jan 2027, *"so when we move to any other place we know what exactly we discussed and created"*): the status page,
+the whole discussion in his words, every idea with its state, and pictures. Read it before any work on the walker, V3 or the
+painted walk, and add each new discussion about it there in the same turn.
+
 **Where:** `home/v3/ideas/` (https://dhanesh100.github.io/Case-study/home/v3/ideas/), `noindex`. It is a board of
 working options for him to choose from. **`home/v3/` is unchanged until he picks.** Sources: `tools/painted-walk/`
 (the page is generated; edit there).

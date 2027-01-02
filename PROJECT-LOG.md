@@ -1538,3 +1538,8 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   gestures, places and food, and three ways to use his trip photos. Nothing is chosen; V3 is unchanged.
 - He confirmed the bento card numbers are real, from the client and the product team. The earlier "no source" notes are
   replaced. Sources saved in `tools/painted-walk/`. See CONTEXT §30.
+
+## 2 Jan 2027 — The walking man gets its own folder
+
+- New folder `walking-man/`: a start page with the status and open choices, the whole discussion with Dhanesh's exact words,
+  every idea with how far it has got, and 14 pictures. New discussions about the walker are added there.
