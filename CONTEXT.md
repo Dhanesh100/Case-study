@@ -1761,6 +1761,24 @@ counts (a send, a policy or a person); who he worked with; his check of the "New
 
 ---
 
+### Share Policy design draft 8 (`share-policy/v8/`) · 2 January 2027
+
+- Built from the rebuilt eight-section structure (wireframe version 3), not from V7. The review link `share-policy/v7/`
+  is unchanged and stays the case study until Dhanesh says otherwise.
+- Dhanesh's rules behind it (1 to 2 Jan 2027): founders scan, so content is precise; components alone, no phone frames
+  or full screens; the first screen is context only (title, one line on the product, the result with a short base, one
+  real component, about 30 words; no decision sentence, fact line or role there); why it matters and the problem are one
+  story strip of chalk-style drawings that draw on scroll, two lines each at most; a Know more may hold depth, the old
+  screen and the options tried.
+- Anything Dhanesh has not supplied is a dash on the page, never filled in: how he knew people open the app rarely;
+  places before the redesign and the old screen; the cost of the changing home card; one real detail; which
+  policy-type messages are live; the old flow or dropped option; the cost of pre-tagging; whether new people reached
+  was tracked; results after 4 Aug 2025; why completion fell; what he learned; team; duration.
+- Open design calls: chalk drawings are placeholder line art on a deep blue board (his illustrator or a light surface
+  are the alternatives); the title.
+- Motion rule used: nothing pins or takes over the scroll; drawn frames stay drawn; the entry-point stage steps by
+  itself and stops when the reader clicks; reduced motion shows everything finished.
+
 ## 26 · Portfolio design audit · 30 December 2026
 
 Dhanesh: *"Do full case study design audit as expert designer and product lead and as founder. Still overall look and

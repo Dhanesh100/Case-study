@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CoverSure · Share Policy (design draft 8)</title>
+<meta name="description" content="Share Policy lets people send their insurance policies to family. Design draft built from the agreed structure; facts still to come are shown as a dash.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"PP Eiko";src:url("../../home/fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../home/fonts/PPPangramSans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;
+--ink:#151515;--ink2:#404040;--ink3:#636363;--card:#fff;--blue:#2456d6;--deep:#0e1a3c;--tint:#eef3fc;--pale:#dfe9fb;--lime:#a2faa3;
+--line:color-mix(in srgb,var(--deep) 12%,transparent);
+--disp:"PP Eiko",Didot,Georgia,serif;--head:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;
+--ease:cubic-bezier(.16,1,.3,1);
+--px:clamp(20px,5.6vw,88px);--r:32px;--r2:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:500 17px/1.5 var(--head);color:var(--ink);background:var(--card);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{list-style:none;padding:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.tbd{color:var(--ink3);font-weight:500}
+
+/* header */
+.hdr{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:20px;padding:18px var(--px);color:var(--card)}
+.hdr .ttl{font:600 14px/1 var(--head);margin-right:auto}
+.hdr a{font:600 14px/1 var(--head);min-height:44px;display:inline-flex;align-items:center}
+.hdr .cta{padding:0 20px;border-radius:999px;background:var(--card);color:var(--ink)}
+
+/* 1 first screen */
+.hero{position:relative;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(28px,5vw,80px);padding:110px var(--px) 72px;background:var(--blue);color:var(--card)}
+.hero h1{font:900 clamp(44px,6.4vw,104px)/.98 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.hero .sub{margin-top:28px;font:500 clamp(18px,1.6vw,23px)/1.4 var(--head);max-width:30ch}
+.hero .num{margin-top:40px;display:flex;align-items:center;gap:18px}
+.hero .num b{font:700 clamp(52px,5.6vw,88px)/1 var(--head);letter-spacing:-.03em}
+.hero .num span{font:600 clamp(16px,1.4vw,20px)/1.3 var(--head)}
+.hero .num small{display:block;font:500 14px/1.4 var(--head);opacity:.82}
+.hero figure{justify-self:center;width:min(100%,440px)}
+.hero figure img{width:100%;border-radius:14px;box-shadow:0 30px 60px -24px var(--deep)}
+.pmr{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pmr dt{font:700 15px/1.2 var(--head)}
+.pmr dd{margin-top:4px;font:500 14px/1.35 var(--head);opacity:.86}
+
+/* sections */
+.sec{padding:clamp(72px,9vw,136px) var(--px)}
+.sec.tinted{background:var(--tint)}
+.lab{font:600 14px/1.2 var(--head);color:var(--blue)}
+.lab span{color:var(--ink3)}
+.sec h2{margin-top:14px;font:900 clamp(32px,4vw,60px)/1.04 var(--disp);max-width:20ch;text-wrap:balance}
+.sec.main h2{font-size:clamp(38px,5vw,76px)}
+.lead{margin-top:18px;font:500 clamp(17px,1.4vw,20px)/1.45 var(--head);max-width:46ch;color:var(--ink2)}
+.lead b{font-weight:700;color:var(--ink)}
+.fact{margin-top:28px;font:500 16px/1.45 var(--head);color:var(--ink2)}
+.fact b{font-weight:700;color:var(--ink)}
+
+/* chose / over / because / cost */
+.dl{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.dl div{padding:18px 20px 0 0}
+.dl dt{font:600 13px/1.2 var(--head);color:var(--ink3)}
+.dl dd{margin-top:6px;font:600 16px/1.35 var(--head)}
+.dl div:first-child dd{font-weight:700;color:var(--blue)}
+
+/* know more */
+.km{margin-top:28px;border-top:1px solid var(--line)}
+.km + .km{margin-top:0}
+.km:last-of-type{border-bottom:1px solid var(--line)}
+.km summary{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;font:500 16px/1.3 var(--head);list-style:none}
+.km summary::-webkit-details-marker{display:none}
+.km summary{white-space:nowrap}
+.km summary b{font-weight:700;white-space:normal;flex:1}
+.km summary::after{content:"+";font:500 24px/1 var(--head);color:var(--blue);transition:transform .3s var(--ease)}
+.km[open] summary::after{transform:rotate(45deg)}
+.kmb{padding:8px 0 32px;display:grid;gap:20px;font:500 16px/1.5 var(--head);color:var(--ink2);max-width:1100px}
+.kmb b{color:var(--ink);font-weight:700}
+.kmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;align-items:start}
+.kmg figure{display:grid;gap:10px}
+.kmg img{border-radius:12px;border:1px solid var(--line);max-height:320px;width:auto}
+.kmg figcaption{font:600 14px/1.35 var(--head);color:var(--ink)}
+.kmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.kmt p + p{margin-top:6px}
+
+/* 2 story strip, chalk on a board */
+.board{margin-top:44px;padding:clamp(20px,3vw,44px);border-radius:var(--r);background:var(--deep);color:var(--card);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.board li{display:grid;gap:14px;align-content:start}
+.board svg{width:100%;height:auto;overflow:visible;fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalk)}
+.board .ck{stroke-dasharray:1;stroke-dashoffset:var(--o,0)}
+.board .cap{opacity:var(--c,1);transition:opacity .5s var(--ease)}
+.board .cap b{display:block;font:700 15px/1.2 var(--head);color:var(--lime)}
+.board .cap span{display:block;margin-top:6px;font:500 16px/1.4 var(--head);text-wrap:pretty}
+
+/* 3 key decision */
+.dec{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dec li{padding:clamp(20px,2vw,30px);border-radius:var(--r2);background:var(--tint);display:flex;flex-direction:column;gap:clamp(28px,4vw,72px);justify-content:space-between}
+.dec li b{font:600 14px/1.2 var(--head);color:var(--ink3)}
+.dec li span{font:600 clamp(17px,1.4vw,20px)/1.3 var(--head)}
+.dec li.alt{background:var(--card)}
+.dec li:first-child{background:var(--blue);color:var(--card)}
+.dec li:first-child b{color:var(--card)}
+.dec li:first-child span{font:700 clamp(24px,2.5vw,38px)/1.15 var(--head);letter-spacing:-.01em}
+.ba{margin-top:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px;font:500 17px/1.3 var(--head)}
+.ba b{font:700 clamp(30px,3vw,44px)/1 var(--head);margin-left:8px}
+
+/* 4 entry points */
+.stage{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:var(--r);overflow:hidden;background:var(--tint)}
+.stv{position:relative;min-height:440px;display:grid;place-items:center;padding:56px 32px;background:var(--pale)}
+.stv img{max-width:min(100%,400px);max-height:330px;width:auto;border-radius:12px;box-shadow:0 24px 44px -26px var(--deep)}
+.stv .loc{position:absolute;left:24px;top:22px;font:600 14px/1.2 var(--head);color:var(--ink2)}
+.stv .pp{position:absolute;right:20px;top:12px;min-height:44px;padding:0 14px;font:600 14px/1 var(--head);color:var(--blue)}
+.stv.sw img{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+.stx{padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.stx h3{font:700 clamp(24px,2.4vw,34px)/1.15 var(--head)}
+.stx dt{font:600 13px/1.2 var(--head);color:var(--ink3)}
+.stx dd{margin-top:4px;font:600 clamp(17px,1.4vw,20px)/1.35 var(--head)}
+.stl{display:grid;gap:20px}
+.stl div:nth-child(2) dd{font-weight:700;color:var(--blue)}
+.all7{margin-top:18px;display:grid;grid-template-columns:4fr 3fr;gap:18px}
+.all7 p{font:700 15px/1.2 var(--head);margin-bottom:10px}
+.all7 p span{font-weight:500;color:var(--ink3)}
+.all7 ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.all7 button{width:100%;height:100%;min-height:96px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--tint);text-align:left;font:600 14px/1.25 var(--head);transition:background-color .2s,color .2s}
+.all7 button img{height:34px;width:auto;border-radius:5px}
+.all7 button:hover{background:var(--pale)}
+.all7 button[aria-pressed="true"]{background:var(--blue);color:var(--card)}
+
+/* 5 right reason */
+.msg{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr);align-items:center;gap:clamp(18px,3vw,48px)}
+.facts{display:grid;gap:2px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;background:var(--card);font:500 15px/1.3 var(--head);color:var(--ink3)}
+.facts div:first-child{border-radius:12px 12px 0 0}.facts div:last-child{border-radius:0 0 12px 12px}
+.facts b{font-weight:700;color:var(--ink);text-align:right}
+.facts-t{font:600 13px/1.2 var(--head);color:var(--ink3);margin-bottom:10px}
+.arr{font:500 30px/1 var(--head);color:var(--blue)}
+.out{padding:clamp(22px,2.6vw,40px);border-radius:var(--r);background:var(--card);display:grid;gap:22px}
+.sw4{display:flex;flex-wrap:wrap;gap:6px}
+.sw4 button{min-height:44px;padding:0 16px;border-radius:999px;font:600 14px/1 var(--head);background:var(--tint);transition:background-color .2s,color .2s}
+.sw4 button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.outm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;min-height:230px}
+.outm img{width:170px;border-radius:14px}
+.outm img[hidden]{display:none}
+.outm q{display:block;quotes:none;font:700 clamp(21px,2vw,30px)/1.25 var(--head);letter-spacing:-.01em;text-wrap:pretty}
+.outm small{display:block;margin-top:12px;font:600 14px/1.3 var(--head);color:var(--ink3)}
+
+/* 6 flow */
+.flow3{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.flow3 li{display:grid;grid-template-rows:230px auto;border-radius:var(--r2);overflow:hidden;background:var(--tint)}
+.flow3 .v{display:grid;place-items:center;padding:24px;background:var(--pale);overflow:hidden}
+.flow3 .v img{max-height:182px;width:auto;border-radius:10px;box-shadow:0 18px 34px -22px var(--deep)}
+.flow3 .v img.top{max-height:none;width:min(100%,300px);align-self:start;object-fit:cover;object-position:top;height:182px}
+.flow3 p{padding:18px 20px;font:600 17px/1.3 var(--head)}
+.flow3 li:first-child p{font-weight:700;color:var(--blue)}
+
+/* 7 results */
+.score{margin-top:44px;width:100%;border-collapse:collapse;text-align:left}
+.score th{padding:0 18px 12px 0;font:600 13px/1.2 var(--head);color:var(--ink3);border-bottom:1px solid var(--line)}
+.score td{padding:22px 18px 22px 0;font:500 17px/1.35 var(--head);border-bottom:1px solid var(--line);vertical-align:baseline}
+.score td:first-child{font-weight:700}
+.score td:nth-child(3){font:700 clamp(24px,2.6vw,40px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap}
+.score td:last-child{font-weight:700}
+.score tr:first-child td:last-child{color:var(--blue)}
+.after{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.after li{padding:22px 24px;border-radius:var(--r2);background:var(--tint);font:500 17px/1.45 var(--head)}
+.after b{display:block;font:700 15px/1.2 var(--head);margin-bottom:8px}
+
+/* 8 credit */
+.credit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:end}
+.credit h2{max-width:22ch;font-size:clamp(28px,3.2vw,46px)}
+.who{display:grid;gap:0;border-top:1px solid var(--line)}
+.who div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font:500 16px/1.3 var(--head);color:var(--ink3)}
+.who b{font-weight:700;color:var(--ink);text-align:right}
+.end{padding:clamp(64px,8vw,120px) var(--px);background:var(--blue);color:var(--card)}
+.end h2{font:900 clamp(32px,4.4vw,68px)/1.04 var(--disp);max-width:18ch;text-wrap:balance}
+.end .go{margin-top:28px;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--card);color:var(--ink);font:700 16px/1 var(--head)}
+.nextw{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nextw a{display:grid;gap:12px}
+.nextw img{width:100%;aspect-ratio:960/683;object-fit:cover;border-radius:var(--r2);transition:transform .4s var(--ease)}
+.nextw a:hover img{transform:translateY(-4px)}
+.nextw b{font:700 18px/1.2 var(--head)}
+.nextw span{display:block;font:500 15px/1.35 var(--head);opacity:.86}
+.foot{padding:22px var(--px);font:500 14px/1.4 var(--head);color:var(--ink3)}
+
+@media (max-width:900px){
+.hero{grid-template-columns:1fr;padding-top:96px}
+.board{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dec,.stage,.msg,.flow3,.credit,.after,.nextw{grid-template-columns:1fr}
+.arr{transform:rotate(90deg);justify-self:center}
+.dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.all7{grid-template-columns:1fr}
+.all7 ul{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stv{min-height:340px}
+.score thead{display:none}
+.score tr{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
+.score td{display:block;padding:3px 0;border:0}
+.score td::before{content:attr(data-l) ": ";font:600 13px/1.2 var(--head);color:var(--ink3);letter-spacing:0}
+.score td:first-child::before{content:none}
+}
+@media (max-width:520px){
+.board{grid-template-columns:1fr}
+.outm{grid-template-columns:1fr}
+.pmr{grid-template-columns:1fr}
+.hdr .ttl{display:none}.hdr{justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 1.25" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+
+<header class="hdr">
+  <a href="../../home/#work">Back</a>
+  <span class="ttl">CoverSure · Share Policy</span>
+  <a class="cta" href="../../home/#contact">Get In Touch</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div>
+    <h1>Right Place. Right Moment. Right Reason to Share.</h1>
+    <p class="sub">Share Policy lets people send their insurance policies to family.</p>
+    <p class="num"><b>3.2x</b><span>more people started sharing<small>First 6 days after launch</small></span></p>
+  </div>
+  <figure>
+    <img src="../img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy page, with a Share button and the line: 14 lakhs of future protection becomes useless if nominees can't access the policy.">
+    <dl class="pmr">
+      <div><dt>Place</dt><dd>Beside the nominee</dd></div>
+      <div><dt>Moment</dt><dd>Checking their life policy</dd></div>
+      <div><dt>Reason</dt><dd>Their own cover amount</dd></div>
+    </dl>
+  </figure>
+</section>
+
+<section class="sec" id="why">
+  <p class="lab">Why it matters, and the problem <span>· Strategy</span></p>
+  <h2>Families need the policy. Few people shared it.</h2>
+  <ol class="board" id="board">
+    <li>
+      <svg viewBox="0 0 240 180" role="img" aria-label="One person holding a folder of policies">
+        <path class="ck" pathLength="1" d="M72 50a18 18 0 1 0 36 0a18 18 0 1 0-36 0"/>
+        <path class="ck" pathLength="1" d="M50 150c0-40 16-62 40-62s40 22 40 62"/>
+        <path class="ck" pathLength="1" d="M136 96h26l8 10h44v50h-78z"/>
+        <path class="ck" pathLength="1" d="M150 126h48M150 140h32"/>
+      </svg>
+      <p class="cap"><b>The need</b><span>One person holds the family's insurance policies.</span></p>
+    </li>
+    <li>
+      <svg viewBox="0 0 240 180" role="img" aria-label="A hospital, and two family members with a question mark">
+        <path class="ck" pathLength="1" d="M30 156V56h84v100"/>
+        <path class="ck" pathLength="1" d="M72 72v30M57 87h30"/>
+        <path class="ck" pathLength="1" d="M60 156v-30h24v30"/>
+        <path class="ck" pathLength="1" d="M150 112a10 10 0 1 0 20 0a10 10 0 1 0-20 0M144 156c0-20 6-28 16-28s16 8 16 28"/>
+        <path class="ck" pathLength="1" d="M190 118a8 8 0 1 0 16 0a8 8 0 1 0-16 0M185 156c0-16 5-22 13-22s13 6 13 22"/>
+        <path class="ck" pathLength="1" d="M168 44c0-14 24-14 24 2c0 12-12 12-12 26M180 86v2"/>
+      </svg>
+      <p class="cap"><b>When it hurts</b><span>In an emergency, the others can't find them.</span></p>
+    </li>
+    <li>
+      <svg viewBox="0 0 240 180" role="img" aria-label="A policy document sent to two family members">
+        <path class="ck" pathLength="1" d="M28 36h52l18 18v90H28z"/>
+        <path class="ck" pathLength="1" d="M80 36v18h18M42 80h42M42 96h42M42 112h26"/>
+        <path class="ck" pathLength="1" d="M116 92h52M154 78l14 14-14 14"/>
+        <path class="ck" pathLength="1" d="M192 62a11 11 0 1 0 22 0a11 11 0 1 0-22 0M186 104c0-18 7-26 17-26s17 8 17 26"/>
+        <path class="ck" pathLength="1" d="M194 126a9 9 0 1 0 18 0a9 9 0 1 0-18 0M189 162c0-14 6-20 14-20s14 6 14 20"/>
+      </svg>
+      <p class="cap"><b>The feature</b><span>Share Policy sends them to family, and reaches a new person each time.</span></p>
+    </li>
+    <li>
+      <svg viewBox="0 0 240 180" role="img" aria-label="A phone left asleep, the share button untouched">
+        <path class="ck" pathLength="1" d="M78 22h68a10 10 0 0 1 10 10v116a10 10 0 0 1-10 10H78a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z"/>
+        <path class="ck" pathLength="1" d="M100 34h24"/>
+        <path class="ck" pathLength="1" d="M90 96h36M114 84l12 12-12 12"/>
+        <path class="ck" pathLength="1" d="M174 62h18l-18 20h18"/>
+        <path class="ck" pathLength="1" d="M202 30h13l-13 15h13"/>
+      </svg>
+      <p class="cap"><b>The problem</b><span>Useful, but few used it: people open the app rarely, with no reason to share.</span></p>
+    </li>
+  </ol>
+  <p class="fact"><b>How I knew:</b> <span class="tbd" aria-label="to be added">—</span></p>
+  <details class="km"><summary>Know more: <b>the brief, the platform and the long-term aim</b></summary>
+    <div class="kmb kmt">
+      <div><p><b>The brief</b></p><p>CoverSure helps people in India understand the insurance they already hold. Share Policy existed. The job was bringing more people to it, with a reason to use it, without forcing them.</p></div>
+      <div><p><b>The platform</b></p><p>The CoverSure mobile app, plus a PDF report sent to family by WhatsApp or email and refreshed every 3 months.</p></div>
+      <div><p><b>The long-term aim</b></p><p>A family that knows what cover it has and where to find it. <span class="tbd" aria-label="to be added">—</span></p></div>
+    </div>
+  </details>
+</section>
+
+<section class="sec tinted" id="decision">
+  <p class="lab">The key decision <span>· Strategy</span></p>
+  <h2>People weren't coming to Share Policy. So it went to them.</h2>
+  <ul class="dec">
+    <li><b>Chosen</b><span>Entry points first, inside what people already do.</span></li>
+    <li class="alt"><b>Rejected</b><span>Banners and push: forced, easy to skip.</span></li>
+    <li class="alt"><b>Second, not first</b><span>The flow: no use if nobody arrives.</span></li>
+  </ul>
+  <p class="ba">Places that led to Share Policy <span>Before<b class="tbd" aria-label="to be added">—</b></span><span>After<b>7</b></span></p>
+  <details class="km"><summary>Know more: <b>the old screen, before the redesign</b></summary>
+    <div class="kmb"><p>The screen as it was before, and where Share Policy could be reached from. <span class="tbd" aria-label="to be added">—</span></p></div>
+  </details>
+</section>
+
+<section class="sec main" id="entry">
+  <p class="lab">Right place, right moment <span>· UX · the main idea</span></p>
+  <h2>Share Policy shows up where they already are.</h2>
+  <div class="stage" id="stage">
+    <div class="stv" id="stv">
+      <span class="loc" id="loc"></span>
+      <button class="pp" id="pp" type="button">Pause</button>
+      <img id="simg" src="../img/el_homecard.webp" alt="">
+    </div>
+    <div class="stx" aria-live="polite">
+      <h3 id="sname"></h3>
+      <dl class="stl">
+        <div><dt>Doing</dt><dd id="sdo"></dd></div>
+        <div><dt>Why now</dt><dd id="swhy"></dd></div>
+        <div><dt>Shows</dt><dd id="sshow"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="all7" id="all7">
+    <div><p>4 come to people <span>· at a moment</span></p><ul></ul></div>
+    <div><p>3 wait for them <span>· same place, every visit</span></p><ul></ul></div>
+  </div>
+  <dl class="dl">
+    <div><dt>Chose</dt><dd>A home card that changes after a few visits</dd></div>
+    <div><dt>Over</dt><dd>One fixed card</dd></div>
+    <div><dt>Because</dt><dd>A card seen again and again gets skipped</dd></div>
+    <div><dt>Cost</dt><dd class="tbd" aria-label="to be added">—</dd></div>
+  </dl>
+  <p class="fact"><b>One real detail:</b> <span class="tbd" aria-label="to be added">—</span></p>
+  <details class="km"><summary>Know more: <b>how each entry point was chosen, on the real screen</b></summary>
+    <div class="kmb"><div class="kmg">
+      <figure><img src="../img/crop_home.webp" alt="" loading="lazy"><figcaption>Home card. Every visit passes Home.</figcaption></figure>
+      <figure><img src="../img/crop_nominee.webp" alt="" loading="lazy"><figcaption>Nominee row. The person is already on their mind.</figcaption></figure>
+      <figure><img src="../img/crop_success.webp" alt="" loading="lazy"><figcaption>After purchase. The people are already known.</figcaption></figure>
+      <figure><img src="../img/crop_empty.webp" alt="" loading="lazy"><figcaption>First visit. It explains before it asks.</figcaption></figure>
+      <figure><img src="../img/crop_explore.webp" alt="" loading="lazy"><figcaption>Explore. Under Build your &amp; family cover.</figcaption></figure>
+      <figure><img src="../img/crop_ptop.webp" alt="" loading="lazy"><figcaption>Policy page. Top right, beside Emergency.</figcaption></figure>
+      <figure><img src="../img/crop_pcard.webp" alt="" loading="lazy"><figcaption>Portfolio card. Beside View details.</figcaption></figure>
+    </div></div>
+  </details>
+  <details class="km"><summary>Know more: <b>the home cards, and the placements I dropped</b></summary>
+    <div class="kmb">
+      <p><b>The home card changes after a few visits.</b> First-timers see these; term policy holders see their own policy.</p>
+      <div class="kmg">
+        <figure><img src="../img/card_v1.webp" alt="" loading="lazy"></figure>
+        <figure><img src="../img/card_v2.webp" alt="" loading="lazy"></figure>
+        <figure><img src="../img/card_v3.webp" alt="" loading="lazy"></figure>
+        <figure><img src="../img/card_v4.webp" alt="" loading="lazy"></figure>
+      </div>
+      <p><b>Placements I dropped:</b> <span class="tbd" aria-label="to be added">—</span></p>
+    </div>
+  </details>
+</section>
+
+<section class="sec main tinted" id="reason">
+  <p class="lab">Right reason <span>· UX writing · the main idea</span></p>
+  <h2>A message written from their own policy.</h2>
+  <p class="lead"><b>People notice their own insurer and amount.</b></p>
+  <div class="msg">
+    <div>
+      <p class="facts-t">What the app already knows</p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <span class="arr" aria-hidden="true">→</span>
+    <div class="out">
+      <div class="sw4" id="sw4" role="group" aria-label="Policy type"></div>
+      <div class="outm" aria-live="polite">
+        <img id="mimg" src="../img/el_homecard.webp" alt="The home card for a term life policy, in the app design">
+        <div><q id="mq"></q><small id="ms"></small></div>
+      </div>
+    </div>
+  </div>
+  <p class="fact"><b>Live in the app:</b> <span class="tbd" aria-label="to be added">—</span></p>
+  <dl class="dl">
+    <div><dt>Chose</dt><dd>Their own insurer and amount</dd></div>
+    <div><dt>Over</dt><dd>A generic "share your policy" line</dd></div>
+    <div><dt>Because</dt><dd>People connect with their own policy</dd></div>
+    <div><dt>Limit</dt><dd>Only their own data, no alarm, no promises</dd></div>
+  </dl>
+  <details class="km"><summary>Know more: <b>the message for each policy type, and the wordings I dropped</b></summary>
+    <div class="kmb">
+      <div class="kmt">
+        <div><p><b>Health</b> · proposed</p><p>Built from sum insured and insured members. Share with spouse and insured parents.</p></div>
+        <div><p><b>Life and term</b> · in the app design</p><p>Built from nominee and sum assured. Share with nominee and spouse.</p></div>
+        <div><p><b>Group</b> · proposed</p><p>Built from insured members and the policy just bought. Share with every insured member.</p></div>
+        <div><p><b>Motor</b> · proposed</p><p>Built from insurer, vehicle and renewal date. Share with family members who drive.</p></div>
+      </div>
+      <p><b>Wordings I dropped:</b> <span class="tbd" aria-label="to be added">—</span></p>
+    </div>
+  </details>
+</section>
+
+<section class="sec" id="flow">
+  <p class="lab">The share flow <span>· UI</span></p>
+  <h2>The flow starts filled in, and sharing can be undone.</h2>
+  <ol class="flow3">
+    <li><div class="v"><img src="../img/st_family.webp" alt="Family members already picked, one marked Shared"></div><p>People already picked</p></li>
+    <li><div class="v"><img class="top" src="../img/st_pdf.webp" alt="The report the family receives"></div><p>Report shown before sending</p></li>
+    <li><div class="v"><img class="top" src="../img/access_control.webp" alt="Access per policy, with a tick to take it back" loading="lazy"></div><p>Access taken back any time</p></li>
+  </ol>
+  <dl class="dl">
+    <div><dt>Chose</dt><dd>People tagged from the policy</dd></div>
+    <div><dt>Over</dt><dd class="tbd" aria-label="to be added">—</dd></div>
+    <div><dt>Because</dt><dd>The user knows exactly whom to share with</dd></div>
+    <div><dt>Cost</dt><dd class="tbd" aria-label="to be added">—</dd></div>
+  </dl>
+  <details class="km"><summary>Know more: <b>the full flow, and the old one beside it</b></summary>
+    <div class="kmb">
+      <div class="kmg">
+        <figure><img src="../img/share_selected.webp" alt="" loading="lazy"><figcaption>Pick people. Family pre-tagged.</figcaption></figure>
+        <figure><img src="../img/share_single.webp" alt="" loading="lazy"><figcaption>Add details. One sheet.</figcaption></figure>
+        <figure><img src="../img/share_success.webp" alt="" loading="lazy"><figcaption>Shared. Offers the rest of the family.</figcaption></figure>
+        <figure><img src="../img/shared_with.webp" alt="" loading="lazy"><figcaption>Manage access, any time.</figcaption></figure>
+      </div>
+      <p>Taking access back stops future reports. It can't recall a PDF already downloaded.</p>
+      <p><b>The old flow:</b> <span class="tbd" aria-label="to be added">—</span></p>
+    </div>
+  </details>
+</section>
+
+<section class="sec tinted" id="results">
+  <p class="lab">Results, and what I learned <span>· Strategy</span></p>
+  <h2>3.2x more people started sharing. A smaller share of them finished.</h2>
+  <table class="score">
+    <thead><tr><th>Goal</th><th>Measured by</th><th>Result</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>More people start sharing</td><td data-l="Measured by">People entering the share flow</td><td data-l="Result">3.2x</td><td data-l="Status">Moved</td></tr>
+      <tr><td>More people finish</td><td data-l="Measured by">Completed shares, and completion rate</td><td data-l="Result">2x · 46% to 29%</td><td data-l="Status">Mixed</td></tr>
+      <tr><td>Each share reaches a new person</td><td data-l="Measured by"><span class="tbd" aria-label="to be added">—</span></td><td data-l="Result"><span class="tbd" aria-label="to be added">—</span></td><td data-l="Status">Not measured in this review</td></tr>
+    </tbody>
+  </table>
+  <p class="fact">First 6 days, 30 Jul to 4 Aug 2025, against an estimated weekly average. <b>A direction, not proof of cause.</b></p>
+  <ul class="after">
+    <li><b>Since then</b><span class="tbd" aria-label="to be added">—</span></li>
+    <li><b>The cost of going wide</b>More people came in, and a smaller share finished. Why: <span class="tbd" aria-label="to be added">—</span></li>
+    <li><b>What I learned</b><span class="tbd" aria-label="to be added">—</span></li>
+    <li><b>Next, proposed</b>Find where starters drop, by entry point.</li>
+  </ul>
+  <details class="km"><summary>Know more: <b>how the numbers were read, and what I'd test next</b></summary>
+    <div class="kmb kmt">
+      <div><p><b>How the numbers were read</b></p><p>Ratios only: six days against an estimated weekly baseline.</p></div>
+      <div><p><b>Still to confirm</b></p><p>Were all seven entry points live from day one, did "starter" mean the same in both periods, and is a completed share one send, one policy or one person?</p></div>
+      <div><p><b>What I'd test next, proposed</b></p><p>Where starters drop: policies, people or send. Views, taps and shares for each entry point. Which reason wins for each policy type. Not built or measured yet.</p></div>
+    </div>
+  </details>
+</section>
+
+<section class="sec" id="credit">
+  <div class="credit">
+    <div>
+      <p class="lab">My part</p>
+      <h2>I designed the entry-point strategy, the messages, the share flow, the report and access control.</h2>
+    </div>
+    <dl class="who">
+      <div><dt>Role</dt><dd><b>Senior product designer</b></dd></div>
+      <div><dt>Team</dt><dd><b class="tbd" aria-label="to be added">—</b></dd></div>
+      <div><dt>Time</dt><dd><b class="tbd" aria-label="to be added">—</b></dd></div>
+      <div><dt>Platform</dt><dd><b>Mobile app</b></dd></div>
+      <div><dt>Status</dt><dd><b>Live since 30 Jul 2025</b></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="end" id="next">
+  <h2>Want to explore this further? I'd love to discuss.</h2>
+  <a class="go" href="../../home/#contact">Get In Touch</a>
+  <div class="nextw">
+    <a href="../../home/work/kotak/"><img src="../img/work-kotak.webp" alt="" loading="lazy"><span><b>Kotak Bank</b><span>A scalable design language for digital banking</span></span></a>
+    <a href="../../home/work/shoppers-stop/"><img src="../img/work-shoppers.webp" alt="" loading="lazy"><span><b>Shoppers Stop</b><span>A shopping experience that learns from every interaction</span></span></a>
+    <a href="../../home/work/invesco/"><img src="../img/work-invesco.webp" alt="" loading="lazy"><span><b>Invesco Mutual Fund</b><span>Investing made simpler</span></span></a>
+  </div>
+</section>
+</main>
+<p class="foot">Design draft 8, built from the agreed structure. A dash marks a fact still to be added. Names and figures inside the screens are placeholders from the design file.</p>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function $(i){return document.getElementById(i)}
+
+/* 2: chalk drawings draw with the scroll, in order, and stay drawn. Nothing is pinned. */
+var board=$('board'),frames=[].slice.call(board.children),best=frames.map(function(){return 0});
+function draw(){
+  var vh=innerHeight,wide=board.getBoundingClientRect().width>700,br=board.getBoundingClientRect();
+  var p=(vh*.92-br.top)/(vh*.62);
+  frames.forEach(function(f,i){
+    var q;
+    if(rm)q=1;
+    else if(wide)q=p*4-i;
+    else{var r=f.getBoundingClientRect();q=(vh*.9-r.top)/(vh*.4)}
+    q=Math.max(0,Math.min(1,q));
+    if(q>best[i])best[i]=q;
+    var ps=f.querySelectorAll('.ck'),n=ps.length;
+    for(var k=0;k<n;k++){var t=Math.max(0,Math.min(1,best[i]*n-k));ps[k].style.setProperty('--o',1-t)}
+    f.querySelector('.cap').style.setProperty('--c',best[i]>=.98?1:0);
+  });
+}
+var tick=false;
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;draw()})}},{passive:true});
+addEventListener('resize',draw);draw();
+
+/* 4: one stage for all seven entry points. Steps by itself until the reader takes over. */
+var E=[
+ {n:'Home card',img:'el_homecard',loc:'On Home',d:'Opening the app.',w:'Every visit passes Home.',s:'Their own policy, with Share.',g:0},
+ {n:'Nominee row',img:'el_nominee',loc:'On a life policy page',d:'Checking a life policy.',w:'The person to share with is already on their mind.',s:'Share, on the nominee\u2019s own row.',g:0},
+ {n:'After purchase',img:'el_question',loc:'On the purchase success screen',d:'Just bought a policy.',w:'The task feels done and the people are already known.',s:'The insured members, one tap each.',g:0},
+ {n:'First visit',img:'el_risk',loc:'Inside Share Policy, nothing shared yet',d:'Opening Share Policy for the first time.',w:'A blank list gives no reason to act.',s:'The risks first, then Share Now.',g:0},
+ {n:'Explore',img:'el_tile',loc:'Explore, under Build your & family cover',d:'Looking around the app.',w:'For people who go looking.',s:'A Share Policy tile, same place every visit.',g:1},
+ {n:'Policy page',img:'el_sharechip',loc:'Every policy page, top right',d:'Reading one policy.',w:'For people who go looking.',s:'Share, beside Emergency.',g:1},
+ {n:'Portfolio card',img:'el_pbtn',loc:'Every portfolio card',d:'Scanning all their policies.',w:'For people who go looking.',s:'Share Policy, beside View details.',g:1}
+];
+var uls=$('all7').querySelectorAll('ul'),btns=[],cur=-1,auto=!rm,timer=null,seen=false;
+E.forEach(function(e,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<img src="../img/'+e.img+'.webp" alt=""><span>'+e.n+'</span>';
+  b.addEventListener('click',function(){stop();show(i)});
+  li.appendChild(b);uls[e.g].appendChild(li);btns.push(b);
+});
+function show(i){
+  if(i===cur)return;cur=i;var e=E[i];
+  $('simg').src='../img/'+e.img+'.webp';$('simg').alt=e.n+', as it appears in the app';
+  $('loc').textContent=e.loc;$('sname').textContent=e.n;$('sdo').textContent=e.d;$('swhy').textContent=e.w;$('sshow').textContent=e.s;
+  btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+  var v=$('stv');v.classList.remove('sw');void v.offsetWidth;v.classList.add('sw');
+}
+function stop(){auto=false;clearInterval(timer);timer=null;$('pp').textContent='Play'}
+function play(){auto=true;$('pp').textContent='Pause';clearInterval(timer);timer=setInterval(function(){show((cur+1)%E.length)},3600)}
+$('pp').addEventListener('click',function(){auto?stop():play()});
+show(0);
+if(rm){$('pp').textContent='Play'}
+else if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){
+  if(x.isIntersecting){if(auto&&!timer)play()}else{clearInterval(timer);timer=null}
+})},{threshold:.5}).observe($('stage'))}
+
+/* 5: one message, four policy types */
+var M=[
+ {t:'Health',f:[['Policy type','Health'],['Sum insured','₹10L'],['Insured','The family'],['Shared with','No one yet']],q:'Your family is covered for ₹10L. Make sure they can find this policy at the hospital desk.',s:'Proposed wording',img:false},
+ {t:'Life and term',f:[['Insurer','HDFC Life'],['Policy type','Term life'],['Sum assured','₹80L'],['Shared with','No one yet']],q:'Your family will lose 80L future security if you are not shared.',s:'In the app design, on the home card',img:true},
+ {t:'Group',f:[['Policy type','Group'],['Insured','Ramesh, Rohan'],['Bought','Just now'],['Shared with','No one yet']],q:'Ramesh and Rohan are covered by this policy. Do they know where to find it?',s:'Proposed wording',img:false},
+ {t:'Motor',f:[['Insurer','ICICI Lombard'],['Policy type','Motor'],['Renewal','On file'],['Shared with','No one yet']],q:'Your car is insured with ICICI Lombard. Whoever drives it may need the policy number after an accident.',s:'Proposed wording',img:false}
+];
+var sw=$('sw4'),mb=[];
+M.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m.t;b.addEventListener('click',function(){msg(i)});sw.appendChild(b);mb.push(b)});
+function msg(i){var m=M[i];
+  $('facts').innerHTML=m.f.map(function(x){return '<div><dt>'+x[0]+'</dt><dd><b>'+x[1]+'</b></dd></div>'}).join('');
+  $('mq').textContent=m.q;$('ms').textContent=m.s;$('mimg').hidden=!m.img;
+  mb.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+}
+msg(1);
+})();
+</script>
+</body>
+</html>
