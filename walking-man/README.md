@@ -15,6 +15,7 @@ built yet.
 | [`DISCUSSION.md`](DISCUSSION.md) | The whole conversation in order: Dhanesh's exact words, and what was answered or made each time |
 | [`IDEAS.md`](IDEAS.md) | Every idea, whose it was, and how far it has got |
 | [`node-board/`](node-board/) | One board of everything he does: moving, stopping, speaking, clothes, places, situations, and ten ways to lift it. His ideas in yellow, Claude's in white. Rebuild with `python3 node-board/build.py` after editing `board.html` or `board.js` |
+| [`STYLE.md`](STYLE.md) | The hand-painted look he wants, from the film he shared: strokes, light, shadow, depth, detail |
 | [`screens/`](screens/) | 15 pictures of everything made so far |
 
 ## What has been made
@@ -35,7 +36,8 @@ Open the board on a laptop. On a phone the walk is cropped, and the phone versio
 - It should look painted, because he started as a graphic designer and painter.
 - The bento cards from the first home page are the ones he likes, and their numbers are real. They came from the client
   and the product team.
-- Magnific is used only after he says yes, each time. It has not been used.
+- Magnific is used only after he says yes, each time. It has not been used. For the character and scenes it is ruled out: too expensive (2 Jan 2027).
+- Order of work: the character from all angles first, then scenes and backgrounds, in the look described in [`STYLE.md`](STYLE.md).
 
 ## Waiting for Dhanesh to choose
 

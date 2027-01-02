@@ -178,6 +178,19 @@ its card.
 
 **Asked him:** which cards to keep, and eight things only he knows (listed at the end of the board).
 
+## 17. The character first, in a hand-painted look, then the scenes
+
+**11:53**
+
+> Now work on a character thing. So first we develop all angles of that character. Then afterward create scenes and backgrounds as well. I shared one video inside that how the illustrations done, the strokes used, so it's look like a hand painted or hand created, and also the detailing and everything uh, the created inside that video, lighting, depth, detailing of background, observations he do, so those kind of things I required. So first we created a different kind of character. Afterward, create a different kind of background scenes. So here don't use uh, magnific, because magnific use too much of credit and it's a pretty expensive membership or a package, so that's why don't use magnific here.
+
+*He attached a screen recording of a short painted film. It isn't saved here, because it is someone else's artwork.*
+
+**Made:** [`STYLE.md`](STYLE.md), what makes that film look hand-painted and how each quality applies to the walking man.
+**Rule:** no Magnific for this work.
+**Asked him:** how to paint the character, because our paint code cannot reach that light and brushwork: Figma AI (which
+plan), code only, or his own hand.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them
