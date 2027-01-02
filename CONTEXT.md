@@ -2088,3 +2088,10 @@ and the cards are one thing. *"I don't want that the whole theme disturb the por
 **Needed from him:** his picks; which tea hills; where the boat rides were; the trek's and the waterfall's names; the
 dishes he likes; a full-length photo or sketch for the walker; one or two wide photos per place, without other people's
 faces.
+
+## 31 · Interactive walk: a test · 2 January 2027
+
+- New test page at `home/v3/play/`, `noindex`: scroll moves the walking man, tapping him asks where to go, and tapping the
+  Shoppers Stop card takes him inside. Built in code, not video, because everything depends on what the visitor does.
+- V3, the options board and the live home page are unchanged. Dhanesh has not chosen the final options. Sources:
+  `tools/interactive-walk/`.

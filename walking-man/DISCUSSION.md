@@ -159,6 +159,23 @@ its card.
 
 **Made:** this folder.
 
+## 16. Everything depends on what the visitor does
+
+**About 12:50**
+
+> because this is not a single video, it's move with the scroll, and it's move with how that person interact. If that person click, then it's move inside, so person can click on that walking man as well, or if he stop, if he scroll back. So everything is depend on a person interact with a portfolio. So that's why, what you think, a whole create a whole animation is a better idea, or a video?
+
+**Answered:** animation in code, not video. A video freezes mid-step when the visitor stops and plays backwards when they scroll
+back. He said *"Yes, build."*
+
+**Made:** a playable test at `home/v3/play/`, with Ghatkopar, Jaipur and the inside of Shoppers Stop. He walks or runs with the
+scroll, turns to walk back, and stops with a small action. Tap him and he waves and asks where to go. Tap the card and he walks
+to it, the doors slide open and the camera follows him into the mall. Back outside, he wears the new shirt. The visitor can
+interrupt any of it. It follows Claude's picks for the card, the door and the style, **for the test only; Dhanesh has not chosen yet.**
+
+**Also tried:** a free image model on his own Mac (FLUX.2 klein). It painted a man with the cap and bag from the side, and a
+Ghatkopar street. Neither is in the page yet.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

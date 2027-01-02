@@ -1543,3 +1543,10 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 
 - New folder `walking-man/`: a start page with the status and open choices, the whole discussion with Dhanesh's exact words,
   every idea with how far it has got, and 14 pictures. New discussions about the walker are added there.
+
+## 2 Jan 2027 — Interactive walk: a test
+
+- New test page at `home/v3/play/`, `noindex`: scroll moves the walking man, tapping him asks where to go, and tapping the
+  Shoppers Stop card takes him inside. Built in code, not video, because everything depends on what the visitor does.
+- V3, the options board and the live home page are unchanged. Dhanesh has not chosen the final options. Sources:
+  `tools/interactive-walk/`.

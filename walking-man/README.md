@@ -23,6 +23,7 @@ built yet.
 | **1. The walker** on the live home page | [Open](https://dhanesh100.github.io/Case-study/home/) · [picture](screens/01-walker.webp) | [`tools/walker/`](../tools/walker/), written into `home/index.html` |
 | **2. Home V3**, the whole page as one sideways walk. A preview | [Open](https://dhanesh100.github.io/Case-study/home/v3/) · [picture](screens/02-v3-walk.webp) | [`home/v3/index.html`](../home/v3/index.html) |
 | **3. The options board**, with the painted walk and every choice | [Open](https://dhanesh100.github.io/Case-study/home/v3/ideas/) · [picture](screens/03-painted-walk.webp) | [`home/v3/ideas/`](../home/v3/ideas/), made from [`tools/painted-walk/`](../tools/painted-walk/) |
+| **4. The interactive test**: scroll, stop, turn back, tap him, go inside. A test, not the home page | `home/v3/play/` | [`tools/interactive-walk/`](../tools/interactive-walk/) |
 
 Open the board on a laptop. On a phone the walk is cropped, and the phone version comes after the choices.
 

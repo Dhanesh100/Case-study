@@ -47,6 +47,14 @@
 | You stop: he talks to someone | Dhanesh | **Drawn**: over a chai, at About |
 | Runs up a staircase | Dhanesh | **Drawn**: at the station |
 
+## The visitor interacts with him
+
+| Idea | From | State |
+|---|---|---|
+| The visitor can click the walking man | Dhanesh | **Works** in the interactive test: he waves and asks where to go |
+| A click takes him inside | Dhanesh | **Works** in the interactive test, for Shoppers Stop |
+| The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
+
 ## Clothes ([picture](screens/10-clothes.webp))
 
 | Idea | From | State |
