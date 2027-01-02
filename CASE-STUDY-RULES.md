@@ -142,3 +142,19 @@ The same message carried an older draft of this page. Everything in it is covere
 - It must be obvious what is clickable.
 - Works on mobile and desktop.
 - Cut any line that does not explain the problem, the solution or my skill.
+
+---
+
+## Added from the Share policy work, 29 and 30 December 2026
+
+Rules Dhanesh set in feedback on the Share policy case study after the page above was written. His exact words for each are in [`share-policy/context/FEEDBACK.md`](share-policy/context/FEEDBACK.md). Add new rules here, dated.
+
+- **Positioning (30 Dec).** Present me as a senior product designer who thinks as product: I understand the problem, the business and the product, and I work through the solution, the flows, the UX and the design. Not only a designer. So the thinking (what I saw, what it meant, what I chose, what I left out, the goal, the next step) sits upfront at reading size, never only in small captions or behind "Know more".
+- **First screen (29 Dec).** One short line for each point. No paragraph on the first screen.
+- **Screens only where the point is about the UI (29 Dec).** For why-it-matters or context points, use people or object images instead.
+- **A lifted or cropped UI piece keeps its own shape (29 Dec)** and corner radius, with no text cut off and no added blob or pill around it. Export it sharp from the design file.
+- **One at a time (29 Dec).** When several items compete for attention (entry points, screens, features), show them one after another in one stage, with every item's name always visible. Let lists and visuals unfold one piece at a time as the reader reaches them.
+- **A flow is an autoplay prototype (29 Dec):** a visible tap on the real control, then the next screen arrives the way it does in the app. Not a fade between screens.
+- **Few colours (29 Dec):** a neutral page, white sections, one brand colour family for the main idea and one pale tint behind UI. Not a different pastel for each section.
+- **One grid (29 Dec):** every section starts on the same left edge, with its label, heading and "Know more" in the same place.
+- **Modern and seamless (29 Dec).** No dark overlays or veils over UI, no device frames, glows or thick outlines. Show a screen as a clean card, with several of its own real pieces lifted around it at different depths.
