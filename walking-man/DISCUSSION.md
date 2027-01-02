@@ -253,6 +253,30 @@ could. The page now says "Your computer isn't playing sound" when that happens. 
 **To confirm:** three short lines on the page were drafted from his messages: the lungi in the south, the printed shirt and lassi in
 Jaipur, and thermals on winter treks.
 
+## 22. Flat backgrounds, all eight banners, and his own choices for the visitor
+
+**About 18:40**
+
+> Now most of the time color, background color not appear properly, so need to improve that, as well as every time don't need to make background things border. You can just use a flat tone to a background things, so it will be fine. And also don't overlap outline multiple time, it will look clutter. So create outline properly, as well as give option if possible in next phase, give option to change clothes by themselves only, as well as carry umbrella or those kind of things. Also add other case studies, entry point, bento banners as well. So you can add some bento banners as a big folding or something like that, but add each and every project bento banner, because I wanted to check whether that case studies bento banner can easily identify, or it will be merged with the all city illustration or those background illustrations. So in that case we need to work on background, so those bento banners look properly, and also add a few twisted animation on bento banners as well.
+
+> and here he can ask lift whenever he wants. So give one option somewhere, so he can ask lift, change clothes or those kind of things, or he can use those skateboard if you want. So those kind of things we can add as a customize.
+
+**Made:** ([the eight banners](screens/21-line-eight-banners.webp), [banners opening](screens/22-line-banner-twists.webp), [the visitor's choices](screens/23-line-visitor-options.webp))
+
+- **Colour:** the pencil sketch now plays once, at the start, for about a second and a half. After that everything is always in
+  full colour. Before, the colour followed him, so much of the screen stayed unpainted.
+- **Backgrounds:** buildings, hills, sea, carts and trees are flat colour with no border. Only people, animals and things in his way
+  have an ink line.
+- **Outline:** each figure has one line around its whole shape. Arms, legs and clothes no longer draw over each other's lines.
+- **Banners:** all eight projects are on the walk, each on its own hoarding with its name. Two at the tea hills, two at Pamban Bridge,
+  Shoppers Stop on its shop in Jaipur, and three at Marine Drive. The walk is longer to make room for them.
+- **Movement:** each banner opens once when he gets near. Four ways: folds out, turns like shutters, drops in strips, spins.
+- **Choices:** a "Clothes and lifts" button at the bottom right. Five outfits, umbrella, chai or shopping bag, a skateboard, and a lift to the
+  next project by bike, scooty, auto or cycle. Scrolling, or "Get off here", ends the lift.
+
+**Does a banner merge with the city?** No, in the screens checked. Three things keep them apart: flat backgrounds, a dark
+frame, and open sky behind each banner.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

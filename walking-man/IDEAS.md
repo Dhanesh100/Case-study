@@ -55,13 +55,16 @@
 | A click takes him inside | Dhanesh | **Works** in the interactive test, for Shoppers Stop |
 | Tap him and he waves | Claude | **Works** in the interactive test and the line version |
 | Scroll fast and someone gives him a lift; slow down and they drop him there | Dhanesh | **Works** in the line version: bike, auto, scooty, cycle |
-| More people on the road | Dhanesh | **Works** in the line version: about 25 |
+| More people on the road | Dhanesh | **Works** in the line version |
 | A tree for shade, and water when he stops | Dhanesh | **Works** in the line version |
 | He plays with small cats | Dhanesh | **Works** in the line version: four cats |
 | He jumps what is in his way | Dhanesh | **Works** in the line version: eight things |
 | He changes the music | Dhanesh | **Works** in the line version, with headphones |
 | Sounds of steps, rain, snow, wind, vehicles and people | Dhanesh | **Works** with real recordings, one set for each place |
 | A music player with Hindi, Bollywood, Marathi and English | Dhanesh | **Partly**: five licensed tracks in that feel. Marathi is missing, and real songs need a licence |
+| The visitor changes his clothes, and gives him an umbrella, chai or a bag ([picture](screens/23-line-visitor-options.webp)) | Dhanesh | **Works** in the line version |
+| The visitor asks for a lift at any time | Dhanesh | **Works** in the line version: it takes him to the next project |
+| A skateboard | Dhanesh | **Works** in the line version |
 | The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
 
 ## Clothes ([picture](screens/10-clothes.webp))
@@ -90,6 +93,7 @@ Stop.
 | ICICI Ozone | Orders at one end and picks up lunch at the other | **Not drawn** |
 | Kingdom OTT | Sits and watches, lit by the screen | **Not drawn** |
 | The bento cards from the first home page | Used as they are, in full colour | **Works** |
+| All eight projects ([picture](screens/21-line-eight-banners.webp)) | Dhanesh's idea: big banners that fold and twist open as he gets near | **Works** in the line version |
 
 ## Going into a case study
 

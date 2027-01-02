@@ -22,21 +22,21 @@ h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-und
 .view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
 .sc{position:absolute;left:0;top:0;height:810px;transform-origin:0 0}
 .w,.ly{position:absolute;left:0;top:0;height:810px;will-change:transform}
-.w{width:9920px}
+.w{width:13670px}
 .ly{display:block;overflow:visible}
 .pl-c{position:absolute;inset:0}
 /* one shape: colour inside a line */
 .l{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
 .s{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-/* ahead of him it is a pencil drawing: paper inside, a grey line, and no colour */
-.ln .s,.ln circle.s{fill:var(--paper);stroke:#8d8894}.ln .s[fill=none]{fill:none}.ln .f{display:none}.ln .l{stroke:#8d8894!important;opacity:.75}.ln .bd{fill:#8d8894!important}
-.ln path,.ln circle,.ln ellipse{stroke:#8d8894!important}.ln [fill]:not([fill=none]){fill:var(--paper)!important}
-.ln .o{opacity:0;transition:opacity .3s ease}.ln .o.on{opacity:1}
-.ln .o .s,.ln .o .l,.fr.o .l{stroke-dasharray:1 1.1;stroke-dashoffset:1.02;transition:stroke-dashoffset var(--d) cubic-bezier(.45,.1,.3,1)}
-.ln .o.on .s,.ln .o.on .l,.fr.o.on .l{stroke-dashoffset:0}.ln .o.done .s,.ln .o.done .l,.fr.o.done .l{stroke-dasharray:none}
+/* three depths: far and middle are flat tones with no border, near has the ink line */
+.far .s,.mid .s{stroke:none}.far .l,.mid .l{stroke:rgba(23,21,26,.26)}.far{opacity:.72}.mid .fg .l,.mid .fg .s,.far .fg .l{stroke:var(--ink)}
+.so{stroke-width:7.4px}.sp{stroke:rgba(23,21,26,.4);stroke-width:1.7px}
+/* the opening: a pencil sketch of the first view */
+.ln .far{opacity:1}.ln path,.ln circle,.ln ellipse{stroke:#a09aa8!important;stroke-width:2px}.ln [fill]:not([fill=none]){fill:var(--paper)!important}.ln .f{display:none}.ln .bd{fill:#a09aa8!important;stroke:none!important}
+.ln .s,.ln .l{stroke-dasharray:1 1.1;stroke-dashoffset:1.02;transition:stroke-dashoffset .9s cubic-bezier(.45,.1,.3,1)}.ln.go .s,.ln.go .l{stroke-dashoffset:0}
 /* the colour, in a window with a brushed edge that follows him */
 #paint{position:absolute;left:0;top:0;height:810px;overflow:hidden;will-change:transform;-webkit-mask:linear-gradient(#000,#000) 0 0/calc(100% - 119px) 100% no-repeat,url("img/edge.webp") 100% 0/120px 100% no-repeat;mask:linear-gradient(#000,#000) 0 0/calc(100% - 119px) 100% no-repeat,url("img/edge.webp") 100% 0/120px 100% no-repeat}
-#pin{position:absolute;left:0;top:0;height:810px;will-change:transform}#sky{position:absolute;inset:0}
+#paint.all{-webkit-mask:none;mask:none}#pin{position:absolute;left:0;top:0;height:810px;will-change:transform}#sky{position:absolute;inset:0}
 #pin .roll{animation:roll 2.6s cubic-bezier(.1,.7,.2,1) both}@keyframes roll{from{transform:translateX(-720px)}}
 .bob{animation:bob 4s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-2px)}to{transform:translateY(4px)}}
 .kite{animation:kite 5s ease-in-out infinite alternate}@keyframes kite{from{transform:translate(-5px,5px)}to{transform:translate(6px,-7px)}}
@@ -53,9 +53,18 @@ h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-und
 .meta{font:500 14px/1.3 var(--montreal)}
 .h3{margin-top:8px;font:600 27px/1.1 var(--pangram);letter-spacing:-.025em}
 .h4{margin-top:8px;font:600 44px/1.06 var(--pangram);letter-spacing:-.03em}
-.k{position:absolute;top:80px;height:372px;border-radius:18px;background:var(--paper)}
-.k .in{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:var(--c);clip-path:inset(0 100% 0 0 round 18px);transition:clip-path .5s cubic-bezier(.35,.1,.2,1),opacity .3s ease,filter .3s ease}
-.k:has(.fr.on) .in{clip-path:inset(0 0 0 0 round 18px);opacity:.38;filter:grayscale(1)}.k.on .in{opacity:1!important;filter:none!important;clip-path:inset(0 0 0 0 round 18px)}
+.k{position:absolute;top:80px;height:372px;border-radius:18px}
+.k{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.k::before{content:"";position:absolute;inset:0;border-radius:18px;transform:translate(11px,13px);background:rgba(23,21,26,.2)}
+.k .in,.k .cv{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:var(--c)}.k>.in{opacity:0}.k.open>.in{opacity:1}
+.cv{display:grid;place-items:center;text-align:center;background:var(--cv,var(--ink))!important;color:var(--cw,var(--white));font:600 62px/1.02 var(--pangram);letter-spacing:-.035em;white-space:pre-line}
+.tw{position:absolute;inset:0;perspective:1500px;border-radius:18px;z-index:1}.sl{position:absolute;transform-style:preserve-3d}.sl>.a,.sl>.b{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.slats .sl,.louvre .sl,.spin .sl{transition:transform .95s cubic-bezier(.35,.05,.2,1) calc(var(--i)*85ms)}.slats .b,.spin .b{transform:rotateY(180deg)}.louvre .b{transform:rotateX(180deg)}
+.slats.go .sl{transform:rotateY(180deg)}.louvre.go .sl{transform:rotateX(180deg)}.spin .sl{transition:transform 1.5s cubic-bezier(.3,1.35,.45,1)}.spin.go .sl{transform:rotateY(180deg)}.spin.go{animation:sway 1.5s ease-out}@keyframes sway{0%{rotate:0deg}30%{rotate:-2.4deg}60%{rotate:1.4deg}100%{rotate:0deg}}
+.fold .sl{transform-origin:0 50%;transform:rotateY(-164deg);transition:transform 1.45s cubic-bezier(.3,.9,.3,1.02)}.fold>.sl{transform:rotateY(82deg)}.fold>.sl>.sl>.sl{transform:rotateY(164deg)}.fold>.sl>.sl>.sl>.sl{transform:rotateY(-164deg)}.fold .b{backface-visibility:visible;-webkit-backface-visibility:visible}.fold.go .sl.sl,.fold.go>.sl>.sl>.sl,.fold.go>.sl>.sl>.sl>.sl{transform:none}
+.fold .b::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:.34;transition:opacity 1.3s ease}.fold.go .b::after{opacity:0}.k:not(.open)::before,.k:not(.open):has(.fold) .fr{opacity:0}.k::before{transition:opacity .3s ease}.slats,.louvre{background:var(--ink)}
+.bn{top:70px;width:558px;height:393px;--c:var(--ink)}.bn .pl8{bottom:-28px}.bn img{width:558px;height:393px}.sm .bn{scale:.62;transform-origin:50% 100%;transform-box:border-box}
+.pl8{position:absolute;left:26px;bottom:-19px;z-index:3;display:flex;align-items:center;gap:9px;height:38px;padding:0 15px 0 17px;border-radius:19px;background:var(--ink);color:var(--white);font:500 15px/1 var(--montreal);pointer-events:none}.pl8 svg{width:14px;height:14px;transition:transform .2s ease}@media (hover:hover){.k:hover .pl8 svg{transform:translate(2px,-2px)}}
 .k .fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .kt{padding:22px 0 0 28px;width:414px}
 .bdy{margin-top:9px;font:400 14.5px/1.42 var(--montreal)}
@@ -76,19 +85,19 @@ h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-und
 .hab.on{opacity:1;transform:none}
 .hab i{font:900 26px/1 var(--eiko);font-style:normal}.hab b{display:block;margin-top:6px;font:600 18.5px/1.2 var(--pangram);letter-spacing:-.015em}.hab p{margin-top:6px;font:400 14px/1.4 var(--montreal);color:var(--ink2)}
 .hab svg,.ph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ph{position:absolute;width:128px;padding:7px 7px 0;background:var(--white);transform-origin:50% -8px;opacity:0;transition:opacity .4s ease,rotate .8s cubic-bezier(.2,1.6,.4,1)}
+.ph{position:absolute;width:116px;padding:6px 6px 0;background:var(--white);transform-origin:50% -8px;opacity:0;transition:opacity .4s ease,rotate .8s cubic-bezier(.2,1.6,.4,1)}
 .ph.on{opacity:1;rotate:var(--r)}
-.ph span{display:block;height:80px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ph span{display:block;height:74px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .ph p{padding:6px 0 7px;font:500 12.5px/1.2 var(--montreal);text-align:center}
 .fall{position:absolute;overflow:hidden;top:72px;height:670px;opacity:0;transition:opacity .8s ease}.fall.on{opacity:1}
 .fall i{position:absolute;left:0;right:0;top:-742px;height:1484px;animation:fall .75s linear infinite}
 .fall.sn i{animation-duration:12s}
 .view:not(.live) .fall i{animation-play-state:paused}
 @keyframes fall{to{transform:translate3d(0,742px,0)}}
-#him{position:absolute;left:0;top:0;width:9920px;height:810px;overflow:visible;pointer-events:none}
+#him{position:absolute;left:0;top:0;width:13670px;height:810px;overflow:visible;pointer-events:none}
 #ma .c,#mb .c{opacity:var(--co,1)}
 #tap{position:absolute;left:0;top:0;width:96px;height:240px;border:0;padding:0;background:none;cursor:pointer;border-radius:30px;-webkit-tap-highlight-color:transparent}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.8;background:url("img/grain.webp") 0 0/320px 320px}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.42;background:url("img/grain.webp") 0 0/320px 320px}
 .fh{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:22px;padding:0 32px 0 44px;z-index:9}
 .fh .logo{width:55px;height:24px}
 .fh span{margin-left:auto;font:500 15px/1 var(--montreal)}
@@ -99,10 +108,15 @@ h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-und
 #map .top{display:flex;align-items:center;justify-content:space-between;gap:16px}#map h2{font:600 30px/1.1 var(--pangram);letter-spacing:-.03em}#mapx{width:44px;height:44px;border:0;border-radius:22px;background:var(--ink);color:var(--white);font:500 20px/1 var(--montreal);cursor:pointer}
 #trail{position:relative;margin-top:10px}#trail>svg{display:block;width:100%;height:auto}#trail button{position:absolute;width:17%;padding:0;border:0;background:none;text-align:left;color:inherit;font:400 14.5px/1.35 var(--montreal);cursor:pointer}#trail .up{transform:translateY(-100%)}#trail b{display:block;font:600 17px/1.25 var(--pangram)}@media (hover:hover){#trail button:hover b{text-decoration:underline;text-underline-offset:4px}}
 .hint{position:absolute;left:96px;top:480px;font:500 15px/1.4 var(--montreal);color:var(--ink2);transition:opacity .3s ease}.hint{display:flex;align-items:center;gap:16px;white-space:nowrap}.hint p{order:2;max-width:210px;white-space:normal}.hint.off{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}#bigsound{display:flex;align-items:center;gap:9px;height:46px;padding:0 20px 0 16px;border:0;border-radius:23px;background:var(--ink);color:var(--white);font:500 15px/1 var(--montreal);cursor:pointer}#bigsound svg{width:20px;height:20px}#bigsound.off{visibility:hidden}
-#player{position:absolute;right:28px;bottom:20px;z-index:9;display:flex;align-items:center;height:48px;padding:0 6px;border-radius:24px;background:var(--ink);color:var(--white)}
+#dock{position:absolute;right:28px;bottom:20px;z-index:9;display:flex;gap:10px}#player{position:relative;display:flex;align-items:center;height:48px;padding:0 6px;border-radius:24px;background:var(--ink);color:var(--white)}
 #player button{height:44px;border:0;padding:0 12px;background:none;color:inherit;font:500 14px/1 var(--montreal);cursor:pointer;border-radius:22px}
 #player svg{width:18px;height:18px;fill:currentColor;display:block}#mplay .p2,#mplay.on .p1{display:none}#mplay.on .p2{display:inline}
 #mname{min-width:92px;text-align:left}#amb{display:flex;align-items:center;gap:8px;margin-left:4px;color:var(--sun)!important}#amb .w1,#amb.on .w0{display:none}#amb.on .w1{display:inline}#player :focus-visible{outline-color:var(--sun);outline-offset:-3px}
+#lookb{display:flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 16px;border:0;border-radius:24px;background:var(--ink);color:var(--white);font:500 14px/1 var(--montreal);cursor:pointer}#lookb svg{width:20px;height:20px}#lookb.ride{background:var(--sun);color:var(--ink)}#lookb.ride svg{display:none}
+#look{position:absolute;right:28px;bottom:80px;z-index:10;width:520px;max-width:calc(100vw - 24px);max-height:calc(100svh - 104px);overflow:auto;padding:18px 20px 16px;border:3px solid var(--ink);border-radius:22px;background:var(--white);color:var(--ink)}#look[hidden]{display:none}
+.lh{display:flex;justify-content:space-between;align-items:center}.lh h2{font:600 24px/1.1 var(--pangram);letter-spacing:-.025em}#lookx{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;font:400 26px/1 var(--montreal);color:inherit;cursor:pointer}
+#look fieldset{margin:14px 0 0;padding:0;border:0;min-width:0}#look legend{padding:0 0 7px;font:500 14px/1.2 var(--montreal);color:var(--ink2)}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{min-height:44px;padding:0 14px;border:2px solid #d8d2dc;border-radius:14px;background:none;color:inherit;font:500 14px/1.15 var(--montreal);cursor:pointer}.opts button[aria-pressed=true]{border-color:var(--ink);background:#fff0c4}
+.opts.fit,.opts.lift{display:grid;grid-template-columns:repeat(6,1fr)}.opts.lift{grid-template-columns:repeat(4,1fr)}.fit button,.lift button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:8px 2px 8px;font-size:13px}.fit svg{height:88px;width:auto;max-width:100%}.lift svg{width:84%;height:auto}@media (hover:hover){.opts button:hover{border-color:var(--ink)}}#said{min-height:20px;margin-top:8px;font:500 14px/20px var(--montreal)}
 #mlist{position:absolute;right:0;bottom:56px;width:280px;padding:8px;border-radius:20px;background:var(--ink)}#mlist[hidden]{display:none}
 #mlist button{display:block;width:100%;height:auto;padding:10px 12px;text-align:left;border-radius:13px}#mlist b{display:block;font:600 16px/1.25 var(--pangram)}#mlist span{display:block;margin-top:2px;font-size:13.500px;line-height:1.35;color:#c9c4d0}
 #mlist button[aria-pressed=true]{background:#35313b}@media (hover:hover){#player button:hover{background:#35313b}}
@@ -117,8 +131,8 @@ main{max-width:1360px;margin:0 auto;padding:96px 40px 120px}
 .cast svg,.gs svg{display:block;width:100%;height:auto;overflow:visible}
 .cast b,.gs b{display:block;margin-top:12px;font:600 17px/1.28 var(--pangram)}
 .cast span,.gs span{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--ink2)}
-@media (max-width:860px){#player{right:12px;bottom:12px}#mname{display:none}#trail>svg{display:none}#trail .up{transform:none}.hint p{display:none}#trail button{position:static;width:100%;padding:12px 0;border-top:2px solid var(--ink)}.fh #mapb{margin-left:auto}#map{padding:20px}.rides{grid-template-columns:repeat(2,1fr)}main{padding:64px 20px 80px}.cast,.gs{grid-template-columns:repeat(2,1fr)}.fh{padding:0 16px;gap:14px}.fh span{display:none}}
-@media (prefers-reduced-motion:reduce){.fall i,#pin .roll,.bob,.kite{animation:none}.ln .o,.ln .o .s,.ln .o .l,.fr.o .l,.k .in,.hab,.ph,.fall,.tale{transition:none}}
+@media (max-width:860px){#dock{right:12px;bottom:12px;gap:8px}#lookb{width:48px;padding:0;justify-content:center;font-size:0;gap:0}#lookb.ride{width:auto;padding:0 16px;font-size:14px}#look{right:12px;bottom:auto;top:68px;max-height:calc(58svh - 68px)}.fit svg{height:66px}.opts.fit{grid-template-columns:repeat(3,1fr)}.opts.lift{grid-template-columns:repeat(2,1fr)}#mname{display:none}#trail>svg{display:none}#trail .up{transform:none}.hint p{display:none}#trail button{position:static;width:100%;padding:12px 0;border-top:2px solid var(--ink)}.fh #mapb{margin-left:auto}#map{padding:20px}.rides{grid-template-columns:repeat(2,1fr)}main{padding:64px 20px 80px}.cast,.gs{grid-template-columns:repeat(2,1fr)}.fh{padding:0 16px;gap:14px}.fh span{display:none}}
+@media (prefers-reduced-motion:reduce){.fall i,#pin .roll,.bob,.kite{animation:none}.hab,.ph,.fall,.tale,.k{transition:none}}
 </style>
 </head>
 <body>
@@ -131,34 +145,45 @@ main{max-width:1360px;margin:0 auto;padding:96px 40px 120px}
   <div class="w" id="wcd">
    <div class="abs" id="hi"><h1 class="eik">Crafting<br>User-Driven<br>Solutions</h1><p style="margin-top:16px;max-width:430px;font:500 16.5px/1.46 var(--montreal)">Hey! I&rsquo;m Dhanesh, a senior product designer from Bombay. On my solo trips I walk 15 km a day. This page is one of those walks: scroll, and we&rsquo;ll pass my work on the way.</p></div>
 
-   <article class="k spk" data-x="1500" style="left:1500px;width:930px"><div class="in"><div class="kt"><p class="meta">Share Policy · launched July 2025</p><h2 class="h3"><a class="go" href="../../../share-policy/v7/">Right place. Right moment. Right reason to share.</a></h2><p class="bdy">People can send their insurance to family, but they didn&rsquo;t find it. I designed where it shows up, what it says and the share flow.</p><div class="res"><b class="n">3.2x</b><span><span class="lb">more people started sharing in the first week</span><small>30 Jul to 4 Aug 2025, against the estimated weekly average before. Completion fell from 46% to 29%, the next problem to solve.</small></span></div></div>
+   <article class="k spk" data-tw="fold" data-n="Share Policy" data-x="1740" style="--cv:#1d47b8;left:1500px;width:930px"><div class="in"><div class="kt"><p class="meta">Share Policy · launched July 2025</p><h2 class="h3"><a class="go" href="../../../share-policy/v7/">Right place. Right moment. Right reason to share.</a></h2><p class="bdy">People can send their insurance to family, but they didn&rsquo;t find it. I designed where it shows up, what it says and the share flow.</p><div class="res"><b class="n">3.2x</b><span><span class="lb">more people started sharing in the first week</span><small>30 Jul to 4 Aug 2025, against the estimated weekly average before. Completion fell from 46% to 29%, the next problem to solve.</small></span></div></div>
     <ul class="why"><li><span>Moment</span>Checking their life policy</li><li><span>Place</span>Beside the nominee</li><li><span>Reason</span>Their own ₹14 lakhs</li></ul>
-    <div class="ui" style="left:470px;top:166px;width:430px"><img src="../../../share-policy/img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy, with a Share button"></div></div></article>
+    <div class="ui" style="left:470px;top:166px;width:430px"><img src="../../../share-policy/img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy, with a Share button"></div></div><p class="pl8" aria-hidden="true">Share Policy<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
 
-   <article class="k ppk" data-x="2740" style="left:2740px;width:970px"><div class="in"><div class="kt"><p class="meta">Policy Portfolio · shipped 2026</p><h2 class="h3" style="font-size:25px"><a class="go" href="../../../?case">The right next step for every user, from data CoverSure already had.</a></h2><p class="bdy">A set of rules reads what each user told us and saved, and decides what Portfolio shows them next.</p><div class="res"><b class="n">1 in 3</b><span><span class="lb">Portfolio visitors went on to start buying insurance</span><small>Last 30 days, December 2026. Portfolio had no path to buying before. Where each purchase started isn&rsquo;t recorded yet.</small></span></div></div>
+   <article class="k ppk" data-tw="louvre" data-n="Policy Portfolio" data-x="2980" style="--cv:#2456d6;left:2740px;width:970px"><div class="in"><div class="kt"><p class="meta">Policy Portfolio · shipped 2026</p><h2 class="h3" style="font-size:25px"><a class="go" href="../../../?case">The right next step for every user, from data CoverSure already had.</a></h2><p class="bdy">A set of rules reads what each user told us and saved, and decides what Portfolio shows them next.</p><div class="res"><b class="n">1 in 3</b><span><span class="lb">Portfolio visitors went on to start buying insurance</span><small>Last 30 days, December 2026. Portfolio had no path to buying before. Where each purchase started isn&rsquo;t recorded yet.</small></span></div></div>
     <div class="ui" style="left:452px;top:22px;width:200px"><img src="../../v2/img/pp-add.webp" width="720" height="788" alt="Add your policy card"></div>
     <div class="ui" style="left:668px;top:22px;width:168px"><img src="../../v2/img/pp-risk.webp" width="708" height="922" alt="CoverRisk check card"></div><p class="cp" style="left:852px;top:22px;width:96px">Three people, three different next steps</p>
-    <div class="ui" id="life" style="left:452px;top:254px;width:336px"><img src="../../v2/img/pp-life.webp" width="744" height="236" alt="₹1 Cr life cover offer, with an umbrella"><i id="gone"></i></div></div></article>
+    <div class="ui" id="life" style="left:452px;top:254px;width:336px"><img src="../../v2/img/pp-life.webp" width="744" height="236" alt="₹1 Cr life cover offer, with an umbrella"><i id="gone"></i></div></div><p class="pl8" aria-hidden="true">Policy Portfolio<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
 
    <div class="abs" style="left:4060px;top:200px"><p style="font:500 17px/1.3 var(--montreal)">Before CoverSure</p><h2 class="h4" style="width:520px">Retail, mutual funds and banking</h2></div>
 
-   <article class="k" data-x="5190" style="left:5199px;top:82px;width:494px;height:348px;--c:transparent"><div class="in"><a class="go" href="../../work/shoppers-stop/"><img src="../ideas/img/b-ss.webp" width="494" height="348" alt="Shoppers Stop: a dynamic personalised system that evolves with every interaction. 800+ trusted brands, 40M+ users."></a></div></article>
+   <article class="k bn" data-tw="slats" data-n="Invesco
+Mutual Fund" data-x="4850" style="left:4700px;--cv:#0a0ac8"><div class="in"><a class="go" href="../../work/invesco/"><img src="img/b-in.webp" width="558" height="393" alt="Invesco Mutual Fund: 2x boosted distributor efficiency. 40,000 distributors empowered."></a></div><p class="pl8" aria-hidden="true">Invesco Mutual Fund<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
+   <article class="k bn" data-tw="spin" data-n="Kotak Bank" data-x="5590" style="left:5440px;--cv:#e0212c"><div class="in"><a class="go" href="../../work/kotak/"><img src="../ideas/img/b-ko.webp" width="558" height="393" alt="Kotak Bank: a scalable design language for digital banking, for 32.7 million users. 25% reduction in banking task time."></a></div><p class="pl8" aria-hidden="true">Kotak Bank<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
 
-   <div class="abs" style="left:6530px;top:96px"><p style="font:500 17px/1.3 var(--montreal)">How I work</p><h2 class="h4" style="width:380px;font-size:34px">Three habits you can check in the case studies</h2></div>
+   <article class="k" data-tw="louvre" data-n="Shoppers Stop" data-x="6830" style="left:6699px;top:82px;width:494px;height:348px;--c:transparent"><div class="in"><a class="go" href="../../work/shoppers-stop/"><img src="../ideas/img/b-ss.webp" width="494" height="348" alt="Shoppers Stop: a dynamic personalised system that evolves with every interaction. 800+ trusted brands, 40M+ users."></a></div></article>
+
+   <div class="abs" style="left:8030px;top:96px"><p style="font:500 17px/1.3 var(--montreal)">How I work</p><h2 class="h4" style="width:380px;font-size:34px">Three habits you can check in the case studies</h2></div>
    <div id="habs"></div>
    <p class="tale" data-x="2470" style="left:2462px;top:100px;width:250px">In the south I wear a lungi, so he does too.</p>
-   <p class="tale" data-x="5980" style="left:5960px;top:100px;width:330px">I like printed shirts, so he buys one in the store. Then a lassi: wherever I go, I try the local food.</p>
-   <p class="tale" data-x="6560" style="left:6530px;top:246px;width:330px">On winter treks I wear thermals.</p>
+   <p class="tale" data-x="7540" style="left:7460px;top:100px;width:330px">I like printed shirts, so he buys one in the store. Then a lassi: wherever I go, I try the local food.</p>
+   <p class="tale" data-x="8110" style="left:8030px;top:246px;width:330px">On winter treks I wear thermals.</p>
 
-   <div class="abs lit" data-x="9170" style="left:8650px;top:84px"><h2 class="eik end" style="font-size:78px">Hey! Let&rsquo;s<br><span>Work Together</span></h2></div>
-   <div class="abs lit" data-x="9640" style="left:9420px;width:230px;top:84px;font:600 23px/1.56 var(--pangram);text-align:right" id="say"><a href="mailto:dhanesh.ns19@gmail.com">Email</a><br><a href="https://www.linkedin.com/in/dhanesh-n-shetye-10/">LinkedIn</a><br><a href="https://dribbble.com/Dhanesh10">Dribbble</a><br><a href="https://www.figma.com/design/3juSNaBmkrk7Iz2D4rqSq0/Portfolio-Work-1?node-id=221-29228">Figma</a></div>
+   <article class="k bn" data-tw="fold" data-n="ICICI Ozone" data-x="10330" style="left:10180px;--cv:#e2245c"><div class="in"><a class="go" href="../../work/icici/"><img src="../ideas/img/b-oz.webp" width="558" height="393" alt="ICICI Bank’s Ozone: a one-stop solution for campus efficiency. 4K+ active users. 30K+ saved per vendor."></a></div><p class="pl8" aria-hidden="true">ICICI Ozone<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
+   <article class="k bn" data-tw="slats" data-n="Shapoorji
+Pallonji" data-x="11050" style="left:10900px;--cv:#1268d8"><div class="in"><a class="go" href="../../work/shapoorji/"><img src="img/b-sp.webp" width="558" height="393" alt="Shapoorji Pallonji Real Estate: 680% organic leads growth. Cost per lead via website reduced 5x."></a></div><p class="pl8" aria-hidden="true">Shapoorji Pallonji<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
+   <article class="k bn" data-tw="spin" data-n="Kingdom OTT" data-x="11770" style="left:11620px;--cv:#3d2f9e"><div class="in"><a class="go" href="../../work/kingdom/"><img src="img/b-ki.webp" width="558" height="393" alt="Kingdom OTT: building family bonds through an OTT platform for U.S. viewers."></a></div><p class="pl8" aria-hidden="true">Kingdom OTT<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M4.500 3H11v6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p></article>
+
+   <div class="abs lit" data-x="12560" style="left:12400px;top:84px"><h2 class="eik end" style="font-size:78px">Hey! Let&rsquo;s<br><span>Work Together</span></h2></div>
+   <div class="abs lit" data-x="13240" style="left:13170px;width:230px;top:84px;font:600 23px/1.56 var(--pangram);text-align:right" id="say"><a href="mailto:dhanesh.ns19@gmail.com">Email</a><br><a href="https://www.linkedin.com/in/dhanesh-n-shetye-10/">LinkedIn</a><br><a href="https://dribbble.com/Dhanesh10">Dribbble</a><br><a href="https://www.figma.com/design/3juSNaBmkrk7Iz2D4rqSq0/Portfolio-Work-1?node-id=221-29228">Figma</a></div>
    <div id="prints"></div>
    <svg id="him" aria-hidden="true"></svg>
    <button id="tap" aria-label="Wave at him"></button>
   </div>
  </div>
- <div class="hint" id="hint"><p>Scroll to walk. Scroll fast and someone gives him a lift.</p><button type="button" id="bigsound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500h3.500L11 3.500v13L6.500 12.500H3z" fill="currentColor"/><path d="M13.500 7q2.500 3 0 6M15.800 4.800q4.500 5.200 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>Walk with sound and music</button></div>
- <div id="player"><button type="button" id="mplay" aria-label="Play music"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p1" d="M6 4l10 6-10 6z"/><path class="p2" d="M5 4h3.500v12H5zM11.500 4H15v12h-3.500z"/></svg></button><button type="button" id="mname" aria-expanded="false" aria-controls="mlist"></button><button type="button" id="mnext" aria-label="Next track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l8 6-8 6zM13 4h3v12h-3z"/></svg></button><button type="button" id="amb" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500h3.500L11 3.500v13L6.500 12.500H3z"/><path class="w1" d="M13.500 7q2.500 3 0 6M15.800 4.800q4.500 5.200 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path class="w0" d="M14 8l4 4M18 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>Turn on sound</button><div id="mlist" hidden></div></div>
+ <div class="hint" id="hint"><p>Scroll to walk. Scroll fast, or ask, and someone gives him a lift.</p><button type="button" id="bigsound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500h3.500L11 3.500v13L6.500 12.500H3z" fill="currentColor"/><path d="M13.500 7q2.500 3 0 6M15.800 4.800q4.500 5.200 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>Walk with sound and music</button></div>
+ <div id="dock"><button type="button" id="lookb" aria-expanded="false" aria-controls="look"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2.500L2.500 5l1.500 4 1.800-.7V17h8.400V8.300l1.800.7 1.500-4L13 2.500q-3 2.400-6 0z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg>Clothes and lifts</button>
+ <div id="player"><button type="button" id="mplay" aria-label="Play music"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p1" d="M6 4l10 6-10 6z"/><path class="p2" d="M5 4h3.500v12H5zM11.500 4H15v12h-3.500z"/></svg></button><button type="button" id="mname" aria-expanded="false" aria-controls="mlist"></button><button type="button" id="mnext" aria-label="Next track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l8 6-8 6zM13 4h3v12h-3z"/></svg></button><button type="button" id="amb" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500h3.500L11 3.500v13L6.500 12.500H3z"/><path class="w1" d="M13.500 7q2.500 3 0 6M15.800 4.800q4.500 5.200 0 10.400" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path class="w0" d="M14 8l4 4M18 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>Turn on sound</button><div id="mlist" hidden></div></div></div>
+ <div id="look" hidden></div>
  <div class="fh"><!--LOGO--><span id="pl"></span><button type="button" id="mapb">Map</button><a href="../ideas/">The painted version</a></div>
 </div></div>
 

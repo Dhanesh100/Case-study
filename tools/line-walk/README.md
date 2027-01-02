@@ -12,14 +12,28 @@ Sources for the line version at `home/v3/line/`. That page is generated: change 
 | `people.js` | Carts, trees, cats, things to jump, and everyone he passes |
 | `sound.js` | Sounds of each place, steps and the music player. Licences are in `SOUNDS.md` |
 | `audio.py` | Cuts the sound files from the downloaded recordings |
-| `app.js` | The walk: scroll, stops, clothes changes, the paper plane, the umbrella, the label, the map |
+| `app.js` | The walk: scroll, stops, banners opening, the "Clothes and lifts" panel, clothes changes, the paper plane, the umbrella, the label, the map |
 | `page.html` | Layout, styles and every line of copy |
 | `build.py` | Puts it all in one page and makes the paper grain and the brushed edge |
 
 Everything is drawn as live SVG. There are no AI images and no painted image files except the small grain tile and the brushed edge.
 
-Every place is on the page twice: `#world` is the pencil drawing, `#paint` is the same drawing in colour inside a window that
-follows him. In `world.js`, `fl()` is a shape with a line, `cl()` is colour only (hidden in pencil), `L()` and `ld()` are lines.
+**Layers.** `far` and `mid` are flat colour with no border. `near` (people, animals, things he jumps) has the ink line. In `world.js`,
+`fl()` is a shape with a line, `cl()` is colour only, `L()` and `ld()` are lines. CSS hides the lines in `far` and `mid`.
+
+**One outline.** `man()`, `facing()` and the vehicles draw all their ink first, as one shape behind everything, then the colour on top.
+Don't add an ink stroke to a single arm or wheel.
+
+**Opening.** `#world` is the pencil drawing and `#paint` is the colour. The colour sweeps across once at the start, then `#world` is removed.
+
+**Positions.** The walk was made longer for the banners. `X_(x)` turns a position from the first version into the new one, and
+`now.dx` shifts the drawing inside one place.
+
+**Banners.** Each is a `.k` in `page.html`: `data-tw` is how it opens (`fold`, `louvre`, `slats`, `spin`), `data-x` is where he is when he
+faces it. `board()` draws its steel frame. To move one, change its `left`, its `data-x`, its `board()` and the lift stops in `STOPS`.
+
+**Visitor choices.** `ME` in `app.js` holds the clothes, what he carries, and the skateboard. `ask()` starts a lift by scrolling the page to
+the next stop, and `letGo()` ends it when the visitor scrolls.
 
 The scripts share one global scope, so a name may be declared in only one of them. `SH` (shin length in `man.js`) was
 once reused in `app.js` and his legs disappeared.

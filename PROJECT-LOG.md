@@ -1568,3 +1568,12 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Checked: 60 fps in all six places with one short hitch at the start, no script errors, links, keyboard, phone width, reduced motion,
   and sound levels at every place. Not checked by ear. This Mac's sound output was stuck during testing, so levels were read with
   the browser's output bypassed.
+
+## 2 Jan 2027 — Line walk: flat backgrounds, eight banners, visitor choices
+
+- Dhanesh said the background colour did not appear properly, backgrounds should be flat with no border, and outlines overlapped. He
+  asked for every project's bento banner with fold and twist animation, and for a way to change clothes, carry things, skate and ask
+  for a lift.
+- All done in `home/v3/line/`. New images: Invesco, Shapoorji Pallonji and Kingdom OTT banners. See discussion 22 and CONTEXT §32.
+- Checked: all eight banner links, keyboard, phone width, reduced motion, sound levels in every place, no script errors, and 60 fps in all
+  six places with one or two short hitches in the snow and at Marine Drive. Sound was measured, not checked by ear.

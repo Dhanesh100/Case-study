@@ -29,9 +29,9 @@ var BEDS={city:18,hills:18,rain:14.5,bazaar:18,snow:17.5,sea:18,talk:18,engine:5
  document.addEventListener('visibilitychange',function(){ SND.level(); });
  SND.one=function(k,vol,i){ if(!SND.on||!hits) return; var s=SND.ac.createBufferSource(),g=SND.ac.createGain(); s.buffer=hits; s.playbackRate.value=.95+Math.random()*.1; g.gain.value=vol; s.connect(g); g.connect(SND.out); s.start(0,(HIT[k]+(i||0))*.6,.58); };
  function set(k,v,t){ if(beds[k]) beds[k].g.setTargetAtTime(v,SND.ac.currentTime,t||.25); }
- SND.step=function(dt,air){ if(!SND.on||!SND.ready) return; var sp=Math.abs(v),w=SC.map(function(q,i){ return near(i); }),r=ride; SND.level();
+ SND.step=function(dt,air,roll){ if(!SND.on||!SND.ready) return; var sp=Math.abs(v),w=SC.map(function(q,i){ return near(i); }),r=ride; SND.level();
   var head=r.st==='on'?Math.min(1,sp/1500):0; set('city',w[0]*.95); set('hills',w[1]*.9); set('rain',w[2]); set('bazaar',w[3]*.95); set('snow',Math.min(1.3,w[4]+head*.5)); set('sea',w[5]*.9+w[2]*.2); set('talk',w[0]*.25+w[5]*.4);
   var d=r.k?Math.abs(r.x-wx):9999,ev=r.k&&r.k!=='cycle'?Math.max(0,1-d/1500):0,rs=r.st==='go'?r.v:r.st==='come'?900:sp; set('engine',ev*ev*.8,.09); if(ev&&beds.engine) beds.engine.s.playbackRate.setTargetAtTime(({bike:.8,scooty:1.1,auto:.95}[r.k]||1)*(.75+Math.min(.7,rs/1900)),SND.ac.currentTime,.12);
-  set('wheel',r.k==='cycle'?Math.max(0,1-d/900)*Math.min(1,rs/300)*.9:0,.1); if(r.k!==lastK){ if(r.k==='cycle') SND.one('bell',.7); lastK=r.k; } set('purr',pal&&pal.st==='play'?.7:0,.3);
-  var i=where(wx),on=['road','dirt','wet','road','snow','road'][i],k=Math.floor(ph*2-.06); if(k!==foot){ if(r.st!=='on'&&air<4&&sp>20){ turn_=(turn_+1+Math.floor(Math.random()*2))%6; SND.one(on,Math.min(1.7,1.15+sp/2400),turn_); } foot=k; } if(was>14&&air<=14&&r.st!=='on') SND.one(on,1.9,0); was=air; };
+  set('wheel',roll?Math.min(.9,sp/420):r.k==='cycle'?Math.max(0,1-d/900)*Math.min(1,rs/300)*.9:0,.1); if(r.k!==lastK){ if(r.k==='cycle') SND.one('bell',.7); lastK=r.k; } set('purr',pal&&pal.st==='play'?.7:0,.3);
+  var i=where(wx),on=['road','dirt','wet','road','snow','road'][i],k=Math.floor(ph*2-.06); if(k!==foot){ if(r.st!=='on'&&air<4&&sp>20&&!roll){ turn_=(turn_+1+Math.floor(Math.random()*2))%6; SND.one(on,Math.min(1.7,1.15+sp/2400),turn_); } foot=k; } if(was>14&&air<=14&&r.st!=='on') SND.one(on,1.9,0); was=air; };
  label(); paint_(); })();

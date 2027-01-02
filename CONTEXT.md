@@ -2105,7 +2105,12 @@ faces.
   unchanged.
 - What he wants from the references, corrected by him later that day: one **bold unbroken line**, flat colour, full detailed
   streets, and everyone drawn as well as the walker. **Black hair, no cap**; a beanie only in the snow.
-- **The story must stay:** pencil ahead of him, colour where he has been, sunrise to night, he uses the cards, he walks through
+- **Backgrounds are flat colour with no border** (his words: "You can just use a flat tone"). Ink lines are only for people, animals and
+  things in his way, and each figure has **one outline**, never lines over lines.
+- **Every project has its bento banner on the walk**, eight in all, and each must be easy to tell from the city behind it. They fold,
+  turn or spin open once as he gets near.
+- **The visitor can change him:** clothes, what he carries, a skateboard, and a lift on request. "Clothes and lifts", bottom right.
+- **The story must stay:** a pencil sketch that fills with colour once at the start (then always full colour), sunrise to night, he uses the cards, he walks through
   Shoppers Stop, and a map of the whole walk.
 - Three lines on the page were drafted from his messages and are not confirmed: lungi in the south, printed shirt and lassi in
   Jaipur, thermals on winter treks.

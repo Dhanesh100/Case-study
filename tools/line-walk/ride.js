@@ -1,14 +1,14 @@
 /* ── who gives him a lift ──
    Each vehicle faces right, in scene units, with the road at y 0 and his seat at x 0. `back` goes behind him, `front` over him. */
-function kit(){ var s='',K_={
- part:function(p,c,o){ o=o||{}; s+=fl(p,c,{c:o.c,w:o.w||3.6,wob:.3}); return K_; },
- line:function(p,w,o){ o=o||{}; s+=L(p,{c:o.c,w:w||3,wob:.2,s:o.s}); return K_; },
- tube:function(p,w,c,curved){ var d=curved?curve(p):dd(p); s+='<path d="'+d+'" class="l" stroke-width="'+(w+6)+'"/><path d="'+d+'" class="l" style="stroke:'+c+'" stroke-width="'+w+'"/>'; return K_; },
+function kit(){ var s='',b='',K_={
+ part:function(p,c,o){ o=o||{}; var q=fl(p,c,{c:o.c,w:o.w||3.6,wob:.3}); b+=q.replace('class="s"','class="s so"'); s+=q.replace('class="s"','class="s sp"'); return K_; },
+ line:function(p,w,o){ o=o||{}; s+=L(p,{c:o.c,w:w||3,wob:.2,s:o.s||(w>3.1?null:SEP)}); return K_; },
+ tube:function(p,w,c,curved){ var d=curved?curve(p):dd(p); b+='<path d="'+d+'" class="l" stroke-width="'+(w+6)+'"/>'; s+='<path d="'+d+'" class="l" style="stroke:'+c+'" stroke-width="'+w+'"/>'; return K_; },
  dot:function(x,y,r,c,w){ s+=dot(x,y,r,c,w||3.2); return K_; },
  wheel:function(x,y,r,o){ o=o||{}; var g='',t=o.t||8,i,a,q=r-t-1; for(i=0;i<(o.n||10);i++){ a=i/(o.n||10)*Math.PI*2; g+='M'+n(5*Math.cos(a+.5))+' '+n(5*Math.sin(a+.5))+'L'+n(q*Math.cos(a))+' '+n(q*Math.sin(a)); }
   s+='<g transform="translate('+x+' '+y+')"><g class="wh" data-r="'+r+'"><circle r="'+r+'" fill="#3a3540" stroke="'+INK+'" stroke-width="3.8"/><circle r="'+q+'" fill="'+(o.c||'#fffdf8')+'" stroke="'+INK+'" stroke-width="2.6"/><path d="'+g+'" stroke="'+INK+'" stroke-width="'+(o.sw||1.8)+'" stroke-linecap="round"/><circle r="6" fill="#d9d4de" stroke="'+INK+'" stroke-width="2.6"/></g></g>'; return K_; },
  raw:function(x){ s+=x; return K_; },
- out:function(){ return s; } }; return K_; }
+ out:function(){ return b+s; } }; return K_; }
 function rp(hy,foot,hand,o){ /* a seated pose from where the foot and the hand must be, both from the hip line on the road */ o=o||{}; var ln=o.lean||0,sx=1+46.8*Math.sin(ln*R),sy=hy+46.8*Math.cos(ln*R),h=reach([hand[0]-sx,sy-hand[1]]); return pose({hy:hy,nx:foot[0],ny:foot[1]+7,np:o.np||0,fx:foot[0]+4,fy:foot[1]+8,fp:0,lean:ln,a:h[0],b:h[1],c:h[0]+5,d:h[1]+3,head:o.head||0}); }
 var U=1.25; /* scene units in one body unit */
 function drv(fit,x,p,o){ o=o||{}; return man({fit:fit,pose:p,x:x,y:0,h:250,pack:false,far:false,tote:o.tote,prop:o.prop}); }
@@ -63,6 +63,6 @@ VEH.auto=(function(){ var Y='#ffc52e',D='#3a3540',k=kit(),f=kit(),p=rp(70,[24,34
  .part([[178,-38],[186,-54],[206,-58],[228,-46],[234,-30],[222,-36],[204,-46],[190,-34]],D,{c:1,g:100}).dot(-92,-66,6,'#e5493f',2.8);
  var fr=f.out(),bk=k.out(); return {n:'auto',back:bk+drv('autod',112,p),front:fr,hi:fr,split:1,pass:rp(72,[32,34],[28,84],{lean:-2}),top:-262,tail:-96,nose:236}; })();
 /* which one comes, and where there is a road for it */
-var ROAD=[[1130,5110],[5790,6330],[8600,9320]];
+var ROAD=[[1130,6610],[7290,7830],[10120,13070]];
 function onRoad(x){ return ROAD.some(function(q){ return x>q[0]&&x<q[1]; }); }
-function kindAt(x){ return x<3760?'bike':x<5080?'auto':x<6400?'scooty':'cycle'; }
+function kindAt(x){ return x<3760?'bike':x<6580?'auto':x<7900?'scooty':'cycle'; }
