@@ -1528,3 +1528,4 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   screen with about 30 words, a chalk story strip that draws on scroll, the key decision, one stage for all 7 entry
   points, one message with a policy-type switch, three flow components, a results scorecard, credit and next.
 - Facts not yet supplied show as a dash. V7 and the review link are unchanged. See CONTEXT §25, "design draft 8".
+- Later: title and headings in draft 8 moved from PP Eiko Black to PP Editorial New Regular, after Dhanesh found Eiko hard to read.

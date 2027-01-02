@@ -1776,6 +1776,9 @@ counts (a send, a policy or a person); who he worked with; his check of the "New
   was tracked; results after 4 Aug 2025; why completion fell; what he learned; team; duration.
 - Open design calls: chalk drawings are placeholder line art on a deep blue board (his illustrator or a light surface
   are the alternatives); the title.
+- Title font (Dhanesh, 2 Jan 2027): PP Eiko Black is "not that readable and it's not looking good". He supplied PP Editorial New,
+  PP Migra and PP Neue Montreal to choose from. Draft 8 now sets the title and headings in PP Editorial New Regular
+  (my pick, his to confirm); body stays PP Pangram Sans. Only the weight in use is in `home/fonts/`. V7 still uses Eiko.
 - Motion rule used: nothing pins or takes over the scroll; drawn frames stay drawn; the entry-point stage steps by
   itself and stops when the reader clicks; reduced motion shows everything finished.
 
