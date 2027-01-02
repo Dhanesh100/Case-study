@@ -49,6 +49,29 @@
 | You stop: he talks to someone | Dhanesh | **Drawn**: over a chai, at About |
 | Runs up a staircase | Dhanesh | **Drawn**: at the station |
 
+## The visitor interacts with him
+
+| Idea | From | State |
+|---|---|---|
+| The visitor can click the walking man | Dhanesh | **Works** in the interactive test: he waves and asks where to go |
+| A click takes him inside | Dhanesh | **Works** in the interactive test, for Shoppers Stop |
+| Tap him and he waves | Claude | **Works** in the interactive test and the line version |
+| Scroll fast and someone gives him a lift; slow down and they drop him there | Dhanesh | **Works** in the line version: bike, auto, scooty, cycle |
+| More people on the road | Dhanesh | **Works** in the line version |
+| A tree for shade, and water when he stops | Dhanesh | **Works** in the line version |
+| He plays with small cats | Dhanesh | **Works** in the line version: four cats |
+| He jumps what is in his way | Dhanesh | **Works** in the line version: eight things |
+| He changes the music | Dhanesh | **Works** in the line version, with headphones |
+| Sounds of steps, rain, snow, wind, vehicles and people | Dhanesh | **Works** with real recordings, one set for each place |
+| A music player with Hindi, Bollywood, Marathi and English | Dhanesh | **Partly**: five licensed tracks in that feel. Marathi is missing, and real songs need a licence |
+| The visitor changes his clothes, and gives him an umbrella, chai or a bag ([picture](screens/23-line-visitor-options.webp)) | Dhanesh | **Works** in the line version |
+| The visitor asks for a lift at any time | Dhanesh | **Works** in the line version: it takes him to the next project |
+| A skateboard | Dhanesh | **Works** in the line version |
+| A switch to make him dance to any song, like ordinary people dance ([picture](screens/24-line-dancing.webp), [moves](screens/25-line-dance-moves.webp)) | Dhanesh | **Works** in the line version: nine moves, a different set for each song |
+| The people around him dance with him | Dhanesh | **Works** in the line version |
+| Every fourth round everybody does the same step together | Claude | **Works** in the line version |
+| The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
+
 ## Clothes ([picture](screens/10-clothes.webp))
 
 | Idea | From | State |
@@ -58,7 +81,7 @@
 | A lungi in the south | Dhanesh | **Works**; he folds it up for the rain |
 | Thermals in the snow | Dhanesh | **Works** |
 | New clothes from Shoppers Stop | Dhanesh | **Works**: he changes behind a tile of the card |
-| The yellow cap and bag stay, so you always know it is him | Claude | **Works**; a beanie replaces the cap in the snow |
+| The yellow cap and bag stay, so you always know it is him | Claude | **Changed by Dhanesh:** no cap, black hair. The yellow bag stays. Beanie only in the snow |
 
 ## He uses the cards ([picture](screens/04-uses-the-cards.webp))
 
@@ -75,6 +98,7 @@ Stop.
 | ICICI Ozone | Orders at one end and picks up lunch at the other | **Not drawn** |
 | Kingdom OTT | Sits and watches, lit by the screen | **Not drawn** |
 | The bento cards from the first home page | Used as they are, in full colour | **Works** |
+| All eight projects ([picture](screens/21-line-eight-banners.webp)) | Dhanesh's idea: big banners that fold and twist open as he gets near | **Works** in the line version |
 
 ## Going into a case study
 
@@ -120,6 +144,8 @@ Stop.
 | Watercolour · brush strokes | Dhanesh | **Works** |
 | Cut paper, from the poster he sent | Dhanesh | **Works** |
 | Ink and wash | Claude | **Works** |
+| Illustrated line: one bold ink line, flat colour, full streets ([picture](screens/18-line-walk-redrawn.webp); [first try](screens/15-line-walk.webp)) | Dhanesh, from eleven references | **Works** as its own version, `home/v3/line/` |
+| His key poses drawn or corrected by Dhanesh | Claude | His choice |
 | Dhanesh paints the places by hand, and they are scanned in | Claude | His choice |
 
 ## Places he has been

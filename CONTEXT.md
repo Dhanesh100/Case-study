@@ -2102,3 +2102,57 @@ uses as style references stay out of this public repo.
 **Needed from him:** his picks; which tea hills; where the boat rides were; the trek's and the waterfall's names; the
 dishes he likes; a full-length photo or sketch for the walker; one or two wide photos per place, without other people's
 faces; which node-board cards to keep; one real story per trip; two or three things he often says, for the walker's lines.
+
+## 31 · Interactive walk: a test · 2 January 2027
+
+- New test page at `home/v3/play/`, `noindex`: scroll moves the walking man, tapping him asks where to go, and tapping the
+  Shoppers Stop card takes him inside. Built in code, not video, because everything depends on what the visitor does.
+- V3, the options board and the live home page are unchanged. Dhanesh has not chosen the final options. Sources:
+  `tools/interactive-walk/`.
+
+---
+
+## 32 · Line walk: one more version to review · 2 January 2027
+
+- New page at `home/v3/line/`, `noindex`. Same walk, places, cards and numbers as the painted board (§30), in an illustrated
+  ink-line style he asked for with eleven references. Sources: `tools/line-walk/`. V3, the board and the live home page are
+  unchanged.
+- What he wants from the references, corrected by him later that day: one **bold unbroken line**, flat colour, full detailed
+  streets, and everyone drawn as well as the walker. **Black hair, no cap**; a beanie only in the snow.
+- **Backgrounds are flat colour with no border** (his words: "You can just use a flat tone"). Ink lines are only for people, animals and
+  things in his way, and each figure has **one outline**, never lines over lines.
+- **Every project has its bento banner on the walk**, eight in all, and each must be easy to tell from the city behind it. They fold,
+  turn or spin open once as he gets near.
+- **The visitor can change him:** clothes, what he carries, a skateboard, and a lift on request. "Clothes and lifts", bottom right.
+- **A Dance switch works with every song.** He dances like an ordinary person, not a performer, and the people around him join in, on
+  the beat of the track.
+- **The story must stay:** a pencil sketch that fills with colour once at the start (then always full colour), sunrise to night, he uses the cards, he walks through
+  Shoppers Stop, and a map of the whole walk.
+- Three lines on the page were drafted from his messages and are not confirmed: lungi in the south, printed shirt and lassi in
+  Jaipur, thermals on winter treks.
+- The references are other artists' work. Describe them, don't save them in this public repo, and don't copy their characters.
+- It is drawn in code. No Magnific, no AI images.
+- It adds option **E** to the style choice in `walking-man/README.md`. He has not chosen yet.
+- **Lifts, people, sound (same day).** On a long fast scroll someone gives him a lift, by place: bike, auto, scooty, cycle. None on
+  the snow trek. When the scroll slows he is dropped there. He also jumps things, drinks water when he stops, plays with cats, and
+  changes the music.
+- **Sound is off until the visitor turns it on.** Places, steps and vehicles are real public-domain recordings
+  (BigSoundBank), never musical cues. Music is five CC BY 4.0 tracks by
+  Kevin MacLeod; the credit on the page must stay. Never add a film song without a licence. See `tools/line-walk/SOUNDS.md`.
+- He wants Hindi, Bollywood, Marathi and English music. Marathi is still missing.
+
+---
+
+## 33 · Painted walk: the page · 2 January 2027
+
+- A full painted version of the walking home page now lives in this project, moved here because Dhanesh wants **everything about
+  his portfolio in this one project**. Six places (Mumbai, tea hills, Pamban Bridge, Jaipur, snow trek, Marine Drive), clothes
+  that change with the place, obstacles he jumps, sounds and music.
+- **It is on Dhanesh's Mac only, not published.** Page: `home/v3/walk/`. Paintings and tools: `tools/painted-man/`. Discussion,
+  prompts and references: `walking-man/painted/`. All three are in `.git/info/exclude`. **Never force-add them.** Publish the page
+  only after he says yes, and never publish `walking-man/painted/`.
+- Read `tools/painted-man/README.md` before changing it. Dhanesh supplies every picture; Claude writes the prompts, checks and builds.
+- **His bento cards stand along the walk (2 Jan 2027)** as painted boards, each a link to its case study. Order: Share Policy and
+  Policy Portfolio in Mumbai, ICICI in the tea hills, Invesco and Kotak at Pamban, Shoppers Stop in Jaipur, Kingdom in the snow,
+  Shapoorji at Marine Drive. Policy Portfolio's bento card is new, made from words and screens already on `home/v3`; he has not
+  approved it yet. The live home page is unchanged.

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Interactive walk · test</title>
+<style>
+@font-face{font-family:"PP Eiko";src:url("../../fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{--ink:#1c1a20;--ink2:#55515c;--paper:#fffdf5;--line:#ded8c8;--focus:#2456d6;--montreal:"PP Neue Montreal",Helvetica,sans-serif;--pangram:"PP Pangram Sans",Helvetica,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--montreal)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view{position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--paper)}
+#sc{position:absolute;left:0;top:0;height:810px;transform-origin:0 0}
+.lay{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.lay img,#room img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}
+#room{position:absolute;inset:0}
+#room img{left:0;top:0;width:1440px;height:810px;transform-origin:0 0}
+#card{position:absolute;border:0;padding:0;background:none;border-radius:20px}
+.gl{position:absolute;top:0;width:50%;height:100%;background-repeat:no-repeat;background-size:860px 605px}
+.gl+.gl{left:50%}
+#tile{position:absolute;overflow:hidden;border-radius:18px;pointer-events:none}
+#him{position:absolute;left:0;top:0;width:100%;height:810px;overflow:visible;pointer-events:none}
+#tap{position:absolute;left:0;top:0;width:76px;height:150px;border:0;background:none;border-radius:20px;touch-action:pan-y}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#intro{position:absolute;top:110px;width:600px}
+h1{font:900 76px/.98 "PP Eiko",serif;letter-spacing:-.02em;text-wrap:balance}
+#intro p{margin-top:18px;font-size:19px;max-width:25em}
+/* text and buttons stay at reading size on every screen, so they sit outside the scaled scene */
+#say{position:absolute;left:0;top:0;width:248px;padding:14px;border-radius:16px;background:var(--paper);box-shadow:0 1px 0 var(--line),0 12px 32px rgb(60 40 30/.22);opacity:0;visibility:hidden;scale:.94;transform-origin:50% 100%;transition:opacity .16s,scale .22s cubic-bezier(.2,.9,.3,1.2),visibility 0s .16s}
+#say.on{opacity:1;visibility:visible;scale:1;transition-delay:0s}
+#say b{display:block;font:600 17px/1.25 var(--pangram);margin:0 2px 10px}
+#say button{display:block;width:100%;min-height:44px;padding:0 12px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:none;text-align:left;font-weight:500}
+#say button:hover{background:#f4eedd}
+#hint{position:absolute;left:0;top:0;padding:5px 11px;border-radius:7px;background:var(--ink);color:var(--paper);font-weight:500;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+#hint.on{opacity:1}
+#in{position:absolute;left:clamp(20px,5vw,72px);top:clamp(20px,6vh,60px);max-width:min(420px,calc(100vw - 40px));padding:20px 22px;border-radius:18px;background:var(--paper);opacity:0;visibility:hidden;translate:0 14px;transition:opacity .2s,translate .2s,visibility 0s .2s}
+#in.on{opacity:1;visibility:visible;translate:0 0;transition:opacity .3s,translate .45s cubic-bezier(.2,.8,.2,1)}
+#in h2{font:600 30px/1.12 var(--pangram);letter-spacing:-.02em}
+#in p{margin:8px 0 16px;color:var(--ink2)}
+#in button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ink);color:var(--paper);font-weight:500}
+@media (max-width:640px){#intro{top:84px;width:330px}h1{font-size:46px}#intro p{font-size:17px}#in h2{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="view">
+ <div id="sc">
+  <div id="world"></div>
+  <div id="room"><img src="../ideas/img/mall.webp" alt=""></div>
+  <div id="doors" class="lay"><div id="tile"><i class="gl"></i><i class="gl"></i></div><button id="card" aria-label="Go inside Shoppers Stop"></button></div>
+  <svg id="him" aria-hidden="true"></svg>
+  <button id="tap" aria-label="Ask him where to go" aria-haspopup="true" aria-expanded="false" aria-controls="say"></button>
+ </div>
+ <div id="hint" aria-hidden="true">Tap me</div>
+ <div id="say" role="group" aria-label="Where should he go?"></div>
+ <section id="in" aria-label="Inside Shoppers Stop"><h2>Shoppers Stop</h2><p>Retail app and website. Keep scrolling and he walks around the mall.</p><button id="out">Back outside</button></section>
+</div>
+<div id="len"></div>
+</main>
+<script>
+/*HIM*/
+/*PLAY*/
+</script>
+</body>
+</html>

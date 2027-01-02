@@ -159,7 +159,7 @@ its card.
 
 **Made:** this folder.
 
-## 16. One board of everything he does, and what would lift it
+## 15a. One board of everything he does, and what would lift it
 
 **11:44**
 
@@ -168,7 +168,7 @@ its card.
 **Read as:** "painted walk option wood" is the painted walk options board; "node board" is a connected map that also carries pictures.
 **New from him here:** he takes a selfie, and he says something.
 
-**Made:** [`node-board/`](node-board/), one board you can drag and zoom. [Picture](screens/15-node-board.webp)
+**Made:** [`node-board/`](node-board/), one board you can drag and zoom. [Picture](screens/26-node-board.webp)
 - Yellow cards are his ideas and white cards are Claude's. Every card has a number and a Keep button, and the kept list can be copied.
 - What he does with the scroll; five steps for when the scroll stops (looks, acts, speaks, sits and sketches, naps); 16 gestures;
   11 places, each with clothes, what happens, what he does and a draft line; ideas for 8 more places he named; 12 situations.
@@ -178,7 +178,7 @@ its card.
 
 **Asked him:** which cards to keep, and eight things only he knows (listed at the end of the board).
 
-## 17. The character first, in a hand-painted look, then the scenes
+## 15b. The character first, in a hand-painted look, then the scenes
 
 **11:53**
 
@@ -191,7 +191,7 @@ its card.
 **Asked him:** how to paint the character, because our paint code cannot reach that light and brushwork: Figma AI (which
 plan), code only, or his own hand.
 
-## 18. He will generate the character himself
+## 15c. He will generate the character himself
 
 **11:55**
 
@@ -200,6 +200,142 @@ plan), code only, or his own hand.
 **Answered:** yes. **Made:** [`character/PROMPTS.md`](character/PROMPTS.md), three prompts (all angles, clothes, actions), and
 a private folder of reference pictures for him: five frames of the film for the look, and our current figure for who he is.
 **Next:** he sends the generated character; Claude cleans it up, cuts it out and builds the angles and poses from it.
+## 16. Everything depends on what the visitor does
+
+**About 12:50**
+
+> because this is not a single video, it's move with the scroll, and it's move with how that person interact. If that person click, then it's move inside, so person can click on that walking man as well, or if he stop, if he scroll back. So everything is depend on a person interact with a portfolio. So that's why, what you think, a whole create a whole animation is a better idea, or a video?
+
+**Answered:** animation in code, not video. A video freezes mid-step when the visitor stops and plays backwards when they scroll
+back. He said *"Yes, build."*
+
+**Made:** a playable test at `home/v3/play/`, with Ghatkopar, Jaipur and the inside of Shoppers Stop. He walks or runs with the
+scroll, turns to walk back, and stops with a small action. Tap him and he waves and asks where to go. Tap the card and he walks
+to it, the doors slide open and the camera follows him into the mall. Back outside, he wears the new shirt. The visitor can
+interrupt any of it. It follows Claude's picks for the card, the door and the style, **for the test only; Dhanesh has not chosen yet.**
+
+**Also tried:** a free image model on his own Mac (FLUX.2 klein). It painted a man with the cap and bag from the side, and a
+Ghatkopar street. Neither is in the page yet.
+
+## 17. One more version, in an illustrated line style
+
+**16:22**, with eleven style references and two screenshots of the board's snow scene
+
+> In this similar kind of version, create one more version and apply this kind of character and background styling. It will use as a one more version to review. So try this kind of styling for that walking person and backgrounds. I think we can create this in Claude as well. So let me know, can you create this kind of styling in Claude or not, because I want that kind of flow in the character that they create.
+
+**What the references share:** a thick ink line that breaks in places, a long natural body in loose clothes, flat colour that
+sits slightly off the line, big soft patches of colour, a long flat shadow, and a lot of empty paper. They include "No Coffee
+No Life" by zola, "Sunday" by mutedmen and "New Collection" by ELVEN_W. The pictures belong to those artists, so they are
+described here and not saved in this public folder.
+
+**Answered:** yes, Claude can make this style, drawn in code. The character is our own, not a copy of theirs. The limit: a
+figure drawn in code doesn't have one illustrator's personal hand. If Dhanesh sketches or corrects the key poses, they can
+replace the code-drawn ones.
+
+**Made:** the line version at `home/v3/line/` ([picture](screens/15-line-walk.webp), [the character](screens/16-line-character.webp)).
+It is the same walk, places and cards as the board. New in this one: his feet stay planted on the ground, the clothes change by
+fading to line and filling with the new colours, people stand at some of the places, footprints appear only behind him, and the
+cards open their case studies. Magnific was not used.
+
+## 18. A lift, and more people on the road
+
+**About 16:45**, with 32 more references: bold-line people with beards and caps, friends on a scooter and a motorbike, a full
+auto-rickshaw, skateboarders, coffee carts, small shops, and crowds on a street
+
+> if someone scroll fast, so sometime he walk, or sometime if he is on a road, then someone come on a bike or scooty or cycle and give me a lift and start fast, and if he scroll slow, then again he drop me on that spot. So we will do those kind of things as well. Also add few more people on the road or somewhere around me, so it will look like a traveling. Also, I shared you more reference images so you can build and create a better result.
+
+**Made, in the line version** ([picture](screens/17-line-walk-lifts-and-people.webp)): a short fast scroll makes him run. Keep going
+and someone stops: a bike in the tea hills, an auto in the rain, a scooty in Jaipur, a cycle on Marine Drive. Slow down and he gets
+off right there, and they wave and leave. There is no road on the snow trek, so nobody stops there. About 25 people are on the way
+now: a tea cart, a tiffin carrier, pickers, schoolchildren, a man fishing, a kite seller, trekkers, a corn cart, a skateboarder.
+
+## 19. Shade, water and small cats
+
+**About 16:55**
+
+> Also we can add a tree in between for a shadow, as well as we can showcase he can drink water whenever stop scrolling. Also he can play with a small cats as well.
+
+**Made:** a big tree in Ghatkopar and one in Jaipur, each with its shade. He drinks water on every other stop, and always under a
+tree. Four small cats: stop near one and it walks over, he crouches, and it rolls on its back.
+
+## 20. Jumping, sound and music
+
+**About 17:00**
+
+> if there is any obstacle on his way, he can jump and go. So we can add those kind of little human things we are doing while going out, walking or a trip, or he's changing music. Also add a sound that of his walking, those rain, those snows, those air, those car, people are talking, and also they give one feature of a music, and there we can give a different kind of music, so he can play those music as well, and user can listen those music while scrolling, and we give the option to change the music. So those kind of things we can do. So we can give a different kind of music of Hindi, Bollywood, Marathi, English, all kind of vibes of music taste as well.
+
+**Made:** eight things in his way, which he jumps. Live sounds for steps on each ground, rain, wind, sea, engines and far-off
+voices, off until the visitor turns them on. A music player with five tracks; he puts on headphones and picks up his phone when
+the track changes.
+
+**Answered:** real Hindi, Marathi and English songs can't go on a public site without a licence from the label. The five tracks are
+free to use with credit: three Indian-style, one slow sarod, one acoustic guitar. There is no Marathi track yet, because no licensed
+one was found. The live sounds were measured, not checked by ear.
+
+## 21. Redrawn: closer to the references, with the story and real sound
+
+**About 17:40**
+
+> sound is not playing, as well as other things also not applying, such as the whole story like before is not there, as well as backgrounds are still old, not apply background as per I refer images, as per other people also not draw properly. And we can improve the character a bit more, like I shared reference in that styling we can improve a character, as well as I don't want a cap every time, it's not look that good. The black hair is fine.
+
+**Made:** the line version is drawn again ([the walk](screens/18-line-walk-redrawn.webp), [him, his stops and the lifts](screens/19-line-character-redrawn.webp), [the map](screens/20-line-map.webp)).
+
+- **Him:** one bold unbroken line, thick black hair, no cap. Only the snow has a beanie.
+- **Backgrounds:** full streets in flat colour: a general store and saloon with balconies and washing, a tea shop, fishermen's
+  houses and a tiffin shop, Hawa Mahal, a chai hut, an Irani cafe.
+- **People:** everyone is redrawn in the same style as him, with faces. Shopkeepers stand behind their counters.
+- **The story from the painted version:** a pencil drawing ahead of him fills with colour as he walks; the day goes from sunrise to
+  night; he uses the cards; he walks through the Shoppers Stop shop and comes out in a new shirt; a Map button shows the whole walk.
+- **Sound:** real recordings replace the sounds made in code, which were too quiet. One clear button starts sound and music.
+
+**Found while testing:** at 18:20 this Mac's own sound output was stuck. macOS's player could not play a file either, so no website
+could. The page now says "Your computer isn't playing sound" when that happens. Whether it was already stuck when he tested isn't known.
+
+**To confirm:** three short lines on the page were drafted from his messages: the lungi in the south, the printed shirt and lassi in
+Jaipur, and thermals on winter treks.
+
+## 22. Flat backgrounds, all eight banners, and his own choices for the visitor
+
+**About 18:40**
+
+> Now most of the time color, background color not appear properly, so need to improve that, as well as every time don't need to make background things border. You can just use a flat tone to a background things, so it will be fine. And also don't overlap outline multiple time, it will look clutter. So create outline properly, as well as give option if possible in next phase, give option to change clothes by themselves only, as well as carry umbrella or those kind of things. Also add other case studies, entry point, bento banners as well. So you can add some bento banners as a big folding or something like that, but add each and every project bento banner, because I wanted to check whether that case studies bento banner can easily identify, or it will be merged with the all city illustration or those background illustrations. So in that case we need to work on background, so those bento banners look properly, and also add a few twisted animation on bento banners as well.
+
+> and here he can ask lift whenever he wants. So give one option somewhere, so he can ask lift, change clothes or those kind of things, or he can use those skateboard if you want. So those kind of things we can add as a customize.
+
+**Made:** ([the eight banners](screens/21-line-eight-banners.webp), [banners opening](screens/22-line-banner-twists.webp), [the visitor's choices](screens/23-line-visitor-options.webp))
+
+- **Colour:** the pencil sketch now plays once, at the start, for about a second and a half. After that everything is always in
+  full colour. Before, the colour followed him, so much of the screen stayed unpainted.
+- **Backgrounds:** buildings, hills, sea, carts and trees are flat colour with no border. Only people, animals and things in his way
+  have an ink line.
+- **Outline:** each figure has one line around its whole shape. Arms, legs and clothes no longer draw over each other's lines.
+- **Banners:** all eight projects are on the walk, each on its own hoarding with its name. Two at the tea hills, two at Pamban Bridge,
+  Shoppers Stop on its shop in Jaipur, and three at Marine Drive. The walk is longer to make room for them.
+- **Movement:** each banner opens once when he gets near. Four ways: folds out, turns like shutters, drops in strips, spins.
+- **Choices:** a "Clothes and lifts" button at the bottom right. Five outfits, umbrella, chai or shopping bag, a skateboard, and a lift to the
+  next project by bike, scooty, auto or cycle. Scrolling, or "Get off here", ends the lift.
+
+**Does a banner merge with the city?** No, in the screens checked. Three things keep them apart: flat backgrounds, a dark
+frame, and open sky behind each banner.
+
+## 23. He dances, and the people around him join in
+
+**About 19:50**
+
+> In option we can give user he can dance as well, create any switch on any song and give option to dance, and also people around him also dance with him. If people around him, so they can also dance with him on that song. So those dance are like a normal people are like a dancing type. It will be a fun.
+
+**Made:** ([dancing in six places](screens/24-line-dancing.webp), [every move, beat by beat](screens/25-line-dance-moves.webp))
+
+- **A Dance switch** next to the music player. It works with every song, and starts the music if none is playing.
+- **He turns to face you and dances** whenever he stands still. Scroll and he walks on; stop and he dances again. Pausing the music
+  ends the dance.
+- **People join in, the nearest first:** people in the street, shopkeepers behind their counters, the woman in her window, tea
+  pickers, walkers. Older people dance more gently, children jump, people who sit move their shoulders and hands.
+- **Nine ordinary moves**, not a stage routine: side step, bhangra, the light bulb, street procession, garba clap, thumka, the twist,
+  how children jump, a slow sway. Each song has its own set. Everyone does their own thing, and every fourth round they all do the
+  same step together.
+- **On the beat:** the tempo of each track was measured, and the dancing follows the song's own clock. Dhaka has no steady beat, so it
+  gets the slow sway.
 
 ---
 

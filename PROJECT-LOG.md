@@ -1551,3 +1551,44 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Made `walking-man/node-board/` (one self-contained page built by `build.py` from the painted walk's own figure and
   paintings). His ideas are yellow, Claude's white; cards can be kept and copied as a list. Nothing in `home/` changed.
 - Checked in Chrome at 1440 and on a phone: no script errors, no duplicate ids, no sideways overflow.
+## 2 Jan 2027 — Interactive walk: a test
+
+- New test page at `home/v3/play/`, `noindex`: scroll moves the walking man, tapping him asks where to go, and tapping the
+  Shoppers Stop card takes him inside. Built in code, not video, because everything depends on what the visitor does.
+- V3, the options board and the live home page are unchanged. Dhanesh has not chosen the final options. Sources:
+  `tools/interactive-walk/`.
+
+## 2 Jan 2027 — Line walk: one more version to review
+
+- New page at `home/v3/line/`, `noindex`: the same walk in an illustrated ink-line style, from eleven references Dhanesh sent.
+  The character, six outfits, five stopping actions and six places are drawn in code.
+- Checked: 60 fps on a laptop screen, no errors, phone width, reduced motion, keyboard, and every local link.
+- Added to `walking-man/` as discussion 17 and style option E. See CONTEXT §32.
+- Later the same day: lifts on a fast scroll, about 25 people, two shade trees, four cats, eight things to jump, live sounds and a
+  music player with five licensed tracks. He also leans forward when he runs now; the lean was reversed before. See discussions 18 to 20.
+
+## 2 Jan 2027 — Line walk redrawn
+
+- Dhanesh said the sound did not play, the story was missing, the backgrounds were old, the people were poorly drawn, and no cap.
+- Redrawn: the walker, all the people, all six places. The pencil-to-colour story, the changing sky, the walk through the store and a
+  map are in. Real recordings replace the sounds made in code. See discussion 21 and CONTEXT §32.
+- Checked: 60 fps in all six places with one short hitch at the start, no script errors, links, keyboard, phone width, reduced motion,
+  and sound levels at every place. Not checked by ear. This Mac's sound output was stuck during testing, so levels were read with
+  the browser's output bypassed.
+
+## 2 Jan 2027 — Line walk: flat backgrounds, eight banners, visitor choices
+
+- Dhanesh said the background colour did not appear properly, backgrounds should be flat with no border, and outlines overlapped. He
+  asked for every project's bento banner with fold and twist animation, and for a way to change clothes, carry things, skate and ask
+  for a lift.
+- All done in `home/v3/line/`. New images: Invesco, Shapoorji Pallonji and Kingdom OTT banners. See discussion 22 and CONTEXT §32.
+- Checked: all eight banner links, keyboard, phone width, reduced motion, sound levels in every place, no script errors, and 60 fps in all
+  six places with one or two short hitches in the snow and at Marine Drive. Sound was measured, not checked by ear.
+
+## 2 Jan 2027 — Line walk: dancing
+
+- Dhanesh asked for a switch to make him dance to any song, with the people around him dancing too, the way ordinary people dance.
+- Added to `home/v3/line/`: a Dance switch beside the music player, nine moves, a set for each song, and everyone on screen joining in.
+  See discussion 23 and CONTEXT §32.
+- Checked: the dancing stays within about 0.06 of a beat of the song, no jumps between frames in any song, 60 fps with 11 people dancing,
+  phone width, keyboard, reduced motion (still poses that change every four beats), all links. Not checked by ear.
