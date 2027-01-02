@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}@font-face{font-family:"PP Neue Montreal";src:url("/f/PPNeueMontreal-Bold.woff2");font-weight:700}</style><div id="o"></div><script src="lib.js"></script><script src="more.js"></script><script src="paint.js"></script><script src="layers.js"></script><script>
+function put(q){ WW=q.w; var art=S[q.s]('z',q.o||{})+(q.s==='tea'?S.teaFront('z'):''); document.getElementById('o').innerHTML='<svg width="'+q.w+'" height="'+(q.h||810)+'" viewBox="0 0 '+q.w+' '+(q.h||810)+'">'+art+'</svg>'; return document.fonts.ready.then(function(){}); }
+async function paint(b64,q,k){ var im=await load(b64),o=Object.assign({k:k,edge:[1,1],seed:q.seed||3},q.p||{}); var r=q.style==='brush'?strokes(im,o):watercolour(im,o); return r.map(function(c){ return enc(c,q.q||.82); }); }
+</script>

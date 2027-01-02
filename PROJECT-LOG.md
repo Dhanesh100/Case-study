@@ -1530,3 +1530,11 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
 - Facts not yet supplied show as a dash. V7 and the review link are unchanged. See CONTEXT §25, "design draft 8".
 - Later: title and headings in draft 8 moved from PP Eiko Black to PP Editorial New Regular, after Dhanesh found Eiko hard to read.
 - Later the same day: headings moved to PP Neue Montreal Medium (his pick); a self-playing share prototype added to the flow section; lists arrive one piece at a time on scroll. The unused PP Editorial New file was removed from `home/fonts/`.
+
+## 2 Jan 2027 — Painted walk: options board
+
+- New page at `home/v3/ideas/` with working options for a painted home page: a live walk in four painting styles with the
+  V1 bento cards in it, four ways a card opens as a door, four maps for the index, the mall beside a case study, clothes,
+  gestures, places and food, and three ways to use his trip photos. Nothing is chosen; V3 is unchanged.
+- He confirmed the bento card numbers are real, from the client and the product team. The earlier "no source" notes are
+  replaced. Sources saved in `tools/painted-walk/`. See CONTEXT §30.

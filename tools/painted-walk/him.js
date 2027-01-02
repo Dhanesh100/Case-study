@@ -1,0 +1,69 @@
+/* him: one skeleton, any outfit. Angles from straight down, forward positive; hands can be given as targets */
+var R=Math.PI/180, INK='#26222b', SUN='#ffc721', SKIN='#a8693f', SKIN2='#8a5433', HAIR='#1d1a20';
+function n(v){ return (+v).toFixed(1); }
+function mix(a,b){ var o={}; for(var k in a)o[k]=a[k]; for(k in b)o[k]=b[k]; return o; }
+function P(p,l,a){ return [p[0]+l*Math.sin(a*R),p[1]+l*Math.cos(a*R)]; }
+function ik(s,t){ var dx=t[0]-s[0],dy=t[1]-s[1],d=Math.min(20.8,Math.max(1.5,Math.hypot(dx,dy))), A=Math.acos(Math.max(-1,Math.min(1,(121+d*d-100)/(22*d))))/R, a=Math.atan2(dx,dy)/R-A, e=P(s,11,a); return [a,Math.atan2(t[0]-e[0],t[1]-e[1])/R]; }
+function lerp(a,b,t){ return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]; }
+function ln(p,c,w,o){ return '<polyline points="'+p.map(function(q){return n(q[0])+','+n(q[1]);}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="'+(o||'round')+'" stroke-linejoin="round"/>'; }
+function limb(p,c,w,o){ return ln(p,INK,w+1.7,o)+ln(p,c,w,o); }
+var PATS='<pattern id="p-leaf" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="9" height="9" fill="#14786b"/><path d="M1 4q2-3 4.4-1.6Q4 5.4 1 4z" fill="#ffd36b"/><path d="M5.4 8q.2-2.6 2.8-2.8Q8 7.6 5.4 8z" fill="#ff8a66"/><circle cx="7" cy="1.8" r=".9" fill="#fff4dc"/></pattern>'+
+'<pattern id="p-block" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2b4aa0"/><path d="M1.5 .2l1.2 1.3-1.2 1.3L.3 1.5z" fill="#fff"/><path d="M4.5 3.2l1.2 1.3-1.2 1.3-1.2-1.3z" fill="#fff"/><circle cx="4.5" cy="1.5" r=".55" fill="#ffc721"/><circle cx="1.5" cy="4.5" r=".55" fill="#ffc721"/></pattern>'+
+'<pattern id="p-sun" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="10" height="10" fill="#f26a4b"/><path d="M1 5q3-4 6 0q-3 4-6 0z" fill="#ffe2b0"/><circle cx="8.3" cy="1.6" r="1.1" fill="#ffe2b0"/><circle cx="8" cy="8.6" r=".8" fill="#7c2440"/></pattern>'+
+'<pattern id="p-lungi" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4ead6"/><rect width="3" height="8" fill="#2c6fae" opacity=".75"/><rect width="8" height="3" fill="#2c6fae" opacity=".55"/><path d="M5.5 0v8M0 5.5h8" stroke="#c8403a" stroke-width=".8"/></pattern>'+
+'<pattern id="p-lungi2" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#8f2f43"/><rect width="3" height="8" fill="#5d1c3a" opacity=".8"/><rect width="8" height="3" fill="#5d1c3a" opacity=".6"/><path d="M5.5 0v8M0 5.5h8" stroke="#ffd06b" stroke-width=".7"/></pattern>';
+var FIT={
+ city:{top:'#fffdf6',sl:'short',bot:'shorts',bc:'#3d6ea8',shoe:'#e5484d',sock:'#fff',hat:'cap'},
+ south:{top:'url(#p-leaf)',sl:'short',bot:'lungi',bc:'url(#p-lungi)',shoe:'#7a4a2e',sandal:true,hat:'cap'},
+ rain:{top:'url(#p-leaf)',sl:'short',bot:'half',bc:'url(#p-lungi)',shoe:'#7a4a2e',sandal:true,hat:'cap'},
+ block:{top:'url(#p-block)',sl:'short',bot:'shorts',bc:'#d9b27a',shoe:'#fffdf6',sock:'#fff',hat:'cap'},
+ snow:{top:'#e4512f',sl:'long',puff:true,bot:'pants',bc:'#2f3b57',shoe:'#6b4a2f',boot:true,hat:'beanie',scarf:'#ffc721',glove:'#2f3b57'},
+ eve:{top:'url(#p-sun)',sl:'short',bot:'shorts',bc:'#f4ead6',shoe:'#3d6ea8',sock:'#fff',hat:'cap'}
+};
+function him(o){
+  var f=typeof o.fit==='string'?FIT[o.fit]:(o.fit||FIT.city),h=o.h||136,k=h/74,L=o.legs||[3,-1,-3,-5],lean=o.lean||0,hd=o.head||0,up=o.up||0;
+  var hy=o.sit?52.8:68-Math.max(14*Math.cos(L[0]*R)+14*Math.cos(L[1]*R),14*Math.cos(L[2]*R)+14*Math.cos(L[3]*R)); hy-=up;
+  var dy=hy-40,hip=[23,hy],c=Math.cos(lean*R),q=Math.sin(lean*R),sho=[23+2*c+17*q,hy+2*q-17*c];
+  function tgt(t){ return [t[0]+(sho[0]-25),t[1]+dy+(sho[1]-dy-23)]; }
+  var A=(o.arms||[4,12,-6,6]).slice(); if(o.nh){ var i1=ik(sho,tgt(o.nh)); A[0]=i1[0]; A[1]=i1[1]; } if(o.fh){ var i2=ik(sho,tgt(o.fh)); A[2]=i2[0]; A[3]=i2[1]; }
+  var nk=P(hip,14,L[0]),nf=P(nk,13,L[1]),fk=P(hip,14,L[2]),ff=P(fk,13,L[3]),ne=P(sho,11,A[0]),nh=P(ne,10,A[1]),fe=P(sho,11,A[2]),fh=P(fe,10,A[3]),s='';
+  function foot(p,a,far){ var t=(a<-30?a*.8:0),s='<g transform="translate('+n(p[0])+' '+n(p[1])+') rotate('+n(-t)+')">'; s+=f.boot?'<path d="M-2.9-4.5h5.4l.3 3.2q4.4.5 4.6 3.9h-10.3z" fill="'+f.shoe+'" stroke="'+INK+'" stroke-width=".9" stroke-linejoin="round"/>':f.sandal?'<path d="M-2.2 1.4h7.6" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"/><path d="M-1.6.6q3.6-2.6 6 .4" stroke="'+SKIN2+'" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M-2.7-1.8h4.6q.6 1.5 3.9 1.9 1.4.3 1.3 2.4h-9.8z" fill="'+f.shoe+'" stroke="'+INK+'" stroke-width=".9" stroke-linejoin="round"/>'; return s+'</g>'; }
+  function leg(kn,ft,a,far){ var sk=far?SKIN2:SKIN,t=''; if(f.bot==='pants') return limb([hip,kn,ft],f.bc,far?5.6:6)+foot(ft,a); t+=limb([hip,kn,ft],sk,4.2); if(f.sock)t+=ln([lerp(kn,ft,.78),ft],INK,5.6,'butt')+ln([lerp(kn,ft,.8),ft],f.sock,4.2,'butt'); t+=foot(ft,a); if(f.bot==='shorts') t+=limb([hip,lerp(hip,kn,.86)],f.bc,far?6.6:7.4,'butt'); return t; }
+  function arm(e,hnd,far){ var sk=far?SKIN2:SKIN,t=''; if(f.sl==='long'){ t+=limb([sho,e,hnd],f.top,f.puff?6:5); t+='<circle cx="'+n(hnd[0])+'" cy="'+n(hnd[1])+'" r="2.6" fill="'+(f.glove||sk)+'" stroke="'+INK+'" stroke-width=".8"/>'; } else { t+=limb([sho,e,hnd],sk,3.6)+'<circle cx="'+n(hnd[0])+'" cy="'+n(hnd[1])+'" r="2.3" fill="'+sk+'" stroke="'+INK+'" stroke-width=".8"/>'+limb([sho,lerp(sho,e,.72)],f.top,6.2,'butt')+'<circle cx="'+n(sho[0])+'" cy="'+n(sho[1])+'" r="3.1" fill="'+f.top+'"/>'; } return t; }
+  if(o.shadow!==false) s+='<ellipse cx="24" cy="71.2" rx="'+n(11-up*.4)+'" ry="1.9" fill="#3a2f4a" opacity=".22"/>';
+  s+=arm(fe,fh,true)+leg(fk,ff,L[3],true);
+  if(o.back) s+=o.back(nh,fh,dy);
+  var tr='<g transform="translate(0 '+n(dy)+') rotate('+n(lean)+' 23 40)">';
+  if(o.pack!==false) s+=tr+'<path d="M19 20.5q-7.6-.8-8.6 5v8.5q.2 4.4 4.6 4.4h5z" fill="'+SUN+'" stroke="'+INK+'" stroke-width="1.1" stroke-linejoin="round"/><path d="M11 30.5h6.4v5.6" fill="none" stroke="'+INK+'" stroke-width=".8"/></g>';
+  s+=leg(nk,nf,L[1],false);
+  if(f.bot==='lungi'||f.bot==='half'){ var u=f.bot==='half'?.94:1, hemN=f.bot==='half'?lerp(hip,nk,1.08):lerp(nk,nf,.74), hemF=f.bot==='half'?lerp(hip,fk,1.08):lerp(fk,ff,.74), l=hemN[0]<hemF[0]?hemN:hemF, r=hemN[0]<hemF[0]?hemF:hemN, yb=Math.max(l[1],r[1]), lx=l[0]-4.2,rx=r[0]+4.2; if(o.sit){ s+=limb([hip,nk,lerp(nk,nf,f.bot==='half'?.1:.7)],f.bc,8.4,'butt'); } else s+='<path d="M'+n(hip[0]-5.4)+' '+n(hip[1]-3.5)+'Q'+n(Math.min(hip[0]-6,lx)-.5)+' '+n((hip[1]+l[1])/2)+' '+n(lx)+' '+n(l[1])+'Q'+n((lx+rx)/2)+' '+n(yb+2.2)+' '+n(rx)+' '+n(r[1])+'Q'+n(Math.max(hip[0]+6.4,rx)+.3)+' '+n((hip[1]+r[1])/2)+' '+n(hip[0]+5.6)+' '+n(hip[1]-3.5)+'Z" fill="'+f.bc+'" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/><path d="M'+n(hip[0]+2.5)+' '+n(hip[1]-2)+'Q'+n(hip[0]+4)+' '+n((hip[1]+yb)/2)+' '+n(lx+(rx-lx)*.66)+' '+n(yb)+'" fill="none" stroke="'+INK+'" stroke-width=".8" opacity=".7"/>'; }
+  s+=tr;
+  /* neck, shirt */
+  s+='<path d="M25.6 20L26.6 15" stroke="'+INK+'" stroke-width="5.2"/><path d="M25.6 21L26.6 14.6" stroke="'+SKIN2+'" stroke-width="3.6"/>';
+  s+=f.puff?'<path d="M20.5 19.6q5-2 9.2.4 2.4 3.6 1.8 9.6-.2 6.6-1.6 11.8-6.6 1.6-13.4 0-.9-5.6.6-11.6.6-7.2 3.4-10.2z" fill="'+f.top+'" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/><path d="M17.8 26.2q7 1.8 13.6 0M16.8 32q7.4 1.8 14.6 0M16.4 37.4q7 1.7 14 0" fill="none" stroke="'+INK+'" stroke-width=".7" opacity=".7"/>':'<path d="M21.2 19.6q4.4-1.5 7.9.2 2.2 3.4 1.7 9.4-.1 6.4-1 12.2-6.4 1.3-12.4-.2-.4-5.800.8-11.400.5-7.200 3-10.200z" fill="'+f.top+'" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/>'+(f.top.charAt(0)==='u'?'<path d="M28.6 20.4q.9 9-.2 20.700" fill="none" stroke="'+INK+'" stroke-width=".6" opacity=".7"/>':'');
+  if(o.pack!==false) s+='<path d="M26.600 20q2.400 6-3.600 14.600" fill="none" stroke="'+INK+'" stroke-width="2.9" stroke-linecap="round"/><path d="M26.600 20q2.400 6-3.600 14.600" fill="none" stroke="'+SUN+'" stroke-width="1.7" stroke-linecap="round"/>';
+  if(o.dots) s+=o.dots;
+  if(f.scarf) s+='<path d="M21.800 18.800q4.600 2.300 8.400-.6" fill="none" stroke="'+INK+'" stroke-width="5"/><path d="M21.800 18.800q4.600 2.300 8.400-.6" fill="none" stroke="'+f.scarf+'" stroke-width="3.700" stroke-linecap="round"/><path d="M23 20l-6.500 5.600" stroke="'+INK+'" stroke-width="4.200"/><path d="M23 20l-6.500 5.600" stroke="'+f.scarf+'" stroke-width="3" stroke-linecap="round"/>';
+  /* head: hair, face, then hat */
+  s+='<g transform="rotate('+n(hd)+' 26 17)"><path d="M32.300 8.200q.9 1.800 1.900 3.200.2.700-1 .9.200 3.600-3.400 4.400-6 .7-8.200-3.700-1.300-7.600 5-8.600 4.400-.4 5.700 3.800z" fill="'+SKIN+'" stroke="'+INK+'" stroke-width=".9" stroke-linejoin="round"/><path d="M28.400 5.400q-8.400-2.500-8.200 5.800.3 3.300 2.400 4.300 1.100-1.300 1-3.400 1.600-.2 1.700-2.300 3-.8 3.100-4.400z" fill="'+HAIR+'"/><circle cx="25.300" cy="11.400" r="1.150" fill="'+SKIN+'" stroke="'+INK+'" stroke-width=".5"/><circle cx="31" cy="9.900" r=".62" fill="'+INK+'"/>';
+  s+=f.hat==='none'?'<path d="M20.200 10q-1-7.400 6-7.800 6 .2 6.300 5.400-3.400-.2-5.400-1.400-2.200 3.400-6.900 3.800z" fill="'+HAIR+'" stroke="'+INK+'" stroke-width=".8" stroke-linejoin="round"/>'+(f.bun?'<circle cx="19" cy="8.200" r="3.200" fill="'+HAIR+'"/><path d="M20.400 11q-1.400 5 .6 8.400l3-.6q-1-3-.4-6z" fill="'+HAIR+'"/>':''):f.hat==='beanie'?'<path d="M20.200 9.200q-.3-7 6.600-7.400 6.400.4 6.500 6.300z" fill="'+SUN+'" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/><path d="M20 9.300l13.400-1.300" stroke="'+INK+'" stroke-width="3.400" stroke-linecap="round"/><path d="M20 9.300l13.400-1.300" stroke="#fff3cf" stroke-width="2" stroke-linecap="round"/><circle cx="26.400" cy="1" r="2" fill="#fff3cf" stroke="'+INK+'" stroke-width=".8"/>':'<path d="M20.400 7.900q.5-5.900 6.500-5.900 5 .2 5.800 5.200z" fill="'+SUN+'" stroke="'+INK+'" stroke-width="1" stroke-linejoin="round"/><path d="M31.600 7.300q3.800-.5 5.400 1.100" fill="none" stroke="'+INK+'" stroke-width="2.600" stroke-linecap="round"/><path d="M31.800 7.100q3.500-.3 4.900.9" fill="none" stroke="'+SUN+'" stroke-width="1.200" stroke-linecap="round"/>';
+  s+='</g></g>';
+  if(o.under) s+=o.under(nh,fh,dy);
+  s+=arm(ne,nh,false);
+  if(o.prop) s+=o.prop(nh,fh,dy);
+  var g=o.face<0?'<g transform="translate(48 0) scale(-1 1)">'+s+'</g>':s;
+  return '<g transform="translate('+n(o.x-24*k)+' '+n(o.y-71*k)+') scale('+k.toFixed(4)+')">'+g+'</g>';
+}
+var GAIT={stroll:[14,22,1,0,13,6],walk:[23,38,3,0,24,12],run:[42,92,14,3.4,46,84]};
+function gait(ph,kind){ var g=GAIT[kind],s=Math.sin(ph),c=Math.cos(ph),A=g[0],K=g[1],b=kind==='run'?8:0,N=A*s+b,F=-A*s+b;
+  return {legs:[N,N-K*Math.max(0,c)-4,F,F-K*Math.max(0,-c)-4],arms:[-g[4]*s,-g[4]*s+g[5]+10,g[4]*s,g[4]*s+g[5]+10],lean:g[2],up:g[3]*Math.abs(Math.sin(ph+.5))}; }
+var STAND={legs:[3,-1,-3,-5],nh:[28,43],fh:[24,43],head:0,lean:0}, SIT={sit:true,legs:[84,4,78,-4],arms:[30,70,-18,8]};
+/* things he holds */
+function phone(h){ return '<g transform="rotate(-20 '+n(h[0])+' '+n(h[1])+')"><rect x="'+n(h[0]-.4)+'" y="'+n(h[1]-7.500)+'" width="4.600" height="8.800" rx="1" fill="'+INK+'"/><rect x="'+n(h[0]+.3)+'" y="'+n(h[1]-6.700)+'" width="3.200" height="6.800" rx=".5" fill="#bfe0ff"/></g>'; }
+function bottle(h){ return '<g transform="translate('+n(h[0])+' '+n(h[1])+') rotate(62)"><rect x="-2.200" y="-3" width="4.400" height="10.500" rx="1.500" fill="#8ed0f5" stroke="'+INK+'" stroke-width=".9"/><rect x="-1.300" y="7.500" width="2.600" height="2.400" rx=".6" fill="'+INK+'"/></g>'; }
+function cam(fl){ return function(h){ return '<rect x="'+n(h[0]-2)+'" y="'+n(h[1]-4.400)+'" width="6.400" height="5.600" rx="1.200" fill="'+INK+'" stroke="#fff" stroke-width=".5"/><circle cx="'+n(h[0]+5)+'" cy="'+n(h[1]-1.600)+'" r="1.700" fill="'+INK+'" stroke="#fff" stroke-width=".6"/>'+(fl?'<path d="M'+n(h[0]+9)+' '+n(h[1]-7)+'l4-4M'+n(h[0]+11)+' '+n(h[1]-2)+'h6M'+n(h[0]+9)+' '+n(h[1]+3)+'l4 4" stroke="'+(fl===true?SUN:fl)+'" stroke-width="1.800" stroke-linecap="round"/>':''); }; }
+function brolly(col){ return function(h){ var x=h[0]+.5,t=-10; return '<path d="M'+n(x)+' '+n(h[1]+3)+'V'+(t-13)+'" stroke="'+INK+'" stroke-width="1.300" stroke-linecap="round"/><path d="M'+n(x-25)+' '+(t+5)+'C'+n(x-23)+' '+(t-16)+' '+n(x+23)+' '+(t-16)+' '+n(x+25)+' '+(t+5)+'q-6.250-4.400-12.500 0q-6.250-4.400-12.500 0q-6.250-4.400-12.500 0q-6.250-4.400-12.500 0z" fill="'+(col||SUN)+'" stroke="'+INK+'" stroke-width="1.100" stroke-linejoin="round"/><path d="M'+n(x-12.500)+' '+(t+5)+'Q'+n(x-9)+' '+(t-8)+' '+n(x)+' '+(t-11)+'Q'+n(x+9)+' '+(t-8)+' '+n(x+12.500)+' '+(t+5)+'" fill="none" stroke="'+INK+'" stroke-width=".8"/>'; }; }
+function pole(h){ return '<path d="M'+n(h[0]-1)+' '+n(h[1]-3)+'L'+n(h[0]+5)+' 71" stroke="'+INK+'" stroke-width="1.300" stroke-linecap="round"/>'; }
+function cup(h){ return '<path d="M'+n(h[0]-1.400)+' '+n(h[1]-5)+'h5l-.8 6h-3.400z" fill="#f4dcb8" stroke="'+INK+'" stroke-width=".8" stroke-linejoin="round"/><path d="M'+n(h[0]+.2)+' '+n(h[1]-7)+'q-1.300-2 0-4t0-4M'+n(h[0]+2.600)+' '+n(h[1]-7)+'q-1.300-2 0-4t0-4" fill="none" stroke="#8d8790" stroke-width=".8" stroke-linecap="round"/>'; }
+function bag(h){ return '<path d="M'+n(h[0]-2)+' '+n(h[1]+4)+'q2-6 4 0" fill="none" stroke="'+INK+'" stroke-width=".8"/><path d="M'+n(h[0]-5)+' '+n(h[1]+4)+'h10l1 12h-12z" fill="#1f1c20" stroke="'+INK+'" stroke-width=".8" stroke-linejoin="round"/><path d="M'+n(h[0]-2.600)+' '+n(h[1]+9.500)+'h5.400" stroke="#fff" stroke-width="1"/>'; }
+function brush(h){ return '<path d="M'+n(h[0]-3)+' '+n(h[1]+2)+'L'+n(h[0]+9)+' '+n(h[1]-7)+'" stroke="#7a4a2e" stroke-width="1.600" stroke-linecap="round"/><path d="M'+n(h[0]+9)+' '+n(h[1]-7)+'l3.600-4.200q2.600.6 1.600 3.400z" fill="#2f6bd6" stroke="'+INK+'" stroke-width=".6"/>'; }

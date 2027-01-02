@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The painted walk — a preview and your options</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"PP Eiko";src:url("../../fonts/PPEiko-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../fonts/PPPangramSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PP Pangram Sans";src:url("../../fonts/PPPangramSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PP Neue Montreal";src:url("../../fonts/PPNeueMontreal-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1c1a20;--ink2:#45424b;--ink3:#6b6872;--rule:#e4dfd3;--paper:#fdfbf5;--wash:#f4efe2;--sun:#ffc721;--sp:#2456d6;--sp-pale:#eef3fc;--lime:#a2faa3;--white:#fff;
+ --eiko:"PP Eiko",Didot,Georgia,serif;--pangram:"PP Pangram Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--montreal:"PP Neue Montreal",-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--montreal);-webkit-font-smoothing:antialiased;overflow-x:clip}
+main,.intro{max-width:1360px;margin:0 auto;padding:0 40px}
+.intro{padding-top:56px;padding-bottom:40px}
+main{padding-bottom:120px}
+img{display:block;max-width:100%}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.bh1{font:600 clamp(34px,4vw,58px)/1.04 var(--pangram);letter-spacing:-.035em;max-width:17ch;text-wrap:balance}
+.lede{margin-top:18px;max-width:660px;font-size:19px;color:var(--ink2)}
+.intro .go{margin-top:16px;font-weight:500}
+section{margin-top:112px}
+.bh2{font:600 clamp(28px,2.7vw,40px)/1.1 var(--pangram);letter-spacing:-.03em;max-width:24ch;text-wrap:balance}
+.sub{margin-top:12px;max-width:680px;color:var(--ink2)}
+.cap{margin:14px 2px 0}
+.cap b{display:block;font:600 20px/1.3 var(--pangram);letter-spacing:-.01em}
+.cap span{display:block;max-width:60ch;margin-top:3px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px 28px;margin-top:36px}
+.thr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px;margin-top:36px}
+.shot{border-radius:16px;overflow:hidden}
+.shot img{width:100%;height:auto}
+.paper{background:var(--paper)}
+.big{margin-top:36px}
+.mine{color:var(--ink2);font-weight:500}
+.you{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:48px;padding:32px 36px;border-radius:22px;background:color-mix(in srgb,var(--sun) 24%,var(--paper))}
+.you b{font:600 26px/1.2 var(--pangram);letter-spacing:-.02em}
+.list{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.list li{display:grid;grid-template-columns:168px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
+.list b{font:600 17px/1.4 var(--pangram)}
+.list span{color:var(--ink2)}
+.list.one{grid-template-columns:1fr;max-width:900px}
+.list.one li{grid-template-columns:220px 1fr}
+.cast svg,.gs svg{display:block;width:100%;height:auto}
+.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:36px}
+.gs{display:grid;grid-template-columns:repeat(5,1fr);gap:36px 20px;margin-top:36px}
+.cast b,.gs b{display:block;margin-top:8px;font:600 17px/1.28 var(--pangram)}
+.cast span,.gs span{display:block;margin-top:3px;font-size:15px;line-height:1.4;color:var(--ink2)}
+.opt{padding-top:18px;border-top:2px solid var(--ink)}
+.opt b.t{font:600 21px/1.25 var(--pangram);letter-spacing:-.015em}
+.opt ol{margin-top:12px;padding-left:22px;color:var(--ink2)}
+.opt p{margin-top:12px;color:var(--ink2)}
+
+/* ════════ the walk: one sheet of paper, painted as he goes ════════ */
+#walk{position:relative;height:100vh}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.sc{position:absolute;left:0;top:0;height:810px;transform-origin:0 0}
+.w{position:absolute;left:0;top:0;height:810px;will-change:transform}
+.w img.a{position:absolute;top:0;height:810px;max-width:none}
+#pw{position:absolute;left:0;top:0;height:810px;overflow:hidden;will-change:transform;
+ -webkit-mask:linear-gradient(#000,#000) 0 0/calc(100% - 399px) 100% no-repeat,url(img/edge.webp) 100% 0/400px 100% no-repeat;mask:linear-gradient(#000,#000) 0 0/calc(100% - 399px) 100% no-repeat,url(img/edge.webp) 100% 0/400px 100% no-repeat}
+#him{position:absolute;left:0;top:0;width:100%;height:810px;overflow:visible;pointer-events:none}
+.fh{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:24px;padding:0 32px 0 44px;z-index:9;background:color-mix(in srgb,var(--paper) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fh .pl{margin-left:auto;font:500 15px/1 var(--montreal)}
+.fh a{font:500 15px/1 var(--montreal)}
+.logo{width:55px;height:24px}
+.abs{position:absolute}
+.eik{font:900 82px/.98 var(--eiko);letter-spacing:-.02em;text-transform:uppercase}
+.wt{opacity:0;transition:opacity .7s ease}
+.wt.on{opacity:1}
+.k{position:absolute;top:96px;height:612px;border-radius:30px}
+.k .kt{position:absolute;left:36px;top:36px;width:400px}
+.meta{font:500 14px/1.3 var(--montreal)}
+.h3{margin-top:12px;font:600 32px/1.1 var(--pangram);letter-spacing:-.025em}
+.bd{margin-top:14px;font:400 15.5px/1.48 var(--montreal)}
+.res{display:flex;gap:14px;margin-top:20px}
+.res .n{font:500 62px/.86 var(--pangram);letter-spacing:-.05em}
+.res .l{display:block;font:600 16px/1.3 var(--pangram)}
+.res small{display:block;margin-top:5px;font:400 12.5px/1.4 var(--montreal)}
+.cta{margin-top:20px;height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font:500 15px/1 var(--montreal);background:var(--ink);color:var(--white)}
+.spk{background:var(--sp);color:var(--white)}.spk .meta,.spk .bd,.spk small{color:#dbe4fa}.spk .n{color:var(--lime)}.spk .cta{background:var(--white);color:var(--sp)}
+.why{position:absolute;left:500px;top:40px;width:470px;list-style:none;padding:0}
+.why li{display:grid;grid-template-columns:96px 1fr;padding:13px 0;border-top:1px solid rgba(255,255,255,.28);font:600 21px/1.3 var(--pangram);letter-spacing:-.01em}
+.why span{font:500 14px/27px var(--montreal);color:#dbe4fa}
+.ui{position:absolute;border-radius:14px;overflow:hidden;background:var(--white)}
+.ui img{width:100%;height:auto}
+.ppk{background:#eef3fc}.ppk .meta{color:var(--ink3)}.ppk .bd,.ppk small{color:var(--ink2)}.ppk .n{color:var(--sp)}
+.ppk .c{position:absolute;font:500 14px/1.35 var(--montreal);color:var(--ink2)}
+#gone{position:absolute;left:0;top:0;width:58px;height:100%;background:var(--white);opacity:0;transition:opacity .2s ease}
+#gone.on{opacity:1}
+.ssk{background:#fffdf8}.ssk .meta{color:var(--ink3)}.ssk .bd{color:var(--ink2)}.ssk .h3{font-size:26px;line-height:1.2}
+#door{position:absolute;overflow:hidden;border-radius:30px;border:7px solid var(--ink);background:var(--white)}
+#door img{position:absolute;max-width:none}
+.hab{position:absolute;width:300px;padding:20px 22px;border-radius:20px;background:#fffefa}
+.hab i{font:900 30px/1 var(--eiko);font-style:normal}.hab b{display:block;margin-top:8px;font:600 19px/1.2 var(--pangram);letter-spacing:-.015em}
+.hab p{margin-top:7px;font:400 14px/1.42 var(--montreal);color:var(--ink2)}
+.hab::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:var(--p);margin-left:-2px;background:#4a3a33}
+.ph{position:absolute;width:142px;padding:8px 8px 0;background:#fffdf8;border-radius:3px;transform-origin:50% -8px;transition:opacity .5s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.ph:not(.on){opacity:0;transform:translateY(-16px)}
+.ph span{display:block;height:92px;overflow:hidden;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ph p{padding:8px 0 9px;font:500 12.5px/1.2 var(--montreal);text-align:center}
+.ph::before{content:"";position:absolute;left:50%;top:-9px;width:7px;height:18px;margin-left:-3px;border-radius:2px;background:var(--sun)}
+.fall{position:absolute;overflow:hidden;top:0;height:690px}
+.fall i{position:absolute;left:0;right:0;top:-690px;height:1380px;animation:fall .8s linear infinite}
+.fall.sn i{animation:snow 11s linear infinite}
+.view:not(.live) .fall i{animation-play-state:paused}
+@keyframes fall{to{transform:translate(-190px,690px)}}
+@keyframes snow{to{transform:translate(-60px,690px)}}
+#plane{position:absolute;left:0;top:0;width:34px;height:28px;opacity:0;offset-path:path("M0 0C60 -120 190 -210 330 -190S560 -330 700 -300");offset-rotate:auto}
+#plane.on{animation:fly 2.1s cubic-bezier(.35,.1,.4,1) forwards}
+@keyframes fly{0%{offset-distance:0%;opacity:0}8%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.fall i,#plane.on{animation:none}.wt,.ph,#gone{transition:none}}
+@media (max-width:860px){main,.intro{padding-left:18px;padding-right:18px}section{margin-top:80px}.two,.thr,.list,.you{grid-template-columns:1fr}.cast{grid-template-columns:repeat(3,1fr)}.gs{grid-template-columns:1fr 1fr}.list li,.list.one li{grid-template-columns:1fr;gap:2px}.you{padding:24px}.fh{padding:0 18px}}
+</style>
+</head>
+<body>
+<header class="intro">
+ <h1 class="bh1">You paint the world by walking through it</h1>
+ <p class="lede">You started as a painter, so the page starts as a pencil sketch. Each step he takes turns it to watercolour, from sunrise in Ghatkopar to sunset on Marine Drive. The places are from your trips, the clothes change with them, and he uses the case study cards on the way.</p>
+ <p class="go">Scroll to walk. Scroll fast and he runs. Stop and see what he does. Or <a href="#choose">skip to the choices</a>.</p>
+</header>
+
+<div id="walk"><div class="view" id="view">
+ <div class="sc" id="sc">
+  <div class="w" id="wsk" aria-hidden="true"></div>
+  <div id="pw" aria-hidden="true"><div class="w" id="wpt"></div></div>
+  <div class="w" id="wfx" aria-hidden="true"></div>
+  <div class="w" id="wcd">
+   <div class="abs" style="left:96px;top:92px;width:660px"><h2 class="eik">Crafting<br>User-Driven<br>Solutions</h2><p style="margin-top:18px;width:540px;font:500 17px/1.48 var(--montreal)">Hey! I&rsquo;m Dhanesh, a senior product designer from Bombay. On my solo trips I walk 15 km a day. This page is one of those walks: scroll, and we&rsquo;ll pass my work on the way.</p></div>
+
+   <article class="k spk" style="left:1470px;width:1010px"><div class="kt"><p class="meta">Share Policy · launched July 2025</p><h3 class="h3">Right place. Right moment. Right reason to share.</h3><p class="bd">Share Policy lets people send their insurance to family. It existed, but people didn&rsquo;t find it. I designed where it shows up, what it says and the share flow.</p><div class="res"><b class="n">3.2x</b><span><span class="l">more people started sharing in the first week</span><small>30 Jul to 4 Aug 2025, against the estimated weekly average before. Completion fell from 46% to 29%, the next problem to solve.</small></span></div></div>
+    <ul class="why"><li><span>Moment</span>Checking their life policy</li><li><span>Place</span>Beside the nominee</li><li><span>Reason</span>Their own ₹14 lakhs</li></ul>
+    <div class="ui" style="left:500px;top:376px;width:474px"><img src="../../../share-policy/img/el_nominee.webp" width="1140" height="504" alt="The nominee row on a life policy, with a Share button"></div></article>
+
+   <article class="k ppk" style="left:2740px;width:1000px"><div class="kt"><p class="meta">Policy Portfolio · shipped 2026</p><h3 class="h3" style="font-size:29px">The right next step for every user, from data CoverSure already had.</h3><p class="bd">Portfolio is where people keep their policies. I added a set of rules that reads what each user told us and saved, and decides what Portfolio shows them next.</p><div class="res"><b class="n" style="white-space:nowrap">1 in 3</b><span><span class="l">Portfolio visitors went on to start buying insurance</span><small>Last 30 days, December 2026. Portfolio had no path to buying before. Where each purchase started isn&rsquo;t recorded yet.</small></span></div></div>
+    <div class="ui" style="left:488px;top:36px;width:216px"><img src="../../v2/img/pp-add.webp" width="720" height="788" alt="Add your policy card"></div><p class="c" style="left:490px;top:282px;width:210px">Said they have cover, saved none</p>
+    <div class="ui" style="left:740px;top:36px;width:216px"><img src="../../v2/img/pp-risk.webp" width="708" height="922" alt="CoverRisk check card"></div><p class="c" style="left:742px;top:327px;width:210px">No cover and no risk report yet</p>
+    <p class="c" style="left:532px;top:394px;width:400px">No cover, report done: its amount goes into the offer</p><div class="ui" style="left:530px;top:424px;width:372px"><img src="../../v2/img/pp-life.webp" width="744" height="236" alt="₹1 Cr life cover offer, with an umbrella"><i id="gone"></i></div></article>
+
+   <div class="abs wt" data-x="4020" style="left:4010px;top:112px;color:#fff"><p style="font:500 17px/1.3 var(--montreal)">Before CoverSure</p><h3 style="margin-top:10px;width:560px;font:600 46px/1.08 var(--pangram);letter-spacing:-.025em">Retail, mutual funds and banking</h3></div>
+
+   <article class="k ssk" style="left:5200px;width:850px"><div class="kt"><p class="meta">Shoppers Stop · retail app and website</p><h3 class="h3">65% of users scroll only 5 to 6 times, so the home page shows 8 to 10 of 16 sections, picked for each person.</h3><p class="bd">My role: end-to-end design of six areas, in 3 months.</p><span class="cta">Read the case study</span></div></article>
+
+   <div class="abs" style="left:6580px;top:92px"><p style="font:500 17px/1.3 var(--montreal)">How I work</p><h3 style="margin-top:8px;width:480px;font:600 40px/1.08 var(--pangram);letter-spacing:-.025em">Three habits you can check in the case studies</h3></div>
+   <div id="habs"></div>
+
+   <div class="abs wt" data-x="8640" style="left:8700px;top:92px;color:#fff"><h3 class="eik" style="font-size:82px;text-transform:none">Hey! Let&rsquo;s<br><span style="color:var(--sun)">Work Together</span></h3></div>
+   <div class="abs wt" data-x="9500" style="left:9500px;width:330px;top:100px;color:#fff;font:600 25px/1.6 var(--pangram);letter-spacing:-.01em;text-align:right">Email<br>LinkedIn<br>Dribbble<br>Figma</div>
+   <div id="prints"></div>
+   <svg id="plane" viewBox="0 0 34 28" aria-hidden="true"><path d="M1 13L33 2 22 26 14 18z" fill="#fff" stroke="#26222b" stroke-width="1.4" stroke-linejoin="round"/><path d="M33 2L14 18v8l4.500-4.700" fill="#dbe4fa" stroke="#26222b" stroke-width="1.400" stroke-linejoin="round"/></svg>
+   <svg id="him" aria-hidden="true"></svg>
+   <div id="door" style="left:5690px;top:236px;width:232px;height:456px"><img src="../../v2/img/ss-home.webp" alt="Shoppers Stop app home" style="width:379px;height:514px;left:-85px;top:-61px"></div>
+  </div>
+ </div>
+ <div class="fh"><!--LOGO--><span class="pl" id="pl"></span><a href="#choose">Skip to the choices</a></div>
+</div></div>
+
+<main>
+ <section style="margin-top:88px">
+  <h2 class="bh2">He uses the cards</h2>
+  <p class="sub">This is how the character and the case studies become one thing. Each action comes from what that product does, so it also explains the work.</p>
+  <div class="two">
+   <figure><div class="shot"><img src="img/s-share.webp" width="1440" height="810" loading="lazy" alt="He presses the Share button inside the Share Policy card and a paper plane flies out"></div><figcaption class="cap"><b>Share Policy: he presses Share</b><span>The policy leaves the card as a paper plane.</span></figcaption></figure>
+   <figure><div class="shot"><img src="img/s-cover.webp" width="1440" height="810" loading="lazy" alt="He takes the umbrella out of the life cover card"></div><figcaption class="cap"><b>Policy Portfolio: he takes the umbrella</b><span>It comes out of the life cover card.</span></figcaption></figure>
+   <figure><div class="shot"><img src="img/s-rain.webp" width="1440" height="810" loading="lazy" alt="He crosses Pamban Bridge in the rain under that umbrella"></div><figcaption class="cap"><b>Then it rains, and he&rsquo;s covered</b><span>Insurance, explained without a word. He folds his lungi up for the rain.</span></figcaption></figure>
+   <figure><div class="shot"><img src="img/s-shop.webp" width="1440" height="810" loading="lazy" alt="He walks out from behind the Shoppers Stop phone in a new printed shirt, with a bag"></div><figcaption class="cap"><b>Shoppers Stop: he changes clothes</b><span>He goes behind the phone in a lungi and comes out in a block-print shirt, bag in hand.</span></figcaption></figure>
+  </div>
+  <ul class="list">
+   <li><b>Kotak</b><span>26 website signs on one post fold into one as he passes. Not drawn yet.</span></li>
+   <li><b>Invesco</b><span>He starts the investment and holds out the phone. The investor only taps to pay. Not drawn yet.</span></li>
+   <li><b>ICICI campus app</b><span>He orders at one end of the card and picks up lunch at the other. Not drawn yet.</span></li>
+   <li><b>Kingdom OTT</b><span>He sits down and watches, with the screen lighting his face. Not drawn yet.</span></li>
+  </ul>
+ </section>
+
+ <section>
+  <h2 class="bh2">How should it be painted?</h2>
+  <p class="sub">The same street in three styles.</p>
+  <figure class="big"><img src="img/jaipur.webp" width="1800" height="1012" loading="lazy" alt="Jaipur in watercolour" style="width:100%;height:auto"><figcaption class="cap"><b>A. Watercolour <span class="mine" style="display:inline">(my pick)</span></b><span>Washes, blooms and bare paper over pencil. Soft enough to sit behind the work, and the paper gives the text a clean place to be.</span></figcaption></figure>
+  <div class="two">
+   <figure><img src="img/style-ink.webp" width="1440" height="810" loading="lazy" alt="Jaipur in ink and wash"><figcaption class="cap"><b>B. Ink and wash</b><span>A travel sketchbook. More personal, but the black lines compete with the headings.</span></figcaption></figure>
+   <figure><div class="shot"><img src="img/style-brush.webp" width="1440" height="810" loading="lazy" alt="Jaipur in brush strokes"></div><figcaption class="cap"><b>C. Brush strokes</b><span>Thick paint, edge to edge. Rich, but the texture is busy behind cards and has no quiet paper.</span></figcaption></figure>
+  </div>
+  <div class="you"><b>The best version is painted by you</b><p>What you see is my code imitating paint. If you paint the six places by hand, I scan them in and everything else works the same. Then the background is your own work too, and no one else can have it.</p></div>
+ </section>
+
+ <section>
+  <h2 class="bh2">What he wears</h2>
+  <p class="sub">He changes on the bare paper between two places, except in Jaipur, where he gets his shirt from the Shoppers Stop card. The yellow cap and bag stay, so you always know it&rsquo;s him.</p>
+  <div class="cast" id="cast"></div>
+ </section>
+
+ <section>
+  <h2 class="bh2">How he moves</h2>
+  <p class="sub">Your scroll speed sets his pace. When you stop, he does one thing that fits the place, then waits.</p>
+  <div class="gs" id="gs"></div>
+ </section>
+
+ <section>
+  <h2 class="bh2">Three bigger moments to add</h2>
+  <p class="sub">None of these is in the walk above yet. Each would play once.</p>
+  <div class="two">
+   <figure><div style="position:relative"><img src="img/holi.webp" width="1800" height="1012" loading="lazy" alt="A burst of Holi colours in watercolour"><svg viewBox="0 0 1440 810" id="holi" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></svg></div><figcaption class="cap"><b>Holi in Mathura <span class="mine" style="display:inline">(my pick)</span></b><span>Colour bursts across the whole screen, and it stays on his clothes until the end.</span></figcaption></figure>
+   <figure><div class="shot"><svg viewBox="0 0 1440 810" id="map" role="img" aria-label="Thirteen places from your trips as dots, joined by one walking line" style="display:block;width:100%;height:auto"></svg></div><figcaption class="cap"><b>The pull back</b><span>At the end the view rises, and his path becomes a line across the places you&rsquo;ve told me about.</span></figcaption></figure>
+   <figure><div class="shot"><img src="img/s-end.webp" width="1440" height="810" loading="lazy" alt="The end on Marine Drive, with photos of each case study on a line"></div><figcaption class="cap"><b>His photos come home</b><span>He photographs each case study you stop at. At the end they hang above him, and each opens its case study. The hanging part is in the walk; the picture-taking isn&rsquo;t linked to it yet.</span></figcaption></figure>
+  </div>
+ </section>
+
+ <section id="choose">
+  <h2 class="bh2">What I need you to choose</h2>
+
+  <h3 class="bh2" style="margin-top:48px;font-size:24px">1. The route</h3>
+  <div class="thr">
+   <div class="opt"><b class="t">A. One Bombay day</b><ol><li>Office to Ghatkopar</li><li>Matheran</li><li>Marine Drive</li></ol><p>Truest to a single 15 km day, with the least variety.</p></div>
+   <div class="opt"><b class="t">B. Six places <span class="mine">(my pick)</span></b><ol><li>Ghatkopar</li><li>Tea hills</li><li>Pamban Bridge</li><li>Jaipur</li><li>Brahmatal</li><li>Marine Drive</li></ol><p>City, hills, rain, heat, snow, home. One place per chapter, so each is remembered.</p></div>
+   <div class="opt"><b class="t">C. Everywhere</b><ol><li>The six, plus Matheran, Madurai, Pondicherry, Udaipur, Delhi, Mathura, Rishikesh and Srinagar</li></ol><p>The full story, but 14 places go by too fast and compete with the work.</p></div>
+  </div>
+
+  <h3 class="bh2" style="margin-top:72px;font-size:24px">2. The ending</h3>
+  <div class="two">
+   <figure><img src="img/marine.webp" width="1800" height="1012" loading="lazy" alt="Marine Drive at sunset"><figcaption class="cap"><b>A. Marine Drive <span class="mine" style="display:inline">(my pick)</span></b><span>He leaves Bombay at sunrise and is home by sunset.</span></figcaption></figure>
+   <figure><div style="position:relative"><img src="img/dal.webp" width="1800" height="1012" loading="lazy" alt="A shikara on Dal Lake at dusk"><svg viewBox="0 0 1440 810" id="dal" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></svg></div><figcaption class="cap"><b>B. A shikara on Dal Lake</b><span>Quieter, with the mountains in the water, but further from home.</span></figcaption></figure>
+  </div>
+
+  <h3 class="bh2" style="margin-top:72px;font-size:24px">3. Things only you know</h3>
+  <ul class="list one">
+   <li><b>Who paints it</b><span>You, or my code?</span></li>
+   <li><b>How you look</b><span>Send one full-length photo, or a quick sketch. I guessed his hair, skin and build.</span></li>
+   <li><b>The tea hills</b><span>Which ones have you been to? If none, I&rsquo;ll swap in a place you have.</span></li>
+   <li><b>The boat rides</b><span>Where in South India? They aren&rsquo;t in yet.</span></li>
+   <li><b>The snow trek</b><span>I read &ldquo;Brahmadal&rdquo; as Brahmatal, in Uttarakhand. Is that right?</span></li>
+  </ul>
+ </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+/*HIM*/
+/*APP*/
+}());
+</script>
+</body>
+</html>

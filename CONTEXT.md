@@ -1852,7 +1852,7 @@ was the real product, designed across phone, vendor desktop and cafeteria TV · 
    Proposed: V7 becomes the bar; Shoppers Stop keeps its role for type, colour and card layout only.
 
 **Needed from him before the older pages can be rebuilt:** for each, the year, his title, the team and whether it
-shipped; the base, period and source of every number (64M+, 22.8M, 19+, 70%, 40%, 2x, 45%, 680%, 5x, 60%, 30K+, 25%);
+shipped; the base and period of each number, as detail only (the source is settled, §30: client and product team);
 whether the Invesco quote is real; what Kingdom was; any Shoppers Stop result; any Share Policy result after August
 2025; a photo and his roles by year for an About band.
 
@@ -1902,7 +1902,8 @@ colours, every colour a token):
 
 **Left off V2 on purpose:** the "Notable numbers" (19+, 64M+, 22.8M, 4 industries) and every card number without a base
 (32.7M, 25%, 2x, 40,000, 680%, 5x, 30K+, 45%), the stock avatar photo, the floating cursor tags, the colour blocks.
-Only "10+ years" stays. They come back when he gives a base, period and source.
+Only "10+ years" stays. They come back when he gives a base, period and source. **Settled 2 Jan 2027: the card numbers
+are real and may be used, see §30.**
 
 **Policy Portfolio V15, changed for every address:** the first screen now says what CoverSure is, his role and the
 strongest number ("1 in 3 Portfolio visitors went on to start buying insurance. Portfolio had no path to buying
@@ -1910,7 +1911,7 @@ before. Last 30 days, December 2026."), in place of "Unlock the Policy Portfolio
 
 **Trust errors corrected on the live pages** (audit fix step 1; text only):
 - Kotak: "About Invesco Mutual Fund" → "About Kotak Mahindra Bank". **32 million vs 32.7 million is not changed:**
-  which is right is his answer.
+  which is right is his answer (still open after §30: both are on live pages).
 - Kingdom: "MeWatch"/"Mewatch" → "Kingdom", 14 times.
 - Invesco: "Mutul" → "Mutual"; the uncredited quote is now stated as the goal ("The Goal for Distributors: In Control
   of Every Step, With No Guesswork", no quotation marks, no "I'm"); "Distributors feel empowered… making every
@@ -2036,3 +2037,49 @@ and the private work email is not in the page.
 
 **Open for him:** whether V3 becomes `home/`; the card headings (the audit's readings); phone polish after desktop is
 final.
+
+## 30 · Painted walk: options board · 2 January 2027
+
+**Where:** `home/v3/ideas/` (https://dhanesh100.github.io/Case-study/home/v3/ideas/), `noindex`. It is a board of
+working options for him to choose from. **`home/v3/` is unchanged until he picks.** Sources: `tools/painted-walk/`
+(the page is generated; edit there).
+
+**The bento card numbers are real (Dhanesh, 2 Jan 2027).** *"those all number I added on that bento card are the real.
+I collected those from a client as well as our product team, so those numbers are actual numbers, those are not fake
+numbers."* This replaces every "no source" or "no base" note about the home cards in §26, §27 and §29. Use the cards as
+they are and do not question the numbers again. Only the Kotak mismatch is open (32 million on the page, 32.7 on the card).
+
+**About him, for the story:**
+- Started as a graphic designer and painter, and illustrates. He wants the walk to look like a watercolour or
+  brush-stroke painting for that reason.
+- Likes walking anywhere on solo trips, 15 km a day with ease. City walk: office to Ghatkopar station. Runs staircases.
+- Been to: Matheran, Alibag, Goa, Dudhsagar falls and a big waterfall near Mumbai, the south (tea hills, boat rides,
+  Rameshwaram, Madurai, Pondicherry), Srinagar, Jaipur, Udaipur, Delhi, Rishikesh, Mathura for Holi, and a snow trek he
+  called "Brahmadal" (probably Brahmatal; confirm).
+- Clothes: printed shirts, T-shirts, shorts, lungis in the south, thermals in the snow. Eats local street food on food
+  trips with friends.
+
+**What he asked for:** sunrise to sunset; sun, rain with an umbrella, snow; run when the scroll is fast; when it stops
+he drinks water, checks a map, takes a photo or talks to someone; clothes change by place, and at Shoppers Stop he buys
+new ones; things on the path arrive one by one at their own speed, some drawn as an outline and then filled. The walker
+and the cards are one thing. *"I don't want that the whole theme disturb the portfolio thing."*
+
+**His later ideas, and the answer on the board:**
+| Idea | Answer |
+|---|---|
+| Use the V1 bento cards | Yes. They stay as they are, in full colour, with the painting quieter behind them |
+| A card opens as a door he walks through | Yes. One tile opens, like its own place: shop doors, shutter, vault |
+| The index as a map | Yes. One painted trail map, used as the index, in his hand on the way, and between case studies |
+| His trip photos pinned up | Yes, one per place: he takes the photo and the print drops in. Not in every stop |
+| The story goes on inside a case study | Yes, lightly: he walks beside the content, never over it |
+
+**Claude's picks, not decided:** door A, map A, inside B, photos A, style A (watercolour), route B, ending A.
+
+**Rules for this work:**
+- **Magnific is used only after he says yes, each time.** *"without asking me, don't use magnific MCP here."* Nothing
+  on the board used it or any other AI image tool; our own code paints it.
+- Options first, as visuals, then he chooses, then it is built.
+
+**Needed from him:** his picks; which tea hills; where the boat rides were; the trek's and the waterfall's names; the
+dishes he likes; a full-length photo or sketch for the walker; one or two wide photos per place, without other people's
+faces.
