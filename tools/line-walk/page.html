@@ -85,7 +85,7 @@ h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-und
 .view:not(.live) .fall i{animation-play-state:paused}
 @keyframes fall{to{transform:translate3d(0,742px,0)}}
 #him{position:absolute;left:0;top:0;width:9920px;height:810px;overflow:visible;pointer-events:none}
-#him .c{opacity:var(--co,1)}
+#him .i{stroke-dasharray:none}#ma .c,#mb .c{opacity:var(--co,1)}
 #tap{position:absolute;left:0;top:0;width:96px;height:240px;border:0;padding:0;background:none;cursor:pointer;border-radius:30px;-webkit-tap-highlight-color:transparent}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.8;background:url("img/grain.webp") 0 0/320px 320px}
 .fh{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:22px;padding:0 32px 0 44px;z-index:9}
@@ -93,16 +93,25 @@ h1,h2,h3,p,ul{margin:0}img{display:block;max-width:100%}a{color:inherit;text-und
 .fh span{margin-left:auto;font:500 15px/1 var(--montreal)}
 .fh a{font:500 15px/1 var(--montreal)}
 .hint{position:absolute;left:96px;top:480px;font:500 15px/1.4 var(--montreal);color:var(--ink2);transition:opacity .3s ease}.hint.off{opacity:0}
+#player{position:absolute;right:28px;bottom:20px;z-index:9;display:flex;align-items:center;height:48px;padding:0 6px;border-radius:24px;background:var(--ink);color:var(--white)}
+#player button{height:44px;border:0;padding:0 12px;background:none;color:inherit;font:500 14px/1 var(--montreal);cursor:pointer;border-radius:22px}
+#player svg{width:18px;height:18px;fill:currentColor;display:block}#mplay .p2,#mplay.on .p1{display:none}#mplay.on .p2{display:inline}
+#mname{min-width:92px;text-align:left}#amb{margin-left:4px;color:var(--sun)!important}#player :focus-visible{outline-color:var(--sun);outline-offset:-3px}
+#mlist{position:absolute;right:0;bottom:56px;width:280px;padding:8px;border-radius:20px;background:var(--ink)}#mlist[hidden]{display:none}
+#mlist button{display:block;width:100%;height:auto;padding:10px 12px;text-align:left;border-radius:13px}#mlist b{display:block;font:600 16px/1.25 var(--pangram)}#mlist span{display:block;margin-top:2px;font-size:13.500px;line-height:1.35;color:#c9c4d0}
+#mlist button[aria-pressed=true]{background:#35313b}@media (hover:hover){#player button:hover{background:#35313b}}
+.cred{max-width:760px;font-size:15px;color:var(--ink2)}
 /* the character, close up */
 main{max-width:1360px;margin:0 auto;padding:96px 40px 120px}
 .bh2{font:600 clamp(28px,2.7vw,40px)/1.1 var(--pangram);letter-spacing:-.03em}
 .sub{margin-top:10px;max-width:620px;color:var(--ink2)}
 .cast,.gs{display:grid;gap:36px 14px;margin:36px 0 104px}
-.cast{grid-template-columns:repeat(6,1fr)}.gs{grid-template-columns:repeat(5,1fr)}
+.cast{grid-template-columns:repeat(6,1fr)}.gs{grid-template-columns:repeat(4,1fr)}
+.rides{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 14px;margin:36px 0 88px}.rides svg{display:block;width:100%;height:auto;overflow:visible}.rides b{display:block;margin-top:12px;font:600 17px/1.28 var(--pangram)}.rides span{display:block;margin-top:2px;font-size:15px;color:var(--ink2)}.rides .i{stroke-dasharray:none}
 .cast svg,.gs svg{display:block;width:100%;height:auto;overflow:visible}
 .cast b,.gs b{display:block;margin-top:12px;font:600 17px/1.28 var(--pangram)}
 .cast span,.gs span{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--ink2)}
-@media (max-width:860px){main{padding:64px 20px 80px}.cast,.gs{grid-template-columns:repeat(2,1fr)}.fh{padding:0 16px;gap:14px}.fh span{display:none}.fh a{margin-left:auto}}
+@media (max-width:860px){#player{right:12px;bottom:12px}#mname{display:none}.rides{grid-template-columns:repeat(2,1fr)}main{padding:64px 20px 80px}.cast,.gs{grid-template-columns:repeat(2,1fr)}.fh{padding:0 16px;gap:14px}.fh span{display:none}.fh a{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.fall i{animation:none}.o .i,.cg,.b,.roll,.person,.o text,.k .in,.hab,.ph,.fall{transition:none}}
 </style>
 </head>
@@ -138,7 +147,8 @@ main{max-width:1360px;margin:0 auto;padding:96px 40px 120px}
    <button id="tap" aria-label="Wave at him"></button>
   </div>
  </div>
- <p class="hint" id="hint">Scroll to walk, scroll fast to run. Stop and see what he does.</p>
+ <p class="hint" id="hint">Scroll to walk. Scroll fast and someone gives him a lift. Stop and see what he does.</p>
+ <div id="player"><button type="button" id="mplay" aria-label="Play music"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p1" d="M6 4l10 6-10 6z"/><path class="p2" d="M5 4h3.500v12H5zM11.500 4H15v12h-3.500z"/></svg></button><button type="button" id="mname" aria-expanded="false" aria-controls="mlist"></button><button type="button" id="mnext" aria-label="Next track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l8 6-8 6zM13 4h3v12h-3z"/></svg></button><button type="button" id="amb" aria-pressed="false">Sound off</button><div id="mlist" hidden></div></div>
  <div class="fh"><!--LOGO--><span id="pl"></span><a href="../ideas/">The painted version</a></div>
 </div></div>
 
@@ -148,10 +158,15 @@ main{max-width:1360px;margin:0 auto;padding:96px 40px 120px}
  <div class="cast" id="cast"></div>
  <h2 class="bh2">What he does when you stop</h2>
  <div class="gs" id="gs"></div>
+ <h2 class="bh2">Who gives him a lift</h2>
+ <div class="rides" id="rides"></div>
+ <p class="cred">Music by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>): Naraina, Vadodora Chill Mix, Jalandhar, Dhaka and Porch Swing Days (slower), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted to a smaller file. The steps, rain, wind, engines and voices are made in the browser.</p>
 </main>
 <script>
 /*MAN*/
 /*WORLD*/
+/*RIDE*/
+/*PEOPLE*/
 /*APP*/
 </script>
 </body>

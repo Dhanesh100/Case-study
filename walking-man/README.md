@@ -14,7 +14,7 @@ built yet.
 |---|---|
 | [`DISCUSSION.md`](DISCUSSION.md) | The whole conversation in order: Dhanesh's exact words, and what was answered or made each time |
 | [`IDEAS.md`](IDEAS.md) | Every idea, whose it was, and how far it has got |
-| [`screens/`](screens/) | 16 pictures of everything made so far |
+| [`screens/`](screens/) | 17 pictures of everything made so far |
 
 ## What has been made
 
@@ -24,7 +24,7 @@ built yet.
 | **2. Home V3**, the whole page as one sideways walk. A preview | [Open](https://dhanesh100.github.io/Case-study/home/v3/) · [picture](screens/02-v3-walk.webp) | [`home/v3/index.html`](../home/v3/index.html) |
 | **3. The options board**, with the painted walk and every choice | [Open](https://dhanesh100.github.io/Case-study/home/v3/ideas/) · [picture](screens/03-painted-walk.webp) | [`home/v3/ideas/`](../home/v3/ideas/), made from [`tools/painted-walk/`](../tools/painted-walk/) |
 | **4. The interactive test**: scroll, stop, turn back, tap him, go inside. A test, not the home page | [Open](https://dhanesh100.github.io/Case-study/home/v3/play/) | [`tools/interactive-walk/`](../tools/interactive-walk/) |
-| **5. The line version**: the same walk in an illustrated ink-line style, for review | [Open](https://dhanesh100.github.io/Case-study/home/v3/line/) · [picture](screens/15-line-walk.webp) · [character](screens/16-line-character.webp) | [`home/v3/line/`](../home/v3/line/), made from [`tools/line-walk/`](../tools/line-walk/) |
+| **5. The line version**: the same walk in an illustrated ink-line style, for review | [Open](https://dhanesh100.github.io/Case-study/home/v3/line/) · [picture](screens/15-line-walk.webp) · [character](screens/16-line-character.webp) · [lifts and people](screens/17-line-walk-lifts-and-people.webp) | [`home/v3/line/`](../home/v3/line/), made from [`tools/line-walk/`](../tools/line-walk/) |
 
 Open the board on a laptop. On a phone the walk is cropped, and the phone version comes after the choices.
 
@@ -67,6 +67,7 @@ Also open from before: should V3 replace the live home page, and are its card he
 6. The local dishes he remembers, and where he ate them.
 7. For Kotak, 32 million (on the page) or 32.7 million (on the card)?
 8. Any more painting styles he wants to try.
+9. Music: a licensed Marathi track, or his choice of tracks. Film songs need a licence from the label.
 
 ## To carry on from another computer or a new chat
 

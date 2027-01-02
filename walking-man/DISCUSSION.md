@@ -196,6 +196,41 @@ It is the same walk, places and cards as the board. New in this one: his feet st
 fading to line and filling with the new colours, people stand at some of the places, footprints appear only behind him, and the
 cards open their case studies. Magnific was not used.
 
+## 18. A lift, and more people on the road
+
+**About 16:45**, with 32 more references: bold-line people with beards and caps, friends on a scooter and a motorbike, a full
+auto-rickshaw, skateboarders, coffee carts, small shops, and crowds on a street
+
+> if someone scroll fast, so sometime he walk, or sometime if he is on a road, then someone come on a bike or scooty or cycle and give me a lift and start fast, and if he scroll slow, then again he drop me on that spot. So we will do those kind of things as well. Also add few more people on the road or somewhere around me, so it will look like a traveling. Also, I shared you more reference images so you can build and create a better result.
+
+**Made, in the line version** ([picture](screens/17-line-walk-lifts-and-people.webp)): a short fast scroll makes him run. Keep going
+and someone stops: a bike in the tea hills, an auto in the rain, a scooty in Jaipur, a cycle on Marine Drive. Slow down and he gets
+off right there, and they wave and leave. There is no road on the snow trek, so nobody stops there. About 25 people are on the way
+now: a tea cart, a tiffin carrier, pickers, schoolchildren, a man fishing, a kite seller, trekkers, a corn cart, a skateboarder.
+
+## 19. Shade, water and small cats
+
+**About 16:55**
+
+> Also we can add a tree in between for a shadow, as well as we can showcase he can drink water whenever stop scrolling. Also he can play with a small cats as well.
+
+**Made:** a big tree in Ghatkopar and one in Jaipur, each with its shade. He drinks water on every other stop, and always under a
+tree. Four small cats: stop near one and it walks over, he crouches, and it rolls on its back.
+
+## 20. Jumping, sound and music
+
+**About 17:00**
+
+> if there is any obstacle on his way, he can jump and go. So we can add those kind of little human things we are doing while going out, walking or a trip, or he's changing music. Also add a sound that of his walking, those rain, those snows, those air, those car, people are talking, and also they give one feature of a music, and there we can give a different kind of music, so he can play those music as well, and user can listen those music while scrolling, and we give the option to change the music. So those kind of things we can do. So we can give a different kind of music of Hindi, Bollywood, Marathi, English, all kind of vibes of music taste as well.
+
+**Made:** eight things in his way, which he jumps. Live sounds for steps on each ground, rain, wind, sea, engines and far-off
+voices, off until the visitor turns them on. A music player with five tracks; he puts on headphones and picks up his phone when
+the track changes.
+
+**Answered:** real Hindi, Marathi and English songs can't go on a public site without a licence from the label. The five tracks are
+free to use with credit: three Indian-style, one slow sarod, one acoustic guitar. There is no Marathi track yet, because no licensed
+one was found. The live sounds were measured, not checked by ear.
+
 ---
 
 **Related, but not about the walking man:** on the same day Dhanesh approved new page and scroll transitions. One of them

@@ -2108,3 +2108,9 @@ faces.
 - The references are other artists' work. Describe them, don't save them in this public repo, and don't copy their characters.
 - It is drawn in code. No Magnific, no AI images.
 - It adds option **E** to the style choice in `walking-man/README.md`. He has not chosen yet.
+- **Lifts, people, sound (same day).** On a long fast scroll someone gives him a lift, by place: bike, auto, scooty, cycle. None on
+  the snow trek. When the scroll slows he is dropped there. He also jumps things, drinks water when he stops, plays with cats, and
+  changes the music.
+- **Sound is off until the visitor turns it on.** Live sounds are noise-based, never musical cues. Music is five CC BY 4.0 tracks by
+  Kevin MacLeod; the credit on the page must stay. Never add a film song without a licence. See `tools/line-walk/SOUNDS.md`.
+- He wants Hindi, Bollywood, Marathi and English music. Marathi is still missing.

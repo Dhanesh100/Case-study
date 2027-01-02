@@ -54,6 +54,14 @@
 | The visitor can click the walking man | Dhanesh | **Works** in the interactive test: he waves and asks where to go |
 | A click takes him inside | Dhanesh | **Works** in the interactive test, for Shoppers Stop |
 | Tap him and he waves | Claude | **Works** in the interactive test and the line version |
+| Scroll fast and someone gives him a lift; slow down and they drop him there | Dhanesh | **Works** in the line version: bike, auto, scooty, cycle |
+| More people on the road | Dhanesh | **Works** in the line version: about 25 |
+| A tree for shade, and water when he stops | Dhanesh | **Works** in the line version |
+| He plays with small cats | Dhanesh | **Works** in the line version: four cats |
+| He jumps what is in his way | Dhanesh | **Works** in the line version: eight things |
+| He changes the music | Dhanesh | **Works** in the line version, with headphones |
+| Sounds of steps, rain, snow, wind, vehicles and people | Dhanesh | **Works**, made live. Real recordings would be better |
+| A music player with Hindi, Bollywood, Marathi and English | Dhanesh | **Partly**: five licensed tracks in that feel. Marathi is missing, and real songs need a licence |
 | The visitor can interrupt him at any point | Claude | **Works** in the interactive test |
 
 ## Clothes ([picture](screens/10-clothes.webp))

@@ -1557,3 +1557,5 @@ files from ElevenLabs UI elements or Soundsnap, or V15 can have no sound at all.
   The character, six outfits, five stopping actions and six places are drawn in code.
 - Checked: 60 fps on a laptop screen, no errors, phone width, reduced motion, keyboard, and every local link.
 - Added to `walking-man/` as discussion 17 and style option E. See CONTEXT §32.
+- Later the same day: lifts on a fast scroll, about 25 people, two shade trees, four cats, eight things to jump, live sounds and a
+  music player with five licensed tracks. He also leans forward when he runs now; the lean was reversed before. See discussions 18 to 20.
